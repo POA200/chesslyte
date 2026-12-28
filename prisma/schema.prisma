@@ -1,0 +1,518 @@
+// Chesslyte database schema.
+// The schema is intentionally extensible so every planned learning module can
+// build on it without breaking changes.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ThemePreference {
+  SYSTEM
+  LIGHT
+  DARK
+}
+
+enum BoardTheme {
+  FOREST
+  SLATE
+  WALNUT
+  OCEAN
+}
+
+enum PieceSet {
+  CLASSIC
+  MODERN
+  WOOD
+}
+
+enum Color {
+  WHITE
+  BLACK
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum TrainingModule {
+  OPENINGS
+  OPENING_TRAPS
+  MIDDLEGAME
+  ENDGAME
+  CHECKMATE_PATTERNS
+  CHESS_STYLES
+  PRACTICE
+}
+
+enum LessonStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum GameStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum GameResult {
+  WHITE_WIN
+  BLACK_WIN
+  DRAW
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELLED
+  EXPIRED
+}
+
+enum LeaderboardCategory {
+  XP
+  PUZZLES
+  RAPID
+  BLITZ
+  BULLET
+  DAILY
+}
+
+enum AchievementCategory {
+  LEARNING
+  PUZZLES
+  PLAY
+  STREAK
+  MILESTONE
+}
+
+// ─── Identity & access ──────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  username     String   @unique @db.VarChar(30)
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @db.VarChar(255)
+  role         UserRole @default(USER)
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile             UserProfile?
+  settings            UserSettings?
+  statistics          UserStatistics?
+  sessions            Session[]
+  dailyActivities     DailyActivity[]
+  streakHistory       StreakHistory[]
+  puzzleAttempts      PuzzleAttempt[]
+  lessonProgress      LessonProgress[]
+  gamesAsWhite        Game[]              @relation("WhitePlayer")
+  gamesAsBlack        Game[]              @relation("BlackPlayer")
+  sentInvitations     FriendInvitation[]  @relation("InvitationSender")
+  receivedInvitations FriendInvitation[]  @relation("InvitationRecipient")
+  achievements        UserAchievement[]
+  leaderboardStats    LeaderboardStatistic[]
+
+  @@index([createdAt])
+}
+
+/// Database-backed sessions. Only the SHA-256 hash of the session token is
+/// persisted so a database leak cannot be used to hijack active sessions.
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  tokenHash  String   @unique @db.VarChar(64)
+  userId     String   @db.Uuid
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+  ipAddress  String?  @db.VarChar(45)
+  userAgent  String?  @db.VarChar(512)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model UserProfile {
+  userId      String   @id @db.Uuid
+  displayName String   @db.VarChar(50)
+  bio         String?  @db.VarChar(280)
+  countryCode String?  @db.VarChar(2)
+  avatarUrl   String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserSettings {
+  userId            String          @id @db.Uuid
+  theme             ThemePreference @default(SYSTEM)
+  boardTheme        BoardTheme      @default(FOREST)
+  pieceSet          PieceSet        @default(CLASSIC)
+  soundEnabled      Boolean         @default(true)
+  showCoordinates   Boolean         @default(true)
+  animationsEnabled Boolean         @default(true)
+  dailyGoalMinutes  Int             @default(15)
+  timezone          String?         @db.VarChar(64)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Progress & activity ────────────────────────────────────────────────────
+
+/// One row per user per calendar day. Keeps streak and study-time queries cheap.
+model DailyActivity {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @db.Uuid
+  date             DateTime @db.Date
+  minutesStudied   Int      @default(0)
+  lessonsCompleted Int      @default(0)
+  puzzlesAttempted Int      @default(0)
+  puzzlesSolved    Int      @default(0)
+  gamesPlayed      Int      @default(0)
+  xpEarned         Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([date])
+}
+
+/// A streak is a continuous range of active days. The current streak is the
+/// row with a null endDate; length is derived from the date range.
+model StreakHistory {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, startDate])
+  @@index([userId, endDate])
+}
+
+/// Materialised aggregate counters for fast dashboard reads. Event tables
+/// (LessonProgress, PuzzleAttempt, Game, DailyActivity) remain the source of truth.
+model UserStatistics {
+  userId           String   @id @db.Uuid
+  totalXp          Int      @default(0)
+  minutesStudied   Int      @default(0)
+  puzzlesAttempted Int      @default(0)
+  puzzlesSolved    Int      @default(0)
+  lessonsCompleted Int      @default(0)
+  gamesPlayed      Int      @default(0)
+  gamesWon         Int      @default(0)
+  gamesDrawn       Int      @default(0)
+  gamesLost        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Openings & traps ───────────────────────────────────────────────────────
+
+model Opening {
+  id          String     @id @default(uuid()) @db.Uuid
+  slug        String     @unique @db.VarChar(120)
+  name        String     @db.VarChar(120)
+  ecoCode     String?    @db.VarChar(3)
+  description String     @db.Text
+  difficulty  Difficulty @default(BEGINNER)
+  isPublished Boolean    @default(false)
+  sortOrder   Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  variations OpeningVariation[]
+  lessons    OpeningLesson[]
+  traps      Trap[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model OpeningVariation {
+  id          String   @id @default(uuid()) @db.Uuid
+  openingId   String   @db.Uuid
+  slug        String   @db.VarChar(140)
+  name        String   @db.VarChar(140)
+  /// Space-separated SAN move sequence.
+  moves       String   @db.Text
+  description String?  @db.Text
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  opening Opening          @relation(fields: [openingId], references: [id], onDelete: Cascade)
+  lessons OpeningLesson[]
+
+  @@unique([openingId, slug])
+  @@index([openingId])
+}
+
+model OpeningLesson {
+  id               String     @id @default(uuid()) @db.Uuid
+  openingId        String     @db.Uuid
+  variationId      String?    @db.Uuid
+  slug             String     @unique @db.VarChar(160)
+  title            String     @db.VarChar(160)
+  summary          String?    @db.VarChar(300)
+  /// Structured lesson content blocks, authored by future content tooling.
+  content          Json?
+  difficulty       Difficulty @default(BEGINNER)
+  estimatedMinutes Int        @default(5)
+  sortOrder        Int        @default(0)
+  isPublished      Boolean    @default(false)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  opening   Opening           @relation(fields: [openingId], references: [id], onDelete: Cascade)
+  variation OpeningVariation? @relation(fields: [variationId], references: [id], onDelete: SetNull)
+
+  @@index([openingId, sortOrder])
+  @@index([variationId])
+  @@index([isPublished])
+}
+
+model Trap {
+  id          String     @id @default(uuid()) @db.Uuid
+  slug        String     @unique @db.VarChar(160)
+  title       String     @db.VarChar(160)
+  description String     @db.Text
+  openingId   String?    @db.Uuid
+  /// Side that sets the trap.
+  side        Color?
+  /// Space-separated SAN move sequence of the trap line.
+  moves       String     @db.Text
+  difficulty  Difficulty @default(INTERMEDIATE)
+  isPublished Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  opening Opening? @relation(fields: [openingId], references: [id], onDelete: SetNull)
+
+  @@index([openingId])
+  @@index([isPublished, difficulty])
+}
+
+// ─── Puzzles ────────────────────────────────────────────────────────────────
+
+model Puzzle {
+  id          String     @id @default(uuid()) @db.Uuid
+  externalId  String?    @unique @db.VarChar(80)
+  fen         String     @db.VarChar(120)
+  /// Expected moves in SAN, starting with the opponent's setup move when needed.
+  solution    String[]
+  themes      String[]   @default([])
+  rating      Int
+  difficulty  Difficulty @default(INTERMEDIATE)
+  source      String?    @db.VarChar(80)
+  isPublished Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  attempts PuzzleAttempt[]
+
+  @@index([isPublished, rating])
+  @@index([rating])
+}
+
+model PuzzleAttempt {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @db.Uuid
+  puzzleId         String   @db.Uuid
+  solved           Boolean
+  timeSpentSeconds Int?
+  hintsUsed        Int      @default(0)
+  /// Sequence of moves played by the user during the attempt.
+  movesPlayed      Json?
+  attemptedAt      DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzle Puzzle @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+
+  @@index([userId, attemptedAt])
+  @@index([userId, puzzleId])
+  @@index([puzzleId])
+}
+
+// ─── Training lessons ───────────────────────────────────────────────────────
+
+model TrainingLesson {
+  id               String         @id @default(uuid()) @db.Uuid
+  slug             String         @unique @db.VarChar(160)
+  module           TrainingModule
+  title            String         @db.VarChar(160)
+  summary          String?        @db.VarChar(300)
+  content          Json?
+  difficulty       Difficulty     @default(BEGINNER)
+  estimatedMinutes Int            @default(5)
+  sortOrder        Int            @default(0)
+  isPublished      Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  progress LessonProgress[]
+
+  @@index([module, isPublished, sortOrder])
+}
+
+model LessonProgress {
+  id          String       @id @default(uuid()) @db.Uuid
+  userId      String       @db.Uuid
+  lessonId    String       @db.Uuid
+  status      LessonStatus @default(IN_PROGRESS)
+  score       Int?
+  startedAt   DateTime     @default(now())
+  completedAt DateTime?
+  updatedAt   DateTime     @updatedAt
+
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson TrainingLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId, status])
+  @@index([lessonId])
+}
+
+// ─── Games & multiplayer ────────────────────────────────────────────────────
+
+model Game {
+  id                          String     @id @default(uuid()) @db.Uuid
+  whitePlayerId               String?    @db.Uuid
+  blackPlayerId               String?    @db.Uuid
+  /// Display name for opponents that are not registered users (engine, guests).
+  whiteName                   String?    @db.VarChar(50)
+  blackName                   String?    @db.VarChar(50)
+  status                      GameStatus @default(PENDING)
+  result                      GameResult?
+  termination                 String?    @db.VarChar(40)
+  timeControlBaseSeconds      Int?
+  timeControlIncrementSeconds Int?
+  rated                       Boolean    @default(false)
+  startedAt                   DateTime?
+  endedAt                     DateTime?
+  createdAt                   DateTime   @default(now())
+  updatedAt                   DateTime   @updatedAt
+
+  whitePlayer User?              @relation("WhitePlayer", fields: [whitePlayerId], references: [id], onDelete: SetNull)
+  blackPlayer User?              @relation("BlackPlayer", fields: [blackPlayerId], references: [id], onDelete: SetNull)
+  moves       GameMove[]
+  invitation  FriendInvitation?
+
+  @@index([whitePlayerId, createdAt])
+  @@index([blackPlayerId, createdAt])
+  @@index([status])
+}
+
+/// Individual plies of a game. Board state after each move is derived from the
+/// starting position plus these moves and is therefore not duplicated here.
+model GameMove {
+  id               String   @id @default(uuid()) @db.Uuid
+  gameId           String   @db.Uuid
+  ply              Int
+  san              String   @db.VarChar(16)
+  uci              String   @db.VarChar(8)
+  clockMsRemaining Int?
+  createdAt        DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, ply])
+  @@index([gameId])
+}
+
+model FriendInvitation {
+  id          String           @id @default(uuid()) @db.Uuid
+  senderId    String           @db.Uuid
+  /// Null while the invitation is an open link that has not been claimed yet.
+  recipientId String?          @db.Uuid
+  code        String           @unique @db.VarChar(32)
+  status      InvitationStatus @default(PENDING)
+  gameId      String?          @unique @db.Uuid
+  expiresAt   DateTime
+  respondedAt DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  sender    User  @relation("InvitationSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient User? @relation("InvitationRecipient", fields: [recipientId], references: [id], onDelete: SetNull)
+  game      Game? @relation(fields: [gameId], references: [id], onDelete: SetNull)
+
+  @@index([senderId, status])
+  @@index([recipientId, status])
+  @@index([expiresAt])
+}
+
+// ─── Achievements & leaderboards ────────────────────────────────────────────
+
+model Achievement {
+  id          String              @id @default(uuid()) @db.Uuid
+  slug        String              @unique @db.VarChar(80)
+  name        String              @db.VarChar(120)
+  description String              @db.VarChar(300)
+  category    AchievementCategory
+  icon        String?             @db.VarChar(60)
+  xpReward    Int                 @default(0)
+  sortOrder   Int                 @default(0)
+  isActive    Boolean             @default(true)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  users UserAchievement[]
+
+  @@index([category, sortOrder])
+}
+
+model UserAchievement {
+  userId        String   @db.Uuid
+  achievementId String   @db.Uuid
+  unlockedAt    DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@id([userId, achievementId])
+  @@index([userId, unlockedAt])
+  @@index([achievementId])
+}
+
+/// Read-optimised leaderboard projections. Rebuilt from verified activity as
+/// scores are recorded (see UserStatistics for the authoritative aggregates).
+model LeaderboardStatistic {
+  id          String              @id @default(uuid()) @db.Uuid
+  userId      String              @db.Uuid
+  category    LeaderboardCategory
+  score       Int
+  gamesPlayed Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+  @@index([category, score(sort: Desc)])
+}

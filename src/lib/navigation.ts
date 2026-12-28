@@ -1,0 +1,205 @@
+import {
+  BookOpen,
+  Castle,
+  CircleUserRound,
+  Crown,
+  GraduationCap,
+  LayoutDashboard,
+  LineChart,
+  Palette,
+  Puzzle,
+  Settings,
+  Swords,
+  Target,
+  TriangleAlert,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import type { ModuleStatus } from "@/modules/types";
+
+export interface NavItem {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+  status: ModuleStatus;
+  description: string;
+}
+
+export interface NavGroup {
+  id: string;
+  label: string;
+  defaultOpen: boolean;
+  items: NavItem[];
+}
+
+export const rootNavItems: NavItem[] = [
+  {
+    title: "Dashboard",
+    href: "/dashboard",
+    icon: LayoutDashboard,
+    status: "available",
+    description: "Your daily overview",
+  },
+  {
+    title: "Learn",
+    href: "/learn",
+    icon: GraduationCap,
+    status: "available",
+    description: "Browse learning paths",
+  },
+];
+
+export const navGroups: NavGroup[] = [
+  {
+    id: "learning",
+    label: "Learning paths",
+    defaultOpen: true,
+    items: [
+      {
+        title: "Openings",
+        href: "/learn/openings",
+        icon: BookOpen,
+        status: "planned",
+        description: "Opening courses and ideas",
+      },
+      {
+        title: "Opening Traps",
+        href: "/learn/traps",
+        icon: TriangleAlert,
+        status: "planned",
+        description: "Classic traps and refutations",
+      },
+      {
+        title: "Middlegame",
+        href: "/learn/middlegame",
+        icon: Swords,
+        status: "planned",
+        description: "Plans, tactics, and structures",
+      },
+      {
+        title: "Endgames",
+        href: "/learn/endgames",
+        icon: Castle,
+        status: "planned",
+        description: "Essential endings and technique",
+      },
+      {
+        title: "Checkmate Patterns",
+        href: "/learn/checkmate-patterns",
+        icon: Crown,
+        status: "planned",
+        description: "Mating motifs and patterns",
+      },
+      {
+        title: "Chess Styles",
+        href: "/learn/chess-styles",
+        icon: Palette,
+        status: "planned",
+        description: "Find your playing style",
+      },
+      {
+        title: "Practice",
+        href: "/learn/practice",
+        icon: Target,
+        status: "planned",
+        description: "Focused training sessions",
+      },
+    ],
+  },
+  {
+    id: "play",
+    label: "Play & compete",
+    defaultOpen: true,
+    items: [
+      {
+        title: "Puzzles",
+        href: "/puzzles",
+        icon: Puzzle,
+        status: "planned",
+        description: "Tactics training",
+      },
+      {
+        title: "Play a Friend",
+        href: "/play/friend",
+        icon: Users,
+        status: "planned",
+        description: "Private games with friends",
+      },
+      {
+        title: "Analysis",
+        href: "/analysis",
+        icon: LineChart,
+        status: "planned",
+        description: "Review positions and games",
+      },
+      {
+        title: "Leaderboard",
+        href: "/leaderboard",
+        icon: Trophy,
+        status: "planned",
+        description: "Rankings and personal bests",
+      },
+    ],
+  },
+  {
+    id: "account",
+    label: "Account",
+    defaultOpen: true,
+    items: [
+      {
+        title: "Profile",
+        href: "/profile",
+        icon: CircleUserRound,
+        status: "available",
+        description: "Your public profile",
+      },
+      {
+        title: "Settings",
+        href: "/settings",
+        icon: Settings,
+        status: "available",
+        description: "Profile, security, and preferences",
+      },
+    ],
+  },
+];
+
+export const allNavItems: NavItem[] = [
+  ...rootNavItems,
+  ...navGroups.flatMap((group) => group.items),
+];
+
+export const routeLabels: Record<string, string> = {
+  "/dashboard": "Dashboard",
+  "/learn": "Learn",
+  "/learn/openings": "Openings",
+  "/learn/traps": "Opening Traps",
+  "/learn/middlegame": "Middlegame",
+  "/learn/endgames": "Endgames",
+  "/learn/checkmate-patterns": "Checkmate Patterns",
+  "/learn/chess-styles": "Chess Styles",
+  "/learn/practice": "Practice",
+  "/puzzles": "Puzzles",
+  "/play/friend": "Play a Friend",
+  "/analysis": "Analysis",
+  "/leaderboard": "Leaderboard",
+  "/profile": "Profile",
+  "/settings": "Settings",
+  "/settings/profile": "Profile",
+  "/settings/account": "Account",
+  "/settings/preferences": "Preferences",
+  "/settings/appearance": "Appearance",
+};
+
+export function isNavItemActive(pathname: string, href: string): boolean {
+  if (href === "/dashboard") return pathname === "/dashboard";
+  if (href === "/learn") return pathname === "/learn";
+  if (href === "/settings") {
+    return pathname === "/settings" || pathname.startsWith("/settings/");
+  }
+  if (href === "/profile") {
+    return pathname === "/profile" || pathname.startsWith("/profile/");
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
