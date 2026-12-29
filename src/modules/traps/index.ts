@@ -5,14 +5,14 @@ export const trapsModule: ModuleDefinition = {
   id: "traps",
   name: "Opening Traps",
   summary:
-    "Learn the classic traps and how to avoid them, with clear explanations of why they work.",
-  status: "planned",
+    "Learn verified practical opening traps, practise the tactical punishment, and defend against the trap with interactive training modes.",
+  status: "available",
   icon: TriangleAlert,
   route: "/learn/traps",
   plannedFeatures: [
-    "Classic opening traps with move explanations",
-    "Defensive refutations and safe alternatives",
-    "Spot-the-trap recognition drills",
-    "Trap-based puzzle practice",
+    "Verified trap lines with exact PGN and explanations",
+    "Critical mistake, punishment, and defensive continuation",
+    "Learn, Practice, and Defense training modes",
+    "Progress tracking for every trap mode",
   ],
 };

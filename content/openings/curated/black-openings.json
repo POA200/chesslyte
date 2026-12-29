@@ -1,0 +1,3387 @@
+[
+  {
+    "slug": "sicilian-defense",
+    "name": "Sicilian Defense",
+    "family": "Sicilian Defense",
+    "ecoCode": "B90",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "DYNAMIC",
+    "popularity": 100,
+    "recommendedSkill": "Intermediate to advanced",
+    "description": "1.e4 c5. Black avoids a symmetrical e5 and fights for the centre from the flank, creating asymmetric positions with rich tactical and strategic possibilities.",
+    "history": "Known since the 16th century, the Sicilian became the most popular reply to 1.e4 in the 20th century and the battleground of many world championship matches.",
+    "strategicPlans": [
+      "Trade Black's c-pawn for White's d-pawn to open the c-file and gain queenside space.",
+      "In the Najdorf, play ...a6, ...e5 and develop counterplay on the queenside.",
+      "In the Dragon, fianchetto ...g6/...Bg7 and pressure the long diagonal.",
+      "Attack White's kingside with ...b5-b4 and piece sacrifices when White castles opposite."
+    ],
+    "pawnStructures": [
+      "Najdorf: Black c-pawn gone, pawns on a6/d6/e5 against White d4/e4.",
+      "Dragon: ...g6/...Bg7 with ...d6 and ...Nc6 against ...Be3/O-O-O.",
+      "Scheveningen: small centre with ...d6/...e6 and flexible piece play."
+    ],
+    "tacticalMotifs": [
+      "Exchange sacrifice on c3 in the Dragon.",
+      "...Bb4 pins and forks in Najdorf and Classical lines.",
+      "...Ng4 and ...Qb6 attacking b2/f2.",
+      "...d5 breaks opening lines and activating pieces."
+    ],
+    "strengths": [
+      "Asymmetry gives Black winning chances with either colour.",
+      "Many sharp systems to surprise opponents.",
+      "Excellent counterattacking potential."
+    ],
+    "weaknesses": [
+      "White gains space and attacking chances in many lines.",
+      "Requires memorisation and precise move orders in open Sicilians.",
+      "One tempo can change everything in sharp lines."
+    ],
+    "commonMistakes": [
+      "Playing ...e5 too early and leaving d5 weak.",
+      "Delaying development while chasing pawns.",
+      "Allowing Nd5 or Ndb5 jumps with tempo."
+    ],
+    "lichessPrefixes": [
+      "Sicilian Defense"
+    ],
+    "variations": [
+      {
+        "name": "Najdorf: English Attack",
+        "ecoCode": "B90",
+        "isMainLine": true,
+        "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7",
+        "description": "The Najdorf's most principled modern test: White develops with Be3/f3 and Black builds a flexible ...e5/...Be6 setup.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "c5",
+            "text": "The Sicilian Defense: Black attacks d4 from the flank and avoids symmetry."
+          },
+          {
+            "ply": 3,
+            "san": "Nf3",
+            "text": "Develops and prepares d4."
+          },
+          {
+            "ply": 4,
+            "san": "d6",
+            "text": "Prepares ...Nf6 and controls e5 while keeping the centre flexible."
+          },
+          {
+            "ply": 5,
+            "san": "d4",
+            "text": "White opens the centre."
+          },
+          {
+            "ply": 6,
+            "san": "cxd4",
+            "text": "Black exchanges the c-pawn for the d-pawn, opening the c-file."
+          },
+          {
+            "ply": 7,
+            "san": "Nxd4",
+            "text": "White recaptures with the knight, centralising it."
+          },
+          {
+            "ply": 8,
+            "san": "Nf6",
+            "text": "Black develops and attacks e4."
+          },
+          {
+            "ply": 9,
+            "san": "Nc3",
+            "text": "White defends e4 with a developing move."
+          },
+          {
+            "ply": 10,
+            "san": "a6",
+            "text": "The Najdorf move: controls b5 and prepares ...e5/...b5."
+          },
+          {
+            "ply": 11,
+            "san": "Be3",
+            "text": "The English Attack: develops toward the kingside and supports d4."
+          },
+          {
+            "ply": 12,
+            "san": "e5",
+            "text": "Black gains central space and drives the knight from d4."
+          },
+          {
+            "ply": 13,
+            "san": "Nb3",
+            "text": "The knight retreats to b3, keeping an eye on d4/a5/c5."
+          },
+          {
+            "ply": 14,
+            "san": "Be6",
+            "text": "Black develops the bishop actively and supports d5."
+          },
+          {
+            "ply": 15,
+            "san": "f3",
+            "text": "White solidifies e4 and prepares Qd2/O-O-O in the English Attack."
+          },
+          {
+            "ply": 16,
+            "san": "Be7",
+            "text": "Develops and prepares to castle kingside."
+          }
+        ]
+      },
+      {
+        "name": "Dragon: Yugoslav Attack",
+        "ecoCode": "B76",
+        "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8",
+        "description": "White castles long and attacks on the kingside while Black launches a queenside counterattack, the sharpest Dragon line.",
+        "annotations": [
+          {
+            "ply": 10,
+            "san": "g6",
+            "text": "The Dragon: Black prepares the fianchetto of the f8 bishop."
+          },
+          {
+            "ply": 11,
+            "san": "Be3",
+            "text": "White develops and prepares the Yugoslav Attack."
+          },
+          {
+            "ply": 12,
+            "san": "Bg7",
+            "text": "Fianchettoes the bishop along the long diagonal."
+          },
+          {
+            "ply": 14,
+            "san": "O-O",
+            "text": "Black castles, keeping the king safe before the storm."
+          },
+          {
+            "ply": 15,
+            "san": "Qd2",
+            "text": "White prepares O-O-O and Bh6."
+          },
+          {
+            "ply": 18,
+            "san": "Bd7",
+            "text": "Black develops the bishop and prepares ...Rc8."
+          },
+          {
+            "ply": 19,
+            "san": "O-O-O",
+            "text": "White castles long, creating opposite-side castling."
+          },
+          {
+            "ply": 20,
+            "san": "Rc8",
+            "text": "Black places the rook on the c-file to attack the white king."
+          }
+        ]
+      },
+      {
+        "name": "Classical Sicilian",
+        "ecoCode": "B56",
+        "moves": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Bg5 e6 Qd2 a6 O-O-O Bd7",
+        "description": "Black develops naturally with ...Nc6/...d6/...e6 and keeps a flexible position against White's setup.",
+        "annotations": [
+          {
+            "ply": 4,
+            "san": "Nc6",
+            "text": "The Classical Sicilian: develops and controls d4/e5."
+          },
+          {
+            "ply": 12,
+            "san": "e6",
+            "text": "Black builds a solid Scheveningen-style centre."
+          },
+          {
+            "ply": 14,
+            "san": "a6",
+            "text": "Prevents Nb5 and prepares ...b5."
+          },
+          {
+            "ply": 16,
+            "san": "Bd7",
+            "text": "Black develops the bishop and prepares ...b5/...Rc8."
+          }
+        ]
+      },
+      {
+        "name": "Scheveningen Variation",
+        "ecoCode": "B80",
+        "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O f4 Nc6",
+        "description": "Black sets up a compact ...d6/...e6 pawn wall and develops quickly, relying on piece play and ...d5 or ...b5 breaks.",
+        "annotations": [
+          {
+            "ply": 4,
+            "san": "e6",
+            "text": "The Scheveningen: builds a solid ...d6/...e6 centre."
+          },
+          {
+            "ply": 12,
+            "san": "Be7",
+            "text": "Black develops and prepares to castle."
+          },
+          {
+            "ply": 15,
+            "san": "f4",
+            "text": "White gains kingside space, the Keres Attack-adjacent setup."
+          },
+          {
+            "ply": 16,
+            "san": "Nc6",
+            "text": "Black develops and pressures d4."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    ]
+  },
+  {
+    "slug": "french-defense",
+    "name": "French Defense",
+    "family": "French Defense",
+    "ecoCode": "C11",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "SOLID",
+    "popularity": 88,
+    "recommendedSkill": "Intermediate",
+    "description": "1.e4 e6. Black builds a solid pawn chain and prepares ...d5 to challenge White's centre, accepting a slightly cramped position in return for counterplay.",
+    "history": "Named after a correspondence match between Paris and London in 1834, the French became a cornerstone of French defensive theory and was played by Capablanca, Botvinnik and Korchnoi.",
+    "strategicPlans": [
+      "Challenge White's e4 pawn with ...d5 when ready.",
+      "Play ...c5 targeting d4 and opening the c-file for the queen and bishop.",
+      "In the Winawer, give up the bishop for c3 to wreck White's pawns.",
+      "Use queenside space and kingside counterplay with ...f6 in the Steinitz."
+    ],
+    "pawnStructures": [
+      "Chain structure with Black d5/e6 against White d4/e5.",
+      "Winawer: doubled White c-pawns after ...Bxc3+.",
+      "Tarrasch: isolated Black d5 pawn against active piece play."
+    ],
+    "tacticalMotifs": [
+      "...Bb4 pin against the c3 knight.",
+      "Queen on b6 hitting d4/b2.",
+      "Kingside attack with ...f6 and ...g5 after ...Nfd7.",
+      "Tactical ...cxd4 and ...Qa5+ checks."
+    ],
+    "strengths": [
+      "Solid and reliable structure.",
+      "Limited number of White setups to learn.",
+      "Good counterattacking chances on the queenside."
+    ],
+    "weaknesses": [
+      "Light-squared bishop can be trapped on c8.",
+      "White often gains space with e5.",
+      "Black's king can come under pressure in sharp lines."
+    ],
+    "commonMistakes": [
+      "Playing ...c5 without preparing ...Qb6 or ...Nc6.",
+      "Leaving the c8 bishop passive behind e6/d5.",
+      "Missing tactical ...Bxc3+ resources."
+    ],
+    "lichessPrefixes": [
+      "French Defense"
+    ],
+    "variations": [
+      {
+        "name": "Steinitz Variation",
+        "ecoCode": "C11",
+        "isMainLine": true,
+        "moves": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 a6",
+        "description": "White advances e5 and supports it with f4; Black attacks d4 with ...c5 and develops harmoniously.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "e6",
+            "text": "The French Defense: prepares ...d5 while keeping a solid structure."
+          },
+          {
+            "ply": 3,
+            "san": "d4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 4,
+            "san": "d5",
+            "text": "Black challenges e4 immediately."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White defends e4 with a developing move."
+          },
+          {
+            "ply": 6,
+            "san": "Nf6",
+            "text": "Black attacks e4 and develops."
+          },
+          {
+            "ply": 7,
+            "san": "e5",
+            "text": "White advances, gaining space but fixing the centre."
+          },
+          {
+            "ply": 8,
+            "san": "Nfd7",
+            "text": "The knight retreats to d7 to prepare ...c5 and ...f6."
+          },
+          {
+            "ply": 9,
+            "san": "f4",
+            "text": "White supports e5 and prepares a kingside attack."
+          },
+          {
+            "ply": 10,
+            "san": "c5",
+            "text": "Black strikes at d4, the base of White's chain."
+          },
+          {
+            "ply": 11,
+            "san": "Nf3",
+            "text": "White develops and defends d4."
+          },
+          {
+            "ply": 12,
+            "san": "Nc6",
+            "text": "Black develops and adds pressure on d4."
+          },
+          {
+            "ply": 13,
+            "san": "Be3",
+            "text": "White defends d4 and develops."
+          },
+          {
+            "ply": 14,
+            "san": "a6",
+            "text": "Black gains queenside space and prepares ...b5."
+          }
+        ]
+      },
+      {
+        "name": "Winawer Variation",
+        "ecoCode": "C15",
+        "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7",
+        "description": "Black gives up the bishop to weaken White's queenside, then attacks the centre and the advanced e5 pawn.",
+        "annotations": [
+          {
+            "ply": 6,
+            "san": "Bb4",
+            "text": "The Winawer: pins the c3 knight and increases pressure on e4."
+          },
+          {
+            "ply": 7,
+            "san": "e5",
+            "text": "Gains space and cramps Black's kingside development."
+          },
+          {
+            "ply": 8,
+            "san": "c5",
+            "text": "Black attacks d4 immediately."
+          },
+          {
+            "ply": 9,
+            "san": "a3",
+            "text": "White challenges the bishop, forcing a structural concession."
+          },
+          {
+            "ply": 10,
+            "san": "Bxc3+",
+            "text": "Black gives up the bishop pair to create doubled c-pawns."
+          },
+          {
+            "ply": 11,
+            "san": "bxc3",
+            "text": "Recaptures, accepting the structural weakness."
+          },
+          {
+            "ply": 12,
+            "san": "Ne7",
+            "text": "Develops the knight toward f5/c6 and keeps d5 defended."
+          },
+          {
+            "ply": 13,
+            "san": "Qg4",
+            "text": "Attacks g7, threatening Qxg7 and creating kingside pressure."
+          },
+          {
+            "ply": 14,
+            "san": "Qc7",
+            "text": "Defends g7 and prepares ...cxd4, hitting the centre."
+          }
+        ]
+      },
+      {
+        "name": "Tarrasch Variation",
+        "ecoCode": "C03",
+        "moves": "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6",
+        "description": "White develops the knight to d2 to avoid the pin; Black accepts an isolated d5 pawn in return for active piece play.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "Nd2",
+            "text": "The Tarrasch Variation: avoids ...Bb4 and supports e4."
+          },
+          {
+            "ply": 6,
+            "san": "c5",
+            "text": "Black attacks d4 immediately."
+          },
+          {
+            "ply": 7,
+            "san": "exd5",
+            "text": "White captures on d5."
+          },
+          {
+            "ply": 8,
+            "san": "Qxd5",
+            "text": "Black recaptures with the queen, accepting an isolated pawn."
+          },
+          {
+            "ply": 9,
+            "san": "Ngf3",
+            "text": "Develops the knight and supports d4, preparing to challenge the isolated d5 pawn."
+          },
+          {
+            "ply": 10,
+            "san": "cxd4",
+            "text": "Black captures the d4 pawn."
+          },
+          {
+            "ply": 11,
+            "san": "Bc4",
+            "text": "Develops actively, aiming at f7 and pressuring d5."
+          },
+          {
+            "ply": 12,
+            "san": "Qd6",
+            "text": "Black retreats the queen to a safe central square."
+          },
+          {
+            "ply": 13,
+            "san": "O-O",
+            "text": "White castles and prepares Re1."
+          },
+          {
+            "ply": 14,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 15,
+            "san": "Nb3",
+            "text": "Attacks the d4 pawn and gains queenside space."
+          },
+          {
+            "ply": 16,
+            "san": "Nc6",
+            "text": "Black develops and pressures d4."
+          }
+        ]
+      },
+      {
+        "name": "Rubinstein Variation",
+        "ecoCode": "C10",
+        "moves": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5",
+        "description": "Black exchanges on e4 and develops calmly, aiming for a balanced middlegame with ...c5.",
+        "annotations": [
+          {
+            "ply": 6,
+            "san": "dxe4",
+            "text": "The Rubinstein: trades the central pawn to ease Black's game."
+          },
+          {
+            "ply": 7,
+            "san": "Nxe4",
+            "text": "White recaptures with the knight."
+          },
+          {
+            "ply": 8,
+            "san": "Nd7",
+            "text": "Prepares ...Ngf6 to challenge the e4 knight."
+          },
+          {
+            "ply": 10,
+            "san": "Ngf6",
+            "text": "Develops and attacks the e4 knight."
+          },
+          {
+            "ply": 11,
+            "san": "Nxf6+",
+            "text": "White trades knights."
+          },
+          {
+            "ply": 12,
+            "san": "Nxf6",
+            "text": "Black recaptures, developing."
+          },
+          {
+            "ply": 14,
+            "san": "c5",
+            "text": "Black strikes at d4 and frees the position."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/French_Defence"
+    ]
+  },
+  {
+    "slug": "caro-kann-defense",
+    "name": "Caro-Kann Defense",
+    "family": "Caro-Kann Defense",
+    "ecoCode": "B12",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "SOLID",
+    "popularity": 86,
+    "recommendedSkill": "Beginner to intermediate",
+    "description": "1.e4 c6. Black prepares ...d5 with a pawn while keeping the c8 bishop's diagonal open, aiming for a solid structure and good endgames.",
+    "history": "Named after Horatio Caro and Marcus Kann, who analysed it in 1886; it became a favourite of solid players and world champions such as Capablanca, Petrosian and Karpov.",
+    "strategicPlans": [
+      "Challenge e4 with ...d5 and recapture with a piece or pawn.",
+      "Develop the light-squared bishop actively to f5/g4 before ...e6.",
+      "Play ...c5 against the Advance Variation to attack d4.",
+      "Trade minor pieces and aim for a favourable endgame."
+    ],
+    "pawnStructures": [
+      "Classical: Black pawns c6/e6 against White d4/e5? with active piece play.",
+      "Advance: White e5 chain against Black c5/d5.",
+      "Panov: isolated d-pawn structures after cxd5."
+    ],
+    "tacticalMotifs": [
+      "...Bf5 hitting c2/d3.",
+      "...Qb6 hitting b2/d4.",
+      "Tactics on e5/d4 with ...c5 or ...Nxe5.",
+      "Bishop pair and minor-piece trades in endgames."
+    ],
+    "strengths": [
+      "Solid and hard to break down.",
+      "Fewer early weaknesses than the French.",
+      "Good endgame prospects for Black."
+    ],
+    "weaknesses": [
+      "Black may lack space in the Advance Variation.",
+      "White can gain a lasting initiative in the Panov.",
+      "Passive pieces if Black fails to free the bishop."
+    ],
+    "commonMistakes": [
+      "Developing the bishop to f5 too late and getting trapped.",
+      "Allowing a dangerous e5/e6 pawn wedge.",
+      "Missing ...c5 counterplay in the Advance."
+    ],
+    "lichessPrefixes": [
+      "Caro-Kann Defense"
+    ],
+    "variations": [
+      {
+        "name": "Advance Variation",
+        "ecoCode": "B12",
+        "isMainLine": true,
+        "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O",
+        "description": "White gains space with e5 while Black develops the bishop actively and attacks d4 with ...c5.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "c6",
+            "text": "The Caro-Kann: prepares ...d5 while keeping the c8 bishop's diagonal open."
+          },
+          {
+            "ply": 3,
+            "san": "d4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 4,
+            "san": "d5",
+            "text": "Black challenges e4."
+          },
+          {
+            "ply": 5,
+            "san": "e5",
+            "text": "The Advance Variation: White gains space but fixes the centre."
+          },
+          {
+            "ply": 6,
+            "san": "Bf5",
+            "text": "Black develops the light-squared bishop outside the pawn chain before ...e6."
+          },
+          {
+            "ply": 7,
+            "san": "Nf3",
+            "text": "White develops and supports d4/e5."
+          },
+          {
+            "ply": 8,
+            "san": "e6",
+            "text": "Black solidifies the centre and opens the f8 bishop."
+          },
+          {
+            "ply": 9,
+            "san": "Be2",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 10,
+            "san": "c5",
+            "text": "Black attacks d4 and gains queenside space."
+          },
+          {
+            "ply": 11,
+            "san": "Be3",
+            "text": "White defends d4 and develops."
+          },
+          {
+            "ply": 12,
+            "san": "Qb6",
+            "text": "Black attacks b2 and d4, creating tactical pressure."
+          },
+          {
+            "ply": 13,
+            "san": "Nc3",
+            "text": "Develops with pressure on d5."
+          },
+          {
+            "ply": 14,
+            "san": "Nc6",
+            "text": "Black develops and adds pressure on d4."
+          },
+          {
+            "ply": 15,
+            "san": "O-O",
+            "text": "White castles and completes kingside development."
+          }
+        ]
+      },
+      {
+        "name": "Classical Variation",
+        "ecoCode": "B18",
+        "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6",
+        "description": "Black develops the bishop actively and retreats it to g6/h7 while White gains kingside space with h4-h5.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White defends e4 with a developing move."
+          },
+          {
+            "ply": 6,
+            "san": "dxe4",
+            "text": "Black exchanges in the centre."
+          },
+          {
+            "ply": 7,
+            "san": "Nxe4",
+            "text": "White recaptures with the knight."
+          },
+          {
+            "ply": 8,
+            "san": "Bf5",
+            "text": "Black develops the bishop outside the pawn chain."
+          },
+          {
+            "ply": 9,
+            "san": "Ng3",
+            "text": "White attacks the bishop and gains a tempo."
+          },
+          {
+            "ply": 10,
+            "san": "Bg6",
+            "text": "The bishop retreats to g6."
+          },
+          {
+            "ply": 11,
+            "san": "h4",
+            "text": "White gains kingside space and threatens h5."
+          },
+          {
+            "ply": 12,
+            "san": "h6",
+            "text": "Black provides a retreat square on h7 for the bishop."
+          },
+          {
+            "ply": 15,
+            "san": "h5",
+            "text": "Gains kingside space and forces the bishop to h7."
+          },
+          {
+            "ply": 16,
+            "san": "Bh7",
+            "text": "Black retreats the bishop to h7."
+          },
+          {
+            "ply": 17,
+            "san": "Bd3",
+            "text": "Develops the bishop and attacks the bishop on h7, offering a light-squared bishop trade."
+          },
+          {
+            "ply": 18,
+            "san": "Bxd3",
+            "text": "Black exchanges bishops."
+          },
+          {
+            "ply": 19,
+            "san": "Qxd3",
+            "text": "White recaptures with the queen."
+          },
+          {
+            "ply": 20,
+            "san": "e6",
+            "text": "Black completes the solid setup."
+          }
+        ]
+      },
+      {
+        "name": "Panov Attack",
+        "ecoCode": "B13",
+        "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 exd5 Bb5+ Nc6 O-O",
+        "description": "White exchanges on d5 and plays c4 to create an isolated d-pawn position with active piece play.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "exd5",
+            "text": "The Panov Attack: exchanges on d5."
+          },
+          {
+            "ply": 6,
+            "san": "cxd5",
+            "text": "Recaptures with the c-pawn, reaching a symmetrical structure."
+          },
+          {
+            "ply": 7,
+            "san": "c4",
+            "text": "White attacks d5 and opens lines."
+          },
+          {
+            "ply": 8,
+            "san": "Nf6",
+            "text": "Black develops and supports d5."
+          },
+          {
+            "ply": 10,
+            "san": "e6",
+            "text": "Black defends d5 solidly."
+          },
+          {
+            "ply": 12,
+            "san": "Be7",
+            "text": "Black develops and prepares to castle."
+          },
+          {
+            "ply": 13,
+            "san": "cxd5",
+            "text": "White captures on d5."
+          },
+          {
+            "ply": 14,
+            "san": "exd5",
+            "text": "Recaptures with the e-pawn, leaving Black with an isolated d5 pawn."
+          },
+          {
+            "ply": 15,
+            "san": "Bb5+",
+            "text": "White checks and develops."
+          },
+          {
+            "ply": 16,
+            "san": "Nc6",
+            "text": "Black blocks the check and develops."
+          },
+          {
+            "ply": 17,
+            "san": "O-O",
+            "text": "White castles and targets the isolated d5 pawn."
+          }
+        ]
+      },
+      {
+        "name": "Fantasy Variation",
+        "ecoCode": "B12",
+        "moves": "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7",
+        "description": "White supports e4 with f3 and gains a strong centre; Black strikes back immediately with ...e5.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "f3",
+            "text": "The Fantasy Variation: supports e4 and prepares a broad centre."
+          },
+          {
+            "ply": 6,
+            "san": "dxe4",
+            "text": "Black challenges the centre."
+          },
+          {
+            "ply": 7,
+            "san": "fxe4",
+            "text": "White recaptures with the f-pawn, opening the f-file."
+          },
+          {
+            "ply": 8,
+            "san": "e5",
+            "text": "Black strikes back in the centre."
+          },
+          {
+            "ply": 9,
+            "san": "Nf3",
+            "text": "White develops and attacks e5."
+          },
+          {
+            "ply": 10,
+            "san": "Bg4",
+            "text": "Black pins the knight and develops actively."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"
+    ]
+  },
+  {
+    "slug": "scandinavian-defense",
+    "name": "Scandinavian Defense",
+    "family": "Scandinavian Defense",
+    "ecoCode": "B01",
+    "side": "BLACK",
+    "difficulty": "BEGINNER",
+    "style": "SOLID",
+    "popularity": 72,
+    "recommendedSkill": "Beginner",
+    "description": "1.e4 d5. Black immediately challenges e4 with a pawn trade, aiming for a simple game and quick development at the cost of early queen moves.",
+    "history": "Known for centuries and named after Scandinavian players, the Scandinavian remains a practical surprise weapon and an easy-to-learn answer to 1.e4.",
+    "strategicPlans": [
+      "Trade on d5 and recapture with the queen, then retreat to a safe square.",
+      "Develop with ...Nf6, ...c6, ...Bf5 or ...Bg4 and castle short.",
+      "Attack the d4 pawn with ...c5 or ...e5 breaks.",
+      "Use the queen on a5 or d6 to avoid tempo losses."
+    ],
+    "pawnStructures": [
+      "Symmetrical-ish centre with Black ...c6/...e6 setup.",
+      "Queenside fianchetto with ...b5/...Bb7 in the Bronstein line.",
+      "Isolated d4 pawn for White in some lines."
+    ],
+    "tacticalMotifs": [
+      "Queen on a5 checks or pins on c3/d4.",
+      "...Bg4 pin against Nf3.",
+      "Tactical ...Nxd4 or ...Nxe4 if White overextends.",
+      "Quick ...e5 freeing breaks."
+    ],
+    "strengths": [
+      "Easy to learn with natural piece development.",
+      "Avoids dense mainline theory.",
+      "Good practical surprise value."
+    ],
+    "weaknesses": [
+      "Black loses time with the queen.",
+      "White can gain space with d4/Nc3.",
+      "Black may end up with a passive position."
+    ],
+    "commonMistakes": [
+      "Moving the queen repeatedly and falling behind in development.",
+      "Playing ...Qa5 without ...c6 and allowing d4-d5.",
+      "Neglecting development of the light-squared bishop."
+    ],
+    "lichessPrefixes": [
+      "Scandinavian Defense"
+    ],
+    "variations": [
+      {
+        "name": "Scandinavian Defense: Main Line",
+        "ecoCode": "B01",
+        "isMainLine": true,
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Qe2 Bb4",
+        "description": "A classical main line: Black retreats the queen to a5 and develops solidly with ...c6/...Bf5.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "d5",
+            "text": "The Scandinavian: immediately challenges e4."
+          },
+          {
+            "ply": 3,
+            "san": "exd5",
+            "text": "White captures the pawn."
+          },
+          {
+            "ply": 4,
+            "san": "Qxd5",
+            "text": "Black recaptures with the queen, bringing it out early."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops with tempo on the queen."
+          },
+          {
+            "ply": 6,
+            "san": "Qa5",
+            "text": "Retreats the queen to a5, attacking the c3 knight and keeping an eye on the centre."
+          },
+          {
+            "ply": 7,
+            "san": "d4",
+            "text": "White claims central space."
+          },
+          {
+            "ply": 8,
+            "san": "Nf6",
+            "text": "Develops the knight and controls e4."
+          },
+          {
+            "ply": 9,
+            "san": "Nf3",
+            "text": "White develops and protects the centre."
+          },
+          {
+            "ply": 10,
+            "san": "c6",
+            "text": "Black supports the centre and prepares ...Bf5."
+          },
+          {
+            "ply": 11,
+            "san": "Bc4",
+            "text": "White develops actively and eyes f7."
+          },
+          {
+            "ply": 12,
+            "san": "Bf5",
+            "text": "Black develops the bishop actively."
+          },
+          {
+            "ply": 13,
+            "san": "Bd2",
+            "text": "White develops and prepares Qe2/O-O-O."
+          },
+          {
+            "ply": 14,
+            "san": "e6",
+            "text": "Black solidifies the centre."
+          },
+          {
+            "ply": 15,
+            "san": "Qe2",
+            "text": "White connects and prepares long castling."
+          },
+          {
+            "ply": 16,
+            "san": "Bb4",
+            "text": "Black pins the c3 knight and develops with tempo."
+          }
+        ]
+      },
+      {
+        "name": "Bronstein Variation",
+        "ecoCode": "B01",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 b5 Bg2 Bb7 O-O e6",
+        "description": "Black retreats the queen to d6 and fianchettoes the queenside bishop, gaining space on the queenside.",
+        "annotations": [
+          {
+            "ply": 6,
+            "san": "Qd6",
+            "text": "The Bronstein Variation: retreats the queen to d6."
+          },
+          {
+            "ply": 7,
+            "san": "d4",
+            "text": "White gains central space."
+          },
+          {
+            "ply": 8,
+            "san": "Nf6",
+            "text": "Black develops."
+          },
+          {
+            "ply": 10,
+            "san": "a6",
+            "text": "Prepares ...b5 queenside expansion."
+          },
+          {
+            "ply": 11,
+            "san": "g3",
+            "text": "White prepares the kingside fianchetto."
+          },
+          {
+            "ply": 12,
+            "san": "b5",
+            "text": "Black gains queenside space."
+          },
+          {
+            "ply": 13,
+            "san": "Bg2",
+            "text": "White fianchettoes."
+          },
+          {
+            "ply": 14,
+            "san": "Bb7",
+            "text": "Black fianchettoes and controls the long diagonal."
+          },
+          {
+            "ply": 16,
+            "san": "e6",
+            "text": "Black completes a solid setup."
+          }
+        ]
+      },
+      {
+        "name": "Modern Scandinavian",
+        "ecoCode": "B01",
+        "moves": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 Bg4 Be2 e6 O-O Be7",
+        "description": "Black avoids early queen moves by recapturing with the knight, aiming for a harmonious setup.",
+        "annotations": [
+          {
+            "ply": 4,
+            "san": "Nf6",
+            "text": "Black delays recapturing and develops instead."
+          },
+          {
+            "ply": 5,
+            "san": "d4",
+            "text": "White holds the extra pawn for now."
+          },
+          {
+            "ply": 6,
+            "san": "Nxd5",
+            "text": "Black recaptures with the knight."
+          },
+          {
+            "ply": 7,
+            "san": "Nf3",
+            "text": "White develops."
+          },
+          {
+            "ply": 8,
+            "san": "Bg4",
+            "text": "Black pins the knight and develops actively."
+          },
+          {
+            "ply": 9,
+            "san": "Be2",
+            "text": "White breaks the pin."
+          },
+          {
+            "ply": 10,
+            "san": "e6",
+            "text": "Black builds a solid centre."
+          },
+          {
+            "ply": 12,
+            "san": "Be7",
+            "text": "Black develops and prepares to castle."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Scandinavian_Defense"
+    ]
+  },
+  {
+    "slug": "pirc-defense",
+    "name": "Pirc Defense",
+    "family": "Pirc Defense",
+    "ecoCode": "B07",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "HYPERMODERN",
+    "popularity": 68,
+    "recommendedSkill": "Intermediate",
+    "description": "1.e4 d6 2.d4 Nf6 3.Nc3 g6. Black invites White to build a big centre and then attacks it with pieces and pawn breaks, especially ...c5 and ...e5.",
+    "history": "Named after Slovenian grandmaster Vasja Pirc, the Pirc became a popular hypermodern defence in the mid-20th century.",
+    "strategicPlans": [
+      "Fianchetto the bishop on g7 and castle short.",
+      "Strike at White's centre with ...c5 or ...e5.",
+      "Use ...c6/...b5 for queenside expansion.",
+      "Trade White's attacking pieces to neutralise the space advantage."
+    ],
+    "pawnStructures": [
+      "White broad centre c3/d4/e4 against Black g6/d6/c6 or ...c5.",
+      "After ...c5, tension on d4 with possible ...cxd4.",
+      "Austrian Attack: White f4/e5 against Black counterplay ...c5."
+    ],
+    "tacticalMotifs": [
+      "...Nxe4 tactics against a loose centre.",
+      "...c5 hitting d4 and ...Ng4/...Nd7.",
+      "Bishop g7 pressure on d4/c3.",
+      "...b5-b4 attacking Nc3."
+    ],
+    "strengths": [
+      "Dynamic counterplay against overextended centres.",
+      "Unpredictable and less theory-heavy than 1...e5.",
+      "Good piece activity if Black survives the opening."
+    ],
+    "weaknesses": [
+      "White can gain a large space advantage.",
+      "A careless Black king can be mated in Austrian/150 Attack lines.",
+      "Requires accuracy against centre advances."
+    ],
+    "commonMistakes": [
+      "Castling too early into a kingside attack.",
+      "Playing ...c5 without preparing for d5.",
+      "Ignoring ...Nxe4 tactical resources."
+    ],
+    "lichessPrefixes": [
+      "Pirc Defense"
+    ],
+    "variations": [
+      {
+        "name": "Classical Pirc",
+        "ecoCode": "B08",
+        "isMainLine": true,
+        "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 h3 Nbd7",
+        "description": "Black develops harmoniously with ...Bg7/...O-O and ...c6, preparing ...e5 or ...b5.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "d6",
+            "text": "The Pirc Defense: prepares ...Nf6 and ...g6 without occupying the centre."
+          },
+          {
+            "ply": 3,
+            "san": "d4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 4,
+            "san": "Nf6",
+            "text": "Black attacks e4 and develops."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White defends e4 with a developing move."
+          },
+          {
+            "ply": 6,
+            "san": "g6",
+            "text": "Black prepares the fianchetto of the f8 bishop."
+          },
+          {
+            "ply": 7,
+            "san": "Nf3",
+            "text": "White develops and supports the centre."
+          },
+          {
+            "ply": 8,
+            "san": "Bg7",
+            "text": "Fianchettoes the bishop to pressure the long diagonal."
+          },
+          {
+            "ply": 9,
+            "san": "Be2",
+            "text": "White develops solidly and prepares to castle."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles to safety."
+          },
+          {
+            "ply": 11,
+            "san": "O-O",
+            "text": "White castles too."
+          },
+          {
+            "ply": 12,
+            "san": "c6",
+            "text": "Black prepares ...b5 or ...e5 in the centre."
+          },
+          {
+            "ply": 13,
+            "san": "h3",
+            "text": "White prevents ...Bg4/...Ng4 and gains kingside space."
+          },
+          {
+            "ply": 14,
+            "san": "Nbd7",
+            "text": "Black develops the knight and prepares ...e5 or ...b5."
+          }
+        ]
+      },
+      {
+        "name": "150 Attack",
+        "ecoCode": "B07",
+        "moves": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 f3 Nbd7 g4",
+        "description": "White develops the bishop to e3 and prepares a dangerous kingside pawn storm with g4/h4.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "Be3",
+            "text": "The 150 Attack: develops and supports d4."
+          },
+          {
+            "ply": 8,
+            "san": "c6",
+            "text": "Black prepares ...b5 queenside expansion."
+          },
+          {
+            "ply": 9,
+            "san": "Qd2",
+            "text": "White connects and prepares O-O-O or h4/g4."
+          },
+          {
+            "ply": 10,
+            "san": "b5",
+            "text": "Gains queenside space and prepares ...b4 to attack the c3 knight."
+          },
+          {
+            "ply": 11,
+            "san": "f3",
+            "text": "White solidifies e4 and prepares g4."
+          },
+          {
+            "ply": 12,
+            "san": "Nbd7",
+            "text": "Black develops and prepares ...Bb7/...e5."
+          },
+          {
+            "ply": 13,
+            "san": "g4",
+            "text": "White launches the kingside pawn storm."
+          }
+        ]
+      },
+      {
+        "name": "Austrian Attack",
+        "ecoCode": "B09",
+        "moves": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 Bd3 Qxc5",
+        "description": "White plays f4 to build a big centre; Black strikes immediately with ...c5 and gains activity.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "f4",
+            "text": "The Austrian Attack: supports e5 and builds a broad centre."
+          },
+          {
+            "ply": 8,
+            "san": "Bg7",
+            "text": "Black fianchettoes and prepares to castle."
+          },
+          {
+            "ply": 9,
+            "san": "Nf3",
+            "text": "White develops and prepares e5."
+          },
+          {
+            "ply": 10,
+            "san": "c5",
+            "text": "Black immediately attacks d4."
+          },
+          {
+            "ply": 11,
+            "san": "dxc5",
+            "text": "White captures the pawn."
+          },
+          {
+            "ply": 12,
+            "san": "Qa5",
+            "text": "Black checks and prepares ...Qxc5 with activity."
+          },
+          {
+            "ply": 13,
+            "san": "Bd3",
+            "text": "Develops the bishop toward the centre and prepares to castle."
+          },
+          {
+            "ply": 14,
+            "san": "Qxc5",
+            "text": "Recovers the pawn and attacks the c3 knight, gaining active piece play."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Pirc_Defence"
+    ]
+  },
+  {
+    "slug": "kings-indian-defense",
+    "name": "King's Indian Defense",
+    "family": "King's Indian Defense",
+    "ecoCode": "E70",
+    "side": "BLACK",
+    "difficulty": "ADVANCED",
+    "style": "HYPERMODERN",
+    "popularity": 90,
+    "recommendedSkill": "Intermediate to advanced",
+    "description": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6. Black concedes the centre temporarily, fianchettoes the bishop and strikes back with ...e5 or ...c5, often launching a fierce kingside attack.",
+    "history": "Rose to prominence in the 20th century through hypermodern pioneers and became a favourite of world champions from Botvinnik to Kasparov and Fischer.",
+    "strategicPlans": [
+      "Play ...e5 or ...c5 to challenge White's centre.",
+      "Build a kingside attack after castling with ...f5-f4, ...g5-g4 and ...Nh5/...Nf6.",
+      "Use the bishop on g7 to pressure d4/c3.",
+      "In the Classical line, play ...Nc6, ...Ne7, ...f5 and ...c6."
+    ],
+    "pawnStructures": [
+      "Classical Mar del Plata: White d5 against Black e5/d6, with a locked centre and kingside pawn storms.",
+      "Sämisch: White f3/e4/d5 against Black c6/c5 queenside counterplay.",
+      "Fianchetto: symmetrical-ish with White g3/Bg2 and an ...e5 break."
+    ],
+    "tacticalMotifs": [
+      "...f4-f3 pawn advance attacking the king.",
+      "...Nxe4 tactics against an overextended centre.",
+      "Bishop g7 sacrificing on c3 or h6.",
+      "...Rf6 and ...Rh6 rook lifts to the kingside."
+    ],
+    "strengths": [
+      "Excellent winning chances for Black with active counterplay.",
+      "Deep strategic and tactical richness.",
+      "Hard for White to avoid sharp play if Black knows the plans."
+    ],
+    "weaknesses": [
+      "White can gain a strong space advantage.",
+      "If Black's attack fails, the king may be exposed.",
+      "Large body of theory."
+    ],
+    "commonMistakes": [
+      "Playing ...f4 or ...fxe4 too early without preparation.",
+      "Neglecting queenside counterplay while attacking.",
+      "Leaving the g7 bishop passive."
+    ],
+    "lichessPrefixes": [
+      "King's Indian Defense"
+    ],
+    "variations": [
+      {
+        "name": "Classical King's Indian",
+        "ecoCode": "E90",
+        "isMainLine": true,
+        "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+        "description": "The Classical main line: White closes the centre with d5 while Black prepares ...f5 and a kingside attack.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 3,
+            "san": "c4",
+            "text": "White prepares the Queen's Gambit setup."
+          },
+          {
+            "ply": 4,
+            "san": "g6",
+            "text": "The King's Indian: prepares the fianchetto of the f8 bishop."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops and supports e4."
+          },
+          {
+            "ply": 6,
+            "san": "Bg7",
+            "text": "Fianchettoes the bishop, aiming at d4."
+          },
+          {
+            "ply": 7,
+            "san": "e4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 8,
+            "san": "d6",
+            "text": "Black supports the centre and prepares ...e5 or ...c5."
+          },
+          {
+            "ply": 9,
+            "san": "Nf3",
+            "text": "White develops and supports e5/d4."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles to safety."
+          },
+          {
+            "ply": 11,
+            "san": "Be2",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 12,
+            "san": "e5",
+            "text": "Black strikes at d4 and fixes the centre."
+          },
+          {
+            "ply": 13,
+            "san": "O-O",
+            "text": "White castles."
+          },
+          {
+            "ply": 14,
+            "san": "Nc6",
+            "text": "Black develops and increases pressure on d4."
+          },
+          {
+            "ply": 15,
+            "san": "d5",
+            "text": "Closes the centre and gains space, giving Black a clear target for ...f5 and ...Ne7."
+          },
+          {
+            "ply": 16,
+            "san": "Ne7",
+            "text": "Black reroutes the knight to prepare ...f5 and ...f4."
+          }
+        ]
+      },
+      {
+        "name": "Sämisch Variation",
+        "ecoCode": "E81",
+        "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 a6",
+        "description": "White plays f3 to support e4 and build a broad centre; Black counterattacks on the queenside with ...c6/...cxd5.",
+        "annotations": [
+          {
+            "ply": 9,
+            "san": "f3",
+            "text": "The Sämisch: supports e4 and prepares a kingside pawn storm."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 11,
+            "san": "Be3",
+            "text": "White develops and supports d4."
+          },
+          {
+            "ply": 12,
+            "san": "e5",
+            "text": "Black challenges d4."
+          },
+          {
+            "ply": 13,
+            "san": "d5",
+            "text": "White closes the centre."
+          },
+          {
+            "ply": 14,
+            "san": "c6",
+            "text": "Black prepares ...cxd5 and queenside counterplay."
+          },
+          {
+            "ply": 15,
+            "san": "Qd2",
+            "text": "White connects and prepares O-O-O."
+          },
+          {
+            "ply": 16,
+            "san": "cxd5",
+            "text": "Black captures on d5."
+          },
+          {
+            "ply": 17,
+            "san": "cxd5",
+            "text": "White recaptures, fixing the structure."
+          },
+          {
+            "ply": 18,
+            "san": "a6",
+            "text": "Black prepares ...b5 queenside expansion."
+          }
+        ]
+      },
+      {
+        "name": "Fianchetto Variation",
+        "ecoCode": "E60",
+        "moves": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6",
+        "description": "White fianchettoes the bishop and builds a solid centre; Black develops and strikes with ...e5/...c6.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "Nf3",
+            "text": "White develops and prepares g3."
+          },
+          {
+            "ply": 7,
+            "san": "g3",
+            "text": "White prepares the kingside fianchetto."
+          },
+          {
+            "ply": 9,
+            "san": "Bg2",
+            "text": "Fianchettoes the bishop to pressure the long diagonal."
+          },
+          {
+            "ply": 12,
+            "san": "Nbd7",
+            "text": "Black develops and prepares ...e5."
+          },
+          {
+            "ply": 14,
+            "san": "e5",
+            "text": "Black strikes at d4."
+          },
+          {
+            "ply": 16,
+            "san": "c6",
+            "text": "Black prepares ...Qb6 and ...Re8."
+          },
+          {
+            "ply": 18,
+            "san": "Qb6",
+            "text": "Black attacks b2 and d4."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    ]
+  },
+  {
+    "slug": "nimzo-indian-defense",
+    "name": "Nimzo-Indian Defense",
+    "family": "Nimzo-Indian Defense",
+    "ecoCode": "E40",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "HYPERMODERN",
+    "popularity": 86,
+    "recommendedSkill": "Intermediate to advanced",
+    "description": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4. Black pins the c3 knight and fights for the e4 square with pieces, often giving up the bishop pair for a structural advantage.",
+    "history": "Invented by Aron Nimzowitsch around 1913 and systematically explained in his writings, the Nimzo-Indian remains one of the most respected defences to 1.d4.",
+    "strategicPlans": [
+      "Pin the c3 knight and control e4.",
+      "Choose to give up the bishop pair with ...Bxc3+ for doubled White pawns.",
+      "Develop with ...O-O, ...d5/...d6, ...c5 and attack the centre.",
+      "In the Rubinstein, strike with ...c5 and ...dxc4."
+    ],
+    "pawnStructures": [
+      "Rubinstein: White d4/e2/c4 against Black d5/e6/c5.",
+      "Classical: White Qc2 with ...O-O/...d5.",
+      "Sämisch: White a3/f3/e4, Black may take on c3."
+    ],
+    "tacticalMotifs": [
+      "Pin on the c3 knight against king/queen.",
+      "Tactics on c4/d4 pawns with ...c5 or ...Ne4.",
+      "Bishop pair against doubled c-pawns.",
+      "...Nxe4 tricks after a careless e4."
+    ],
+    "strengths": [
+      "Active piece play and structural pressure.",
+      "Limits White's central expansion.",
+      "Can be played for a win with either ...d5 or ...c5."
+    ],
+    "weaknesses": [
+      "White can gain the bishop pair and lasting space.",
+      "Black's position can become cramped after e4/e5.",
+      "Requires understanding of structural trade-offs."
+    ],
+    "commonMistakes": [
+      "Playing ...Bxc3+ without a clear structural reason.",
+      "Allowing White to play e4 with a strong centre.",
+      "Neglecting development of the queenside knight/bishop."
+    ],
+    "lichessPrefixes": [
+      "Nimzo-Indian Defense"
+    ],
+    "variations": [
+      {
+        "name": "Rubinstein Variation",
+        "ecoCode": "E40",
+        "isMainLine": true,
+        "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4",
+        "description": "White develops with e3/Bd3 and castles; Black strikes with ...c5 and ...dxc4 to create active piece play.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 3,
+            "san": "c4",
+            "text": "White prepares the Queen's Gambit structure."
+          },
+          {
+            "ply": 4,
+            "san": "e6",
+            "text": "Black prepares ...d5 and ...Bb4."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops and supports e4."
+          },
+          {
+            "ply": 6,
+            "san": "Bb4",
+            "text": "The Nimzo-Indian: pins the c3 knight and controls e4."
+          },
+          {
+            "ply": 7,
+            "san": "e3",
+            "text": "The Rubinstein: solidifies the centre and prepares Bd3."
+          },
+          {
+            "ply": 8,
+            "san": "O-O",
+            "text": "Black castles to safety."
+          },
+          {
+            "ply": 9,
+            "san": "Bd3",
+            "text": "White develops and prepares Nf3/O-O."
+          },
+          {
+            "ply": 10,
+            "san": "d5",
+            "text": "Black claims central space."
+          },
+          {
+            "ply": 11,
+            "san": "Nf3",
+            "text": "White develops and supports d4."
+          },
+          {
+            "ply": 12,
+            "san": "c5",
+            "text": "Black strikes at d4 and challenges the centre."
+          },
+          {
+            "ply": 13,
+            "san": "O-O",
+            "text": "White castles."
+          },
+          {
+            "ply": 14,
+            "san": "dxc4",
+            "text": "Black captures on c4, opening lines."
+          },
+          {
+            "ply": 15,
+            "san": "Bxc4",
+            "text": "White recaptures and activates the bishop."
+          }
+        ]
+      },
+      {
+        "name": "Classical Variation",
+        "ecoCode": "E32",
+        "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 e3",
+        "description": "White plays Qc2 to avoid doubled pawns and challenges the bishop immediately with a3.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "Qc2",
+            "text": "The Classical Variation: protects c3 indirectly and prepares a3."
+          },
+          {
+            "ply": 9,
+            "san": "a3",
+            "text": "White challenges the bishop and gains queenside space."
+          },
+          {
+            "ply": 10,
+            "san": "Bxc3+",
+            "text": "Exchanges bishop for knight; White recaptures with the queen and keeps the bishop pair."
+          },
+          {
+            "ply": 11,
+            "san": "Qxc3",
+            "text": "Recaptures with the queen, keeping the pawn structure intact and developing actively."
+          },
+          {
+            "ply": 12,
+            "san": "b6",
+            "text": "Black prepares the fianchetto of the c8 bishop."
+          },
+          {
+            "ply": 13,
+            "san": "Bg5",
+            "text": "White pins the f6 knight and develops."
+          },
+          {
+            "ply": 14,
+            "san": "Bb7",
+            "text": "Black fianchettoes and controls the long diagonal."
+          }
+        ]
+      },
+      {
+        "name": "Sämisch Variation",
+        "ecoCode": "E26",
+        "moves": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 O-O e3 d5 cxd5 exd5 Bd3 c5 Ne2",
+        "description": "White plays a3 immediately and recaptures with the b-pawn, accepting doubled c-pawns for the bishop pair.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "a3",
+            "text": "The Sämisch: forces the bishop to declare its intentions."
+          },
+          {
+            "ply": 8,
+            "san": "Bxc3+",
+            "text": "Black gives up the bishop pair to create doubled c-pawns."
+          },
+          {
+            "ply": 9,
+            "san": "bxc3",
+            "text": "White recaptures with the b-pawn."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 12,
+            "san": "d5",
+            "text": "Black claims central space."
+          },
+          {
+            "ply": 13,
+            "san": "cxd5",
+            "text": "White exchanges on d5."
+          },
+          {
+            "ply": 14,
+            "san": "exd5",
+            "text": "Black recaptures, leaving an isolated d5 pawn."
+          },
+          {
+            "ply": 16,
+            "san": "c5",
+            "text": "Black strikes at d4."
+          }
+        ]
+      },
+      {
+        "name": "Leningrad Variation",
+        "ecoCode": "E30",
+        "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6",
+        "description": "White pins the f6 knight with Bg5 and gains space with d5; Black accepts a cramped but flexible position.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "Bg5",
+            "text": "Pins the f6 knight and develops actively."
+          },
+          {
+            "ply": 8,
+            "san": "h6",
+            "text": "Black questions the bishop."
+          },
+          {
+            "ply": 9,
+            "san": "Bh4",
+            "text": "White maintains the pin."
+          },
+          {
+            "ply": 10,
+            "san": "c5",
+            "text": "Black attacks d4 from the flank."
+          },
+          {
+            "ply": 11,
+            "san": "d5",
+            "text": "White gains space and closes the centre."
+          },
+          {
+            "ply": 12,
+            "san": "d6",
+            "text": "Black solidifies the centre and prepares ...e5."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    ]
+  },
+  {
+    "slug": "grunfeld-defense",
+    "name": "Grünfeld Defense",
+    "family": "Grünfeld Defense",
+    "ecoCode": "D85",
+    "side": "BLACK",
+    "difficulty": "ADVANCED",
+    "style": "HYPERMODERN",
+    "popularity": 82,
+    "recommendedSkill": "Advanced",
+    "description": "1.d4 Nf6 2.c4 g6 3.Nc3 d5. Black invites White to take on d5 and then attacks the resulting centre with pieces and the fianchettoed g7 bishop.",
+    "history": "Named after Austrian grandmaster Ernst Grünfeld, who introduced it in 1922; it was later used by world champions including Fischer, Kasparov and Carlsen.",
+    "strategicPlans": [
+      "Exchange on d5 and hit White's centre with ...Bg7 and ...c5.",
+      "Exchange on c3 to create doubled White c-pawns and attack the centre.",
+      "In the Exchange Variation, play ...c5 and ...Qa5+ with active piece play.",
+      "Target White's d4/e4 pawns with pieces and pawn breaks."
+    ],
+    "pawnStructures": [
+      "Exchange Grünfeld: White d4/e4 against Black c5/... with White doubled c-pawns? Actually after ...Nxc3 bxc3, White has doubled? White c-pawns c4/c3? yes bxc3 creates c3/c4 doubled structure? Wait c4 pawn and b-pawn to c3 -> doubled c-pawns.",
+      "Classical: Black exchanges on d5 and develops ...Bg7/...c5.",
+      "Dynamic unbalanced positions with space versus activity."
+    ],
+    "tacticalMotifs": [
+      "Bishop g7 hitting d4/c3.",
+      "Queen checks on a5/b6.",
+      "...Nxe4/...cxd4 tactics.",
+      "Exchange sacrifices on c3/f3."
+    ],
+    "strengths": [
+      "Active piece play from the start.",
+      "Good winning chances against 1.d4.",
+      "Wide choice of sharp or positional lines."
+    ],
+    "weaknesses": [
+      "White can build a strong pawn centre in the Exchange.",
+      "Black must be precise with piece activity.",
+      "King safety can be an issue if pieces are traded."
+    ],
+    "commonMistakes": [
+      "Exchanging on d5 and then failing to attack the centre.",
+      "Playing ...c5 too early without ...Bg7/...Nc6 support.",
+      "Allowing White's centre to roll forward with e5/d5."
+    ],
+    "lichessPrefixes": [
+      "Grünfeld Defense"
+    ],
+    "variations": [
+      {
+        "name": "Grünfeld Exchange",
+        "ecoCode": "D85",
+        "isMainLine": true,
+        "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+",
+        "description": "The Exchange Variation: White builds a broad centre while Black attacks it with ...c5 and ...Qa5+.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 3,
+            "san": "c4",
+            "text": "White prepares the Queen's Gambit structure."
+          },
+          {
+            "ply": 4,
+            "san": "g6",
+            "text": "The Grünfeld: prepares the fianchetto of the f8 bishop."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops and supports e4."
+          },
+          {
+            "ply": 6,
+            "san": "d5",
+            "text": "Black strikes at the centre and invites the exchange."
+          },
+          {
+            "ply": 7,
+            "san": "cxd5",
+            "text": "White captures on d5."
+          },
+          {
+            "ply": 8,
+            "san": "Nxd5",
+            "text": "Black recaptures with the knight."
+          },
+          {
+            "ply": 9,
+            "san": "e4",
+            "text": "White gains central space and attacks the knight."
+          },
+          {
+            "ply": 10,
+            "san": "Nxc3",
+            "text": "Black exchanges the knight for the c3 knight."
+          },
+          {
+            "ply": 11,
+            "san": "bxc3",
+            "text": "White recaptures with the b-pawn, creating a big centre but damaging the queenside structure."
+          },
+          {
+            "ply": 12,
+            "san": "Bg7",
+            "text": "Black fianchettoes the bishop to pressure d4."
+          },
+          {
+            "ply": 13,
+            "san": "Nf3",
+            "text": "White develops and supports d4/e5."
+          },
+          {
+            "ply": 14,
+            "san": "c5",
+            "text": "Black strikes at d4 immediately."
+          },
+          {
+            "ply": 15,
+            "san": "Rb1",
+            "text": "Develops the rook to b1, attacking the b7 pawn along the open b-file."
+          },
+          {
+            "ply": 16,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 17,
+            "san": "Be2",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 18,
+            "san": "cxd4",
+            "text": "Black captures on d4, opening the c-file."
+          },
+          {
+            "ply": 19,
+            "san": "cxd4",
+            "text": "White recaptures with the c-pawn."
+          },
+          {
+            "ply": 20,
+            "san": "Qa5+",
+            "text": "Black checks and gains tempi against the white king."
+          }
+        ]
+      },
+      {
+        "name": "Russian System",
+        "ecoCode": "D97",
+        "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5",
+        "description": "White develops the bishop to c4 and keeps the king in the centre; Black attacks the centre and then develops actively.",
+        "annotations": [
+          {
+            "ply": 13,
+            "san": "Bc4",
+            "text": "The Russian System: develops the bishop actively and prepares Ne2."
+          },
+          {
+            "ply": 14,
+            "san": "c5",
+            "text": "Black attacks d4 again."
+          },
+          {
+            "ply": 16,
+            "san": "Nc6",
+            "text": "Develops with tempo on d4, increasing pressure on White's centre."
+          },
+          {
+            "ply": 17,
+            "san": "Be3",
+            "text": "White defends d4 and develops."
+          },
+          {
+            "ply": 18,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 20,
+            "san": "Bg4",
+            "text": "Develops actively and pressures the e2 knight, which is defended by the queen."
+          },
+          {
+            "ply": 21,
+            "san": "f3",
+            "text": "White breaks the pin and supports e4."
+          },
+          {
+            "ply": 22,
+            "san": "Na5",
+            "text": "Black attacks the c4 bishop and gains queenside space."
+          }
+        ]
+      },
+      {
+        "name": "Grünfeld: 4.Bg5",
+        "ecoCode": "D80",
+        "moves": "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxe4 dxe4 Qd2 c5 d5 Qa5",
+        "description": "White develops the bishop to g5 and trades knights; Black accepts an isolated e4 pawn? Actually creates active play.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "Bg5",
+            "text": "White develops and pins the f6 knight."
+          },
+          {
+            "ply": 8,
+            "san": "Ne4",
+            "text": "Black centralises the knight and attacks the bishop."
+          },
+          {
+            "ply": 9,
+            "san": "Nxe4",
+            "text": "White exchanges knights."
+          },
+          {
+            "ply": 10,
+            "san": "dxe4",
+            "text": "Black recaptures with the d-pawn, gaining space."
+          },
+          {
+            "ply": 11,
+            "san": "Qd2",
+            "text": "White develops and prepares O-O-O."
+          },
+          {
+            "ply": 12,
+            "san": "c5",
+            "text": "Black attacks d4."
+          },
+          {
+            "ply": 13,
+            "san": "d5",
+            "text": "White closes the centre."
+          },
+          {
+            "ply": 14,
+            "san": "Qa5",
+            "text": "Pins the queen on d2 to the king along the a5-e1 diagonal and gains activity."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    ]
+  },
+  {
+    "slug": "slav-defense",
+    "name": "Slav Defense",
+    "family": "Slav Defense",
+    "ecoCode": "D10",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "SOLID",
+    "popularity": 78,
+    "recommendedSkill": "Intermediate",
+    "description": "1.d4 d5 2.c4 c6. Black supports d5 with the c-pawn and keeps the c8 bishop's diagonal open, creating a solid yet active game.",
+    "history": "Developed in the late 19th and early 20th centuries among Slavic players, the Slav became a reliable mainstay of world championship play.",
+    "strategicPlans": [
+      "Maintain the d5 pawn with ...c6 and ...dxc4 followed by ...b5 or ...Bf5.",
+      "Develop the c8 bishop actively before playing ...e6.",
+      "Play ...Nf6, ...Nbd7 and ...Qc7/...Bb4 for pressure on c3/e4.",
+      "Use queenside space and the bishop pair in quiet structures."
+    ],
+    "pawnStructures": [
+      "Slav: Black pawns c6/d5 against White c4/d4.",
+      "Exchange Slav: symmetrical c/d pawns exchanged with an open c-file.",
+      "Semi-Slav: Black adds ...e6, creating a strong but slightly passive chain."
+    ],
+    "tacticalMotifs": [
+      "...dxc4 and ...b5 gaining queenside space.",
+      "...Bf5 hitting c2/d3.",
+      "...Ne4 or ...Nfd7 piece pressure on d4.",
+      "Tactical ...Qb6/...Qa5 hitting b2/c3."
+    ],
+    "strengths": [
+      "Solid and difficult to attack.",
+      "Active bishop on f5 or g4.",
+      "Good endgame structures."
+    ],
+    "weaknesses": [
+      "Can be slightly passive in Semi-Slav structures.",
+      "White can gain a small but lasting edge in the Exchange Slav.",
+      "Demands accurate handling of ...dxc4."
+    ],
+    "commonMistakes": [
+      "Playing ...e6 before ...Bf5 and trapping the bishop.",
+      "Allowing White to take on d5 with a favourable structure.",
+      "Neglecting development while holding d5."
+    ],
+    "lichessPrefixes": [
+      "Slav Defense"
+    ],
+    "variations": [
+      {
+        "name": "Slav Defense: Main Line",
+        "ecoCode": "D15",
+        "isMainLine": true,
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2 Bg6",
+        "description": "Black captures on c4 and develops the bishop actively to f5 before ...e6, reaching a flexible main line.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "d5",
+            "text": "Black mirrors."
+          },
+          {
+            "ply": 3,
+            "san": "c4",
+            "text": "The Queen's Gambit."
+          },
+          {
+            "ply": 4,
+            "san": "c6",
+            "text": "The Slav Defense: supports d5 and keeps the c8 bishop's diagonal open."
+          },
+          {
+            "ply": 5,
+            "san": "Nf3",
+            "text": "White develops."
+          },
+          {
+            "ply": 6,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 7,
+            "san": "Nc3",
+            "text": "White develops and increases pressure on d5."
+          },
+          {
+            "ply": 8,
+            "san": "dxc4",
+            "text": "Black captures on c4, giving up the centre temporarily."
+          },
+          {
+            "ply": 9,
+            "san": "a4",
+            "text": "White prevents ...b5 and prepares to recover c4."
+          },
+          {
+            "ply": 10,
+            "san": "Bf5",
+            "text": "Black develops the bishop actively outside the pawn chain."
+          },
+          {
+            "ply": 11,
+            "san": "e3",
+            "text": "White prepares Bxc4 and opens the f1 bishop."
+          },
+          {
+            "ply": 12,
+            "san": "e6",
+            "text": "Black solidifies the centre and opens the f8 bishop."
+          },
+          {
+            "ply": 13,
+            "san": "Bxc4",
+            "text": "White recovers the pawn."
+          },
+          {
+            "ply": 14,
+            "san": "Bb4",
+            "text": "Black pins the c3 knight and develops."
+          },
+          {
+            "ply": 15,
+            "san": "O-O",
+            "text": "White castles."
+          },
+          {
+            "ply": 16,
+            "san": "Nbd7",
+            "text": "Black develops and supports the centre."
+          },
+          {
+            "ply": 17,
+            "san": "Qe2",
+            "text": "White connects and prepares e4."
+          },
+          {
+            "ply": 18,
+            "san": "Bg6",
+            "text": "Black retreats the bishop to a safe square."
+          }
+        ]
+      },
+      {
+        "name": "Exchange Slav",
+        "ecoCode": "D10",
+        "moves": "d4 d5 c4 c6 cxd5 cxd5 Nf3 Nf6 Nc3 Nc6 Bf4 Bf5 e3 e6 Bb5 Nd7 O-O Be7",
+        "description": "White exchanges on d5 to reach a symmetrical structure; both sides develop naturally with an open c-file.",
+        "annotations": [
+          {
+            "ply": 5,
+            "san": "cxd5",
+            "text": "The Exchange Slav: exchanges the c-pawns."
+          },
+          {
+            "ply": 6,
+            "san": "cxd5",
+            "text": "Black recaptures, reaching a symmetrical structure."
+          },
+          {
+            "ply": 11,
+            "san": "Bf4",
+            "text": "White develops the bishop actively."
+          },
+          {
+            "ply": 12,
+            "san": "Bf5",
+            "text": "Black mirrors with the light-squared bishop."
+          },
+          {
+            "ply": 15,
+            "san": "Bb5",
+            "text": "Develops with a pin on the c6 knight along the b5-e8 diagonal."
+          },
+          {
+            "ply": 16,
+            "san": "Nd7",
+            "text": "Black develops the knight and prepares ...Be7."
+          },
+          {
+            "ply": 18,
+            "san": "Be7",
+            "text": "Black develops and prepares to castle."
+          }
+        ]
+      },
+      {
+        "name": "Geller Gambit",
+        "ecoCode": "D15",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4 b5 e5 Nd5 a4 e6",
+        "description": "White sacrifices a pawn with e4 to gain a big centre and attacking chances.",
+        "annotations": [
+          {
+            "ply": 9,
+            "san": "e4",
+            "text": "The Geller Gambit: offers another pawn for a central pawn roller."
+          },
+          {
+            "ply": 10,
+            "san": "b5",
+            "text": "Black holds the c4 pawn with ...b5."
+          },
+          {
+            "ply": 11,
+            "san": "e5",
+            "text": "White gains space and attacks the f6 knight."
+          },
+          {
+            "ply": 12,
+            "san": "Nd5",
+            "text": "Black centralises the knight to d5."
+          },
+          {
+            "ply": 13,
+            "san": "a4",
+            "text": "White undermines ...b5."
+          },
+          {
+            "ply": 14,
+            "san": "e6",
+            "text": "Black solidifies and prepares ...Bb4."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Slav_Defence"
+    ]
+  },
+  {
+    "slug": "semi-slav-defense",
+    "name": "Semi-Slav Defense",
+    "family": "Semi-Slav Defense",
+    "ecoCode": "D48",
+    "side": "BLACK",
+    "difficulty": "ADVANCED",
+    "style": "SOLID",
+    "popularity": 80,
+    "recommendedSkill": "Intermediate to advanced",
+    "description": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6. Black combines the Slav's solidity with a classical centre, accepting a passive bishop in return for a fortress-like setup and dynamic breaks.",
+    "history": "Rose to prominence in the early 20th century; the Meran and Botvinnik systems became central battlegrounds in modern world championship play.",
+    "strategicPlans": [
+      "Develop ...Nbd7, ...Bd6/...Be7 and castle, then strike with ...c5 or ...dxc4.",
+      "In the Meran, play ...dxc4 and ...b5 to gain queenside space, then ...a6/...Bb7.",
+      "Use the ...c5 break against White's centre.",
+      "In Botvinnik and Moscow lines, accept sharp positions with mutual chances."
+    ],
+    "pawnStructures": [
+      "Meran: Black queenside pawns b5/a6 against White's centre d4/e4.",
+      "Semi-Slav triangle with ...e6/...c6 supporting d5.",
+      "Moscow: Black captures ...dxc4 and attacks with ...g5/...b5."
+    ],
+    "tacticalMotifs": [
+      "...dxc4 followed by ...b5 trapping the bishop.",
+      "Tactics on c3 with ...Bb4.",
+      "...Ng4/...Nxe4 jumps against loose pieces.",
+      "Minority attacks and queenside pawn storms."
+    ],
+    "strengths": [
+      "Very solid central structure.",
+      "Rich strategic plans for both sides.",
+      "Good defending chances against 1.d4."
+    ],
+    "weaknesses": [
+      "Light-squared bishop often locked on c8.",
+      "White may gain kingside attacking chances.",
+      "Requires deep theory in Meran/Moscow."
+    ],
+    "commonMistakes": [
+      "Playing ...b5 too early and weakening c5/c6.",
+      "Leaving the c8 bishop permanently trapped.",
+      "Allowing e4-e5 with a dangerous kingside attack."
+    ],
+    "lichessPrefixes": [
+      "Semi-Slav Defense"
+    ],
+    "variations": [
+      {
+        "name": "Meran Variation",
+        "ecoCode": "D48",
+        "isMainLine": true,
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 a3 b4 axb4 Bxb4 O-O Bxc3 bxc3 O-O",
+        "description": "Black captures on c4 and gains queenside space with ...b5, while White develops and accepts a structural imbalance.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "d5",
+            "text": "Black mirrors."
+          },
+          {
+            "ply": 3,
+            "san": "c4",
+            "text": "White prepares the Queen's Gambit."
+          },
+          {
+            "ply": 4,
+            "san": "c6",
+            "text": "Black supports d5 and prepares ...e6."
+          },
+          {
+            "ply": 5,
+            "san": "Nf3",
+            "text": "White develops."
+          },
+          {
+            "ply": 6,
+            "san": "Nf6",
+            "text": "Black develops and controls e4."
+          },
+          {
+            "ply": 7,
+            "san": "Nc3",
+            "text": "White develops and pressures d5."
+          },
+          {
+            "ply": 8,
+            "san": "e6",
+            "text": "The Semi-Slav: builds a solid centre but locks the c8 bishop."
+          },
+          {
+            "ply": 9,
+            "san": "e3",
+            "text": "White solidifies d4 and opens the f1 bishop."
+          },
+          {
+            "ply": 10,
+            "san": "Nbd7",
+            "text": "Black develops and prepares ...dxc4."
+          },
+          {
+            "ply": 11,
+            "san": "Bd3",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 12,
+            "san": "dxc4",
+            "text": "Black captures on c4, beginning the Meran plan."
+          },
+          {
+            "ply": 13,
+            "san": "Bxc4",
+            "text": "White recaptures with the bishop."
+          },
+          {
+            "ply": 14,
+            "san": "b5",
+            "text": "Black gains queenside space with tempo on the bishop."
+          },
+          {
+            "ply": 15,
+            "san": "Bd3",
+            "text": "The bishop retreats to d3."
+          },
+          {
+            "ply": 16,
+            "san": "Bb7",
+            "text": "Black fianchettoes the c8 bishop now that the diagonal is open."
+          },
+          {
+            "ply": 17,
+            "san": "a3",
+            "text": "White prepares to challenge ...b4 and support b4."
+          },
+          {
+            "ply": 18,
+            "san": "b4",
+            "text": "Black advances the pawn to gain space."
+          },
+          {
+            "ply": 19,
+            "san": "axb4",
+            "text": "White captures the b4 pawn."
+          },
+          {
+            "ply": 20,
+            "san": "Bxb4",
+            "text": "Recaptures the pawn and pins the c3 knight to the king along the b4-e1 diagonal."
+          },
+          {
+            "ply": 21,
+            "san": "O-O",
+            "text": "White castles."
+          },
+          {
+            "ply": 22,
+            "san": "Bxc3",
+            "text": "Black exchanges bishop for knight, damaging White's pawns."
+          },
+          {
+            "ply": 23,
+            "san": "bxc3",
+            "text": "White recaptures with the b-pawn."
+          },
+          {
+            "ply": 24,
+            "san": "O-O",
+            "text": "Black castles, reaching a classic Meran middlegame."
+          }
+        ]
+      },
+      {
+        "name": "Moscow Variation",
+        "ecoCode": "D43",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5 Be2 Bb7",
+        "description": "White plays Bg5 and e4 to accept the gambit pawn; Black grabs queenside space and develops the bishop on b7.",
+        "annotations": [
+          {
+            "ply": 9,
+            "san": "Bg5",
+            "text": "The Moscow Variation: pins the f6 knight."
+          },
+          {
+            "ply": 10,
+            "san": "h6",
+            "text": "Black questions the bishop."
+          },
+          {
+            "ply": 11,
+            "san": "Bh4",
+            "text": "White maintains the pin for now."
+          },
+          {
+            "ply": 12,
+            "san": "dxc4",
+            "text": "Black captures on c4."
+          },
+          {
+            "ply": 13,
+            "san": "e4",
+            "text": "White accepts the gambit pawn and builds a centre."
+          },
+          {
+            "ply": 14,
+            "san": "g5",
+            "text": "Black attacks the bishop and gains kingside space."
+          },
+          {
+            "ply": 15,
+            "san": "Bg3",
+            "text": "White retreats the bishop."
+          },
+          {
+            "ply": 16,
+            "san": "b5",
+            "text": "Black holds the c4 pawn with ...b5."
+          },
+          {
+            "ply": 17,
+            "san": "Be2",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 18,
+            "san": "Bb7",
+            "text": "Black develops the bishop to the long diagonal."
+          }
+        ]
+      },
+      {
+        "name": "Semi-Slav: Quiet Variation",
+        "ecoCode": "D30",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 Bd6",
+        "description": "A flexible setup where Black develops the bishop to d6 and keeps the central tension.",
+        "annotations": [
+          {
+            "ply": 10,
+            "san": "Nbd7",
+            "text": "Black develops the queenside knight."
+          },
+          {
+            "ply": 11,
+            "san": "Bd3",
+            "text": "White develops and prepares O-O."
+          },
+          {
+            "ply": 12,
+            "san": "Bd6",
+            "text": "Black develops actively and eyes h2."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    ]
+  },
+  {
+    "slug": "dutch-defense",
+    "name": "Dutch Defense",
+    "family": "Dutch Defense",
+    "ecoCode": "A87",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "DYNAMIC",
+    "popularity": 74,
+    "recommendedSkill": "Intermediate",
+    "description": "1.d4 f5. Black immediately stakes a claim on the kingside and aims for an unbalanced fight, accepting a slight weakening of the king's position.",
+    "history": "Played in the 19th century and revived by hypermodern and attacking players, the Leningrad and Stonewall systems remain popular today.",
+    "strategicPlans": [
+      "Build a kingside fianchetto with ...g6/...Bg7 in the Leningrad.",
+      "Play ...e6/...d5 with a Stonewall pawn chain to control e4.",
+      "Attack White's king after castling with ...f4 or ...g5-g4.",
+      "Use the heavy-piece battery on the kingside with ...Qe8/...Rf7."
+    ],
+    "pawnStructures": [
+      "Leningrad: Black f5/g6/d6 against White d4/c4.",
+      "Stonewall: Black pawns d5/e6/f5 forming a chain.",
+      "Classical: Black f5/e6/Be7 with ...O-O."
+    ],
+    "tacticalMotifs": [
+      "...f4 attacking the e3/g3 pawns.",
+      "...g5-g4 pawn storm against a castled king.",
+      "Staunton Gambit tactics with ...fxe4/...Nc6.",
+      "Bishop b7/g7 pressure on the long diagonal."
+    ],
+    "strengths": [
+      "Active and aggressive play for Black.",
+      "Less theory than many 1.d4 defences.",
+      "Good winning chances in club and online play."
+    ],
+    "weaknesses": [
+      "Weakens the kingside and the e1-h4 diagonal.",
+      "White can gain a strong centre with e4.",
+      "If Black's attack stalls, White may convert space."
+    ],
+    "commonMistakes": [
+      "Playing ...f4 too early and creating weaknesses.",
+      "Neglecting development of the queenside pieces.",
+      "Allowing e4-e5 with a strong central wedge."
+    ],
+    "lichessPrefixes": [
+      "Dutch Defense"
+    ],
+    "variations": [
+      {
+        "name": "Leningrad Dutch",
+        "ecoCode": "A87",
+        "isMainLine": true,
+        "moves": "d4 f5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 e5",
+        "description": "Black fianchettoes on the kingside and prepares ...e5 to challenge White's centre.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "d4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "f5",
+            "text": "The Dutch Defense: stakes a claim on the kingside and controls e4 from the flank."
+          },
+          {
+            "ply": 3,
+            "san": "Nf3",
+            "text": "White develops and controls e5."
+          },
+          {
+            "ply": 4,
+            "san": "Nf6",
+            "text": "Develops the knight and controls e4."
+          },
+          {
+            "ply": 5,
+            "san": "g3",
+            "text": "White prepares the kingside fianchetto."
+          },
+          {
+            "ply": 6,
+            "san": "g6",
+            "text": "Black prepares the kingside fianchetto too."
+          },
+          {
+            "ply": 7,
+            "san": "Bg2",
+            "text": "White fianchettoes."
+          },
+          {
+            "ply": 8,
+            "san": "Bg7",
+            "text": "Black fianchettoes, aiming at d4."
+          },
+          {
+            "ply": 9,
+            "san": "O-O",
+            "text": "White castles."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 11,
+            "san": "c4",
+            "text": "White gains central space."
+          },
+          {
+            "ply": 12,
+            "san": "d6",
+            "text": "Black supports ...e5 and solidifies the centre."
+          },
+          {
+            "ply": 13,
+            "san": "Nc3",
+            "text": "White develops and supports e4."
+          },
+          {
+            "ply": 14,
+            "san": "Qe8",
+            "text": "Black prepares ...e5 with queen support."
+          },
+          {
+            "ply": 15,
+            "san": "Re1",
+            "text": "White supports e4."
+          },
+          {
+            "ply": 16,
+            "san": "e5",
+            "text": "Black strikes in the centre."
+          }
+        ]
+      },
+      {
+        "name": "Staunton Gambit",
+        "ecoCode": "A82",
+        "moves": "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 g6 h4 Bg7 h5",
+        "description": "White immediately sacrifices a pawn with e4 to open lines and attack Black's king.",
+        "annotations": [
+          {
+            "ply": 3,
+            "san": "e4",
+            "text": "The Staunton Gambit: offers a pawn for rapid development."
+          },
+          {
+            "ply": 4,
+            "san": "fxe4",
+            "text": "Black accepts the pawn."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops and attacks e4."
+          },
+          {
+            "ply": 6,
+            "san": "Nf6",
+            "text": "Black defends the pawn and develops."
+          },
+          {
+            "ply": 7,
+            "san": "Bg5",
+            "text": "Develops and pins the f6 knight to the queen on d8."
+          },
+          {
+            "ply": 8,
+            "san": "g6",
+            "text": "Black prepares the fianchetto."
+          },
+          {
+            "ply": 9,
+            "san": "h4",
+            "text": "White gains kingside space and threatens h5."
+          },
+          {
+            "ply": 10,
+            "san": "Bg7",
+            "text": "Black fianchettoes."
+          },
+          {
+            "ply": 11,
+            "san": "h5",
+            "text": "Attacks the g6 pawn and undermines the kingside pawn chain."
+          }
+        ]
+      },
+      {
+        "name": "Stonewall Dutch",
+        "ecoCode": "A95",
+        "moves": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 Bb2",
+        "description": "Black builds the Stonewall pawn chain d5/e6/f5 to control e4 and support a kingside attack.",
+        "annotations": [
+          {
+            "ply": 6,
+            "san": "e6",
+            "text": "Black prepares ...d5."
+          },
+          {
+            "ply": 7,
+            "san": "Nf3",
+            "text": "White develops."
+          },
+          {
+            "ply": 8,
+            "san": "d5",
+            "text": "Black forms the Stonewall chain with ...f5/e6/d5."
+          },
+          {
+            "ply": 10,
+            "san": "Bd6",
+            "text": "Black develops the bishop actively and eyes h2."
+          },
+          {
+            "ply": 11,
+            "san": "c4",
+            "text": "White attacks the d5 pawn."
+          },
+          {
+            "ply": 12,
+            "san": "c6",
+            "text": "Black supports d5."
+          },
+          {
+            "ply": 14,
+            "san": "Qe7",
+            "text": "Black connects and prepares ...O-O/...e5."
+          },
+          {
+            "ply": 15,
+            "san": "Bb2",
+            "text": "Develops the bishop to b2, completing the queenside fianchetto setup."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Dutch_Defence"
+    ]
+  },
+  {
+    "slug": "modern-defense",
+    "name": "Modern Defense",
+    "family": "Modern Defense",
+    "ecoCode": "B06",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "HYPERMODERN",
+    "popularity": 66,
+    "recommendedSkill": "Intermediate",
+    "description": "1...g6 (often after 1.e4). Black delays committing the centre, fianchettoes the bishop on g7 and waits for White's pawn structure before choosing ...d6, ...c5 or ...e5.",
+    "history": "A hypermodern system that became popular in the mid-20th century; it is closely related to the Pirc and King's Indian setups.",
+    "strategicPlans": [
+      "Fianchetto ...Bg7 and keep a flexible pawn structure.",
+      "Choose ...d6 and ...c5 or ...e5 depending on White's setup.",
+      "Attack White's centre with ...c5 or ...Nc6 pressure.",
+      "Use ...a6/...b5 for queenside space and ...f5 for kingside counterplay."
+    ],
+    "pawnStructures": [
+      "Modern with ...g6/...Bg7 and delayed central pawn moves.",
+      "Transpositions to Pirc (...d6/...Nf6) or King's Indian (...d6/...Nf6).",
+      "Averbakh-style ...c5 against White c4/e4."
+    ],
+    "tacticalMotifs": [
+      "...c5 hitting d4.",
+      "...Bg7 pressure on c3/d4.",
+      "...Nh5/...f5 kingside counterplay.",
+      "...Nxe4 tactics against an overextended centre."
+    ],
+    "strengths": [
+      "Flexible move orders and transpositions.",
+      "Can steer the game away from White's preferred lines.",
+      "Surprise value against 1.e4/1.d4."
+    ],
+    "weaknesses": [
+      "Black may fall behind in development if White gains space.",
+      "Giving White a free hand in the centre can be dangerous.",
+      "Requires accurate reaction to White's setup."
+    ],
+    "commonMistakes": [
+      "Delaying central breaks too long.",
+      "Playing ...d6/...Nf6 in the wrong order and allowing a strong attack.",
+      "Ignoring kingside piece development."
+    ],
+    "lichessPrefixes": [
+      "Modern Defense",
+      "Robatsch Defense"
+    ],
+    "variations": [
+      {
+        "name": "Modern Defense: 150 Attack",
+        "ecoCode": "B06",
+        "isMainLine": true,
+        "moves": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nf6 O-O-O Nbd7",
+        "description": "White develops with Be3/Qd2 and castles long while Black gains queenside space with ...a6/...b5.",
+        "annotations": [
+          {
+            "ply": 1,
+            "san": "e4",
+            "text": "White claims the centre."
+          },
+          {
+            "ply": 2,
+            "san": "g6",
+            "text": "The Modern Defense: delays committing the centre and prepares ...Bg7."
+          },
+          {
+            "ply": 3,
+            "san": "d4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 4,
+            "san": "Bg7",
+            "text": "Black fianchettoes the bishop."
+          },
+          {
+            "ply": 5,
+            "san": "Nc3",
+            "text": "White develops and supports e4."
+          },
+          {
+            "ply": 6,
+            "san": "d6",
+            "text": "Black solidifies the centre and prepares ...Nf6/...c5."
+          },
+          {
+            "ply": 7,
+            "san": "Be3",
+            "text": "White develops and supports d4."
+          },
+          {
+            "ply": 8,
+            "san": "a6",
+            "text": "Black prepares ...b5 queenside expansion."
+          },
+          {
+            "ply": 9,
+            "san": "Qd2",
+            "text": "White connects and prepares O-O-O."
+          },
+          {
+            "ply": 10,
+            "san": "b5",
+            "text": "Black gains queenside space."
+          },
+          {
+            "ply": 11,
+            "san": "f3",
+            "text": "White solidifies e4 and prepares g4."
+          },
+          {
+            "ply": 12,
+            "san": "Nf6",
+            "text": "Black develops and attacks e4."
+          },
+          {
+            "ply": 13,
+            "san": "O-O-O",
+            "text": "White castles long."
+          },
+          {
+            "ply": 14,
+            "san": "Nbd7",
+            "text": "Black develops and prepares ...Bb7/...c5."
+          }
+        ]
+      },
+      {
+        "name": "Averbakh System",
+        "ecoCode": "A42",
+        "moves": "d4 g6 c4 Bg7 Nc3 d6 e4 e5 Nf3 exd4 Nxd4 Nc6",
+        "description": "White builds a big centre and Black strikes with ...e5, aiming for active piece play.",
+        "annotations": [
+          {
+            "ply": 7,
+            "san": "e4",
+            "text": "White builds a broad centre."
+          },
+          {
+            "ply": 8,
+            "san": "e5",
+            "text": "Black challenges the centre immediately."
+          },
+          {
+            "ply": 9,
+            "san": "Nf3",
+            "text": "White develops and attacks e5."
+          },
+          {
+            "ply": 10,
+            "san": "exd4",
+            "text": "Black exchanges on d4."
+          },
+          {
+            "ply": 11,
+            "san": "Nxd4",
+            "text": "White recaptures with the knight."
+          },
+          {
+            "ply": 12,
+            "san": "Nc6",
+            "text": "Black develops with tempo on the d4 knight."
+          }
+        ]
+      },
+      {
+        "name": "Modern Defense: Pirc Transposition",
+        "ecoCode": "B06",
+        "moves": "d4 g6 c4 Bg7 Nc3 d6 e4 Nf6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+        "description": "Black transposes to a King's Indian or Pirc structure, delaying ...Nf6 until it is most useful.",
+        "annotations": [
+          {
+            "ply": 6,
+            "san": "d6",
+            "text": "Black prepares ...Nf6 and ...e5."
+          },
+          {
+            "ply": 8,
+            "san": "Nf6",
+            "text": "Black transposes toward a King's Indian setup."
+          },
+          {
+            "ply": 10,
+            "san": "O-O",
+            "text": "Black castles."
+          },
+          {
+            "ply": 12,
+            "san": "e5",
+            "text": "Black strikes at d4."
+          },
+          {
+            "ply": 14,
+            "san": "Nc6",
+            "text": "Black develops and increases central pressure."
+          },
+          {
+            "ply": 15,
+            "san": "d5",
+            "text": "White closes the centre."
+          },
+          {
+            "ply": 16,
+            "san": "Ne7",
+            "text": "Black reroutes the knight and prepares ...f5."
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Modern_Defence"
+    ]
+  },
+  {
+    "slug": "alekhines-defense",
+    "name": "Alekhine's Defense",
+    "family": "Alekhine's Defense",
+    "ecoCode": "B02",
+    "side": "BLACK",
+    "difficulty": "INTERMEDIATE",
+    "style": "HYPERMODERN",
+    "popularity": 64,
+    "recommendedSkill": "Intermediate",
+    "description": "1.e4 Nf6. Black immediately attacks the e4 pawn with a knight, inviting White to advance pawns and overextend while Black prepares to strike the centre.",
+    "history": "Introduced by world champion Alexander Alekhine in 1921, it remains a provocative hypermodern defence with a small but dedicated following.",
+    "strategicPlans": [
+      "Provoke White's pawns forward, then attack the overextended centre.",
+      "Develop the bishop on g4/f5 and knight on b6/d5.",
+      "Use ...c5 or ...e5 breaks against White's pawn chain.",
+      "Trade pieces to reach a favourable endgame if White overextends."
+    ],
+    "pawnStructures": [
+      "Four Pawns Attack: White big centre c4/d4/e5/f4 against Black ...d6/...dxe5.",
+      "Exchange Variation: symmetrical pawns after ...dxe5/Nxe5.",
+      "Modern Variation: flexible Black setup with ...c6/...e5."
+    ],
+    "tacticalMotifs": [
+      "...Bg4 pin on the f3 knight/queen d1.",
+      "...dxe5 and ...Nxe5 tactics.",
+      "...Nb4/...Nc6 jumps with tempo.",
+      "Attacking the advanced e5/c4/d4 pawn chain."
+    ],
+    "strengths": [
+      "Surprise value and unbalancing play.",
+      "Active pieces if White overextends.",
+      "Avoids conventional 1.e4 mainlines."
+    ],
+    "weaknesses": [
+      "White can gain a big centre with the Four Pawns Attack.",
+      "The knight on d5 can be kicked with c4 and tempo.",
+      "Requires careful piece coordination."
+    ],
+    "commonMistakes": [
+      "Moving the knight on d5 repeatedly and losing time.",
+      "Allowing White's pawn centre to advance unchallenged.",
+      "Failing to develop the queenside pieces."
+    ],
+    "lichessPrefixes": [
+      "Alekhine Defense"
+    ],
+    "variations": [
+      {
+        "name": "Four Pawns Attack",
+        "ecoCode": "B03",
+        "isMainLine": true,
+        "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6",
+        "description": "White builds a huge pawn centre and drives the knight back; Black develops solidly and seeks counterplay.",
+        "annotations": [
+          {
+            "ply": 1,
+            "text": "White claims the centre.",
+            "san": "e4"
+          },
+          {
+            "ply": 2,
+            "text": "Alekhine's Defense: attacks e4 with the knight and invites White to advance.",
+            "san": "Nf6"
+          },
+          {
+            "ply": 3,
+            "text": "White gains space and kicks the knight.",
+            "san": "e5"
+          },
+          {
+            "ply": 4,
+            "text": "The knight retreats to d5, controlling the centre.",
+            "san": "Nd5"
+          },
+          {
+            "ply": 5,
+            "text": "White builds a broad centre.",
+            "san": "d4"
+          },
+          {
+            "ply": 6,
+            "text": "Black undermines e5 immediately.",
+            "san": "d6"
+          },
+          {
+            "ply": 7,
+            "text": "The Four Pawns Attack: White supports the centre with c4.",
+            "san": "c4"
+          },
+          {
+            "ply": 8,
+            "text": "The knight retreats to b6 to avoid being driven away.",
+            "san": "Nb6"
+          },
+          {
+            "ply": 9,
+            "text": "White completes the four-pawn centre with f4.",
+            "san": "f4"
+          },
+          {
+            "ply": 10,
+            "text": "Black captures on e5 to challenge the chain.",
+            "san": "dxe5"
+          },
+          {
+            "ply": 11,
+            "text": "White recaptures with the f-pawn, opening the f-file.",
+            "san": "fxe5"
+          },
+          {
+            "ply": 12,
+            "text": "Black develops and attacks e5.",
+            "san": "Nc6"
+          },
+          {
+            "ply": 13,
+            "text": "White defends the centre and develops.",
+            "san": "Be3"
+          },
+          {
+            "ply": 14,
+            "text": "Black develops the bishop actively.",
+            "san": "Bf5"
+          },
+          {
+            "ply": 15,
+            "text": "White develops the queenside knight.",
+            "san": "Nc3"
+          },
+          {
+            "ply": 16,
+            "text": "Black solidifies the centre and opens the f8 bishop.",
+            "san": "e6"
+          }
+        ]
+      },
+      {
+        "name": "Modern Variation",
+        "ecoCode": "B04",
+        "moves": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O",
+        "description": "Black exchanges on e5 and develops the bishop actively, accepting a slightly cramped but solid position.",
+        "annotations": [
+          {
+            "ply": 1,
+            "text": "White claims the centre.",
+            "san": "e4"
+          },
+          {
+            "ply": 2,
+            "text": "Alekhine's Defense: attacks e4 with the knight.",
+            "san": "Nf6"
+          },
+          {
+            "ply": 3,
+            "text": "White gains space and kicks the knight.",
+            "san": "e5"
+          },
+          {
+            "ply": 4,
+            "text": "The knight retreats to d5.",
+            "san": "Nd5"
+          },
+          {
+            "ply": 5,
+            "text": "White builds a broad centre.",
+            "san": "d4"
+          },
+          {
+            "ply": 6,
+            "text": "Black undermines e5 immediately.",
+            "san": "d6"
+          },
+          {
+            "ply": 7,
+            "text": "The Modern Variation: White develops without committing more pawns.",
+            "san": "Nf3"
+          },
+          {
+            "ply": 8,
+            "text": "Black pins the f3 knight and develops actively.",
+            "san": "Bg4"
+          },
+          {
+            "ply": 9,
+            "text": "White breaks the pin.",
+            "san": "Be2"
+          },
+          {
+            "ply": 10,
+            "text": "Black solidifies the centre and opens the f8 bishop.",
+            "san": "e6"
+          },
+          {
+            "ply": 11,
+            "text": "White castles.",
+            "san": "O-O"
+          },
+          {
+            "ply": 12,
+            "text": "Black develops and prepares to castle.",
+            "san": "Be7"
+          },
+          {
+            "ply": 13,
+            "text": "White drives the knight from d5 and gains queenside space.",
+            "san": "c4"
+          },
+          {
+            "ply": 14,
+            "text": "The knight retreats to b6.",
+            "san": "Nb6"
+          },
+          {
+            "ply": 15,
+            "text": "White develops and supports d4.",
+            "san": "Nc3"
+          },
+          {
+            "ply": 16,
+            "text": "Black castles to safety.",
+            "san": "O-O"
+          }
+        ]
+      },
+      {
+        "name": "Exchange Variation",
+        "ecoCode": "B03",
+        "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7 Nf3 O-O Be2 Nc6",
+        "description": "White accepts the pawn structure and develops quickly, while Black attacks the advanced e5 pawn.",
+        "annotations": [
+          {
+            "ply": 1,
+            "text": "White claims the centre.",
+            "san": "e4"
+          },
+          {
+            "ply": 2,
+            "text": "Alekhine's Defense: attacks e4 with the knight.",
+            "san": "Nf6"
+          },
+          {
+            "ply": 3,
+            "text": "White gains space and kicks the knight.",
+            "san": "e5"
+          },
+          {
+            "ply": 4,
+            "text": "The knight retreats to d5.",
+            "san": "Nd5"
+          },
+          {
+            "ply": 5,
+            "text": "White builds a broad centre.",
+            "san": "d4"
+          },
+          {
+            "ply": 6,
+            "text": "Black undermines e5 immediately.",
+            "san": "d6"
+          },
+          {
+            "ply": 7,
+            "text": "White drives the knight from d5 with c4.",
+            "san": "c4"
+          },
+          {
+            "ply": 8,
+            "text": "The knight retreats to b6.",
+            "san": "Nb6"
+          },
+          {
+            "ply": 9,
+            "text": "The Exchange Variation: White exchanges on d6 to fix the pawn structure.",
+            "san": "exd6"
+          },
+          {
+            "ply": 10,
+            "text": "Black recaptures with the c-pawn.",
+            "san": "cxd6"
+          },
+          {
+            "ply": 11,
+            "text": "White develops the queenside knight.",
+            "san": "Nc3"
+          },
+          {
+            "ply": 12,
+            "text": "Black prepares the kingside fianchetto.",
+            "san": "g6"
+          },
+          {
+            "ply": 13,
+            "text": "White prevents ...Bg4 and gains kingside space.",
+            "san": "h3"
+          },
+          {
+            "ply": 14,
+            "text": "Black fianchettoes the bishop.",
+            "san": "Bg7"
+          },
+          {
+            "ply": 15,
+            "text": "White develops and supports the centre.",
+            "san": "Nf3"
+          },
+          {
+            "ply": 16,
+            "text": "Black castles.",
+            "san": "O-O"
+          },
+          {
+            "ply": 17,
+            "text": "White develops and prepares to castle.",
+            "san": "Be2"
+          },
+          {
+            "ply": 18,
+            "text": "Black develops and pressures d4.",
+            "san": "Nc6"
+          }
+        ]
+      }
+    ],
+    "references": [
+      "https://github.com/lichess-org/chess-openings",
+      "https://en.wikipedia.org/wiki/Alekhine%27s_Defence"
+    ]
+  }
+]

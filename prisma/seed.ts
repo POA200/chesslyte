@@ -3,6 +3,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { achievements } from "../src/data/achievements";
 import { hashPassword } from "../src/server/auth/password";
+import { loadContentFromDisk } from "../src/server/content/load-content";
+import { importContent } from "../src/server/content/import";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -85,6 +87,10 @@ async function seedDemoUser() {
 
 async function main() {
   await seedAchievements();
+  const stats = await importContent(prisma, loadContentFromDisk());
+  console.log(
+    `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps.`,
+  );
 
   if (process.env.SEED_DEMO_USER === "true") {
     await seedDemoUser();

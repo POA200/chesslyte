@@ -48,6 +48,17 @@ enum Difficulty {
   ADVANCED
 }
 
+enum PlayingStyle {
+  CLASSICAL
+  ROMANTIC
+  POSITIONAL
+  HYPERMODERN
+  DYNAMIC
+  SYSTEM
+  SOLID
+  GAMBIT
+}
+
 enum TrainingModule {
   OPENINGS
   OPENING_TRAPS
@@ -104,14 +115,14 @@ enum AchievementCategory {
 // ─── Identity & access ──────────────────────────────────────────────────────
 
 model User {
-  id           String   @id @default(uuid()) @db.Uuid
-  username     String   @unique @db.VarChar(30)
-  email        String   @unique @db.VarChar(254)
-  passwordHash String   @db.VarChar(255)
-  role         UserRole @default(USER)
+  id           String    @id @default(uuid()) @db.Uuid
+  username     String    @unique @db.VarChar(30)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @db.VarChar(255)
+  role         UserRole  @default(USER)
   lastLoginAt  DateTime?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   profile             UserProfile?
   settings            UserSettings?
@@ -121,12 +132,16 @@ model User {
   streakHistory       StreakHistory[]
   puzzleAttempts      PuzzleAttempt[]
   lessonProgress      LessonProgress[]
-  gamesAsWhite        Game[]              @relation("WhitePlayer")
-  gamesAsBlack        Game[]              @relation("BlackPlayer")
-  sentInvitations     FriendInvitation[]  @relation("InvitationSender")
-  receivedInvitations FriendInvitation[]  @relation("InvitationRecipient")
+  gamesAsWhite        Game[]                    @relation("WhitePlayer")
+  gamesAsBlack        Game[]                    @relation("BlackPlayer")
+  sentInvitations     FriendInvitation[]        @relation("InvitationSender")
+  receivedInvitations FriendInvitation[]        @relation("InvitationRecipient")
   achievements        UserAchievement[]
   leaderboardStats    LeaderboardStatistic[]
+  openingProgress     OpeningProgress[]
+  repertoires         OpeningRepertoire[]
+  openingPractice     OpeningPracticeProgress[]
+  trapProgress        TrapProgress[]
 
   @@index([createdAt])
 }
@@ -236,41 +251,82 @@ model UserStatistics {
 // ─── Openings & traps ───────────────────────────────────────────────────────
 
 model Opening {
-  id          String     @id @default(uuid()) @db.Uuid
-  slug        String     @unique @db.VarChar(120)
-  name        String     @db.VarChar(120)
-  ecoCode     String?    @db.VarChar(3)
-  description String     @db.Text
-  difficulty  Difficulty @default(BEGINNER)
-  isPublished Boolean    @default(false)
-  sortOrder   Int        @default(0)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  id                String        @id @default(uuid()) @db.Uuid
+  slug              String        @unique @db.VarChar(120)
+  name              String        @db.VarChar(120)
+  family            String        @default("") @db.VarChar(120)
+  ecoCode           String?       @db.VarChar(3)
+  side              Color         @default(WHITE)
+  style             PlayingStyle?
+  popularity        Int?
+  recommendedSkill  String?       @db.VarChar(120)
+  description       String        @db.Text
+  history           String?       @db.Text
+  strategicPlans    String[]      @default([])
+  pawnStructures    String[]      @default([])
+  tacticalMotifs    String[]      @default([])
+  strengths         String[]      @default([])
+  weaknesses        String[]      @default([])
+  commonMistakes    String[]      @default([])
+  mainLineMoves     String?       @db.Text
+  difficulty        Difficulty?
+  isCurated         Boolean       @default(false)
+  isPublished       Boolean       @default(false)
+  sortOrder         Int           @default(0)
+  sourceName        String?       @db.VarChar(160)
+  sourceUrl         String?       @db.VarChar(500)
+  sourceLicense     String?       @db.VarChar(120)
+  sourceNotes       String?       @db.Text
+  sourceRetrievedAt DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
 
-  variations OpeningVariation[]
-  lessons    OpeningLesson[]
-  traps      Trap[]
+  variations       OpeningVariation[]
+  lessons          OpeningLesson[]
+  traps            Trap[]
+  progress         OpeningProgress[]
+  practiceProgress OpeningPracticeProgress[]
+  repertoireItems  RepertoireItem[]
 
   @@index([isPublished, sortOrder])
+  @@index([isPublished, popularity(sort: Desc)])
+  @@index([isPublished, family])
+  @@index([isPublished, side])
+  @@index([isPublished, difficulty])
+  @@index([isPublished, style])
 }
 
 model OpeningVariation {
-  id          String   @id @default(uuid()) @db.Uuid
-  openingId   String   @db.Uuid
-  slug        String   @db.VarChar(140)
-  name        String   @db.VarChar(140)
+  id                String    @id @default(uuid()) @db.Uuid
+  openingId         String    @db.Uuid
+  slug              String    @db.VarChar(140)
+  name              String    @db.VarChar(140)
+  ecoCode           String?   @db.VarChar(3)
   /// Space-separated SAN move sequence.
-  moves       String   @db.Text
-  description String?  @db.Text
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  moves             String    @db.Text
+  fen               String?   @db.VarChar(120)
+  description       String?   @db.Text
+  /// Per-move explanations for curated lines: [{ ply, san, text }].
+  moveExplanations  Json?
+  isMainLine        Boolean   @default(false)
+  isCurated         Boolean   @default(false)
+  sourceName        String?   @db.VarChar(160)
+  sourceUrl         String?   @db.VarChar(500)
+  sourceLicense     String?   @db.VarChar(120)
+  sourceNotes       String?   @db.Text
+  sourceRetrievedAt DateTime?
+  sortOrder         Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
-  opening Opening          @relation(fields: [openingId], references: [id], onDelete: Cascade)
-  lessons OpeningLesson[]
+  opening          Opening                   @relation(fields: [openingId], references: [id], onDelete: Cascade)
+  lessons          OpeningLesson[]
+  practiceProgress OpeningPracticeProgress[]
+  repertoireItems  RepertoireItem[]
 
   @@unique([openingId, slug])
   @@index([openingId])
+  @@index([openingId, isCurated, sortOrder])
 }
 
 model OpeningLesson {
@@ -298,24 +354,162 @@ model OpeningLesson {
 }
 
 model Trap {
-  id          String     @id @default(uuid()) @db.Uuid
-  slug        String     @unique @db.VarChar(160)
-  title       String     @db.VarChar(160)
-  description String     @db.Text
-  openingId   String?    @db.Uuid
+  id                    String     @id @default(uuid()) @db.Uuid
+  slug                  String     @unique @db.VarChar(160)
+  title                 String     @db.VarChar(160)
+  description           String     @db.Text
+  openingId             String?    @db.Uuid
+  /// Display label for the associated opening, especially when no Opening row
+  /// exists for a rare / historical trap name.
+  openingLabel          String?    @db.VarChar(160)
+  ecoCode               String?    @db.VarChar(3)
   /// Side that sets the trap.
-  side        Color?
+  side                  Color?
+  startingFen           String     @default("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1") @db.VarChar(120)
   /// Space-separated SAN move sequence of the trap line.
-  moves       String     @db.Text
-  difficulty  Difficulty @default(INTERMEDIATE)
-  isPublished Boolean    @default(false)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  moves                 String     @db.Text
+  /// Complete PGN for the trap line, generated and validated by the importer.
+  pgn                   String     @default("") @db.Text
+  /// 1-based ply of the victim's decisive mistake.
+  criticalMistakePly    Int        @default(0)
+  criticalMistake       String     @default("") @db.Text
+  punishment            String     @default("") @db.Text
+  explanation           String     @default("") @db.Text
+  /// Safe SAN move sequence from the starting position (same prefix up to
+  /// the critical decision, then the defensive move).
+  defenseMoves          String     @default("") @db.Text
+  defensiveContinuation String     @default("") @db.Text
+  /// Per-move notes: [{ ply, san, text }].
+  moveExplanations      Json?
+  tags                  String[]   @default([])
+  difficulty            Difficulty @default(INTERMEDIATE)
+  isVerified            Boolean    @default(false)
+  isPublished           Boolean    @default(false)
+  sourceName            String?    @db.VarChar(160)
+  sourceUrl             String?    @db.VarChar(500)
+  sourceLicense         String?    @db.VarChar(120)
+  sourceNotes           String?    @db.Text
+  sourceRetrievedAt     DateTime?
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
 
-  opening Opening? @relation(fields: [openingId], references: [id], onDelete: SetNull)
+  opening  Opening?       @relation(fields: [openingId], references: [id], onDelete: SetNull)
+  progress TrapProgress[]
 
   @@index([openingId])
   @@index([isPublished, difficulty])
+}
+
+model OpeningProgress {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  openingId   String    @db.Uuid
+  favorite    Boolean   @default(false)
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opening Opening @relation(fields: [openingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, openingId])
+  @@index([userId, favorite])
+  @@index([openingId])
+}
+
+model OpeningRepertoire {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  name        String   @db.VarChar(80)
+  side        Color
+  description String?  @db.VarChar(300)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items RepertoireItem[]
+
+  @@unique([userId, name, side])
+  @@index([userId, side])
+}
+
+model RepertoireItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  repertoireId String   @db.Uuid
+  openingId    String?  @db.Uuid
+  variationId  String?  @db.Uuid
+  name         String   @db.VarChar(140)
+  /// Space-separated SAN move sequence from startFen.
+  moves        String   @db.Text
+  startFen     String   @default("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1") @db.VarChar(120)
+  notes        String?  @db.Text
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  repertoire       OpeningRepertoire         @relation(fields: [repertoireId], references: [id], onDelete: Cascade)
+  opening          Opening?                  @relation(fields: [openingId], references: [id], onDelete: SetNull)
+  variation        OpeningVariation?         @relation(fields: [variationId], references: [id], onDelete: SetNull)
+  practiceProgress OpeningPracticeProgress[]
+
+  @@index([repertoireId, sortOrder])
+  @@index([openingId])
+  @@index([variationId])
+}
+
+/// Per-user mastery and spaced-repetition schedule for a library variation or
+/// a personal repertoire item. `targetKey` is `variation:<id>` or
+/// `repertoire:<id>`.
+model OpeningPracticeProgress {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  targetKey        String    @db.VarChar(160)
+  openingId        String?   @db.Uuid
+  variationId      String?   @db.Uuid
+  repertoireItemId String?   @db.Uuid
+  attempts         Int       @default(0)
+  correct          Int       @default(0)
+  streak           Int       @default(0)
+  bestStreak       Int       @default(0)
+  /// Mastery level 0-5.
+  mastery          Int       @default(0)
+  easeFactor       Float     @default(2.5)
+  intervalDays     Int       @default(0)
+  lastPracticedAt  DateTime?
+  nextReviewAt     DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opening        Opening?          @relation(fields: [openingId], references: [id], onDelete: SetNull)
+  variation      OpeningVariation? @relation(fields: [variationId], references: [id], onDelete: SetNull)
+  repertoireItem RepertoireItem?   @relation(fields: [repertoireItemId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, targetKey])
+  @@index([userId, nextReviewAt])
+  @@index([openingId])
+}
+
+model TrapProgress {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  trapId            String    @db.Uuid
+  learnCompleted    Boolean   @default(false)
+  practiceCompleted Boolean   @default(false)
+  defenseCompleted  Boolean   @default(false)
+  attempts          Int       @default(0)
+  correct           Int       @default(0)
+  lastPracticedAt   DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trap Trap @relation(fields: [trapId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trapId])
+  @@index([userId])
+  @@index([trapId])
 }
 
 // ─── Puzzles ────────────────────────────────────────────────────────────────
@@ -401,25 +595,25 @@ model LessonProgress {
 // ─── Games & multiplayer ────────────────────────────────────────────────────
 
 model Game {
-  id                          String     @id @default(uuid()) @db.Uuid
-  whitePlayerId               String?    @db.Uuid
-  blackPlayerId               String?    @db.Uuid
+  id                          String      @id @default(uuid()) @db.Uuid
+  whitePlayerId               String?     @db.Uuid
+  blackPlayerId               String?     @db.Uuid
   /// Display name for opponents that are not registered users (engine, guests).
-  whiteName                   String?    @db.VarChar(50)
-  blackName                   String?    @db.VarChar(50)
-  status                      GameStatus @default(PENDING)
+  whiteName                   String?     @db.VarChar(50)
+  blackName                   String?     @db.VarChar(50)
+  status                      GameStatus  @default(PENDING)
   result                      GameResult?
-  termination                 String?    @db.VarChar(40)
+  termination                 String?     @db.VarChar(40)
   timeControlBaseSeconds      Int?
   timeControlIncrementSeconds Int?
-  rated                       Boolean    @default(false)
+  rated                       Boolean     @default(false)
   startedAt                   DateTime?
   endedAt                     DateTime?
-  createdAt                   DateTime   @default(now())
-  updatedAt                   DateTime   @updatedAt
+  createdAt                   DateTime    @default(now())
+  updatedAt                   DateTime    @updatedAt
 
-  whitePlayer User?              @relation("WhitePlayer", fields: [whitePlayerId], references: [id], onDelete: SetNull)
-  blackPlayer User?              @relation("BlackPlayer", fields: [blackPlayerId], references: [id], onDelete: SetNull)
+  whitePlayer User?             @relation("WhitePlayer", fields: [whitePlayerId], references: [id], onDelete: SetNull)
+  blackPlayer User?             @relation("BlackPlayer", fields: [blackPlayerId], references: [id], onDelete: SetNull)
   moves       GameMove[]
   invitation  FriendInvitation?
 

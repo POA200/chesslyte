@@ -9,6 +9,11 @@ repository contains:
   chess.js, a reusable chessboard and board controls, a browser-local Stockfish
   19 WebAssembly engine in a Web Worker, an interactive analysis workspace, and
   the game-review foundation.
+- **Milestone 03 — Opening Library & Opening Traps**: a searchable opening
+  encyclopedia built from curated guides and the maintained Lichess opening
+  database, interactive variation explorer, personal repertoires, spaced-
+  repetition opening practice, and a verified opening-trap library with Learn,
+  Practice, and Defense training modes.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -53,6 +58,61 @@ repository contains:
   moves, inaccuracies, mistakes, blunders, missed opportunities, documented
   per-move accuracy, side summaries, configurable analysis settings, and
   built-in opening identification
+
+## Milestone 03 scope
+
+- **Opening library** — 23 curated opening families covering every required
+  opening (Italian Game, Ruy Lopez, Scotch Game, Vienna Game, King's Gambit,
+  Queen's Gambit, London System, English Opening, Réti Opening, Catalan
+  Opening, Sicilian Defense, French Defense, Caro-Kann Defense, Scandinavian
+  Defense, Pirc Defense, King's Indian Defense, Nimzo-Indian Defense,
+  Grünfeld Defense, Slav Defense, Semi-Slav Defense, Dutch Defense, Modern
+  Defense, Alekhine's Defense) plus 112 additional Lichess reference families
+  (3,865 reference variations) imported into PostgreSQL
+- **Search and filters** — search by name, family, ECO code and idea; filter by
+  opening family, ECO code, White/Black side, difficulty, playing style, and
+  progress; sort by popularity, name, ECO, family, or number of lines
+- **Opening detail pages** — description, sourced historical context, main
+  line, important variations, interactive board, move-by-move explanations,
+  strategic plans, typical pawn structures, tactical motifs, strengths,
+  weaknesses, common mistakes, recommended skill level, source attribution,
+  favorites, and completion tracking; branching variations and free board
+  exploration are supported by a variation tree
+- **Variation explorer** — a dedicated searchable browser for every Lichess
+  reference line with an interactive board, move-by-move position labels, and
+  ECO/family/side filters
+- **Opening practice** — train personal repertoires or curated openings as
+  White or Black; the app auto-plays the opponent's moves and expects the user's
+  next move; includes hints, incorrect-move feedback, solution reveal, repeated
+  practice, mastery levels 0–5, and a documented spaced-repetition schedule
+- **Personal repertoire** — create White/Black repertoires, save a variation or
+  custom continuation from any opening board, paste custom SAN/PGN lines with
+  optional starting FEN, link lines to openings, and manage/delete lines
+- **Opening traps** — 13 verified practical traps including Fried Liver Attack,
+  Legal's Mate, Blackburne Shilling Gambit, Englund Gambit Trap, Stafford
+  Gambit traps (Bg5 and 5.e5 lines), Fishing Pole Trap, Noah's Ark Trap,
+  Elephant Trap, Halosar Trap, Siberian Trap, Lasker Trap, and Magnus Smith
+  Trap; every trap stores its associated opening, starting FEN, exact PGN,
+  critical mistake, tactical punishment, explanation, defensive continuation,
+  per-move explanations, difficulty, and source attribution
+- **Trap training modes** — Learn mode (animated/step-through demonstration
+  with tactical highlight), Practice mode (find the punishment from the
+  critical position with feedback), and Defense mode (play the defending side
+  and try to avoid the trap); progress persists per mode
+- **Content pipeline** — curated JSON and trap definitions live under
+  `content/` together with the vendored Lichess TSV dataset; `npm run
+  content:import` (also invoked by `db:seed`) validates every line with
+  chess.js and upserts opening metadata, variations, traps, and source
+  attribution into PostgreSQL. Nothing is hardcoded into frontend components.
+- **Database** — new models and fields for opening metadata, variation
+  source/annotation data, favorites/completion (`OpeningProgress`),
+  repertoires (`OpeningRepertoire`, `RepertoireItem`), practice mastery/spaced
+  repetition (`OpeningPracticeProgress`), and trap training progress
+  (`TrapProgress`)
+- **Verification** — tests validate every curated variation, all 3,865 Lichess
+  lines, every trap line and defensive continuation with chess.js, and use the
+  bundled Stockfish 19 Lite engine to confirm mating traps and that each trap's
+  final position favours the trap side while the defensive line stays playable
 
 ## Tech stack
 
@@ -121,7 +181,8 @@ remote endpoints with several DNS records connect reliably.
 ```bash
 npm run db:generate   # generate the Prisma client into src/generated/prisma
 npm run db:migrate    # apply migrations (creates prisma/migrations on first run)
-npm run db:seed       # seed achievements; optionally a demo account
+npm run db:seed       # seed achievements, import opening/trap content, optional demo user
+npm run content:import  # re-import opening/trap content without reseeding users
 ```
 
 Set `SEED_DEMO_USER="true"` in `.env` before seeding to create the local demo
@@ -156,7 +217,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run db:generate` | Generate the Prisma client |
 | `npm run db:migrate` | Create and apply a development migration |
 | `npm run db:deploy` | Apply committed migrations (production) |
-| `npm run db:seed` | Seed reference data (and optional demo user) |
+| `npm run db:seed` | Seed achievements, import opening/trap content, and optionally create the demo user |
+| `npm run content:import` | Validate and import curated openings, Lichess reference data, and traps |
 | `npm run db:studio` | Open Prisma Studio |
 | `npm run db:reset` | Reset the database and reseed |
 
@@ -192,7 +254,7 @@ The project is set up for zero-configuration Vercel deployments:
 
    ```bash
    DATABASE_URL="postgresql://..." npm run db:deploy
-   DATABASE_URL="postgresql://..." npm run db:seed   # achievements only
+   DATABASE_URL="postgresql://..." npm run db:seed   # achievements + opening/trap content
    ```
 
 4. Deploy. Vercel runs `npm install` (the `postinstall` script generates the
@@ -216,8 +278,12 @@ Deployment notes:
 ## Project structure
 
 ```text
+content/
+  openings/curated/    Curated opening guides (JSON, validated before import)
+  openings/lichess/    Vendored Lichess chess-openings TSV data (CC0) + README
+  traps/               Verified trap definitions (JSON)
 prisma/
-  schema.prisma        Database schema (21 models, enums, indexes)
+  schema.prisma        Database schema (models, enums, indexes)
   migrations/          Committed SQL migrations
   seed.ts              Achievement seed + optional demo account
 src/
@@ -238,19 +304,24 @@ src/
                        captured pieces, position I/O, board themes
     analysis/          Analysis workspace, evaluation bar, engine panel,
                        analysis controls, position info, game review panel
+    openings/          Opening library, board/variation explorer, detail view,
+                       repertoire manager, opening practice
+    traps/             Trap library, trap detail, Learn/Practice/Defense trainer
     providers/         Theme and React Query providers
   data/                Static seed/reference data
   hooks/               Reusable client hooks
   lib/                 Env, navigation config, formatting, redirect safety, utils
   modules/             Business-logic boundaries per product module
   server/
-    actions/           Server actions (auth, settings)
+    actions/           Server actions (auth, settings, openings, traps)
     auth/              Password hashing, session management, token helpers
+    content/           Content loading and database import pipeline
     db/                Prisma client and server-side queries
     validation/        Zod schemas and error mapping
   types/               Shared application types
 public/engine/         Bundled Stockfish 19 Lite WASM JS/WASM, bootstrap worker,
                        GPL license, provenance/checksum notes
+scripts/               CLI scripts (content import)
 tests/                 Vitest unit and engine integration tests
 ```
 
@@ -267,9 +338,9 @@ its domain logic in later milestones:
 
 `src/modules/registry.ts` is the single source of truth for module status and
 is consumed by navigation, the learning hub, and placeholder pages. The
-`chess`, `engine`, and `analysis` modules now contain working implementations
-and are marked **Available**; remaining product modules stay honestly marked
-**Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
+`chess`, `engine`, `analysis`, `openings`, and `traps` modules contain working
+implementations and are marked **Available**; remaining product modules stay
+honestly marked **Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
 `BoardPosition`) remain the common vocabulary for future modules.
 
 Separation of concerns:
@@ -312,6 +383,11 @@ Separation of concerns:
 - **Identity & access** — `User`, `Session`, `UserProfile`, `UserSettings`
 - **Progress & activity** — `DailyActivity`, `StreakHistory`, `UserStatistics`
 - **Openings & traps** — `Opening`, `OpeningVariation`, `OpeningLesson`, `Trap`
+- **Opening learning** — `OpeningProgress` (favorites/completion),
+  `OpeningRepertoire` + `RepertoireItem` (personal repertoires), and
+  `OpeningPracticeProgress` (mastery, accuracy, ease factor, review schedule)
+- **Trap training** — `TrapProgress` (learn/practice/defense completion and
+  attempt counts)
 - **Puzzles** — `Puzzle`, `PuzzleAttempt`
 - **Training** — `TrainingLesson`, `LessonProgress`
 - **Play** — `Game`, `GameMove`, `FriendInvitation`
@@ -353,7 +429,14 @@ quick theme toggle.
 | `/login`, `/register` | Available | Credentials auth |
 | `/dashboard` | Available | Real stats from the database with honest empty states |
 | `/learn` | Available | Learning hub listing module status |
-| `/learn/openings`, `/learn/traps`, `/learn/middlegame`, `/learn/endgames`, `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
+| `/learn/openings` | Available | Searchable/filterable opening library (curated + Lichess reference families) |
+| `/learn/openings/[slug]` | Available | Opening detail: interactive board, branching variations, move explanations, strategy, favorites/completion, save to repertoire |
+| `/learn/openings/explorer` | Available | Variation explorer for all 3,865 Lichess reference lines with board and position labels |
+| `/learn/openings/practice` | Available | White/Black opening trainer with hints, feedback, mastery, spaced repetition |
+| `/learn/openings/repertoire` | Available | Personal repertoires with custom PGN/SAN/FEN lines |
+| `/learn/traps` | Available | Verified trap library with search/filter and progress |
+| `/learn/traps/[slug]` | Available | Trap detail and Learn / Practice / Defense training modes |
+| `/learn/middlegame`, `/learn/endgames`, `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
 | `/puzzles`, `/play/friend`, `/leaderboard` | Planned | Marked development pages |
 | `/profile` | Available | Profile overview from the database |
@@ -362,6 +445,7 @@ quick theme toggle.
 | `/settings/preferences` | Available | Board/piece defaults, daily goal, sound/animation toggles |
 | `/settings/appearance` | Available | Theme selection |
 | `/api/health` | Available | Database connectivity check |
+| `/api/openings/variations/[id]` | Available | Authenticated move-annotation lookup for Lichess reference variations |
 
 ## Testing
 
@@ -393,6 +477,18 @@ hashing/verification, and session token handling, plus Milestone 02 coverage:
   normalization
 - `tests/analysis-tree.test.ts` — move tree/variations, navigation, branching,
   promotions, FEN loading, PGN round-trip
+
+Milestone 03 coverage:
+
+- `tests/openings-content.test.ts` — required opening coverage and metadata,
+  chess.js legality and annotation alignment for every curated variation,
+  Lichess TSV parsing/legality/attribution (3,865 lines), PGN/SAN user input
+  parsing, trap legality, mate endings, practice/defense sequences, spaced
+  repetition math, session frames, and opening variation trees
+- `tests/traps-stockfish.test.ts` — uses the bundled Stockfish 19 Lite engine to
+  confirm every mating trap ends in checkmate, every non-mating trap ends with a
+  winning evaluation for the trap side, and every defensive continuation stays
+  playable
 
 ## Chess engine
 
@@ -471,11 +567,82 @@ validated for legality by the test suite. It identifies common openings and
 variations without an external service and reports when a line is not in the
 book.
 
+## Opening content, repertoire, and practice
+
+- **Sources** — the opening library combines original Chesslyte editorial guides
+  for 23 core openings with the
+  [Lichess chess-openings](https://github.com/lichess-org/chess-openings)
+  dataset (CC0 1.0, vendored under `content/openings/lichess/` at commit
+  `48a8c0e733facfdc9a3723fe882e51ec28014074`, retrieved 2026-12-29). Every
+  imported `Opening` and `OpeningVariation` stores its source name, URL,
+  license, notes, and retrieval date.
+- **Import pipeline** — `src/modules/openings/content-parse.ts` validates the
+  JSON/TSV files with Zod and chess.js, aligns move annotations, checks trap
+  divergence at the critical mistake, and parses PGN movetext; `src/server/
+  content/import.ts` upserts openings, variations, and traps idempotently;
+  `scripts/import-content.ts` exposes `npm run content:import` and
+  `prisma/seed.ts` calls the same importer. The import creates 23 curated
+  openings (76 curated variations), 112 reference families, 3,865 Lichess
+  reference variations, and 13 verified traps.
+- **Opening guides** — each curated family includes description, historical
+  context, strategic plans, typical pawn structures, tactical motifs,
+  strengths, weaknesses, common mistakes, recommended skill, and per-move
+  annotations on its main line and variations. The board explorer builds a
+  branching variation tree so users can select variations, step backward and
+  forward, undo/redo, reset, flip, or play a legal move to explore a branch.
+  Reference families show their imported Lichess lines, main line, and
+  move-by-move position labels.
+- **Mastery and spaced repetition** — practice results are stored per user and
+  target (`variation:<id>` or `repertoire:<id>`) with attempts, correct count,
+  streak, best streak, mastery 0–5, ease factor, interval days, last practiced
+  time, and next review time. A line counts as correct only when completed
+  cleanly with no wrong attempts or hints; using a hint, solution reveal, or
+  making a wrong move marks the rep for earlier review.
+
+  Spaced repetition uses a simplified SM-2 schedule:
+
+  - First success in a streak → review in **1 day**; second → **3 days**; each
+    further success → previous interval × ease factor (rounded, capped at
+    **60 days**).
+  - Ease factor starts at **2.5**, rises by **0.1** on correct reps (cap 3.0),
+    and drops by **0.2** on mistakes (floor 1.3).
+  - An incorrect rep resets the streak and interval to **1 day** and lowers
+    mastery by one (floor 0); a correct rep raises mastery by one (cap 5).
+
+  This method is documented in the practice UI and in
+  `src/modules/openings/practice.ts` (`PRACTICE_METHOD_DESCRIPTION`).
+
+## Opening traps and training
+
+- **Verification** — every trap line and defensive continuation is validated
+  with chess.js during import and tests. `tests/traps-stockfish.test.ts` runs
+  Stockfish 19 Lite over every trap: mating traps must actually end in
+  checkmate, non-mating traps must finish with the trap side clearly ahead
+  (≥ 120 cp or mating), and the documented defense line must remain playable.
+- **Learn mode** demonstrates the line with Play/Pause and step controls,
+  per-move explanations, red/green tactical arrows for the critical mistake and
+  punishment, and marks the trap learned when the line reaches the end.
+- **Practice mode** starts at the position after the victim's critical mistake
+  and asks the learner (playing the trapping side) to find the punishment
+  sequence. Wrong legal moves are rejected with feedback, hints reveal the next
+  move and arrow, Show solution reveals the line and records a miss, and
+  completing the punishment shows the tactical outcome and explanation.
+- **Defense mode** lets the learner play the defending side while the opponent
+  follows the trap line automatically. Following the trap line to the critical
+  mistake springs the trap (with punishment demonstrated); stepping off the
+  line or finding the documented safe defense at the critical moment records a
+  successful defense.
+- **Progress** — `TrapProgress` stores learn/practice/defense completion,
+  attempt count, and correct count per user and trap, and the UI updates badges
+  immediately.
+
 ## Roadmap
 
-Milestone 01 established the foundation and Milestone 02 delivers the chess
-core, Stockfish engine, analysis workspace, and game-review foundation. Later
-milestones deliver the remaining modules listed in `src/modules/registry.ts` —
-openings, traps, middlegame, endgames, checkmate patterns, chess styles,
-puzzles, multiplayer, AI assistant, progress, and leaderboards — on top of this
-schema, design system, authentication layer, and chess/engine infrastructure.
+Milestone 01 established the foundation, Milestone 02 delivered the chess core,
+Stockfish engine, analysis workspace, and game-review foundation, and Milestone
+03 delivers the opening library, content pipeline, personal repertoires,
+spaced-repetition opening practice, and verified trap training. Later milestones
+deliver the remaining modules listed in `src/modules/registry.ts` — middlegame,
+endgames, checkmate patterns, chess styles, puzzles, multiplayer, AI assistant,
+progress, and leaderboards — on top of this schema, design system,
+authentication layer, chess/engine infrastructure, and content pipeline.

@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/shared/module-page";
-import { moduleRegistry } from "@/modules/registry";
+import { PageHeader } from "@/components/shared/page-header";
+import { OpeningLibrary } from "@/components/openings/opening-library";
+import { OpeningsNav } from "@/components/openings/openings-nav";
+import { listOpeningsLibrary } from "@/server/db/queries/openings";
+import { requireUser } from "@/server/auth/session";
 
 export const metadata: Metadata = {
   title: "Openings",
 };
 
-export default function OpeningsPage() {
+export default async function OpeningsPage() {
+  const user = await requireUser();
+  const items = await listOpeningsLibrary(user.id);
+
   return (
-    <ModulePage
-      module={moduleRegistry.openings}
-      backHref="/learn"
-      backLabel="Learning hub"
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Opening library"
+        description="Search and filter 23 curated opening guides plus every named line from the maintained Lichess opening database. Filter by ECO code, family, side, difficulty, style, and popularity, then open any line on an interactive board."
+      />
+      <OpeningsNav />
+      <OpeningLibrary items={items} />
+    </div>
   );
 }

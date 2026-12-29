@@ -2,7 +2,7 @@
   "name": "chesslyte",
   "version": "0.1.0",
   "private": true,
-  "description": "Chesslyte — a complete chess learning and training ecosystem.",
+  "description": "Chesslyte \u2014 a complete chess learning and training ecosystem.",
   "scripts": {
     "dev": "next dev",
     "postinstall": "prisma generate",
@@ -18,7 +18,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "content:import": "tsx scripts/import-content.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "2.2.2",

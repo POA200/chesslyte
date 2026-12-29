@@ -13,10 +13,11 @@ export function AppSidebar() {
       <div className="shrink-0 border-t border-sidebar-border p-3">
         <div className="rounded-xl border border-sidebar-border bg-background/40 p-3">
           <p className="text-xs font-medium text-foreground">
-            Foundation release
+            Openings &amp; traps live
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Chesslyte is being built in milestones. Modules marked “Planned” are on
+            Opening library, personal repertoire, spaced-repetition practice, and
+            verified trap training are available. Modules marked “Planned” are on
             the way.
           </p>
         </div>

@@ -5,14 +5,14 @@ export const openingsModule: ModuleDefinition = {
   id: "openings",
   name: "Openings",
   summary:
-    "Structured opening courses that teach the ideas behind the moves, not just memorised lines.",
-  status: "planned",
+    "A searchable opening library with curated guides, Lichess reference variations, interactive boards, personal repertoires, and spaced-repetition practice.",
+  status: "available",
   icon: BookOpen,
   route: "/learn/openings",
   plannedFeatures: [
-    "Guided opening courses by color and level",
-    "Interactive move-by-move drills",
-    "Key ideas, plans, and typical positions",
-    "Progress tracking for every opening",
+    "23 curated opening guides with move-by-move explanations",
+    "Search and filters for ECO, family, side, difficulty, style, and popularity",
+    "Lichess reference variations and variation explorer",
+    "Personal repertoires with spaced-repetition practice",
   ],
 };
