@@ -17,6 +17,8 @@ import {
   type ReferenceLine,
   type TrapContent,
 } from "@/modules/openings/types";
+import { parseAcademyLessonContent } from "@/modules/academy/content-parse";
+import { difficultyFromLevel, type AcademyLessonContent } from "@/modules/academy/types";
 import type { LoadedContent } from "./load-content";
 
 function jsonAnnotations(
@@ -35,6 +37,8 @@ export interface ImportStats {
   curatedVariations: number;
   referenceVariations: number;
   traps: number;
+  middlegameLessons: number;
+  endgameLessons: number;
 }
 
 function resultForFinalFen(fen: string): string {
@@ -433,6 +437,42 @@ async function upsertTraps(
   }
 }
 
+async function upsertAcademyLessons(
+  prisma: PrismaClient,
+  lessons: readonly AcademyLessonContent[],
+  stats: ImportStats,
+): Promise<void> {
+  const retrievedAt = new Date();
+  for (const [index, rawLesson] of lessons.entries()) {
+    const lesson = parseAcademyLessonContent(rawLesson);
+    const data = {
+      module: lesson.track === "middlegame" ? ("MIDDLEGAME" as const) : ("ENDGAME" as const),
+      title: lesson.title,
+      summary: lesson.summary,
+      content: lesson as unknown as Prisma.InputJsonValue,
+      difficulty: difficultyFromLevel(lesson.level),
+      level: lesson.level,
+      category: lesson.category,
+      objective: lesson.objective,
+      estimatedMinutes: lesson.estimatedMinutes,
+      sortOrder: index + 1,
+      isPublished: true,
+      sourceName: lesson.sourceName,
+      sourceUrl: lesson.sourceUrl ?? null,
+      sourceLicense: lesson.sourceLicense,
+      sourceNotes: lesson.sourceNotes,
+      sourceRetrievedAt: retrievedAt,
+    };
+    await prisma.trainingLesson.upsert({
+      where: { slug: lesson.slug },
+      create: { slug: lesson.slug, ...data },
+      update: data,
+    });
+    if (lesson.track === "middlegame") stats.middlegameLessons += 1;
+    else stats.endgameLessons += 1;
+  }
+}
+
 export async function importContent(
   prisma: PrismaClient,
   content: LoadedContent,
@@ -443,6 +483,8 @@ export async function importContent(
     curatedVariations: 0,
     referenceVariations: 0,
     traps: 0,
+    middlegameLessons: 0,
+    endgameLessons: 0,
   };
   const curatedOpeningIds = await upsertCuratedOpenings(
     prisma,
@@ -457,5 +499,6 @@ export async function importContent(
     stats,
   );
   await upsertTraps(prisma, content.traps, curatedOpeningIds, stats);
+  await upsertAcademyLessons(prisma, content.academyLessons, stats);
   return stats;
 }

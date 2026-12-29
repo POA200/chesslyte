@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/shared/module-page";
-import { moduleRegistry } from "@/modules/registry";
+import { PageHeader } from "@/components/shared/page-header";
+import { AcademyNav } from "@/components/academy/academy-nav";
+import { AcademyLanding } from "@/components/academy/academy-landing";
+import { getAcademyLandingData } from "@/server/db/queries/academy";
+import { requireUser } from "@/server/auth/session";
 
 export const metadata: Metadata = {
-  title: "Middlegame",
+  title: "Middlegame Academy",
 };
 
-export default function MiddlegamePage() {
+export default async function MiddlegamePage() {
+  const user = await requireUser();
+  const data = await getAcademyLandingData("middlegame", user.id);
+
   return (
-    <ModulePage
-      module={moduleRegistry.middlegame}
-      backHref="/learn"
-      backLabel="Learning hub"
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Middlegame Academy"
+        description="Build positional and strategic understanding across piece activity, pawn structures, planning, and tactical calculation. Every lesson combines a move-by-move example, a practical exercise, and Stockfish reference analysis."
+      />
+      <AcademyNav />
+      <AcademyLanding data={data} />
+    </div>
   );
 }

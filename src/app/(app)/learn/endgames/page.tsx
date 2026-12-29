@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/shared/module-page";
-import { moduleRegistry } from "@/modules/registry";
+import { PageHeader } from "@/components/shared/page-header";
+import { AcademyNav } from "@/components/academy/academy-nav";
+import { AcademyLanding } from "@/components/academy/academy-landing";
+import { getAcademyLandingData } from "@/server/db/queries/academy";
+import { requireUser } from "@/server/auth/session";
 
 export const metadata: Metadata = {
-  title: "Endgames",
+  title: "Endgame Academy",
 };
 
-export default function EndgamesPage() {
+export default async function EndgamesPage() {
+  const user = await requireUser();
+  const data = await getAcademyLandingData("endgame", user.id);
+
   return (
-    <ModulePage
-      module={moduleRegistry.endgame}
-      backHref="/learn"
-      backLabel="Learning hub"
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Endgame Academy"
+        description="Master king-and-pawn geometry, rook endings, minor-piece and queen endgames, and fundamental checkmates. Every drill starts from a validated position and is played against Stockfish."
+      />
+      <AcademyNav />
+      <AcademyLanding data={data} />
+    </div>
   );
 }

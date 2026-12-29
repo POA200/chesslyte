@@ -1,10 +1,10 @@
 # Chesslyte content sources
 
 This directory holds the source data used to build the opening library, trap
-library, and puzzle academy through the import pipelines (`npm run
-content:import`, `npm run puzzles:import`, or `npm run db:seed`). The pipelines
-validate every move with chess.js and write the resulting records plus
-attribution metadata into PostgreSQL.
+library, puzzle academy, and middlegame/endgame academies through the import
+pipelines (`npm run content:import`, `npm run puzzles:import`, or `npm run
+db:seed`). The pipelines validate every move with chess.js and write the
+resulting records plus attribution metadata into PostgreSQL.
 
 ## Opening data
 
@@ -47,6 +47,38 @@ attribution metadata into PostgreSQL.
   themes to Chesslyte categories, and imports incrementally without duplicates.
   No synthetic or randomly generated puzzle positions are used.
 
+## Academy data
+
+- `academy/middlegame.json` — 34 original Chesslyte editorial lessons covering
+  all 15 positional fundamentals, 13 strategic concepts, and 6 tactical
+  concepts. Each lesson contains title, level, category, summary, learning
+  objective, explanation, at least one annotated example line, at least two
+  common mistakes, a best-move exercise with accepted/candidate moves and
+  explanations, plan points, hints, and source metadata.
+- `academy/endgame.json` — 27 original Chesslyte editorial lessons covering all
+  8 king-and-pawn topics, 6 rook endgames, 5 minor-piece endgames, 4 queen
+  endgames, and 4 fundamental checkmates. Each lesson contains an annotated
+  example line plus a play-vs-Stockfish drill with a validated starting FEN,
+  learner side, objective type (`CHECKMATE`, `WIN`, `PROMOTION`, `DRAW`, `SURVIVE`,
+  or `PRACTICE`), optional target ply count, engine settings, plan points, and
+  hints. Sources include standard public chess theory references such as
+  Wikipedia (linked per lesson where used) and original Chesslyte explanations;
+  no famous game is attributed unless actually sourced.
+- Both files are validated by `src/modules/academy/content-parse.ts` before
+  import: every FEN, every example move and annotation alignment, every
+  accepted/candidate move, declared topic slug/category, level, and objective
+  metadata. The importer (`src/server/content/import.ts`) writes lessons to
+  `TrainingLesson` with structured JSON content, level/category/objective
+  columns, source name/URL/license/notes, and retrieval timestamp. Lesson
+  content is loaded from the database at runtime and is never hardcoded in
+  frontend components.
+- `tests/academy-content.test.ts` verifies complete topic/path/level coverage,
+  parser rejection rules, objective evaluation, and mastery math;
+  `tests/academy-attempts.test.ts` verifies idempotent attempt recording and
+  progress/stat updates; `tests/academy-stockfish.test.ts` verifies every
+  endgame drill position and expected objective with the bundled Stockfish 19
+  engine.
+
 ## Verification
 
 - `tests/openings-content.test.ts` validates curated openings, annotations,
@@ -61,3 +93,6 @@ attribution metadata into PostgreSQL.
   import deduplication.
 - `tests/puzzle-attempts.test.ts` verifies idempotent attempt recording and
   first-rated-attempt-only rating updates.
+- `tests/academy-content.test.ts`, `tests/academy-attempts.test.ts`, and
+  `tests/academy-stockfish.test.ts` validate academy content, attempts/progress,
+  and endgame drill objectives as described above.

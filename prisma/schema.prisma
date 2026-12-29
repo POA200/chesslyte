@@ -48,6 +48,14 @@ enum Difficulty {
   ADVANCED
 }
 
+enum CurriculumLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+  MASTER
+}
+
 enum PlayingStyle {
   CLASSICAL
   ROMANTIC
@@ -158,6 +166,7 @@ model User {
   puzzleProgress      PuzzleProgress[]
   puzzleRatingHistory PuzzleRatingHistory[]
   puzzleSessions      PuzzleSession[]
+  academyAttempts     AcademyPracticeAttempt[]
 
   @@index([createdAt])
 }
@@ -576,6 +585,8 @@ model Puzzle {
   progress      PuzzleProgress[]
   ratingHistory PuzzleRatingHistory[]
 
+  @@index([categories(ops: ArrayOps)], type: Gin)
+  @@index([themes(ops: ArrayOps)], type: Gin)
   @@index([isPublished, rating])
   @@index([isPublished, difficulty, rating])
   @@index([isPublished, dailyDate])
@@ -690,39 +701,78 @@ model PuzzleSession {
 // ─── Training lessons ───────────────────────────────────────────────────────
 
 model TrainingLesson {
-  id               String         @id @default(uuid()) @db.Uuid
-  slug             String         @unique @db.VarChar(160)
+  id               String          @id @default(uuid()) @db.Uuid
+  slug             String          @unique @db.VarChar(160)
   module           TrainingModule
-  title            String         @db.VarChar(160)
-  summary          String?        @db.VarChar(300)
+  title            String          @db.VarChar(160)
+  summary          String?         @db.VarChar(300)
+  /// Structured lesson content: explanation, annotated examples, common
+  /// mistakes, practical exercise, and engine/objective settings.
   content          Json?
-  difficulty       Difficulty     @default(BEGINNER)
-  estimatedMinutes Int            @default(5)
-  sortOrder        Int            @default(0)
-  isPublished      Boolean        @default(false)
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  difficulty       Difficulty      @default(BEGINNER)
+  level            CurriculumLevel @default(BEGINNER)
+  category         String?         @db.VarChar(80)
+  objective        String?         @db.Text
+  estimatedMinutes Int             @default(5)
+  sortOrder        Int             @default(0)
+  isPublished      Boolean         @default(false)
+  sourceName       String?         @db.VarChar(160)
+  sourceUrl        String?         @db.VarChar(500)
+  sourceLicense    String?         @db.VarChar(120)
+  sourceNotes      String?         @db.Text
+  sourceRetrievedAt DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
 
   progress LessonProgress[]
+  attempts AcademyPracticeAttempt[]
 
   @@index([module, isPublished, sortOrder])
+  @@index([module, category, level])
 }
 
 model LessonProgress {
-  id          String       @id @default(uuid()) @db.Uuid
-  userId      String       @db.Uuid
-  lessonId    String       @db.Uuid
-  status      LessonStatus @default(IN_PROGRESS)
-  score       Int?
-  startedAt   DateTime     @default(now())
-  completedAt DateTime?
-  updatedAt   DateTime     @updatedAt
+  id                String       @id @default(uuid()) @db.Uuid
+  userId            String       @db.Uuid
+  lessonId          String       @db.Uuid
+  status            LessonStatus @default(IN_PROGRESS)
+  score             Int?
+  mastery           Int          @default(0)
+  attempts          Int          @default(0)
+  correct           Int          @default(0)
+  exerciseCompleted Boolean      @default(false)
+  bestTimeSeconds   Int?
+  lastPracticedAt   DateTime?
+  startedAt         DateTime     @default(now())
+  completedAt       DateTime?
+  updatedAt         DateTime     @updatedAt
 
   user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   lesson TrainingLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([userId, lessonId])
   @@index([userId, status])
+  @@index([lessonId])
+}
+
+/// Idempotent record of every academy exercise attempt. Aggregated into
+/// LessonProgress for fast mastery/progress reads while attempts remain the
+/// source of truth and protect against duplicate submissions.
+model AcademyPracticeAttempt {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  lessonId     String   @db.Uuid
+  attemptToken String   @unique @db.VarChar(80)
+  kind         String   @db.VarChar(24)
+  success      Boolean
+  moves        Json?
+  timeSeconds  Int?
+  createdAt    DateTime @default(now())
+
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson TrainingLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
   @@index([lessonId])
 }
 

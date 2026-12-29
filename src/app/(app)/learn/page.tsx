@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
 import { ModuleStatusBadge } from "@/components/shared/status-badge";
 import { moduleRegistry } from "@/modules/registry";
@@ -24,7 +25,15 @@ export default function LearnPage() {
     <div className="space-y-8">
       <PageHeader
         title="Learn"
-        description="Structured paths from opening ideas to endgame technique. Each path is being built one step at a time, and every page tells you exactly where it stands."
+        description="Structured paths from opening ideas to endgame technique. Each path tells you honestly what is available, and progress across the academies is tracked in one place."
+        actions={
+          <Button asChild size="sm" variant="outline">
+            <Link href="/learn/progress">
+              My learning progress
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        }
       />
 
       <section aria-label="Learning paths" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -71,10 +80,11 @@ export default function LearnPage() {
         <div className="space-y-1">
           <p className="text-sm font-medium">How this hub will grow</p>
           <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-            Lessons, drills, and review will share one progress system, so the
-            time you spend on any path contributes to your streak and study
-            goals. Paths marked “Planned” have their foundation in place but no
-            lesson content yet.
+            Lessons, drills, and review share one progress system, so the time
+            you spend on any path contributes to your study activity. Paths
+            marked “Planned” have their foundation in place but no lesson
+            content yet; available modules load validated content from the
+            database.
           </p>
         </div>
       </section>

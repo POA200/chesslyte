@@ -24,6 +24,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { requireUser } from "@/server/auth/session";
 import { getProgressOverview } from "@/server/db/queries/progress";
+import { getAcademyDashboardSummary } from "@/server/db/queries/academy";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -38,7 +39,16 @@ function getGreeting(): string {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const overview = await getProgressOverview(user.id);
+  const [overview, academySummary] = await Promise.all([
+    getProgressOverview(user.id),
+    getAcademyDashboardSummary(user.id),
+  ]);
+  const academyPercent =
+    academySummary.totalLessons > 0
+      ? Math.round(
+          (academySummary.completedLessons / academySummary.totalLessons) * 100,
+        )
+      : 0;
 
   const firstName = user.displayName.split(/\s+/)[0] || user.displayName;
   const today = new Intl.DateTimeFormat("en-US", {
@@ -64,8 +74,9 @@ export default async function DashboardPage() {
             {getGreeting()}, {firstName}.
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
-            Your workspace is ready. As learning modules arrive, your progress,
-            streaks, and recommendations will come together here.
+            Your workspace is ready. Openings, traps, puzzles, and the
+            Middlegame and Endgame Academies are live, with progress and study
+            activity tracked in one place.
           </p>
         </div>
         <Button asChild className="h-10 shrink-0 px-4">
@@ -156,21 +167,79 @@ export default async function DashboardPage() {
           <CardHeader>
             <CardTitle>Continue learning</CardTitle>
             <CardDescription>
-              Pick up where you left off when lessons arrive.
+              {academySummary.totalLessons > 0
+                ? "Pick up your next middlegame or endgame lesson."
+                : "Middlegame and endgame lessons will appear here once content is imported."}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <EmptyState
-              compact
-              icon={BookOpen}
-              title="Nothing in progress yet"
-              description="Learning paths are being built now. Visit the learning hub to see what is coming next."
-              action={
-                <Button asChild variant="outline" size="sm">
-                  <Link href="/learn">View learning hub</Link>
-                </Button>
-              }
-            />
+            {academySummary.nextLesson ? (
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">
+                    {academySummary.nextLesson.title}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {academySummary.nextLesson.track === "middlegame"
+                      ? "Middlegame Academy"
+                      : "Endgame Academy"}{" "}
+                    · {academySummary.completedLessons} /{" "}
+                    {academySummary.totalLessons} lessons complete · mastery avg{" "}
+                    {academySummary.masteryAverage.toFixed(1)} / 5
+                  </p>
+                </div>
+                <Progress
+                  value={academyPercent}
+                  className="h-2"
+                  aria-label="Academy lesson completion"
+                />
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild size="sm">
+                    <Link
+                      href={`/learn/${
+                        academySummary.nextLesson.track === "middlegame"
+                          ? "middlegame"
+                          : "endgames"
+                      }/${academySummary.nextLesson.slug}`}
+                    >
+                      Continue lesson
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/learn/progress">View progress</Link>
+                  </Button>
+                </div>
+              </div>
+            ) : academySummary.totalLessons > 0 ? (
+              <div className="space-y-3">
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  All {academySummary.totalLessons} middlegame and endgame
+                  lessons are marked complete. Review lessons to raise mastery
+                  toward 5, or revisit the progress page for weak areas.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild size="sm" variant="outline">
+                    <Link href="/learn/progress">View progress</Link>
+                  </Button>
+                  <Button asChild size="sm" variant="ghost">
+                    <Link href="/learn/middlegame">Browse academies</Link>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <EmptyState
+                compact
+                icon={BookOpen}
+                title="No academy lessons imported yet"
+                description="Run npm run content:import to load the validated middlegame and endgame curriculum, then continue lessons here."
+                action={
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/learn">View learning hub</Link>
+                  </Button>
+                }
+              />
+            )}
           </CardContent>
         </Card>
 

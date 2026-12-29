@@ -5,6 +5,8 @@ import {
   parseLichessTsv,
   parseTraps,
 } from "@/modules/openings/content-parse";
+import { parseAcademyContentFile } from "@/modules/academy/content-parse";
+import type { AcademyLessonContent } from "@/modules/academy/types";
 import type {
   CuratedOpening,
   ReferenceLine,
@@ -15,6 +17,7 @@ export interface LoadedContent {
   curatedOpenings: CuratedOpening[];
   traps: TrapContent[];
   referenceLines: ReferenceLine[];
+  academyLessons: AcademyLessonContent[];
 }
 
 export function loadContentFromDisk(
@@ -54,5 +57,30 @@ export function loadContentFromDisk(
     referenceLines.push(...parseLichessTsv(tsv));
   }
 
-  return { curatedOpenings, traps, referenceLines };
+  const academyDir = path.join(contentRoot, "academy");
+  const academyLessons: AcademyLessonContent[] = [];
+  const seenAcademySlugs = new Set<string>();
+  let academyFiles: string[] = [];
+  try {
+    academyFiles = readdirSync(academyDir)
+      .filter((file) => file.endsWith(".json"))
+      .sort();
+  } catch {
+    academyFiles = [];
+  }
+  for (const file of academyFiles) {
+    const raw = JSON.parse(
+      readFileSync(path.join(academyDir, file), "utf8"),
+    ) as unknown;
+    const parsed = parseAcademyContentFile(raw);
+    for (const lesson of parsed.lessons) {
+      if (seenAcademySlugs.has(lesson.slug)) {
+        throw new Error(`Duplicate academy lesson slug across files: ${lesson.slug}`);
+      }
+      seenAcademySlugs.add(lesson.slug);
+      academyLessons.push(lesson);
+    }
+  }
+
+  return { curatedOpenings, traps, referenceLines, academyLessons };
 }

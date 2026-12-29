@@ -16,7 +16,7 @@ async function main() {
   try {
     const stats = await importContent(prisma, content);
     console.log(
-      `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps.`,
+      `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps, ${stats.middlegameLessons} middlegame lessons, ${stats.endgameLessons} endgame lessons.`,
     );
   } finally {
     await prisma.$disconnect();

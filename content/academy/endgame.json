@@ -1,0 +1,2262 @@
+{
+  "track": "endgame",
+  "lessons": [
+    {
+      "slug": "endgame-opposition",
+      "track": "endgame",
+      "title": "Opposition",
+      "category": "king-and-pawn",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "Opposition means placing your king directly in front of the enemy king with an odd number of squares between them to force the opponent back.",
+      "objective": "Use the opposition to force the enemy king away and promote a pawn.",
+      "explanation": "In king and pawn endings, the king that is not to move when the kings face each other with one square between them is said to have the opposition. The side to move must give way, allowing the other king to penetrate.\n\nCount squares carefully: direct opposition is one square between the kings on the same file or rank. Keep your king in front of the pawn and use the opposition to gain access to the key squares in front of the pawn.",
+      "examples": [
+        {
+          "title": "Taking the opposition",
+          "description": "Black is to move, so White has the opposition and the better king position.",
+          "startFen": "8/1k6/8/1K6/1P6/8/8/8 b - - 0 1",
+          "moves": [
+            "Ka7",
+            "Kc6",
+            "Kb8",
+            "Kb6"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ka7",
+              "text": "Black must step aside from b7 because the kings are in direct opposition."
+            },
+            {
+              "ply": 2,
+              "san": "Kc6",
+              "text": "White moves the king forward to c6, keeping the pawn protected and taking more space."
+            },
+            {
+              "ply": 3,
+              "san": "Kb8",
+              "text": "Black retreats to b8 to stay in front of the pawn as long as possible."
+            },
+            {
+              "ply": 4,
+              "san": "Kb6",
+              "text": "White's king reaches b6, forcing Black's king to give way and clearing the path for the pawn."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Advancing the pawn too early and giving up the opposition.",
+          "correction": "Use the king to gain the opposition first; push the pawn only when it is supported."
+        },
+        {
+          "mistake": "Letting the defender's king reach the promotion square in front of the pawn.",
+          "correction": "Keep your king ahead of the pawn and control the queening square."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "Black is to move and White has the opposition. Play as White and promote the b-pawn against Stockfish.",
+        "fen": "8/1k6/8/1K6/1P6/8/8/8 b - - 0 1",
+        "objective": "Use the king to win the opposition and promote the pawn.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Keep the white king in front of the pawn.",
+          "Use opposition to force the black king off the promotion path.",
+          "Push the pawn only when the king controls the next key square."
+        ],
+        "hints": [
+          "The white king on b5 already has the opposition.",
+          "Start by following the black king with your own king."
+        ],
+        "explanation": "With Black to move, White has the opposition. The black king must give way, and White's king can then advance to c6 or a6 and escort the b-pawn to promotion. The key is not to push the pawn too soon: the king must lead.",
+        "engine": {
+          "skillLevel": 2,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Opposition_(chess)",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-key-squares",
+      "track": "endgame",
+      "title": "Key Squares",
+      "category": "king-and-pawn",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "Key squares are the squares a king must occupy to guarantee the promotion of its pawn.",
+      "objective": "Recognise the key squares for a pawn and guide your king toward them.",
+      "explanation": "For a single king and pawn against a king, the key squares are the squares two ranks ahead of the pawn on the same or adjacent files. If your king can safely reach one of them, the pawn promotes regardless of whose turn it is.\n\nWith a pawn on the fifth rank, for example, the key squares are the three squares on the seventh rank in front of and beside the pawn. Use the opposition and triangulation to reach those squares.",
+      "examples": [
+        {
+          "title": "Reaching the key squares",
+          "description": "White's king is in front of the pawn and close to the key squares on the seventh rank.",
+          "startFen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+          "moves": [
+            "Kf6",
+            "Kf8",
+            "e6",
+            "Ke8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Kf6",
+              "text": "Kf6 moves the king toward the key squares d7, e7, and f7 while keeping the pawn protected."
+            },
+            {
+              "ply": 2,
+              "san": "Kf8",
+              "text": "Kf8 keeps Black's king in front of the pawn for now."
+            },
+            {
+              "ply": 3,
+              "san": "e6",
+              "text": "e6 advances the pawn with the king in support, preparing to step onto a key square."
+            },
+            {
+              "ply": 4,
+              "san": "Ke8",
+              "text": "Ke8 stays in the promotion square's file, but White's king can now make progress with Ke6 or Kd6."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the pawn without the king reaching a key square.",
+          "correction": "Lead with the king; the pawn needs a key square before it can advance safely."
+        },
+        {
+          "mistake": "Giving up control of the seventh rank key squares.",
+          "correction": "Keep the king ahead of the pawn and use opposition to cross."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Guide the king onto the key squares and promote the pawn.",
+        "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+        "objective": "Reach the key squares and promote the e-pawn.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The key squares for the e5 pawn lie on the seventh rank: d7, e7, and f7.",
+          "Keep the king in front of the pawn.",
+          "Use opposition when the kings face each other."
+        ],
+        "hints": [
+          "The white king on e6 is already close to the key squares.",
+          "Try Kf6 or Kd6 to approach the seventh rank."
+        ],
+        "explanation": "The key squares are d7, e7, and f7. White's king on e6 can reach them after gaining the opposition, and then the pawn advances safely. Pushing e6 too early would let the defender's king settle in front of the pawn.",
+        "engine": {
+          "skillLevel": 2,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-rule-of-the-square",
+      "track": "endgame",
+      "title": "Rule of the Square",
+      "category": "king-and-pawn",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "The rule of the square is a quick way to tell whether a king can catch a passed pawn before it promotes.",
+      "objective": "Apply the rule of the square to decide whether the king can catch a running pawn.",
+      "explanation": "To apply the rule of the square, draw a square whose side runs from the pawn to its promotion square. If the defending king is inside or on the edge of that square and it is the defending side's turn—or the pawn is not too far advanced—the king can catch the pawn.\n\nThe rule works for unblocked passed pawns with no other pieces interfering. Remember to count from the pawn's current square to the promotion rank, not from the pawn's starting square.",
+      "examples": [
+        {
+          "title": "Catching the h-pawn",
+          "description": "Black's pawn is on h4 and the white king steps into the square of the pawn.",
+          "startFen": "8/8/7k/8/4K2p/8/8/8 b - - 0 1",
+          "moves": [
+            "h3",
+            "Kf3",
+            "h2",
+            "Kg2",
+            "h1=Q+",
+            "Kxh1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "h3",
+              "text": "Black pushes the pawn to h3, trying to run to the queening square."
+            },
+            {
+              "ply": 2,
+              "san": "Kf3",
+              "text": "Kf3 moves the white king diagonally into the pawn's square."
+            },
+            {
+              "ply": 3,
+              "san": "h2",
+              "text": "h2 continues the race."
+            },
+            {
+              "ply": 4,
+              "san": "Kg2",
+              "text": "Kg2 approaches the pawn from the correct side."
+            },
+            {
+              "ply": 5,
+              "san": "h1=Q+",
+              "text": "h1=Q+ promotes, but the new queen is undefended."
+            },
+            {
+              "ply": 6,
+              "san": "Kxh1",
+              "text": "Kxh1 captures the queen and reaches a drawn king-versus-king ending."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Calculating the square from the pawn's starting square instead of its current square.",
+          "correction": "Redraw the square from the pawn's current rank."
+        },
+        {
+          "mistake": "Chasing the pawn from behind instead of moving diagonally toward the promotion square.",
+          "correction": "Head for the promotion square first, then capture the pawn."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "Black is to move. Play as White, use the rule of the square, and catch the pawn.",
+        "fen": "8/8/7k/8/4K2p/8/8/8 b - - 0 1",
+        "objective": "Catch the passed pawn and hold the draw.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 16,
+        "planPoints": [
+          "Black's pawn is on h4 and needs three moves to promote.",
+          "The white king on e4 is inside the square of the pawn.",
+          "Move diagonally toward g2 and h1."
+        ],
+        "hints": [
+          "Draw the square from h4 to h1.",
+          "The e4 king is on the edge of the square and can catch the pawn with accurate moves."
+        ],
+        "explanation": "The h4 pawn needs three moves to reach h1, and White's king on e4 is close enough to enter the square. Kf3, Kg2, and Kxh1 catch the pawn. The drill objective is to hold the draw by catching the pawn or surviving with the king safe.",
+        "engine": {
+          "skillLevel": 2,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rule_of_the_square",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-triangulation",
+      "track": "endgame",
+      "title": "Triangulation",
+      "category": "king-and-pawn",
+      "level": "ADVANCED",
+      "estimatedMinutes": 11,
+      "summary": "Triangulation is a king manoeuvre that loses a tempo and forces the opponent into zugzwang.",
+      "objective": "Use triangulation to give the opponent the move in a critical king-and-pawn position.",
+      "explanation": "Triangulation uses a three-square triangle with the king to return to the same position while giving the opponent the obligation to move. It works when your king has three useful squares but the opponent's king only has two.\n\nIn the classic example, White's king uses d5, e5, and d4 to force Black's king to move away from d7. The result is the same position with Black to move, which lets White penetrate.",
+      "examples": [
+        {
+          "title": "Losing a tempo on purpose",
+          "description": "White's king moves around a triangle to put Black in zugzwang.",
+          "startFen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+          "moves": [
+            "Ke5",
+            "Kc6",
+            "Kd4",
+            "Kd7",
+            "Kd5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ke5",
+              "text": "Ke5 heads for the triangulation square and forces Black to choose a reply."
+            },
+            {
+              "ply": 2,
+              "san": "Kc6",
+              "text": "Kc6 is Black's attempt to keep the white king out and stay near the pawns."
+            },
+            {
+              "ply": 3,
+              "san": "Kd4",
+              "text": "Kd4 continues around the triangle while keeping the c5 pawn protected."
+            },
+            {
+              "ply": 4,
+              "san": "Kd7",
+              "text": "Kd7 returns to the original square, but White's king has gained a tempo."
+            },
+            {
+              "ply": 5,
+              "san": "Kd5",
+              "text": "Kd5 completes the triangle: the same position has been reached with Black to move, so Black is in zugzwang."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Triangulating without checking that the opponent's king has fewer squares.",
+          "correction": "Confirm that returning to the original position will put the opponent to move."
+        },
+        {
+          "mistake": "Leaving the pawn undefended during the king manoeuvre.",
+          "correction": "Make sure every square in the triangle keeps the pawn protected."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Use triangulation to put Black in zugzwang and promote the c-pawn.",
+        "fen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+        "objective": "Gain the opposition by triangulation and promote.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The key squares are d5, e5, and d4.",
+          "The c5 pawn must stay protected.",
+          "Return to d5 with Black to move."
+        ],
+        "hints": [
+          "Start with Ke5.",
+          "Follow with Kd4 and Kd5 to lose a tempo."
+        ],
+        "explanation": "White maneuvers Ke5, Kd4, and Kd5 to reach the same position with Black to move. Black then has to give way, and White's king can advance to support the c-pawn all the way to promotion.",
+        "engine": {
+          "skillLevel": 2,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Triangulation_(chess)",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-zugzwang",
+      "track": "endgame",
+      "title": "Zugzwang",
+      "category": "king-and-pawn",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Zugzwang is a situation where the obligation to move worsens your position.",
+      "objective": "Put the opponent in zugzwang and convert the pawn ending.",
+      "explanation": "Zugzwang means a player would prefer to pass, because every legal move makes their position worse. In king and pawn endings, zugzwang often decides who controls the key squares and the opposition.\n\nTo force zugzwang, improve your king to the point where the opponent must give way, and avoid rushing the pawn. If you are the defender, look for a waiting move or counterplay before giving in.",
+      "examples": [
+        {
+          "title": "Black to move is already in trouble",
+          "description": "The kings face each other and the white pawn is ready to advance.",
+          "startFen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+          "moves": [
+            "Kd7",
+            "Kf6",
+            "Ke8",
+            "e5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Kd7",
+              "text": "Kd7 is Black's attempt to retreat while staying in front of the pawn."
+            },
+            {
+              "ply": 2,
+              "san": "Kf6",
+              "text": "Kf6 outflanks the black king and keeps the pawn protected."
+            },
+            {
+              "ply": 3,
+              "san": "Ke8",
+              "text": "Ke8 returns to the promotion file but cannot hold all the key squares."
+            },
+            {
+              "ply": 4,
+              "san": "e5",
+              "text": "e5 advances the pawn with the king in support, leaving Black in zugzwang."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the pawn when the king can still move forward.",
+          "correction": "Keep a spare king move and use it to force the opponent into zugzwang."
+        },
+        {
+          "mistake": "Making a king move without checking the pawn's safety.",
+          "correction": "Before moving the king, ensure the pawn is protected or that the race is won."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "Black to move. Play as White and convert the zugzwang into a promotion.",
+        "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+        "objective": "Force the black king back and promote the e-pawn.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Black must move first in a king-and-pawn ending where White has the opposition.",
+          "Keep the white king ahead of the pawn.",
+          "Advance the pawn only when the black king is forced away."
+        ],
+        "hints": [
+          "Black is in zugzwang and must give ground.",
+          "Follow the black king with your own king."
+        ],
+        "explanation": "Black's first move is forced to give ground. White follows with the king, gains the opposition, and eventually advances the pawn with support. The drill rewards patient king moves before pushing the pawn.",
+        "engine": {
+          "skillLevel": 2,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zugzwang",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-passed-pawns",
+      "track": "endgame",
+      "title": "Passed Pawns",
+      "category": "king-and-pawn",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "A passed pawn has no enemy pawns on its own or adjacent files, giving it a clear path to promotion.",
+      "objective": "Recognise a passed pawn, support it with the king, and advance it to promotion.",
+      "explanation": "A passed pawn is a pawn that cannot be stopped or captured by an enemy pawn. Its value grows in the endgame because the defending king must stop it alone.\n\nThe king is the best escort for a passed pawn. Push the pawn when the opponent's king is forced away, and watch out for the square rule if the kings are far apart.",
+      "examples": [
+        {
+          "title": "The king escorts the pawn",
+          "description": "White's g-pawn is passed and the king is already beside it.",
+          "startFen": "8/4k3/8/5KP1/8/8/8/8 w - - 0 1",
+          "moves": [
+            "g6",
+            "Ke8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "g6",
+              "text": "g6 advances the passed pawn with the king beside it on f5."
+            },
+            {
+              "ply": 2,
+              "san": "Ke8",
+              "text": "Ke8 brings Black's king toward the promotion square, but White's king is close enough to support the pawn's advance."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the pawn alone while the king stays far behind.",
+          "correction": "Bring the king ahead of or beside the pawn to protect its advance."
+        },
+        {
+          "mistake": "Allowing the defender's king to blockade the pawn on the promotion square.",
+          "correction": "Use the king to control the promotion square before advancing."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White, escort the passed pawn with your king, and promote it.",
+        "fen": "8/4k3/8/5KP1/8/8/8/8 w - - 0 1",
+        "objective": "Use the king to support the passed pawn all the way to promotion.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The g5 pawn is passed and the white king is on g6.",
+          "The black king on e7 is trying to reach the promotion square.",
+          "Keep the king beside the pawn and use the rule of the square."
+        ],
+        "hints": [
+          "Keep the king on g6 or g7 to protect the pawn.",
+          "Push g6 when Black's king cannot reach the key squares."
+        ],
+        "explanation": "White's king is already ahead of the passed pawn. Advancing g6 and then g7 with the king supporting keeps Black's king out of the promotion square, and the pawn promotes safely. Rushing the pawn without the king would let the defender blockade.",
+        "engine": {
+          "skillLevel": 3,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Passed_pawn",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-outside-passed-pawn",
+      "track": "endgame",
+      "title": "Outside Passed Pawns",
+      "category": "king-and-pawn",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "An outside passed pawn is far from the main pawn mass; it drags the enemy king away and creates winning chances on the other wing.",
+      "objective": "Use an outside passed pawn to deflect the defending king and win.",
+      "explanation": "An outside passed pawn sits on a wing away from the other pawns. The defender's king must go to stop it, leaving the attacker's king free to win pawns on the opposite side.\n\nEven if the outside pawn is eventually captured, the time gained often wins the game. Advance it at the right moment—usually when the defender's king is committed to the other wing.",
+      "examples": [
+        {
+          "title": "Dragging the king to the a-file",
+          "description": "White's a-pawn is far from the kingside pawns.",
+          "startFen": "8/8/4k2p/8/P3K2P/8/8/8 w - - 0 1",
+          "moves": [
+            "a5",
+            "Kd6",
+            "a6",
+            "Kc6",
+            "a7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "a5",
+              "text": "a5 advances the outside passed pawn and forces Black's king to watch it."
+            },
+            {
+              "ply": 2,
+              "san": "Kd6",
+              "text": "Kd6 moves the black king toward the queenside."
+            },
+            {
+              "ply": 3,
+              "san": "a6",
+              "text": "a6 pushes closer to promotion, dragging the defender further away from the kingside."
+            },
+            {
+              "ply": 4,
+              "san": "Kc6",
+              "text": "Kc6 approaches the pawn's path."
+            },
+            {
+              "ply": 5,
+              "san": "a7",
+              "text": "a7 puts the pawn on the seventh rank and increases the pressure on Black's king."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the outside pawn when the defender can ignore it.",
+          "correction": "Advance it when it forces the defender's king away from the main pawn mass."
+        },
+        {
+          "mistake": "Forgetting to use the time gained on the other wing.",
+          "correction": "While the defender stops the outside pawn, improve your king or win pawns on the opposite wing."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Use the outside passed pawn to win, while keeping your kingside pawn safe.",
+        "fen": "8/8/4k2p/8/P3K2P/8/8/8 w - - 0 1",
+        "objective": "Promote the outside a-pawn or force a winning position.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The a4 pawn is an outside passed pawn.",
+          "Black's king on e6 must choose between stopping it and defending the kingside.",
+          "Advance the a-pawn to pull the defender away."
+        ],
+        "hints": [
+          "Push a5 to make the pawn a real threat.",
+          "Your h-pawn can help if Black abandons the kingside."
+        ],
+        "explanation": "The outside passed pawn forces Black's king toward the a-file. Once the defender is distracted, White can either promote the a-pawn or use the king to win on the kingside. Timing is key: push the outside pawn when the defender cannot simply ignore it.",
+        "engine": {
+          "skillLevel": 3,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Passed_pawn",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-pawn-races",
+      "track": "endgame",
+      "title": "Pawn Races",
+      "category": "king-and-pawn",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "In a pawn race, both sides try to promote first; count moves carefully and watch for checks and stopping moves.",
+      "objective": "Calculate a pawn race accurately and promote first.",
+      "explanation": "Pawn races are decided by counting moves and checking promotion checks. Each side pushes a passed pawn toward the queening square. The side that promotes first usually wins unless the opponent promotes with check or can immediately force a draw.\n\nAlways check whether a new queen can be captured, whether a promoting move gives check, and whether one king can step into the square of the other pawn.",
+      "examples": [
+        {
+          "title": "Counting the race",
+          "description": "White's h-pawn races against Black's a-pawn.",
+          "startFen": "8/8/8/p6P/1k4K1/8/8/8 w - - 0 1",
+          "moves": [
+            "h6",
+            "a4",
+            "h7",
+            "a3",
+            "h8=Q"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "h6",
+              "text": "h6 advances the white pawn one step closer to promotion."
+            },
+            {
+              "ply": 2,
+              "san": "a4",
+              "text": "a4 pushes the black pawn toward a1."
+            },
+            {
+              "ply": 3,
+              "san": "h7",
+              "text": "h7 reaches the seventh rank and threatens h8=Q."
+            },
+            {
+              "ply": 4,
+              "san": "a3",
+              "text": "a3 continues Black's race, but White is one move faster."
+            },
+            {
+              "ply": 5,
+              "san": "h8=Q",
+              "text": "h8=Q promotes first, giving White a decisive advantage."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Forgetting that a promotion can give check.",
+          "correction": "Count not only moves but also whether the new piece gives check or attacks something."
+        },
+        {
+          "mistake": "Rushing the pawn race when your king can catch the opponent's pawn.",
+          "correction": "Check the rule of the square before committing to a race."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Calculate the pawn race and promote first against Stockfish.",
+        "fen": "8/8/8/p6P/1k4K1/8/8/8 w - - 0 1",
+        "objective": "Promote the passed pawn before the opponent promotes or draws.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "White's h5 pawn and Black's a5 pawn are both passed.",
+          "Count the moves to promotion: h5-h6-h7-h8=Q and a5-a4-a3-a2-a1=Q.",
+          "White promotes one move earlier."
+        ],
+        "hints": [
+          "Push the h-pawn immediately.",
+          "Watch whether Black's new queen would give check."
+        ],
+        "explanation": "White's h-pawn reaches h8 in three moves, while Black's a-pawn needs four moves to reach a1. Promoting first gives White a queen and a winning position. Keep counting checks and captures in every pawn race.",
+        "engine": {
+          "skillLevel": 3,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pawn_race",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-lucena-position",
+      "track": "endgame",
+      "title": "Lucena Position",
+      "category": "rook-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "summary": "The Lucena position is the classic winning rook-and-pawn-versus-rook ending where the stronger side builds a bridge to promotion.",
+      "objective": "Use the Lucena technique to shelter the king from checks and promote the pawn.",
+      "explanation": "The Lucena position arises when the stronger side has a rook and pawn on the seventh rank and the defending king is cut off. The attacker must escape checks from the defender's rook and promote the pawn.\n\nThe key idea is the bridge: place the rook on the fourth rank to block checks from the side, then bring the king out from in front of the pawn. The defender's rook keeps checking, so the rook cut-off must be timed accurately.",
+      "examples": [
+        {
+          "title": "Building the bridge",
+          "description": "White's king is on b8 in front of the b7 pawn while Black's rook checks from the side.",
+          "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "moves": [
+            "Rc4",
+            "Rh2",
+            "Rd4+",
+            "Ke7",
+            "Kc7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rc4",
+              "text": "Rc4 prepares to place the rook on the fourth rank as a bridge against side checks."
+            },
+            {
+              "ply": 2,
+              "san": "Rh2",
+              "text": "Rh2 keeps the rook active on the second rank and prepares to check."
+            },
+            {
+              "ply": 3,
+              "san": "Rd4+",
+              "text": "Rd4+ drives the defending king away and gives the white king room to leave the promotion square."
+            },
+            {
+              "ply": 4,
+              "san": "Ke7",
+              "text": "Ke7 moves the black king out of check and away from the pawn's path."
+            },
+            {
+              "ply": 5,
+              "san": "Kc7",
+              "text": "Kc7 escapes the checks by moving the king away from b8; the rook can then block further checks on the fourth rank."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Leaving the king in front of the pawn where it is exposed to endless checks.",
+          "correction": "Build the bridge with the rook so the king can step away safely."
+        },
+        {
+          "mistake": "Moving the rook away from the fourth-rank bridge too early.",
+          "correction": "Only lift the rook repelling checks when the king is ready to escape."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and win the Lucena position by promoting the b-pawn.",
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+        "objective": "Use the bridge technique to promote the pawn.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The white king is on b8 in front of the b7 pawn.",
+          "Black's rook checks from the side; build a bridge on the fourth rank.",
+          "Drive the defending king away with Rd4+ before leaving b8."
+        ],
+        "hints": [
+          "Rc4 prepares to block checks from the side.",
+          "The bridge is the fourth rank."
+        ],
+        "explanation": "White cuts off the checks with the rook on the fourth rank, drives the defending king away with a check, and brings the king out of the corner. Once the king shelters on c7 and the rook blocks further checks, the pawn promotes. This is the essential Lucena winning method.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lucena_position",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-philidor-position",
+      "track": "endgame",
+      "title": "Philidor Position",
+      "category": "rook-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "summary": "The Philidor position is the classic drawing method in rook-and-pawn-versus-rook when the defender keeps the rook on the third rank.",
+      "objective": "Defend the Philidor position and hold the draw against a stronger side.",
+      "explanation": "In the Philidor position, the defending king blocks the pawn on the promotion square while the defending rook stays on its third rank. The rook prevents the attacking king from advancing to the third rank to support the pawn.\n\nWhen the attacker pushes the pawn, the defender checks from behind. If the attacker offers a rook trade, the defender takes it and reaches a drawn king-and-pawn position. The method demands patience and accurate rook checks.",
+      "examples": [
+        {
+          "title": "The third-rank defense",
+          "description": "Black is to move with a pawn on e4 and the white rook defending on the third rank.",
+          "startFen": "8/8/8/8/4pk2/R7/7r/4K3 b - - 0 1",
+          "moves": [
+            "Rb2",
+            "Rc3",
+            "Ra2",
+            "Rb3",
+            "e3",
+            "Rb8",
+            "Kf3",
+            "Rf8+",
+            "Ke4",
+            "Re8+"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rb2",
+              "text": "Rb2 activates the rook from the side and tests White's third-rank defense."
+            },
+            {
+              "ply": 2,
+              "san": "Rc3",
+              "text": "Rc3 keeps the rook on the third rank, preventing the black king from reaching e3."
+            },
+            {
+              "ply": 3,
+              "san": "Ra2",
+              "text": "Ra2 continues to probe the third rank from the side."
+            },
+            {
+              "ply": 4,
+              "san": "Rb3",
+              "text": "Rb3 maintains the third-rank barrier; the rook remains active."
+            },
+            {
+              "ply": 5,
+              "san": "e3",
+              "text": "e3 advances the pawn, which is now on the defender's third rank and ready to be attacked from behind."
+            },
+            {
+              "ply": 6,
+              "san": "Rb8",
+              "text": "Rb8 moves the rook to the eighth rank to begin checking from behind once Black's king advances."
+            },
+            {
+              "ply": 7,
+              "san": "Kf3",
+              "text": "Kf3 attempts to escape the checks and support the pawn's promotion."
+            },
+            {
+              "ply": 8,
+              "san": "Rf8+",
+              "text": "Rf8+ checks the king from behind; the defending rook keeps harassing the attacker."
+            },
+            {
+              "ply": 9,
+              "san": "Ke4",
+              "text": "Ke4 steps out of check and shields the pawn."
+            },
+            {
+              "ply": 10,
+              "san": "Re8+",
+              "text": "Re8+ checks again, preventing the king from escaping the checks and holding the draw."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Abandoning the third rank too early.",
+          "correction": "Keep the rook on the third rank until the pawn advances, then switch to checking from behind."
+        },
+        {
+          "mistake": "Trading rooks when the resulting king-and-pawn ending is winning for the opponent.",
+          "correction": "Only trade when the pawn ending is drawn."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "Black is to move. Play as White and defend the Philidor position against Stockfish.",
+        "fen": "8/8/8/8/4pk2/R7/7r/4K3 b - - 0 1",
+        "objective": "Hold the draw by keeping the rook active and checking from behind.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 16,
+        "planPoints": [
+          "Keep the white king in front of the pawn on e1.",
+          "Keep the rook on the third rank while the pawn has not advanced.",
+          "Check from behind once the pawn reaches e3."
+        ],
+        "hints": [
+          "The rook on a3 is the key defensive piece.",
+          "When Black pushes the pawn, switch to checks from the side or behind."
+        ],
+        "explanation": "The Philidor defense holds because the defending rook prevents the attacking king from reaching the third rank. When Black advances the pawn, White checks from behind or from the side. Trading rooks at the right moment leads to a drawn king-and-pawn ending. The drill completes when White survives sixteen plies or reaches a draw.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_position",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-vancura-position",
+      "track": "endgame",
+      "title": "Vancura Position",
+      "category": "rook-endgames",
+      "level": "EXPERT",
+      "estimatedMinutes": 12,
+      "summary": "The Vancura position is a drawing setup for rook versus rook's pawn where the defender attacks the pawn from the side and checks from behind.",
+      "objective": "Defend the Vancura position by attacking the pawn from the side and holding the draw.",
+      "explanation": "The Vancura position is a specialized drawing method with a rook and rook's pawn against a rook. The defending rook attacks the pawn from the side, while the defending king stays on the opposite side of the rook to avoid blocking its line.\n\nThe defender must keep checking from the side and switch behind the pawn when it advances. The attacker cannot find shelter from the checks, so the game stays drawn.",
+      "examples": [
+        {
+          "title": "Side checks and the Vancura defense",
+          "description": "White's a-pawn is held back by Black's active rook from the side.",
+          "startFen": "R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1",
+          "moves": [
+            "Kb5",
+            "Rf5+",
+            "Kc6",
+            "Rf6+",
+            "Kd5",
+            "Rf5+"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Kb5",
+              "text": "Kb5 protects the a6 pawn and prepares to advance it."
+            },
+            {
+              "ply": 2,
+              "san": "Rf5+",
+              "text": "Rf5+ attacks the pawn from the side and checks the white king."
+            },
+            {
+              "ply": 3,
+              "san": "Kc6",
+              "text": "Kc6 steps toward the pawn, but the rook keeps checking from the side."
+            },
+            {
+              "ply": 4,
+              "san": "Rf6+",
+              "text": "Rf6+ maintains contact with the pawn and forces the king to keep moving."
+            },
+            {
+              "ply": 5,
+              "san": "Kd5",
+              "text": "Kd5 leaves the pawn's protection for a moment, but the pawn cannot advance safely."
+            },
+            {
+              "ply": 6,
+              "san": "Rf5+",
+              "text": "Rf5+ continues the checking scheme, preventing the attacker from setting up a shelter."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Letting the attacking king shield the pawn from side checks.",
+          "correction": "Keep your rook active from the side and check whenever the king moves away."
+        },
+        {
+          "mistake": "Moving the defending king in front of the rook's checking line.",
+          "correction": "Place the king on the opposite side of the rook from the pawn."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White moves first. Play as Black and defend the Vancura position for sixteen plies.",
+        "fen": "R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1",
+        "objective": "Hold the draw with side checks and active rook play.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "BLACK",
+        "targetPlies": 16,
+        "planPoints": [
+          "Your rook on f6 attacks the a6 pawn from the side.",
+          "Keep the black king on g7 away from the rook's checking lines.",
+          "Check when White's king tries to support the pawn."
+        ],
+        "hints": [
+          "Use checks along the f-file to keep White's king busy.",
+          "Do not allow the white king to reach b7 and shelter the pawn."
+        ],
+        "explanation": "The Vancura defense works because Black's rook attacks the a6 pawn from the side while the king stays safely on the opposite wing. Once White's pawn advances, the rook shifts behind it and continues checking. The drill completes when Black holds for sixteen plies or reaches a draw.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rook_and_pawn_versus_rook_endgame",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-active-rook",
+      "track": "endgame",
+      "title": "Active Rook",
+      "category": "rook-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "In rook endgames, the active rook attacks pawns, gives checks, and creates counterplay; passive defense usually loses.",
+      "objective": "Activate your rook behind enemy pawns and hold the draw or create counterplay.",
+      "explanation": "Rook endgames reward activity. A rook on the seventh rank attacks pawns from behind, while an active rook on the sixth rank can give side checks and support counterplay.\n\nWhen defending, do not place the rook passively in front of the pawn unless the position requires it. Activate the rook to attack the pawn from the side or behind, forcing the attacker to spend time defending.",
+      "examples": [
+        {
+          "title": "Rooks on active ranks",
+          "description": "White's rook is on the sixth rank and Black's rook is active on the eighth.",
+          "startFen": "1r4k1/5ppp/R7/8/8/8/5PPP/6K1 w - - 0 1",
+          "moves": [
+            "Ra7",
+            "Rb6",
+            "Rc7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ra7",
+              "text": "Ra7 moves to the seventh rank, where the rook attacks the f7 and h7 pawns."
+            },
+            {
+              "ply": 2,
+              "san": "Rb6",
+              "text": "Rb6 activates Black's rook on the sixth rank and attacks the f2/g2/h2 pawns."
+            },
+            {
+              "ply": 3,
+              "san": "Rc7",
+              "text": "Rc7 keeps White's rook active and attacks along the seventh rank."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Putting the rook passively in front of a passed pawn when active play is available.",
+          "correction": "Look for active checks and attacks on pawns first."
+        },
+        {
+          "mistake": "Trading rooks when the resulting pawn ending is lost.",
+          "correction": "Keep rooks on the board when activity is your main resource."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and hold your own with an active rook.",
+        "fen": "1r4k1/5ppp/R7/8/8/8/5PPP/6K1 w - - 0 1",
+        "objective": "Hold the draw for sixteen plies with active rook play.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 16,
+        "planPoints": [
+          "Your rook on a6 is active on the sixth rank.",
+          "Attack the black pawns from behind when possible.",
+          "Keep the rook active rather than passively defending f2 and g2."
+        ],
+        "hints": [
+          "Ra7 targets the seventh-rank pawns.",
+          "Check the black king when the rook has an open line."
+        ],
+        "explanation": "The rook on a6 is already active. Ra7 attacks f7 and h7, forcing Black to defend, while keeping the rook away from passive defence. The drill completes when White survives sixteen plies or reaches a draw; active rook play is the key resource.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rook_endgame",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-checking-from-behind",
+      "track": "endgame",
+      "title": "Checking from Behind",
+      "category": "rook-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Checking from behind means using your rook to check the attacking king from the rear, forcing it away from the pawn.",
+      "objective": "Use checks from behind to keep the attacking king away and hold the draw.",
+      "explanation": "In rook-and-pawn endings, the defender's rook often checks the attacking king from behind or from the side. The attacker's king must move away from the pawn, losing time and allowing the defender to reorganize.\n\nTo check from behind effectively, keep the rook at a distance, avoid blocking your own king, and look for the moment when the attacking king steps onto an open file. Repeated checks can hold a draw even when the pawn reaches the seventh rank.",
+      "examples": [
+        {
+          "title": "Side checks hold the balance",
+          "description": "Black checks from the side while White's king tries to approach the pawn.",
+          "startFen": "6k1/6p1/8/6K1/6P1/8/7R/r7 b - - 0 1",
+          "moves": [
+            "Ra5+",
+            "Kf4",
+            "Ra4+",
+            "Ke3",
+            "Ra3+"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ra5+",
+              "text": "Ra5+ checks the white king along the fifth rank and keeps the black rook active."
+            },
+            {
+              "ply": 2,
+              "san": "Kf4",
+              "text": "Kf4 moves the king toward the centre, away from the pawn's protection."
+            },
+            {
+              "ply": 3,
+              "san": "Ra4+",
+              "text": "Ra4+ continues the checking scheme from the fourth rank."
+            },
+            {
+              "ply": 4,
+              "san": "Ke3",
+              "text": "Ke3 moves the king out of check again."
+            },
+            {
+              "ply": 5,
+              "san": "Ra3+",
+              "text": "Ra3+ keeps checking and prevents White from finding shelter."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Checking from too close and allowing the king to capture the rook.",
+          "correction": "Keep the rook at a safe distance when delivering checks."
+        },
+        {
+          "mistake": "Stopping the checks too early and allowing the attacking king to support the pawn.",
+          "correction": "Continue checking until the attacker finds shelter or the draw is secure."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "Black to move. Play as Black and defend for sixteen plies using checks from the side and behind.",
+        "fen": "6k1/6p1/8/6K1/6P1/8/7R/r7 b - - 0 1",
+        "objective": "Hold the draw with active rook checks.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "BLACK",
+        "targetPlies": 16,
+        "planPoints": [
+          "Your rook on a1 is well placed to deliver side checks.",
+          "Check the white king along open ranks or files.",
+          "Keep the rook at a safe distance from the king."
+        ],
+        "hints": [
+          "Ra5+ or Ra4+ checks the king along a rank.",
+          "Do not let the white king support the pawn unchallenged."
+        ],
+        "explanation": "Black's rook checks the white king from a distance and keeps the pawn from advancing. Repeated side checks force the white king away from the pawn, and the draw holds. In practical play, checking from behind and from the side are the defender's main resources in rook endgames.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rook_and_pawn_versus_rook_endgame",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-rook-and-pawn-vs-rook",
+      "track": "endgame",
+      "title": "Rook and Pawn vs Rook",
+      "category": "rook-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 11,
+      "summary": "Rook and pawn versus rook is a fundamental theoretical ending; knowing Lucena, Philidor, and checking methods turns draws into wins and saves losses.",
+      "objective": "Play a practical rook-and-pawn-versus-rook position and hold the draw.",
+      "explanation": "Most rook-and-pawn-versus-rook positions are drawn, but the defender must know when to keep the rook active, when to check from behind, and when to trade rooks. The attacker tries to reach the Lucena position; the defender aims for the Philidor or Vancura setup.\n\nIn practical play, the most important rules are to keep your rook active, avoid putting it in front of the pawn unless necessary, and check the enemy king from the side or behind.",
+      "examples": [
+        {
+          "title": "Active rook and passed pawn",
+          "description": "White has a passed a-pawn; Black's rook is active on the h-file.",
+          "startFen": "7r/6k1/8/8/8/8/P7/1R4K1 w - - 0 1",
+          "moves": [
+            "Rb7+",
+            "Kg6",
+            "a3",
+            "Rh5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rb7+",
+              "text": "Rb7+ activates the rook on the seventh rank and checks the black king."
+            },
+            {
+              "ply": 2,
+              "san": "Kg6",
+              "text": "Kg6 steps out of check and keeps the king close to the action."
+            },
+            {
+              "ply": 3,
+              "san": "a3",
+              "text": "a3 advances the passed pawn slowly, keeping the rook active behind it."
+            },
+            {
+              "ply": 4,
+              "san": "Rh5",
+              "text": "Rh5 activates Black's rook on the fifth rank, giving checks along the side."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Putting the defending rook passively in front of the pawn.",
+          "correction": "Keep the rook active and check the attacking king."
+        },
+        {
+          "mistake": "Pushing the passed pawn without rook support.",
+          "correction": "Use the rook to cut off the defending king before advancing."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and hold the rook-and-pawn-versus-rook position for sixteen plies.",
+        "fen": "7r/6k1/8/8/8/8/P7/1R4K1 w - - 0 1",
+        "objective": "Hold the draw and learn the practical rook-ending technique.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 16,
+        "planPoints": [
+          "Your rook on b1 is active and the a2 pawn is passed.",
+          "Use checking distance from the side or behind.",
+          "Keep the rook active; do not place it passively in front of the pawn."
+        ],
+        "hints": [
+          "Rb7+ is an active check on the seventh rank.",
+          "Push the pawn only when supported or when it forces a draw."
+        ],
+        "explanation": "Rook and pawn versus rook is usually drawn with accurate defence. Keeping the rook active, checking the enemy king, and avoiding passive placement are the key practical skills. The drill completes when White survives sixteen plies or reaches a draw.",
+        "engine": {
+          "skillLevel": 8,
+          "depth": 10,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rook_and_pawn_versus_rook_endgame",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-bishop-vs-knight",
+      "track": "endgame",
+      "title": "Bishop vs Knight",
+      "category": "minor-piece-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Bishop versus knight endgames depend on pawn structure: bishops prefer open positions, while knights prefer closed ones.",
+      "objective": "Play a minor-piece ending, improve your piece's scope, and complete an eight-ply practice sequence.",
+      "explanation": "A bishop can control both wings and long diagonals, while a knight needs stable outposts. In an endgame with pawns on both wings, bishops often outperform knights; in a blocked position with pawns fixed on one wing, a knight may be just as good or better.\n\nWhen you have the bishop, open lines and create passed pawns. When you have the knight, find a protected outpost and keep the pawns fixed where the knight can dominate.",
+      "examples": [
+        {
+          "title": "Bishop scope versus knight outpost",
+          "description": "White's bishop has long diagonals; Black's knight starts on the rim and needs a central square.",
+          "startFen": "1n4k1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+          "moves": [
+            "Bf4",
+            "Nc6",
+            "h3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bf4",
+              "text": "Bf4 develops the bishop to an active diagonal and controls the e5 and g5 squares."
+            },
+            {
+              "ply": 2,
+              "san": "Nc6",
+              "text": "Nc6 brings the knight toward the centre, where it can find a stable outpost."
+            },
+            {
+              "ply": 3,
+              "san": "h3",
+              "text": "h3 gives the king luft and keeps White's pawn structure flexible."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Putting your pawns on squares that block your own bishop.",
+          "correction": "Keep the bishop's diagonals open; place pawns on the opposite colour when practical."
+        },
+        {
+          "mistake": "Letting the knight settle on a protected central outpost.",
+          "correction": "Control or challenge the outpost before the knight becomes entrenched."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play four moves against Stockfish, using the bishop's long-range control and keeping your pawns coordinated.",
+        "fen": "1n4k1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+        "objective": "Complete an eight-ply minor-piece practice sequence.",
+        "evaluationKind": "technical",
+        "objectiveType": "PRACTICE",
+        "userSide": "WHITE",
+        "targetPlies": 8,
+        "planPoints": [
+          "Develop the bishop to an active diagonal where it controls central squares.",
+          "Place pawns on the opposite colour to keep diagonals open.",
+          "Keep the king active enough to support a passed pawn later."
+        ],
+        "hints": [
+          "Bf4 or Bb2 gives the bishop a useful diagonal.",
+          "Avoid moving too many pawns onto dark squares."
+        ],
+        "explanation": "The bishop is most effective on long diagonals with pawns not blocking it. During the eight-ply practice sequence, focus on piece activity and pawn coordination, then review Stockfish's evaluation to see how the ending is developing.",
+        "engine": {
+          "skillLevel": 5,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-same-colored-bishops",
+      "track": "endgame",
+      "title": "Same-Colored Bishops",
+      "category": "minor-piece-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "summary": "With same-colored bishops, the bishops can directly oppose each other; equal pawns usually lead to a draw, but extra pawns can win.",
+      "objective": "Understand same-colored bishop endings and complete a twelve-ply practice sequence.",
+      "explanation": "When both sides have bishops on the same color complex, the bishops can block each other and trade pawns easily. A one-pawn advantage is often not enough if the defender can trade pawns or keep the bishop active.\n\nIf you are defending, place your bishop on a diagonal that stops the passed pawn and avoid weakening your pawn structure. If you are attacking, create a second weakness or use your king to support a breakthrough.",
+      "examples": [
+        {
+          "title": "Bishops on the same color complex",
+          "description": "Both bishops are on dark squares and the pawn structures mirror each other.",
+          "startFen": "5bk1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+          "moves": [
+            "Bb2",
+            "Be7",
+            "h3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bb2",
+              "text": "Bb2 places the bishop on a long diagonal and prepares to contest the centre."
+            },
+            {
+              "ply": 2,
+              "san": "Be7",
+              "text": "Be7 keeps Black's bishop active on the same dark-square complex."
+            },
+            {
+              "ply": 3,
+              "san": "h3",
+              "text": "h3 gains a little kingside space while keeping the structure solid."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Trading all the pawns when you need a second weakness to win.",
+          "correction": "Keep pawns on the board if you are trying to convert an advantage."
+        },
+        {
+          "mistake": "Placing your bishop behind your own pawns on the same color.",
+          "correction": "Find an active diagonal outside your own pawn chain."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play six moves against Stockfish and hold the same-colored bishop ending.",
+        "fen": "5bk1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+        "objective": "Hold the draw for twelve plies in a same-colored bishop ending.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 12,
+        "planPoints": [
+          "The bishops are on the same color complex and can oppose each other.",
+          "Keep your bishop active on a long diagonal.",
+          "Do not weaken the pawn shield unnecessarily."
+        ],
+        "hints": [
+          "Bb2 activates the bishop on the long diagonal.",
+          "Avoid exchanging all the pawns if it helps the opponent."
+        ],
+        "explanation": "Equal pawns with same-colored bishops is normally drawn. Keeping the bishop active and the pawns compact makes defence simple. The drill completes when White survives twelve plies or reaches a draw; if the opponent errs, look for a chance to create a passed pawn.",
+        "engine": {
+          "skillLevel": 5,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-opposite-colored-bishops",
+      "track": "endgame",
+      "title": "Opposite-Colored Bishops",
+      "category": "minor-piece-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "summary": "Bishops on opposite colors cannot directly oppose each other, making draws common even when one side is a pawn down.",
+      "objective": "Defend an opposite-colored bishop ending and hold the draw.",
+      "explanation": "Opposite-colored bishops control different sets of squares and can never meet. This makes it hard for either side to convert a small material advantage, especially when the defending king can reach a square of the bishop's color that the attacker's bishop cannot control.\n\nIf you have the extra pawn, avoid trading all the pawns and try to create pawns on both wings. If you are defending, activate your bishop, block the passed pawn from the correct diagonal, and exchange pawns when possible.",
+      "examples": [
+        {
+          "title": "Bishops on opposite colors",
+          "description": "White's bishop is on dark squares and Black's bishop is on light squares.",
+          "startFen": "2b3k1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+          "moves": [
+            "Bb2",
+            "Bf5",
+            "h3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bb2",
+              "text": "Bb2 activates the bishop along the b2-h8 diagonal, where it influences the dark squares."
+            },
+            {
+              "ply": 2,
+              "san": "Bf5",
+              "text": "Bf5 brings Black's bishop to an active light-square diagonal."
+            },
+            {
+              "ply": 3,
+              "san": "h3",
+              "text": "h3 gains space and keeps White's pawn structure flexible."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Trading pawns too readily when defending.",
+          "correction": "Keep enough pawns to give your bishop targets and activity."
+        },
+        {
+          "mistake": "Letting the opponent's bishop control the key promotion square.",
+          "correction": "Place your bishop on the diagonal that stops the passed pawn."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play six moves against Stockfish and hold the opposite-colored bishop draw.",
+        "fen": "2b3k1/5ppp/8/8/8/8/5PPP/2B3K1 w - - 0 1",
+        "objective": "Hold the draw for twelve plies in an opposite-colored bishop ending.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 12,
+        "planPoints": [
+          "The bishops cannot directly oppose each other.",
+          "Keep your bishop active and your pawns compact.",
+          "If a passed pawn appears, block it from the correct diagonal."
+        ],
+        "hints": [
+          "Bb2 activates your bishop on the long diagonal.",
+          "Exchange pawns if it simplifies the defence."
+        ],
+        "explanation": "Opposite-colored bishop endings are notoriously drawish. The defender should activate the bishop, maintain a blockade on the passed pawn, and avoid unnecessary pawn weaknesses. The drill completes when White survives twelve plies or reaches a draw.",
+        "engine": {
+          "skillLevel": 5,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-knight-endgames",
+      "track": "endgame",
+      "title": "Knight Endgames",
+      "category": "minor-piece-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "summary": "Knights need central outposts and stable pawns; in knight endings, small pawn weaknesses can be decisive.",
+      "objective": "Improve your knight, complete an eight-ply knight endgame practice sequence, and review the engine's evaluation.",
+      "explanation": "Knights are short-range pieces, so their value depends on the squares available to them. A centralised knight on a protected outpost can dominate a bishop or help win pawns, while a knight on the rim is often ineffective.\n\nIn knight endings, create protected passed pawns and avoid leaving your pawns on weak squares. Because knights cannot lose tempi like bishops on long diagonals, king activity and pawn structure matter enormously.",
+      "examples": [
+        {
+          "title": "Centralising both knights",
+          "description": "Both sides have a knight; the central squares decide who is more active.",
+          "startFen": "2n3k1/5ppp/8/8/8/2N5/5PPP/6K1 w - - 0 1",
+          "moves": [
+            "Nd5",
+            "Nd6",
+            "Kf1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nd5",
+              "text": "Nd5 places the knight on a central outpost where it controls b6, c7, e7, and f6."
+            },
+            {
+              "ply": 2,
+              "san": "Nd6",
+              "text": "Nd6 brings Black's knight toward the centre and challenges White's space."
+            },
+            {
+              "ply": 3,
+              "san": "Kf1",
+              "text": "Kf1 activates the king toward the centre, a crucial piece in any endgame."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Leaving a knight on the rim for a long time.",
+          "correction": "Reroute the knight toward a protected central square."
+        },
+        {
+          "mistake": "Pushing pawns without king support.",
+          "correction": "Use the king to support pawn advances and protect weaknesses."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play four moves against Stockfish, centralise your knight, and review the evaluation.",
+        "fen": "2n3k1/5ppp/8/8/8/2N5/5PPP/6K1 w - - 0 1",
+        "objective": "Complete an eight-ply knight endgame practice sequence.",
+        "evaluationKind": "technical",
+        "objectiveType": "PRACTICE",
+        "userSide": "WHITE",
+        "targetPlies": 8,
+        "planPoints": [
+          "The knight on c3 is well placed to jump to d5 or e4.",
+          "Activate the king toward the centre.",
+          "Avoid advancing pawns without king support."
+        ],
+        "hints": [
+          "Nd5 occupies a central outpost.",
+          "Follow with king activation such as Kf1."
+        ],
+        "explanation": "Centralising the knight and king gives White the more comfortable position. The drill completes after eight plies against Stockfish; use the engine evaluation to review whether your knight found a strong outpost.",
+        "engine": {
+          "skillLevel": 5,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-bishop-and-pawns",
+      "track": "endgame",
+      "title": "Bishop and Pawns",
+      "category": "minor-piece-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A bishop and pawns can dominate against pawns; use the bishop to support the passed pawn and control the promotion square.",
+      "objective": "Use the bishop and king to escort a passed pawn to promotion.",
+      "explanation": "In bishop-and-pawns endings, the bishop controls long diagonals and can support a passed pawn from a distance. The king escorts the pawn while the bishop controls squares the king cannot reach.\n\nIf you are defending against bishop and pawns, try to exchange the pawns or keep your king in front of the pawn on a square the bishop cannot control. If you have the bishop, create passed pawns on the opposite color of your bishop if possible.",
+      "examples": [
+        {
+          "title": "Escorting the a-pawn",
+          "description": "White's passed a-pawn is on the sixth rank and the bishop controls key squares.",
+          "startFen": "5k2/5ppp/P7/8/8/8/8/2B3K1 w - - 0 1",
+          "moves": [
+            "a7",
+            "Kg8",
+            "a8=Q#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "a7",
+              "text": "a7 pushes the passed pawn to the seventh rank, one step from promotion."
+            },
+            {
+              "ply": 2,
+              "san": "Kg8",
+              "text": "Kg8 moves the black king away from the promotion square, unable to stop the pawn."
+            },
+            {
+              "ply": 3,
+              "san": "a8=Q#",
+              "text": "a8=Q promotes; the bishop on c1 supported the pawn's journey by controlling the promotion path."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the pawn without controlling the promotion square.",
+          "correction": "Use the bishop and king to cover the squares the defender's king can use."
+        },
+        {
+          "mistake": "Putting pawns on the same color as your bishop.",
+          "correction": "Keep pawns on the opposite color so your bishop can move freely around them."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White, escort the a-pawn with bishop and king, and promote it.",
+        "fen": "5k2/5ppp/P7/8/8/8/8/2B3K1 w - - 0 1",
+        "objective": "Use the bishop and king to promote the a-pawn.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The a6 pawn is passed and close to promotion.",
+          "The bishop on c1 controls the diagonal toward the kingside.",
+          "Advance the a-pawn and use the king to support it."
+        ],
+        "hints": [
+          "Push a7 immediately; the black king cannot catch it.",
+          "Promote on a8 once the pawn reaches the seventh rank."
+        ],
+        "explanation": "The a6 pawn is far advanced and Black's king is too far away to stop it. White pushes a7 followed by a8=Q. The bishop supports the pawn from a distance and controls key squares along the promotion path.",
+        "engine": {
+          "skillLevel": 3,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-queen-and-pawn-vs-queen",
+      "track": "endgame",
+      "title": "Queen and Pawn vs Queen",
+      "category": "queen-endgames",
+      "level": "MASTER",
+      "estimatedMinutes": 12,
+      "summary": "Queen and pawn versus queen is theoretically winning in many positions but demanding in practice because of endless checks.",
+      "objective": "Play a practical queen-and-pawn-versus-queen position for eight plies and review the engine evaluation.",
+      "explanation": "Queen and pawn versus queen is one of the most difficult practical endgames. The stronger side tries to shelter the king and advance the pawn, while the defender seeks perpetual checks or a chance to win the pawn.\n\nThe general winning method is to bring the king toward the pawn, block checks with the queen, and avoid exposing the king to endless checks. Many positions are still drawn in practice, so evaluate each position concretely.",
+      "examples": [
+        {
+          "title": "Checks and counter-checks",
+          "description": "White has an extra passed a-pawn; Black's queen stays active with checks.",
+          "startFen": "1q4k1/8/8/P7/8/8/8/3Q2K1 w - - 0 1",
+          "moves": [
+            "Qd7",
+            "Qb6+",
+            "Qd4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qd7",
+              "text": "Qd7 activates the queen and prepares to support the a-pawn's advance."
+            },
+            {
+              "ply": 2,
+              "san": "Qb6+",
+              "text": "Qb6+ checks the white king along the diagonal, forcing White to respond."
+            },
+            {
+              "ply": 3,
+              "san": "Qd4",
+              "text": "Qd4 blocks the check on the b6-g1 diagonal and centralises the queen, showing how both queens fight for tempo."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Exposing your king to endless checks while pushing the pawn.",
+          "correction": "Bring your king toward safety and use your queen to block checks."
+        },
+        {
+          "mistake": "Trading queens when the resulting pawn ending is not winning.",
+          "correction": "Keep queens on if the pawn ending is drawn or worse."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play four moves against Stockfish and review the queen endgame evaluation.",
+        "fen": "1q4k1/8/8/P7/8/8/8/3Q2K1 w - - 0 1",
+        "objective": "Complete an eight-ply queen-and-pawn practice sequence.",
+        "evaluationKind": "technical",
+        "objectiveType": "PRACTICE",
+        "userSide": "WHITE",
+        "targetPlies": 8,
+        "planPoints": [
+          "White has an extra passed pawn on a5.",
+          "Keep the queen active and use checks to control the opponent's king.",
+          "Bring the king toward the pawn when it is safe."
+        ],
+        "hints": [
+          "Qd7 or Qd5 activates the queen and supports the a-pawn.",
+          "Do not allow perpetual checks without seeking shelter."
+        ],
+        "explanation": "Queen and pawn versus queen rewards concrete calculation. White's goal in this practice sequence is to improve the king and advance the passed pawn while staying alert to checks. The drill completes after eight plies; review Stockfish's evaluation to assess whether progress was made.",
+        "engine": {
+          "skillLevel": 6,
+          "depth": 8,
+          "movetimeMs": 400
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-perpetual-check",
+      "track": "endgame",
+      "title": "Perpetual Check",
+      "category": "queen-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Perpetual check is a drawing resource where one side repeatedly checks the opponent's king so it cannot escape.",
+      "objective": "Use repeated checks to hold a draw in a queen ending.",
+      "explanation": "Perpetual check is a drawing resource in queen endgames: the defending side checks repeatedly so the opponent's king cannot escape. Even when material is equal or worse, finding a cycle of checks can save the game.\n\nLook for squares from which your queen checks the king along a rank, file, or diagonal while the king's own pawns block potential escape squares. If the king has only one or two squares, repeating checks can force a draw by threefold repetition.",
+      "examples": [
+        {
+          "title": "Repeating checks along the diagonals",
+          "description": "With equal queens and pawns, White can demonstrate perpetual check by repeating checks against the exposed black king.",
+          "startFen": "6k1/pq3pp1/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "moves": [
+            "Qd8+",
+            "Kh7",
+            "Qd3+",
+            "Kg8",
+            "Qd8+",
+            "Kh7",
+            "Qd3+",
+            "Kg8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qd8+",
+              "text": "Qd8+ checks along the eighth rank; the black king cannot stay on g8."
+            },
+            {
+              "ply": 2,
+              "san": "Kh7",
+              "text": "Kh7 steps off the back rank to escape the horizontal check."
+            },
+            {
+              "ply": 3,
+              "san": "Qd3+",
+              "text": "Qd3+ checks along the d3-h7 diagonal, forcing the king to move again."
+            },
+            {
+              "ply": 4,
+              "san": "Kg8",
+              "text": "Kg8 returns to the back rank; the king has no permanent shelter."
+            },
+            {
+              "ply": 5,
+              "san": "Qd8+",
+              "text": "Qd8+ repeats the check on the eighth rank."
+            },
+            {
+              "ply": 6,
+              "san": "Kh7",
+              "text": "Kh7 is forced away from the back-rank check once more."
+            },
+            {
+              "ply": 7,
+              "san": "Qd3+",
+              "text": "Qd3+ repeats the diagonal check and keeps the king oscillating."
+            },
+            {
+              "ply": 8,
+              "san": "Kg8",
+              "text": "Kg8 returns to the same position as after move two, so White can claim a draw by threefold repetition."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Stopping the checks too early when you are worse.",
+          "correction": "Keep checking until the opponent is forced to repeat the position or defend passively."
+        },
+        {
+          "mistake": "Allowing the enemy king to hide behind a pawn.",
+          "correction": "Choose checking lines that cover the shelter squares."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and hold the draw by keeping the black king under checks or defending accurately for sixteen plies.",
+        "fen": "6k1/pq3pp1/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+        "objective": "Use repeated checks or accurate defence to hold the draw.",
+        "evaluationKind": "technical",
+        "objectiveType": "DRAW",
+        "userSide": "WHITE",
+        "targetPlies": 16,
+        "planPoints": [
+          "Look for forcing checks along the eighth rank and the d3-h7 diagonal.",
+          "Watch the black king: g8 and h7 are its main squares once the pawns block escape.",
+          "If the opponent avoids the repetition, defend accurately and keep the queen active."
+        ],
+        "hints": [
+          "Start with a check on the eighth rank from d8.",
+          "After the king goes to h7, check along the d3-h7 diagonal with Qd3+.",
+          "Repeat the checking pattern to force a draw or hold for sixteen plies."
+        ],
+        "explanation": "White can keep checking from d8 and d3; when the black king oscillates between g8 and h7 the position repeats. The drill completes when a draw occurs or you survive sixteen plies against Stockfish.",
+        "engine": {
+          "skillLevel": 6,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Perpetual_check",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard perpetual-check motif verified with chess.js; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-queen-king-safety",
+      "track": "endgame",
+      "title": "King Safety in Queen Endgames",
+      "category": "queen-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "In queen endgames, an exposed king is a permanent tactical target; keep the king sheltered and watch for checks.",
+      "objective": "Play an eight-ply queen endgame practice sequence with safe king play.",
+      "explanation": "Queens can create checks from almost any open line, so king safety is critical. A king with weak pawn cover can be subjected to perpetual checks or forced into a mating net even when material is equal.\n\nBefore launching your own attack, make sure your king has shelter or a route to safety. Trade queens if it improves your king safety and the resulting endgame is favorable.",
+      "examples": [
+        {
+          "title": "Checking while staying safe",
+          "description": "Both kings have pawn cover; White looks for active checks without exposing the king.",
+          "startFen": "6k1/5ppp/1q6/8/8/8/5PPP/2Q3K1 w - - 0 1",
+          "moves": [
+            "Qc4",
+            "Qb2",
+            "Qf4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc4",
+              "text": "Qc4 centralises the queen and keeps the white king's pawn shield intact."
+            },
+            {
+              "ply": 2,
+              "san": "Qb2",
+              "text": "Qb2 activates Black's queen along the b-file and eyes the f2 pawn."
+            },
+            {
+              "ply": 3,
+              "san": "Qf4",
+              "text": "Qf4 places White's queen actively while keeping an eye on the kingside."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing pawns in front of your king without a concrete reason.",
+          "correction": "Keep your king sheltered; queen checks can punish loose pawns immediately."
+        },
+        {
+          "mistake": "Forgetting your own king while chasing the opponent's.",
+          "correction": "Check your king's safety before every forcing move."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play four moves against Stockfish while keeping your king safe.",
+        "fen": "6k1/5ppp/1q6/8/8/8/5PPP/2Q3K1 w - - 0 1",
+        "objective": "Complete an eight-ply queen endgame practice sequence.",
+        "evaluationKind": "technical",
+        "objectiveType": "PRACTICE",
+        "userSide": "WHITE",
+        "targetPlies": 8,
+        "planPoints": [
+          "Keep the pawn shield around the white king intact.",
+          "Centralise the queen and watch for checks against your king.",
+          "Use checks only when they improve your position or force a draw."
+        ],
+        "hints": [
+          "Qc4 centralises the queen without weakening the king.",
+          "Avoid moving f2, g2, or h2 unless necessary."
+        ],
+        "explanation": "Queen endgames are full of checking chances. White should improve the queen while keeping the king sheltered. The drill completes after eight plies; use the engine evaluation to see whether your king safety and activity improved.",
+        "engine": {
+          "skillLevel": 5,
+          "depth": 8,
+          "movetimeMs": 350
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-queen-passed-pawn",
+      "track": "endgame",
+      "title": "Passed Pawn Promotion Threats",
+      "category": "queen-endgames",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A passed pawn on the seventh rank with a queen on the board is a powerful promotion threat that can decide the game.",
+      "objective": "Use a queen and advanced passed pawn to promote and win.",
+      "explanation": "A passed pawn on the seventh rank ties the defending queen and king to the promotion square. The attacking queen can support the pawn, block checks, and create threats against the enemy king.\n\nWhen defending, watch for checks that force your king away from the promotion square. When attacking, shelter your king, drive the defender's queen away from checking distance, and promote when the pawn is protected.",
+      "examples": [
+        {
+          "title": "The seventh-rank promotion threat",
+          "description": "White's a7 pawn is one step from promotion and the queen supports it.",
+          "startFen": "7k/P5pp/8/8/8/1q6/6PP/3Q2K1 w - - 0 1",
+          "moves": [
+            "a8=Q+",
+            "Qb8",
+            "Qxb8#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "a8=Q+",
+              "text": "a8=Q promotes with check along the eighth rank, forcing Black to respond immediately."
+            },
+            {
+              "ply": 2,
+              "san": "Qb8",
+              "text": "Qb8 blocks the check by interposing the black queen on the eighth rank."
+            },
+            {
+              "ply": 3,
+              "san": "Qxb8#",
+              "text": "Qxb8 captures the blocking queen; White has converted the passed pawn into a decisive advantage."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Promoting without checking whether the new queen can be captured.",
+          "correction": "Verify that the promotion square is safe or protected."
+        },
+        {
+          "mistake": "Allowing the defender to give perpetual checks instead of sheltering your king.",
+          "correction": "Block checks with the queen and bring your king to safety before promoting."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and promote the passed pawn against Stockfish.",
+        "fen": "7k/P5pp/8/8/8/1q6/6PP/3Q2K1 w - - 0 1",
+        "objective": "Promote the a-pawn and secure a winning position.",
+        "evaluationKind": "technical",
+        "objectiveType": "PROMOTION",
+        "userSide": "WHITE",
+        "planPoints": [
+          "The a7 pawn is one step from promotion.",
+          "Promote with check to gain tempo.",
+          "Watch for the defender's queen blocking or checking."
+        ],
+        "hints": [
+          "Push the pawn to a8 and choose a queen if you can.",
+          "Promote with check to prevent the defender from giving checks first."
+        ],
+        "explanation": "The passed pawn on a7 is one move from promotion. Promoting with check forces Black to respond and prevents Black's queen from giving perpetual checks. If Black blocks with ...Qb8, Qxb8 wins the queen. The drill completes as soon as White promotes.",
+        "engine": {
+          "skillLevel": 4,
+          "depth": 6,
+          "movetimeMs": 300
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-king-queen-vs-king",
+      "track": "endgame",
+      "title": "King and Queen vs King",
+      "category": "fundamental-checkmates",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "Queen and king against a lone king is the most basic checkmate: use the queen to restrict the king and bring your king to support the mate.",
+      "objective": "Deliver checkmate with king and queen against a lone king.",
+      "explanation": "To mate with king and queen, use the queen to shrink the enemy king's box, then bring your king close to support the queen. Avoid stalemate by leaving the defending king a flight square until your king is in position.\n\nThe final mating pattern is usually a queen one square away from the enemy king, protected by your king. The queen covers the escape squares, and the defending king has no legal move.",
+      "examples": [
+        {
+          "title": "The final mating pattern",
+          "description": "The black king is in the corner and White's king supports the queen.",
+          "startFen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+          "moves": [
+            "Qg7#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qg7#",
+              "text": "Qg7# places the queen next to the black king; the white king on f6 protects the queen and covers the escape squares."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Stalemating the defending king before your own king arrives.",
+          "correction": "Leave the defender at least one flight square until your king is close enough to support the mate."
+        },
+        {
+          "mistake": "Checking endlessly instead of shrinking the king's box.",
+          "correction": "Use the queen to restrict the king's area, then bring your king."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and checkmate the lone black king with king and queen.",
+        "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+        "objective": "Deliver checkmate with king and queen.",
+        "evaluationKind": "technical",
+        "objectiveType": "CHECKMATE",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Use the queen to restrict the black king to a small box.",
+          "Bring the white king close to support the queen.",
+          "Do not stalemate; leave the king a move until the mate is ready."
+        ],
+        "hints": [
+          "Move the queen to shrink the king's box, but avoid stalemate.",
+          "Bring the king toward the enemy king before delivering the final mate."
+        ],
+        "explanation": "The king and queen mate is straightforward once you know the method: confine the lone king with the queen, bring your king close, and deliver checkmate with the queen protected by the king. The drill uses Stockfish at low strength so you can practice the technique without a difficult defence.",
+        "engine": {
+          "skillLevel": 0,
+          "depth": 4,
+          "movetimeMs": 200
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-king-rook-vs-king",
+      "track": "endgame",
+      "title": "King and Rook vs King",
+      "category": "fundamental-checkmates",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "King and rook against a lone king teaches the box method and the opposition used to drive the king to the edge.",
+      "objective": "Deliver checkmate with king and rook against a lone king.",
+      "explanation": "With king and rook, use the rook to cut the enemy king off along a rank or file, then bring your king closer to take away squares. The defending king is gradually forced to the edge of the board.\n\nWhen the defending king reaches the edge, use your king to take the opposition and move the rook for checkmate. The rook delivers mate from a safe distance while your king controls the escape squares.",
+      "examples": [
+        {
+          "title": "The back-rank mate",
+          "description": "The defending king is on the edge and the white king controls the escape squares.",
+          "startFen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+          "moves": [
+            "Ra8#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ra8#",
+              "text": "Ra8# checks along the eighth rank. The white king on g6 controls g7 and h7, so the black king has no escape."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Checking from too close where the rook can be captured.",
+          "correction": "Keep the rook at a distance and use it to cut off the king."
+        },
+        {
+          "mistake": "Rushing the rook instead of bringing the king.",
+          "correction": "The king must control escape squares; the rook alone cannot force mate."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and checkmate the lone black king with king and rook.",
+        "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+        "objective": "Deliver checkmate with king and rook.",
+        "evaluationKind": "technical",
+        "objectiveType": "CHECKMATE",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Use the rook to cut off the black king along a rank or file.",
+          "Bring the white king close to take away escape squares.",
+          "Deliver mate with the rook on the edge when the king controls the escapes."
+        ],
+        "hints": [
+          "Cut off the king with a rook move, then approach with your king.",
+          "The rook can mate from a distance when your king covers the escape squares."
+        ],
+        "explanation": "King and rook mate relies on the box method: cut the defending king off with the rook, bring your king close, and use the opposition to drive the king to the edge. The drill uses Stockfish at low strength so you can practice the full mating technique.",
+        "engine": {
+          "skillLevel": 0,
+          "depth": 4,
+          "movetimeMs": 200
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-two-bishops-vs-king",
+      "track": "endgame",
+      "title": "Two Bishops vs King",
+      "category": "fundamental-checkmates",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 11,
+      "summary": "Two bishops and a king can force checkmate against a lone king by driving it to a corner with coordinated diagonals.",
+      "objective": "Deliver checkmate with two bishops and king against a lone king.",
+      "explanation": "The two bishops control diagonals of both colors. Together with the king, they can shrink the defending king's space and force it to the edge of the board.\n\nUse the bishops side by side to create a barrier, then bring the king forward to push the defending king into a corner. The final mate usually occurs in a corner where the bishops control the escape squares and the king supports them.",
+      "examples": [
+        {
+          "title": "Two bishops coordinate",
+          "description": "White's bishops cover both colors and restrict the black king to the corner.",
+          "startFen": "7k/4B3/6K1/8/2B5/8/8/8 w - - 0 1",
+          "moves": [
+            "Bf6#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bf6#",
+              "text": "Bf6# gives check along the f6-g7-h8 diagonal. The bishop on c4 controls g8, the white king on g6 controls g7 and h7, and the black king has no escape."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Letting the bishops drift onto the same diagonal without coordinated control.",
+          "correction": "Use the bishops to create a barrier across both color complexes."
+        },
+        {
+          "mistake": "Forgetting to bring the king forward.",
+          "correction": "The king must support the bishops and take away the final escape squares."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and checkmate the lone black king with two bishops and your king.",
+        "fen": "7k/4B3/6K1/8/2B5/8/8/8 w - - 0 1",
+        "objective": "Deliver checkmate with two bishops and king.",
+        "evaluationKind": "technical",
+        "objectiveType": "CHECKMATE",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Use the bishops to create a barrier and shrink the king's space.",
+          "Bring the white king forward to support the bishops.",
+          "Force the defending king into a corner before mating."
+        ],
+        "hints": [
+          "Place the bishops side by side to cut off diagonals.",
+          "Use the king to push the defender toward the edge."
+        ],
+        "explanation": "Two bishops mate by forming a barrier that confines the lone king, then using the king to drive it to a corner. The bishops cover squares of opposite colors, so the defending king has no safe square. The drill uses a low-strength engine to let you practise the full coordination.",
+        "engine": {
+          "skillLevel": 0,
+          "depth": 4,
+          "movetimeMs": 200
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    },
+    {
+      "slug": "endgame-bishop-knight-vs-king",
+      "track": "endgame",
+      "title": "Bishop and Knight vs King",
+      "category": "fundamental-checkmates",
+      "level": "EXPERT",
+      "estimatedMinutes": 14,
+      "summary": "Bishop and knight can force checkmate, but it requires driving the king to a corner of the bishop's color within the fifty-move limit.",
+      "objective": "Coordinate the bishop and knight to mate a lone king.",
+      "explanation": "The bishop and knight mate is the hardest basic mate. The defending king must be driven to a corner that matches the bishop's color, because the final mating net only works in the correct corner.\n\nUse the king and minor pieces together to restrict the king and force it toward the right corner. The fifty-move rule makes efficiency important, so avoid random checks and focus on shrinking the available area.",
+      "examples": [
+        {
+          "title": "Coordinating the minor pieces",
+          "description": "White centralises the king and prepares to coordinate the bishop and knight.",
+          "startFen": "8/8/8/4k3/8/8/8/2B1KN2 w - - 0 1",
+          "moves": [
+            "Kf2",
+            "Kd4",
+            "Ke2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Kf2",
+              "text": "Kf2 activates the white king and moves it toward the centre."
+            },
+            {
+              "ply": 2,
+              "san": "Kd4",
+              "text": "Kd4 brings the black king toward the centre as well, testing White's coordination."
+            },
+            {
+              "ply": 3,
+              "san": "Ke2",
+              "text": "Ke2 keeps the white king central while preparing to reroute the knight toward a better square."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Checking randomly instead of coordinating the king and pieces.",
+          "correction": "Use the king and pieces to form a barrier and shrink the defending king's territory."
+        },
+        {
+          "mistake": "Driving the king to a corner of the wrong color.",
+          "correction": "Guide the king toward a corner controlled by your bishop; checkmate only works in that corner."
+        }
+      ],
+      "exercise": {
+        "kind": "play-vs-engine",
+        "prompt": "White to move. Play as White and coordinate the bishop and knight to checkmate the lone king.",
+        "fen": "8/8/8/4k3/8/8/8/2B1KN2 w - - 0 1",
+        "objective": "Deliver checkmate with bishop and knight.",
+        "evaluationKind": "technical",
+        "objectiveType": "CHECKMATE",
+        "userSide": "WHITE",
+        "planPoints": [
+          "Bring the white king toward the centre and coordinate with the bishop and knight.",
+          "Force the defending king toward a corner that matches the bishop's color.",
+          "Be patient with the fifty-move limit and avoid random checks."
+        ],
+        "hints": [
+          "Start by centralising the king.",
+          "The bishop controls one color complex; drive the king toward a corner of that color."
+        ],
+        "explanation": "Bishop and knight mate is a long technique. Use all three pieces to restrict the king, then drive it to a corner of the bishop's color for the final mating net. The drill runs Stockfish at low strength, giving you room to practise the coordination while keeping the fifty-move rule in mind.",
+        "engine": {
+          "skillLevel": 0,
+          "depth": 4,
+          "movetimeMs": 200
+        }
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; standard chess theory; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Original explanation written for Chesslyte. Standard theoretical position cross-checked against public chess theory references and verified with chess.js and Stockfish 19; no historical game is attributed."
+    }
+  ]
+}

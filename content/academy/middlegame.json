@@ -1,0 +1,3194 @@
+{
+  "track": "middlegame",
+  "lessons": [
+    {
+      "slug": "middlegame-piece-activity",
+      "track": "middlegame",
+      "title": "Piece Activity",
+      "category": "positional-fundamentals",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "Active pieces control more squares, create threats, and give you more options than passive ones.",
+      "objective": "Evaluate piece activity in a middlegame position and choose a move that improves your least active piece.",
+      "explanation": "Piece activity measures how much a piece contributes to the position. A bishop aiming at the enemy king, a rook on an open file, or a knight with safe central squares is active; a bishop blocked by its own pawns is passive.\n\nActivity is not the same as aggression. A quiet developing move that gives a piece a useful diagonal or file can be the strongest move on the board. When you compare candidate moves, ask which one makes your pieces work together and which leaves a piece staring at its own pawns.",
+      "examples": [
+        {
+          "title": "Developing with a challenge",
+          "description": "A quiet Italian Game position where small activity gains matter.",
+          "startFen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+          "moves": [
+            "Be3",
+            "Bb6",
+            "Re1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Be3",
+              "text": "Be3 develops the bishop to an active diagonal and challenges Black's bishop on c5, gaining a tempo."
+            },
+            {
+              "ply": 2,
+              "san": "Bb6",
+              "text": "Bb6 keeps the bishop on the useful a7-g1 diagonal and avoids exchanging it for a less active piece."
+            },
+            {
+              "ply": 3,
+              "san": "Re1",
+              "text": "Re1 centralises the rook on the e-file and prepares e4-e5 or d3-d4 ideas."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Moving the same piece repeatedly while the rest of the army sleeps.",
+          "correction": "Develop each minor piece toward the centre first, then look for a concrete follow-up."
+        },
+        {
+          "mistake": "Calling a move active simply because it is aggressive.",
+          "correction": "Check what the piece actually controls after the move and whether it can be challenged."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Find a move that increases your piece activity without weakening your king.",
+        "fen": "r1bq1rk1/ppp2ppp/1bnp1n2/4p3/2B1P3/2NPBN2/PPP2PPP/R2QR1K1 b - - 5 8",
+        "objective": "Develop a piece with purpose and pressure.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Bg4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Bg4",
+            "verdict": "best",
+            "explanation": "Bg4 develops the bishop actively and puts pressure on the f3 knight, forcing White to respond."
+          },
+          {
+            "san": "Be6",
+            "verdict": "playable",
+            "explanation": "Be6 is solid and develops a piece, but it is less forcing and can be met by a comfortable developing move."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 gives the king luft but spends a tempo without improving a piece."
+          },
+          {
+            "san": "Qd7",
+            "verdict": "inferior",
+            "explanation": "Qd7 blocks the bishop's development and leaves the back rank pieces congested."
+          }
+        ],
+        "planPoints": [
+          "Look for the bishop on c8 and ask which diagonal gives it the most useful scope.",
+          "Compare a forcing active move with a slow pawn move.",
+          "Keep the king safe while improving piece placement."
+        ],
+        "hints": [
+          "The bishop on c8 wants a diagonal that pressures a white piece.",
+          "The knight on f3 is defending e5 and d4 ideas."
+        ],
+        "explanation": "Black's pieces on c8 and b8 are not yet fully engaged. Bg4 places the bishop on an active diagonal and attacks the f3 knight, forcing White to deal with the pin and giving Black a useful initiative. Be6 is reasonable but less forcing, while h6 and Qd7 do not solve the bishop's passive placement."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-piece-coordination",
+      "track": "middlegame",
+      "title": "Piece Coordination",
+      "category": "positional-fundamentals",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "Pieces coordinate when they support each other, share lines, and aim at the same weaknesses.",
+      "objective": "Recognise a position where pieces work together and choose a move that completes coordination.",
+      "explanation": "A position can have equal material and still be much easier to play for one side because its pieces cooperate. Rooks need open files, bishops need diagonals, knights need secure squares, and the queen should not do all the work alone.\n\nCoordination often means finishing development before launching an attack. When every piece has a job, tactical threats appear naturally and the opponent's pieces run out of safe squares.",
+      "examples": [
+        {
+          "title": "Completing the setup",
+          "description": "Black has developed both bishops; White completes castling and central coordination.",
+          "startFen": "rn1q1rk1/pbp1bpp1/1p3n1p/3p4/3P3B/2NBPN2/PP3PPP/R2QK2R w KQ - 2 10",
+          "moves": [
+            "O-O",
+            "Nbd7",
+            "Ne5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "O-O",
+              "text": "O-O connects the rooks and brings the king to safety while keeping the central tension."
+            },
+            {
+              "ply": 2,
+              "san": "Nbd7",
+              "text": "Nbd7 develops the last knight toward the centre and supports the d5 and b6 structure."
+            },
+            {
+              "ply": 3,
+              "san": "Ne5",
+              "text": "Ne5 occupies a central outpost and coordinates with the bishop on d3."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Launching an attack with one piece before finishing development.",
+          "correction": "Develop the whole army first and let the attack grow from coordinated pieces."
+        },
+        {
+          "mistake": "Trading a well-placed defender for no concrete gain.",
+          "correction": "Ask what each trade does to the coordination of the remaining pieces."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Complete your coordination and activate the rooks.",
+        "fen": "r2q1rk1/pbpnbpp1/1p3n1p/3pN3/3P3B/2NBP3/PP3PPP/R2Q1RK1 b - - 5 11",
+        "objective": "Choose a move that connects and centralises the remaining pieces.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Re8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Re8",
+            "verdict": "best",
+            "explanation": "Re8 centralises the rook on the e-file and completes coordination with the pieces around the centre."
+          },
+          {
+            "san": "c5",
+            "verdict": "playable",
+            "explanation": "c5 challenges the centre, but it weakens d5 and does not develop a piece."
+          },
+          {
+            "san": "Nxe5",
+            "verdict": "playable",
+            "explanation": "Trading on e5 is reasonable, but it releases the central tension and gives White a comfortable recapture."
+          },
+          {
+            "san": "h5",
+            "verdict": "inferior",
+            "explanation": "h5 loosens the kingside pawns without addressing the central tension; White can continue with Ng5 or h4."
+          }
+        ],
+        "planPoints": [
+          "Identify pieces that are not yet doing a job.",
+          "Look for a rook move that supports the centre.",
+          "Avoid pawn moves that create weaknesses for no tactical return."
+        ],
+        "hints": [
+          "The rook on f8 can move to a central file.",
+          "Black's knight on d7 is trying to cover e5 and c5."
+        ],
+        "explanation": "Black's development is almost complete, and Re8 puts the rook behind the central tension while supporting the pieces around e5. c5 and Nxe5 are playable but release pressure too early; h5 only weakens squares around the king."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-worst-placed-piece",
+      "track": "middlegame",
+      "title": "Improving the Worst-Placed Piece",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A practical planning shortcut is to find your least useful piece and give it a clearly better role.",
+      "objective": "Identify the worst-placed piece and choose a rerouting plan.",
+      "explanation": "When no forcing move jumps out, look for the piece doing least for the position. A knight on the rim, a bishop blocked by pawns, or a rook behind a locked pawn can all be improved.\n\nRerouting usually costs a move or two, so check that the opponent cannot punish the time. The test is whether the new square gives the piece more influence, better coordination, or a concrete target.",
+      "examples": [
+        {
+          "title": "Rerouting the queen's knight",
+          "description": "Black's b8 knight has several possible routes; bd7 is the natural first step.",
+          "startFen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+          "moves": [
+            "Bb7",
+            "d4",
+            "Qe8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bb7",
+              "text": "Bb7 develops the c8 bishop along the long diagonal, immediately improving Black's worst-placed minor piece."
+            },
+            {
+              "ply": 2,
+              "san": "d4",
+              "text": "d4 claims central space and frees the c1 bishop, improving White's coordination."
+            },
+            {
+              "ply": 3,
+              "san": "Qe8",
+              "text": "Qe8 connects the queen with the kingside pieces and prepares to reposition the rooks."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Spending all your time on the best-placed piece.",
+          "correction": "Ask which piece is doing the least and improve it first."
+        },
+        {
+          "mistake": "Rerouting a piece to a square that is immediately attacked.",
+          "correction": "Check the opponent's replies before beginning a multi-move plan."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Improve the worst-placed white piece.",
+        "fen": "r3qrk1/1bp1bppp/p1np1n2/1p2p3/3PP3/1BP2N1P/PP3PP1/RNBQR1K1 w - - 1 11",
+        "objective": "Find a rerouting move that brings an undeveloped piece into the game.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Nbd2"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Nbd2",
+            "verdict": "best",
+            "explanation": "Nbd2 reroutes the b1 knight toward c4, f1, or e4 and connects the rooks."
+          },
+          {
+            "san": "Re2",
+            "verdict": "playable",
+            "explanation": "Re2 lifts the rook toward the centre, but it leaves the b1 knight sitting on its original square."
+          },
+          {
+            "san": "Ng5",
+            "verdict": "inferior",
+            "explanation": "Ng5 jumps toward the kingside but can be met by ...h6 and leaves the worst-placed knight untouched."
+          },
+          {
+            "san": "a3",
+            "verdict": "playable",
+            "explanation": "a3 is a useful waiting move, but improving the knight is the more purposeful plan."
+          }
+        ],
+        "planPoints": [
+          "The b1 knight is still on its starting square.",
+          "The d2 square opens a route toward c4 or f1.",
+          "Improve the piece while keeping the centre stable."
+        ],
+        "hints": [
+          "Look at the knight on b1, not the knight on f3.",
+          "The d2 square is empty and safe."
+        ],
+        "explanation": "The b1 knight is White's least active piece. Nbd2 begins a useful rerouting toward c4 or f1, connects the rooks, and prepares d4 or c4 ideas without loosening the position. d4 and a3 are playable but leave the problem unsolved; Ng5 is premature and can be met by ...h6."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-weak-squares",
+      "track": "middlegame",
+      "title": "Weak Squares",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A weak square is one that can no longer be defended by a pawn and can become a permanent home for an enemy piece.",
+      "objective": "Identify a weak square and choose a move that exploits it.",
+      "explanation": "Squares become weak when the pawns that could defend them have moved away or been exchanged. A weak square is not automatically lost, but it becomes a permanent target for a knight or bishop.\n\nBefore occupying a weak square, check what the opponent can do about it. If the square can be supported by your own pieces and cannot be challenged by a pawn, the occupier can dominate the position.",
+      "examples": [
+        {
+          "title": "Dark-square weaknesses after bxc3",
+          "description": "White's doubled c-pawns give Black long-term targets, but careless piece moves can create new weaknesses.",
+          "startFen": "r1b2rk1/ppq2ppp/2n1pn2/2pp4/2PP4/P1PBPN2/5PPP/R1BQ1RK1 w - - 1 10",
+          "moves": [
+            "Bb2",
+            "dxc4",
+            "Bxc4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bb2",
+              "text": "Bb2 develops the bishop to b2 and supports central play."
+            },
+            {
+              "ply": 2,
+              "san": "dxc4",
+              "text": "dxc4 tests White's centre and fixes the pawn structure."
+            },
+            {
+              "ply": 3,
+              "san": "Bxc4",
+              "text": "Bxc4 recaptures with a well-placed bishop, keeping the dark-square structure under watch."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Occupying a weak square without support.",
+          "correction": "Check that the piece cannot simply be chased away or exchanged."
+        },
+        {
+          "mistake": "Creating new pawn weaknesses while trying to attack one.",
+          "correction": "Prefer piece play and only advance pawns when the gains are concrete."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Choose a move that improves your position without creating a new weakness.",
+        "fen": "r1b2rk1/ppq2ppp/2n1pn2/2p5/2BP4/P1P1PN2/1B3PPP/R2Q1RK1 b - - 0 11",
+        "objective": "Avoid an unsupported knight jump and activate a piece.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Re8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Re8",
+            "verdict": "best",
+            "explanation": "Re8 centralises the rook and keeps the pawn structure flexible while preparing further development."
+          },
+          {
+            "san": "Bd7",
+            "verdict": "playable",
+            "explanation": "Bd7 develops the bishop and frees the back rank without weakening the pawns."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 gives the king luft, but it is a small concession on the kingside."
+          },
+          {
+            "san": "Ne5",
+            "verdict": "inferior",
+            "explanation": "Ne5 looks active, but White's d4 pawn controls e5, so the knight can be won or driven back."
+          }
+        ],
+        "planPoints": [
+          "Check which central squares are controlled by enemy pawns.",
+          "Prefer developing moves that do not create new pawn holes.",
+          "Look for a rook move that supports the centre."
+        ],
+        "hints": [
+          "The white d4 pawn controls e5, so a black knight would be unstable there.",
+          "Develop the c8 bishop or activate the f8 rook."
+        ],
+        "explanation": "Ne5 lands on a square controlled by White's d4 pawn and loses the knight to dxe5. Re8 is the cleanest way to coordinate the rooks and support the centre, while Bd7 and h6 are reasonable but less active."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-outposts",
+      "track": "middlegame",
+      "title": "Outposts",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "An outpost is a square in enemy territory, protected by your pawn, that the opponent's pawns can no longer attack.",
+      "objective": "Recognise a protected outpost and choose a move that occupies or challenges it.",
+      "explanation": "Knights especially love outposts because they control many squares from a central post and cannot be easily attacked by pawns. A bishop can also use an outpost to dominate a diagonal.\n\nAn outpost is strongest when it is supported by a pawn, cannot be challenged by an enemy pawn, and the opposing side has no pieces able to expel the occupier. Be careful: a piece that lands on a square controlled by even one enemy pawn is not on an outpost.",
+      "examples": [
+        {
+          "title": "A knight on e5",
+          "description": "White has a protected central outpost on e5 supported by the d4 pawn.",
+          "startFen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 10",
+          "moves": [
+            "Ne5",
+            "Nd7",
+            "f4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne5",
+              "text": "Ne5 occupies the protected outpost on e5, supported by the d4 pawn and difficult for Black to chase with pawns."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "Nd7 reroutes the f6 knight away from the centre and prepares ...f6 or ...Nb6 to challenge the outpost."
+            },
+            {
+              "ply": 3,
+              "san": "f4",
+              "text": "f4 supports the outpost and gains space on the kingside, though it loosens some light squares."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Calling every central square an outpost.",
+          "correction": "An outpost must be protected and should not be attackable by an enemy pawn."
+        },
+        {
+          "mistake": "Never challenging an enemy outpost.",
+          "correction": "Trade the knight off or attack it with pieces before it becomes permanent."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Challenge White's outpost on e5.",
+        "fen": "r1bq1rk1/pp1nbppp/2n1p3/3pN3/2PP1P2/2N1P3/PP2B1PP/R1BQ1RK1 b - - 0 11",
+        "objective": "Find the pawn move that attacks the outpost and forces a decision.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "f6"
+        ],
+        "candidateMoves": [
+          {
+            "san": "f6",
+            "verdict": "best",
+            "explanation": "f6 attacks the e5 knight and forces it to retreat or trade, reducing White's central control."
+          },
+          {
+            "san": "Ncxe5",
+            "verdict": "playable",
+            "explanation": "Ncxe5 trades off the outpost knight, but White can recapture with the d-pawn and keep a strong central mass."
+          },
+          {
+            "san": "Bd6",
+            "verdict": "playable",
+            "explanation": "Bd6 develops and eyes the centre, but it does not challenge the knight immediately."
+          },
+          {
+            "san": "Qe8",
+            "verdict": "inferior",
+            "explanation": "Qe8 is passive and allows White to increase the pressure without solving the outpost."
+          }
+        ],
+        "planPoints": [
+          "The white knight on e5 is protected by the d4 pawn.",
+          "Attack the knight with a pawn if possible.",
+          "Trading on e5 is possible but lets White recapture toward the centre."
+        ],
+        "hints": [
+          "The f7 pawn can advance one square to attack e5.",
+          "Think about which recapture White would prefer."
+        ],
+        "explanation": "f6 attacks the e5 knight and asks White to decide immediately. Ncxe5 leads to dxe5 when White keeps a protected central pawn, and Bd6 or Qe8 are slower. Challenging an outpost with a pawn is usually the cleanest way to remove it."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-space-advantage",
+      "track": "middlegame",
+      "title": "Space Advantage",
+      "category": "positional-fundamentals",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "Controlling more territory gives your pieces more room and squeezes the opponent's pieces into a smaller area.",
+      "objective": "Recognise a space advantage and choose a move that consolidates it.",
+      "explanation": "Space is the amount of safe territory your pieces can use. A space advantage pushes enemy pieces back and makes it harder for them to switch flanks. In many openings White gains space with a central pawn chain and then develops calmly.\n\nSpace is only an advantage if your pieces can use it. Avoid pushing too many pawns forward without support, because overextended pawns become targets. Consolidate development and keep the opponent under restraint.",
+      "examples": [
+        {
+          "title": "Space in the French Advance",
+          "description": "White has a protected d4/e5 pawn chain; Black develops behind the chain.",
+          "startFen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/1P1P4/P4N2/5PPP/RNBQKB1R b KQkq - 0 8",
+          "moves": [
+            "Rc8",
+            "Be2",
+            "Nge7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rc8",
+              "text": "Rc8 places the rook on the c-file, contesting White's queenside space."
+            },
+            {
+              "ply": 2,
+              "san": "Be2",
+              "text": "Be2 develops the bishop toward a useful diagonal and prepares castling."
+            },
+            {
+              "ply": 3,
+              "san": "Nge7",
+              "text": "Nge7 develops the knight toward f5 or g6, where it can press against the white chain."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing every pawn to gain more space.",
+          "correction": "Support your space with pieces and keep the pawn chain connected."
+        },
+        {
+          "mistake": "Trading pieces that help defend the space advantage.",
+          "correction": "Keep enough pieces to make the opponent's cramped position uncomfortable."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Consolidate the space advantage and complete your development.",
+        "fen": "2r1kb1r/pp1bnppp/1qn1p3/3pP3/1P1P4/P4N2/4BPPP/RNBQK2R w KQk - 3 10",
+        "objective": "Choose a developing move that strengthens the central position.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "O-O"
+        ],
+        "candidateMoves": [
+          {
+            "san": "O-O",
+            "verdict": "best",
+            "explanation": "O-O brings the king to safety, connects the rooks, and prepares to support the centre with pieces."
+          },
+          {
+            "san": "Nc3",
+            "verdict": "playable",
+            "explanation": "Nc3 develops a piece and supports the centre, though castling remains a priority."
+          },
+          {
+            "san": "h4",
+            "verdict": "playable",
+            "explanation": "h4 gains kingside space but loosens the king position before castling."
+          },
+          {
+            "san": "Qb3",
+            "verdict": "inferior",
+            "explanation": "Qb3 attacks b7 but leaves the king in the centre and can be met by ...Na5, hitting the queen."
+          }
+        ],
+        "planPoints": [
+          "White's d4/e5 pawn chain gives useful central space.",
+          "The king is still in the centre and needs castling.",
+          "Develop pieces to support the chain instead of advancing more pawns."
+        ],
+        "hints": [
+          "Bring the king to safety.",
+          "The f1 bishop has already moved to e2."
+        ],
+        "explanation": "O-O is the most purposeful move: it completes kingside development and lets the rooks work behind the central pawns. Nc3 and h4 are playable but less urgent, while Qb3 is premature without castling and gives Black time to organise resistance."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-open-files",
+      "track": "middlegame",
+      "title": "Open Files",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "An open file has no pawns on it at all; rooks become powerful when they occupy or control it.",
+      "objective": "Find an open file and choose a move that activates a rook on it.",
+      "explanation": "An open file contains no pawns of either colour. Because rooks need long lines, placing them on open files is one of the simplest ways to increase their activity. The goal is usually to penetrate to the seventh rank, attack a weak pawn, or double rooks.\n\nOpen files also become invasion routes for the opponent, so a file is useful only if the entry squares are reasonably safe. Compare rook moves by asking which one creates a real threat or supports a central plan.",
+      "examples": [
+        {
+          "title": "Activating the rooks",
+          "description": "The c- and d-files are open or semi-open; Black has just played ...c6.",
+          "startFen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "moves": [
+            "Qc2",
+            "Nf8",
+            "Rab1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc2",
+              "text": "Qc2 moves the queen off the d-file and keeps an eye on the c-file while preparing Rfd1 or Rfe1."
+            },
+            {
+              "ply": 2,
+              "san": "Nf8",
+              "text": "Nf8 reroutes the d7 knight toward g6 or e6 and makes room on the back rank."
+            },
+            {
+              "ply": 3,
+              "san": "Rab1",
+              "text": "Rab1 places the rook on the b-file to support the queenside pawn structure and future b-pawn play."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Doubling rooks on a closed file with no entry squares.",
+          "correction": "Choose files where a rook can penetrate or attack a real weakness."
+        },
+        {
+          "mistake": "Ignoring the opponent's open file.",
+          "correction": "Contest the file or make sure your king is not exposed to invasion."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Find the most active move that develops a piece toward the open lines.",
+        "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 3 11",
+        "objective": "Choose a move that frees the position and activates a bishop.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Bg4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Bg4",
+            "verdict": "best",
+            "explanation": "Bg4 develops the bishop with activity against the f3 knight and frees the c8 bishop's path."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 is a useful waiting move to give the king luft, but it does not activate a piece."
+          },
+          {
+            "san": "Qb6",
+            "verdict": "playable",
+            "explanation": "Qb6 puts the queen on an active diagonal and pressures d4, though the queen can be harassed."
+          },
+          {
+            "san": "Rb8",
+            "verdict": "inferior",
+            "explanation": "Rab8 places the rook behind the b-pawn without a concrete target on the b-file."
+          }
+        ],
+        "planPoints": [
+          "The c8 bishop is not yet developed.",
+          "The f3 knight is a potential target along the g4 diagonal.",
+          "Rooks should be placed where they have real entry squares or targets."
+        ],
+        "hints": [
+          "Look at the bishop on c8 and the b7 pawn; the bishop can use a diagonal to g4.",
+          "A move that attacks the f3 knight gains time."
+        ],
+        "explanation": "Bg4 develops the c8 bishop and attacks the f3 knight, forcing White to respond and creating useful tension. h6 and Qb6 are playable but slower; Rab8 places a rook on a file where it has no immediate target."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-semi-open-files",
+      "track": "middlegame",
+      "title": "Semi-Open Files",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A semi-open file contains no pawns of your own, only an enemy pawn—perfect for a rook to attack.",
+      "objective": "Identify a semi-open file and choose the move that activates a rook against the pawn on it.",
+      "explanation": "A semi-open file has no pawns of your colour. Your rook can attack an enemy pawn on that file and apply pressure without being blocked by its own pawns. In the Sicilian Defence, for example, Black often gets the semi-open c-file after exchanging the c-pawn.\n\nRooks belong on semi-open files when they have a target. Combine this with piece pressure and avoid swapping off all the attackers too early.",
+      "examples": [
+        {
+          "title": "Queenside castling and the c-file",
+          "description": "White chooses opposite-side castling in a Najdorf structure.",
+          "startFen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 10",
+          "moves": [
+            "O-O-O",
+            "Nbd7",
+            "Kb1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "O-O-O",
+              "text": "O-O-O places the rook on the d-file, aiming at the central tension and preparing kingside action."
+            },
+            {
+              "ply": 2,
+              "san": "Nbd7",
+              "text": "Nbd7 develops the knight toward b6/c5 and supports the queenside dark squares."
+            },
+            {
+              "ply": 3,
+              "san": "Kb1",
+              "text": "Kb1 steps the king off the c-file and connects the rooks, preparing pressure along the open lines."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Putting a rook on a file where the only target is well defended.",
+          "correction": "Combine rook pressure with a second attacker before committing."
+        },
+        {
+          "mistake": "Forgetting that castling long exposes the king to the opponent's semi-open file.",
+          "correction": "Check which files the opponent's rooks can use after you castle."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Activate a rook on the semi-open c-file.",
+        "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/1K1R1B1R b - - 6 11",
+        "objective": "Choose a move that puts a rook on an open line with a concrete target.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Rc8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Rc8",
+            "verdict": "best",
+            "explanation": "Rc8 activates the rook on the c-file, where it creates pressure against the castled king and supports queenside play."
+          },
+          {
+            "san": "Qb6",
+            "verdict": "playable",
+            "explanation": "Qb6 is active, but the queen may be harassed and does not place a rook on the open file."
+          },
+          {
+            "san": "Nd5",
+            "verdict": "playable",
+            "explanation": "Nd5 jumps to a central square, but White's c3 knight and e4 pawn can challenge it."
+          },
+          {
+            "san": "a5",
+            "verdict": "inferior",
+            "explanation": "a5 gains queenside space but does not activate a rook or address the central tension."
+          }
+        ],
+        "planPoints": [
+          "After O-O-O the white king sits on the c-file.",
+          "The c-file is clear for Black's a8 rook.",
+          "Look for a move that combines rook activity with a threat."
+        ],
+        "hints": [
+          "The a8 rook has an open path along the c-file after the b8 knight moves.",
+          "Castling long placed the white king on c1."
+        ],
+        "explanation": "Rc8 puts the rook on a semi-open file aimed toward the white king's new position. Qb6 and Nd5 are playable but do not solve the missing rook activity; a5 is too slow and ignores the open lines."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-weak-pawns",
+      "track": "middlegame",
+      "title": "Weak Pawns",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Pawns that cannot advance safely or be defended by other pawns become targets; pieces should defend them or create counterplay.",
+      "objective": "Recognise a weak pawn and choose a move that defends it or activates the pieces around it.",
+      "explanation": "Pawns are weak when they are isolated, backward, or on a semi-open file where enemy pieces can attack them. Because pawns cannot move backwards, a weakness can last for the whole game.\n\nDefending a weak pawn passively can tie down your pieces. Often the best practical approach is to keep it protected by pieces while seeking activity elsewhere, or to advance it safely to eliminate the weakness.",
+      "examples": [
+        {
+          "title": "A central target on d4",
+          "description": "White has an isolated d4 pawn; Black develops behind it.",
+          "startFen": "r1bqkb1r/pp3ppp/1nn1p3/8/3P4/1BN2N2/PP3PPP/R1BQK2R b KQkq - 0 9",
+          "moves": [
+            "Be7",
+            "O-O",
+            "O-O"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Be7",
+              "text": "Be7 develops the bishop and prepares to castle, keeping the d4 pawn under long-term watch."
+            },
+            {
+              "ply": 2,
+              "san": "O-O",
+              "text": "O-O brings the king to safety and connects the rooks."
+            },
+            {
+              "ply": 3,
+              "san": "O-O",
+              "text": "O-O completes White's kingside development and keeps the d4 pawn covered by pieces."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Advancing a weak pawn into squares controlled by enemy pieces.",
+          "correction": "Only push it if it gains concrete space or can be supported by another pawn."
+        },
+        {
+          "mistake": "Tying every piece to the defence of one pawn.",
+          "correction": "Use pieces actively; trade the pawn if that frees your position."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Defend the weak d4 pawn while improving your development.",
+        "fen": "r1bq1rk1/pp2bppp/1nn1p3/8/3P4/1BN2N2/PP3PPP/R1BQ1RK1 w - - 3 11",
+        "objective": "Find an active move that supports the central pawn.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Re1"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Re1",
+            "verdict": "best",
+            "explanation": "Re1 places the rook on the e-file and prepares to support the d4 pawn while completing development."
+          },
+          {
+            "san": "Be3",
+            "verdict": "playable",
+            "explanation": "Be3 develops the bishop and defends d4, though it is passive and does not activate the rook."
+          },
+          {
+            "san": "a3",
+            "verdict": "playable",
+            "explanation": "a3 gains queenside space but does not develop a piece or address king safety."
+          },
+          {
+            "san": "Ng5",
+            "verdict": "inferior",
+            "explanation": "Ng5 is premature; Black can play ...h6 and the knight is not contributing to the defence of d4."
+          }
+        ],
+        "planPoints": [
+          "The d4 pawn is a long-term target.",
+          "The f1 rook can move to e1 after castling.",
+          "Develop pieces that defend the pawn while also creating activity."
+        ],
+        "hints": [
+          "Look for a rook move along the e-file.",
+          "The bishop on c1 can also defend d4 from e3."
+        ],
+        "explanation": "Re1 activates the rook on the e-file and prepares to meet pressure on d4 with pieces. Be3 is solid too, but a3 and especially Ng5 spend time without solving the weak-pawn issue; Ng5 also allows ...h6 to chase the knight."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-isolated-pawns",
+      "track": "middlegame",
+      "title": "Isolated Pawns",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "An isolated pawn has no friendly pawns on adjacent files; it can be strong in the middlegame and weak in the endgame.",
+      "objective": "Handle an isolated pawn position by choosing between piece activity and blockade.",
+      "explanation": "An isolated pawn stands alone because the pawns on both adjacent files are gone. The pawn can control useful central squares and give dynamic play, but it cannot be defended by another pawn and the squares in front of it are often strong blockading posts.\n\nIf you have the isolated pawn, use the extra freedom for pieces and avoid unnecessary exchanges. If you play against it, blockade the pawn and trade pieces to reach an endgame where the weakness is easier to exploit.",
+      "examples": [
+        {
+          "title": "Black's isolated d5 pawn",
+          "description": "White has traded the c-pawns to leave Black with an isolated pawn on d5.",
+          "startFen": "r1bq1rk1/pp3ppp/2n2n2/2bp4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+          "moves": [
+            "Ne5",
+            "Re8",
+            "Bg5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne5",
+              "text": "Ne5 puts a knight on a powerful central square and attacks the c6 knight."
+            },
+            {
+              "ply": 2,
+              "san": "Re8",
+              "text": "Re8 activates the rook on the e-file and supports the central defensive pieces."
+            },
+            {
+              "ply": 3,
+              "san": "Bg5",
+              "text": "Bg5 develops with pressure against the f6 knight and increases the piece activity that the isolated pawn grants."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Trading pieces automatically when you own the isolated pawn.",
+          "correction": "Keep enough pieces on the board to make the dynamic potential count."
+        },
+        {
+          "mistake": "Blockading with a pawn that can be chased away.",
+          "correction": "Use a knight or bishop that is secure on the blockading square."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Play actively around the isolated d5 pawn.",
+        "fen": "r1bqr1k1/pp3ppp/2n2n2/2bpN1B1/8/2N3P1/PP2PPBP/R2Q1RK1 b - - 3 11",
+        "objective": "Choose a move that develops and supports the central pawn instead of leaving it passive.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Be6"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Be6",
+            "verdict": "best",
+            "explanation": "Be6 develops the c8 bishop to an active square and supports d5, giving the isolated pawn strong piece cover."
+          },
+          {
+            "san": "Nxe5",
+            "verdict": "playable",
+            "explanation": "Nxe5 trades a defender, but it releases tension and may allow White to recapture with a strong centre."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 gains kingside space and attacks the g5 bishop, but it is not the most active development."
+          },
+          {
+            "san": "Qd6",
+            "verdict": "inferior",
+            "explanation": "Qd6 places the queen on a square where it can be harassed and blocks the d-file behind the isolated pawn."
+          }
+        ],
+        "planPoints": [
+          "The d5 pawn is isolated and must be defended actively.",
+          "The c8 bishop is a key piece for supporting d5 and generating counterplay.",
+          "Keep the queen centralised but not exposed to cheap attacks."
+        ],
+        "hints": [
+          "Develop the bishop from c8 toward the centre.",
+          "The d5 pawn needs support from a piece, not another pawn."
+        ],
+        "explanation": "Be6 develops the bishop with a direct role in defending d5 and keeps the position active. Nxe5 and h6 are playable but less purposeful, while Qd6 lets White gain time with attacks and does not coordinate the pieces well."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-doubled-pawns",
+      "track": "middlegame",
+      "title": "Doubled Pawns",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "summary": "Doubled pawns cannot defend each other on the same file, but the open file and bishop pair can compensate.",
+      "objective": "Evaluate the compensation for doubled pawns and choose a move that uses the open lines.",
+      "explanation": "Doubled pawns are two pawns of the same colour on the same file. They lose the ability to form a protective chain and may make a pawn island, but they often open a file or diagonally activate a bishop.\n\nThe trade-off is clear: if the doubled pawns cannot be attacked and the open file or bishop pair is strong, they may be fine. If the position simplifies, they often become a serious endgame liability.",
+      "examples": [
+        {
+          "title": "Bishop pair for doubled pawns",
+          "description": "After ...Bxc3 and bxc3, White has doubled c-pawns and the bishop pair.",
+          "startFen": "r1bq1rk1/pp3ppp/2n1pn2/2pp4/2PP4/P1PBPN2/5PPP/R1BQ1RK1 b - - 0 9",
+          "moves": [
+            "Qc7",
+            "Bb2",
+            "dxc4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc7",
+              "text": "Qc7 places the queen on a useful diagonal and prepares ...dxc4 or ...e5 ideas."
+            },
+            {
+              "ply": 2,
+              "san": "Bb2",
+              "text": "Bb2 activates the c1 bishop along the long diagonal; the open b-file offers counterplay."
+            },
+            {
+              "ply": 3,
+              "san": "dxc4",
+              "text": "dxc4 captures the pawn and tests White's structure, though it opens lines for White's bishops."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Assuming doubled pawns are always bad.",
+          "correction": "Look for open files, bishop pair, and central control as compensation."
+        },
+        {
+          "mistake": "Trading all the pieces when you have the bishop pair against doubled pawns.",
+          "correction": "Keep pieces active to exploit the long diagonals and open lines."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Use the bishop pair and open b-file to create activity.",
+        "fen": "r1b2rk1/ppq2ppp/2n1pn2/2p5/2pP4/P1PBPN2/1B3PPP/R2Q1RK1 w - - 0 11",
+        "objective": "Pick a move that activates the bishop toward the long diagonal.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Bxc4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Bxc4",
+            "verdict": "best",
+            "explanation": "Bxc4 recaptures the pawn with the bishop, activating it on the a2-g8 diagonal and maintaining the bishop pair."
+          },
+          {
+            "san": "Qe2",
+            "verdict": "playable",
+            "explanation": "Qe2 develops the queen toward the centre, but it does not recapture the pawn or activate the bishop immediately."
+          },
+          {
+            "san": "Nd2",
+            "verdict": "playable",
+            "explanation": "Nd2 reroutes the f3 knight toward the queenside, though the bishop on d3 remains passive."
+          },
+          {
+            "san": "a4",
+            "verdict": "inferior",
+            "explanation": "a4 attacks space on the queenside but ignores the active bishop on d3 and the open lines."
+          }
+        ],
+        "planPoints": [
+          "The bishop on d3 can recapture on c4 and become active.",
+          "White's bishop pair is an important long-term asset.",
+          "The b-file is open for rooks."
+        ],
+        "hints": [
+          "Which bishop can capture the pawn on c4?",
+          "Recapturing with the bishop keeps the bishop pair active."
+        ],
+        "explanation": "Bxc4 recaptures with the bishop and places it on a long diagonal pointing toward g8, while preserving the bishop pair. Qe2 and Nd2 are playable but leave the pawn on c4 and the bishop passive; a4 ignores the main activity."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-backward-pawns",
+      "track": "middlegame",
+      "title": "Backward Pawns",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A backward pawn lags behind its neighbours on an open or semi-open file and can be attacked from the front.",
+      "objective": "Identify a backward pawn and choose a move that defends it or activates the pieces around it.",
+      "explanation": "A backward pawn is behind neighbouring pawns on the same rank structure, cannot advance safely because the square in front is controlled, and often sits on a half-open file. It is a classic target because it cannot be protected by another pawn.\n\nCommon responses are to defend the pawn with pieces, trade it off if the position allows, or create counterplay elsewhere. The opponent's job is to blockade the front square and pile up attackers.",
+      "examples": [
+        {
+          "title": "The c7 pawn as a target",
+          "description": "Black's c7 pawn lags behind the b6/d5 structure and the c-file is a target.",
+          "startFen": "r2q1rk1/pbpnbpp1/1p3n1p/3p4/3P3B/2NBPN2/PP3PPP/R2Q1RK1 w - - 4 11",
+          "moves": [
+            "Qc2",
+            "Re8",
+            "Rfe1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc2",
+              "text": "Qc2 moves the queen toward the c-file and supports central play against the backward pawn."
+            },
+            {
+              "ply": 2,
+              "san": "Re8",
+              "text": "Re8 activates the rook on the e-file and defends the central structure."
+            },
+            {
+              "ply": 3,
+              "san": "Rfe1",
+              "text": "Rfe1 supports the e-pawn and prepares central pressure while keeping an eye on the c-file."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing a backward pawn forward into a strong control square.",
+          "correction": "First eliminate the controlling piece or defend the pawn with pieces."
+        },
+        {
+          "mistake": "Ignoring the enemy's build-up against a backward pawn.",
+          "correction": "Create counterplay or defend it before the attackers double up."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Defend the backward c7 pawn and improve coordination.",
+        "fen": "r2qr1k1/pbpnbpp1/1p3n1p/3p4/3P3B/2NBPN2/PPQ2PPP/R3R1K1 b - - 7 12",
+        "objective": "Choose a move that reinforces the queenside without weakening the centre.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Rc8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Rc8",
+            "verdict": "best",
+            "explanation": "Rc8 places the rook behind the c7 pawn, defending it and preparing to contest the c-file."
+          },
+          {
+            "san": "Qc8",
+            "verdict": "playable",
+            "explanation": "Qc8 also protects c7, but it leaves the queen tied to the defence of a single pawn."
+          },
+          {
+            "san": "Rb8",
+            "verdict": "playable",
+            "explanation": "Rab8 activates the rook on the b-file, but it does not directly protect the backward pawn."
+          },
+          {
+            "san": "Ne4",
+            "verdict": "inferior",
+            "explanation": "Ne4 jumps into a square controlled by White's c3 knight and can be exchanged or driven away."
+          }
+        ],
+        "planPoints": [
+          "The c7 pawn is the weakest point in Black's queenside structure.",
+          "The a8 rook can move to c8 to defend it.",
+          "Avoid moving pieces to squares controlled by enemy knights."
+        ],
+        "hints": [
+          "Look at the retreat square behind c7.",
+          "The a8 rook has a clear path along the eighth rank to c8."
+        ],
+        "explanation": "Rc8 defends c7 with a rook and clears the way for further queenside coordination. Qc8 and Rab8 are playable but passive; Ne4 is a tactical mistake because White can trade or chase the knight."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-hanging-pawns",
+      "track": "middlegame",
+      "title": "Hanging Pawns",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Hanging pawns are a pair of connected pawns on the fourth rank with no neighbouring pawns; they can be strong or vulnerable.",
+      "objective": "Evaluate hanging pawns and choose a move that increases pressure or liquidates the weak pair.",
+      "explanation": "Hanging pawns (classically on c4/d4 or c5/d5) are connected but isolated from the rest of the pawn mass. They control important central squares and can advance to create space, but they also present targets on open files.\n\nWhen playing against them, blockade their advance and attack with pieces. When you have them, use the space to develop actively or advance one pawn to create an open game before the opponent can pile up pressure.",
+      "examples": [
+        {
+          "title": "Challenging the c5 pawn",
+          "description": "Black's c5 and d5 pawns stand without neighbouring pawns on the fourth rank.",
+          "startFen": "r1bq1rk1/pp2bppp/2n2n2/2pp4/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 9",
+          "moves": [
+            "dxc5",
+            "Bxc5",
+            "Na4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "dxc5",
+              "text": "dxc5 captures the c5 pawn and forces Black to decide how to recapture around the hanging pair."
+            },
+            {
+              "ply": 2,
+              "san": "Bxc5",
+              "text": "Bxc5 activates the bishop on the c5 square and supports the d5 pawn, but the bishop becomes a target."
+            },
+            {
+              "ply": 3,
+              "san": "Na4",
+              "text": "Na4 attacks the c5 bishop with a knight, gaining a tempo and increasing nuisance value."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Advancing both hanging pawns without support.",
+          "correction": "Keep them connected and advance only when the move creates a concrete threat."
+        },
+        {
+          "mistake": "Trading all the remaining pieces too quickly.",
+          "correction": "Hanging pawns are less dangerous in simplified positions, so the attacker benefits from exchanges."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Save the attacked bishop and choose the best square.",
+        "fen": "r1bq1rk1/pp3ppp/2n2n2/2bp4/N7/5NP1/PP2PPBP/R1BQ1RK1 b - - 1 10",
+        "objective": "Preserve the active bishop without giving up the central structure.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Bb6"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Bb6",
+            "verdict": "best",
+            "explanation": "Bb6 retreats the bishop to an active diagonal and keeps the bishop away from the a4 knight's attacks."
+          },
+          {
+            "san": "Be7",
+            "verdict": "playable",
+            "explanation": "Be7 retreats to a solid defensive square but is more passive and blocks the e-file."
+          },
+          {
+            "san": "Qe7",
+            "verdict": "inferior",
+            "explanation": "Qe7 does not move the attacked bishop, so White can capture it and win a piece."
+          },
+          {
+            "san": "Bd6",
+            "verdict": "playable",
+            "explanation": "Bd6 is an active square, though the bishop could be challenged by pieces around the centre."
+          }
+        ],
+        "planPoints": [
+          "The bishop on c5 is attacked by the knight on a4.",
+          "Bb6 keeps the bishop on a useful diagonal.",
+          "Leaving the bishop en prise loses material."
+        ],
+        "hints": [
+          "Move the attacked bishop to b6 or e7.",
+          "Make sure the destination is not occupied or attacked by a pawn."
+        ],
+        "explanation": "Bb6 is the cleanest retreat: it saves the bishop while keeping it on a long diagonal. Be7 is playable but passive and Bd6 is active though potentially exposed; Qe7 ignores the threat and loses the bishop."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-pawn-chains",
+      "track": "middlegame",
+      "title": "Pawn Chains",
+      "category": "positional-fundamentals",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "A pawn chain is a diagonal line of pawns that supports itself; attack its base, not its head.",
+      "objective": "Identify the base of a pawn chain and choose a move that attacks or defends it.",
+      "explanation": "Pawn chains form when pawns protect each other diagonally, creating a wall that controls squares and restricts pieces. The head of the chain is usually the most advanced pawn; the base is the pawn at the back that supports the rest.\n\nThe classic strategy is to attack a chain at its base, where it cannot be defended by another pawn. If you own the chain, protect the base with pieces and use the space behind the chain to manoeuvre.",
+      "examples": [
+        {
+          "title": "Locked central chains",
+          "description": "White's d5/e4 pawns and Black's e5/d6 pawns form opposing chains.",
+          "startFen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "moves": [
+            "Ne1",
+            "Nd7",
+            "Nd3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne1",
+              "text": "Ne1 reroutes the f3 knight toward d3 or c2, where it can support the queenside or press the chain."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "Nfd7 moves the f6 knight out of the way and prepares ...f5 or ...Nb6 to challenge the chain."
+            },
+            {
+              "ply": 3,
+              "san": "Nd3",
+              "text": "Nd3 brings the knight to a useful square supporting b4 and c5 ideas."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Attacking the head of a solid pawn chain.",
+          "correction": "Look for the base where the pawns are weakest."
+        },
+        {
+          "mistake": "Pushing more pawns and leaving the base undefended.",
+          "correction": "Support the base with pieces before expanding further."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Choose a plan that respects the pawn chain and challenges its base.",
+        "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 b - - 4 10",
+        "objective": "Find the pawn move that attacks White's central chain.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "c6"
+        ],
+        "candidateMoves": [
+          {
+            "san": "c6",
+            "verdict": "best",
+            "explanation": "c6 challenges the d5 pawn. If dxc6, bxc6 opens the b-file and gives Black active play against the chain base."
+          },
+          {
+            "san": "f5",
+            "verdict": "inferior",
+            "explanation": "f5 looks natural but White's e4 pawn can capture on f5, winning a pawn."
+          },
+          {
+            "san": "a6",
+            "verdict": "playable",
+            "explanation": "a6 gains queenside space and gives the king an escape square, but it is slower than challenging the centre."
+          },
+          {
+            "san": "Re8",
+            "verdict": "playable",
+            "explanation": "Re8 centralises the rook on the e-file, though it does not yet challenge White's pawn chain."
+          }
+        ],
+        "planPoints": [
+          "White's chain d5/e4 is supported at the base by the f2 and c2 pawns.",
+          "Black should not push f5 while e4 can capture it.",
+          "The c7 pawn can advance to c6 to challenge the d5 pawn."
+        ],
+        "hints": [
+          "Which black pawn can attack the d5 pawn?",
+          "Black's c-pawn is still on c7."
+        ],
+        "explanation": "c6 challenges White's central chain immediately: if White captures on c6, Black recaptures with the b-pawn and opens lines on the queenside. f5 loses a pawn to exf5, while a6 and Re8 are playable but slower than addressing the chain."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-pawn-breaks",
+      "track": "middlegame",
+      "title": "Pawn Breaks",
+      "category": "positional-fundamentals",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A pawn break is a pawn advance or capture that challenges the opponent's structure and opens lines for your pieces.",
+      "objective": "Find a pawn break that challenges the opponent's structure and improves piece activity.",
+      "explanation": "A pawn break changes the pawn structure. It can challenge a strong pawn chain, open a file for a rook, or create a passed pawn. The best moment to break is when your pieces are well placed to exploit the new lines.\n\nPrepare a break before playing it: support the pawn, aim pieces at the squares it will open, and check that the opponent cannot answer with a favorable counter-break.",
+      "examples": [
+        {
+          "title": "Preparing the queenside break",
+          "description": "White has a broad pawn centre and looks for a pawn break on the queenside.",
+          "startFen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/1P1P4/P4N2/5PPP/RNBQKB1R b KQkq - 0 8",
+          "moves": [
+            "Rc8",
+            "Be2",
+            "Nge7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rc8",
+              "text": "Rc8 places the rook on the c-file to contest the queenside."
+            },
+            {
+              "ply": 2,
+              "san": "Be2",
+              "text": "Be2 develops the bishop toward the centre and prepares castling."
+            },
+            {
+              "ply": 3,
+              "san": "Nge7",
+              "text": "Nge7 develops the knight toward f5 or g6, where it can pressure the base of White's centre."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Playing a pawn break before the pieces are ready.",
+          "correction": "Develop your pieces so the newly opened lines work for you."
+        },
+        {
+          "mistake": "Breaking when the opponent benefits more from the exchange.",
+          "correction": "Check who gets better piece activity and safer king after the break."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Find the pawn break that drives the knight off c6 and expands your space.",
+        "fen": "2r1kb1r/pp1bnppp/1qn1p3/3pP3/1P1P4/P4N2/4BPPP/RNBQK2R w KQk - 3 10",
+        "objective": "Choose the pawn break that challenges the defender's pieces.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "b5"
+        ],
+        "candidateMoves": [
+          {
+            "san": "b5",
+            "verdict": "best",
+            "explanation": "b5 attacks the c6 knight and gains queenside space, forcing Black to make a decision about the knight."
+          },
+          {
+            "san": "Ng5",
+            "verdict": "playable",
+            "explanation": "Ng5 is an active knight move, but it does not challenge the central structure."
+          },
+          {
+            "san": "Qb3",
+            "verdict": "playable",
+            "explanation": "Qb3 puts the queen on an active diagonal, but the b-pawn remains the more concrete break."
+          },
+          {
+            "san": "a4",
+            "verdict": "inferior",
+            "explanation": "a4 prepares b5 but gives Black time to reorganise and does not challenge the knight immediately."
+          }
+        ],
+        "planPoints": [
+          "The b4 pawn can advance to b5 with tempo on the c6 knight.",
+          "White's pieces are developed behind the centre.",
+          "Open lines on the queenside will help the rook and bishop."
+        ],
+        "hints": [
+          "The knight on c6 is the target.",
+          "The b4 pawn is ready to advance one square."
+        ],
+        "explanation": "b5 drives the c6 knight away and gains space on the queenside while white pieces are ready to follow up. Ng5 and Qb3 are playable but leave the central structure intact; a4 is slow and lets Black find a response."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-minority-attack",
+      "track": "middlegame",
+      "title": "Minority Attack",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "The minority attack uses fewer pawns on one wing to create a weakness in the opponent's pawn majority.",
+      "objective": "Recognise the minority attack and choose a move that advances the attacking pawn.",
+      "explanation": "A minority attack is a classic queenside plan: one side has fewer pawns on a wing but advances them against the opponent's pawn majority to force a weakness. In the Carlsbad structure, White plays b4-b5 to challenge Black's c6 pawn and create an isolated or backward pawn.\n\nThe attacker needs pieces to exploit the resulting weaknesses, especially rooks on the open c-file. Do not push blindly: the pawns must be supported and the opponent's counterplay in the centre or kingside must be controlled.",
+      "examples": [
+        {
+          "title": "Starting the minority attack",
+          "description": "White has two pawns on the queenside against Black's three and prepares b4-b5.",
+          "startFen": "rn1q1rk1/pbp1bpp1/1p3n1p/3p4/3P3B/2NBPN2/PP3PPP/R2QK2R w KQ - 2 10",
+          "moves": [
+            "O-O",
+            "Nbd7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "O-O",
+              "text": "O-O develops the king and connects the rooks, keeping the queenside pawns ready to advance."
+            },
+            {
+              "ply": 2,
+              "san": "Nbd7",
+              "text": "Nbd7 develops the knight to support the centre and prepare ...c5 or ...Nf8."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing both minority pawns too fast without support.",
+          "correction": "Advance one pawn to create the weakness, then bring pieces to attack it."
+        },
+        {
+          "mistake": "Allowing a strong central counter-break.",
+          "correction": "Control the centre first; a minority attack works best when central tension is contained."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Begin the minority attack on the queenside.",
+        "fen": "r2q1rk1/pbpnbpp1/1p3n1p/3p4/3P3B/2NBPN2/PP3PPP/R2Q1RK1 w - - 4 11",
+        "objective": "Choose the pawn advance that forces a weakness in Black's queenside.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "b4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "b4",
+            "verdict": "best",
+            "explanation": "b4 begins the minority attack and prepares b5 to challenge Black's c6 and b7 structure."
+          },
+          {
+            "san": "Rb1",
+            "verdict": "playable",
+            "explanation": "Rab1 also prepares b4-b5, but it delays the pawn advance by a move."
+          },
+          {
+            "san": "Ne5",
+            "verdict": "playable",
+            "explanation": "Ne5 occupies a central outpost but does not challenge Black's queenside majority."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 is a slow waiting move that does nothing to create a weakness in the queenside structure."
+          }
+        ],
+        "planPoints": [
+          "White has only two queenside pawns against Black's three.",
+          "Advancing b4-b5 challenges the c6 pawn and creates targets.",
+          "Pieces will follow on the c-file and b-file once a weakness appears."
+        ],
+        "hints": [
+          "Push the b-pawn from b2.",
+          "The idea is b4-b5, not a kingside attack."
+        ],
+        "explanation": "b4 starts the minority attack immediately and threatens b5, forcing Black to decide how to meet the challenge on the queenside. Rab1 is a slower preparation, Ne5 is fine but off-plan, and h3 is too passive."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-king-safety",
+      "track": "middlegame",
+      "title": "King Safety",
+      "category": "strategic-concepts",
+      "level": "BEGINNER",
+      "estimatedMinutes": 9,
+      "summary": "A safe king is protected by pawns, pieces, and the absence of open lines that lead straight to it.",
+      "objective": "Identify the safest plan and choose a move that does not compromise your king.",
+      "explanation": "King safety is not only about castling. It also depends on pawn cover, open files, a defender of your castled position, and the presence of enemy attackers. A risky king move can turn a strategic position into a tactical loss.\n\nWhen choosing between similar moves, give priority to castling and to keeping the pawns in front of your king intact. If the opponent is attacking, look for trades or counterplay rather than grabbing a pawn.",
+      "examples": [
+        {
+          "title": "Developing while keeping the king safe",
+          "description": "Both sides have castled; minor pieces and rooks should improve without weakening the kingsider.",
+          "startFen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "moves": [
+            "Re1",
+            "a6",
+            "Nbd2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Re1",
+              "text": "Re1 places the rook on the e-file behind the central tension and keeps the back rank covered."
+            },
+            {
+              "ply": 2,
+              "san": "a6",
+              "text": "a6 gains queenside space but is a modest concession; Black's king remains secure."
+            },
+            {
+              "ply": 3,
+              "san": "Nbd2",
+              "text": "Nbd2 develops the b1 knight toward c4/f1 and keeps the pawn shield around the king intact."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Pushing the pawns in front of your castled king without a concrete reason.",
+          "correction": "Keep the pawn shield intact unless a pawn advance serves a clear defensive or attacking purpose."
+        },
+        {
+          "mistake": "Ignoring open files leading to the king.",
+          "correction": "Block or contest open lines before they become invasion routes."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Choose the move that improves coordination while keeping the king safe.",
+        "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQR1K1 b - - 1 8",
+        "objective": "Find a safe developing move rather than a risky flank advance.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Re8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Re8",
+            "verdict": "best",
+            "explanation": "Re8 centralises the rook on the e-file and prepares to defend the centre without weakening the kingside."
+          },
+          {
+            "san": "Be6",
+            "verdict": "playable",
+            "explanation": "Be6 develops a piece toward the centre, though it may be challenged by White's central play."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 gives the king a flight square, but it slightly weakens the g6 square."
+          },
+          {
+            "san": "Na5",
+            "verdict": "inferior",
+            "explanation": "Na5 moves the knight to the rim and abandons the central squares."
+          }
+        ],
+        "planPoints": [
+          "Both kings are castled; do not loosen your pawn shield unnecessarily.",
+          "The f8 rook can move to e8 to support the centre.",
+          "Knights on the rim are usually less effective."
+        ],
+        "hints": [
+          "Look at the rook on f8.",
+          "Avoid moving the c6 knight to the edge of the board."
+        ],
+        "explanation": "Re8 is the best coordination move, supporting the central pawn and preparing to contest the e-file. Be6 and h6 are reasonable but less active; Na5 puts the knight on the rim and leaves the centre underdefended."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-good-bishop-bad-bishop",
+      "track": "middlegame",
+      "title": "Good Bishop vs Bad Bishop",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "A good bishop works outside its own pawn chain; a bad bishop is blocked by its own pawns on the same colour.",
+      "objective": "Identify a bad bishop and choose a move that frees it or exploits the opponent's bad bishop.",
+      "explanation": "A bishop is only as good as the diagonals available to it. If your own pawns sit on the same colour squares as the bishop, they block its movement and make it a bad bishop. The opponent's corresponding bishop is often a good bishop because its pawns are on the opposite colour.\n\nThe simplest cure for a bad bishop is to trade it, move the blocking pawns, or open a diagonal by exchanging pawns. If you play against a bad bishop, avoid releasing it and keep the pawn structure fixed.",
+      "examples": [
+        {
+          "title": "Black's blocked light-squared bishop",
+          "description": "Black's bishop on c8 is hemmed in by pawns on d5 and e6; White's bishop on g3 looks outward.",
+          "startFen": "r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9",
+          "moves": [
+            "O-O",
+            "Bb7",
+            "Ne5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "O-O",
+              "text": "O-O completes White's kingside development and keeps the bishop on g3 active."
+            },
+            {
+              "ply": 2,
+              "san": "Bb7",
+              "text": "Bb7 tries to activate the c8 bishop along the b7-g2 diagonal, though the bishop can still be challenged."
+            },
+            {
+              "ply": 3,
+              "san": "Ne5",
+              "text": "Ne5 puts the knight on a central outpost and highlights how the bad bishop struggles to contest dark squares."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Putting all your pawns on the same colour as your bishop.",
+          "correction": "When you have a bishop, try to place pawns on the opposite colour unless there is a strong reason."
+        },
+        {
+          "mistake": "Trading the good bishop and leaving the bad bishop behind.",
+          "correction": "Trade the bad bishop if possible; keep the good one for the endgame."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Improve the bad bishop's position and activate the pieces without creating a weakness.",
+        "fen": "r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2Q1RK1 b - - 3 10",
+        "objective": "Choose a move that connects the pieces and prepares a better future for the bishop.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Qc7"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Qc7",
+            "verdict": "best",
+            "explanation": "Qc7 connects the queen with the queenside and prepares ...Ne7 or ...e5 ideas, giving the passive bishop more room to develop later."
+          },
+          {
+            "san": "Ne7",
+            "verdict": "playable",
+            "explanation": "Ne7 reroutes the c6 knight toward g6 or f5, but it does not immediately solve the bishop's scope."
+          },
+          {
+            "san": "Nxe5",
+            "verdict": "playable",
+            "explanation": "Nxe5 trades off White's active knight, though White recaptures with the d-pawn and keeps a strong centre."
+          },
+          {
+            "san": "b5",
+            "verdict": "playable",
+            "explanation": "b5 gains queenside space but does not improve the bishop or address the central tension."
+          }
+        ],
+        "planPoints": [
+          "Black's pieces are still cramped on the queenside and centre.",
+          "The c8 bishop needs a clear diagonal, which requires coordinated piece moves.",
+          "Avoid rushing a knight to e4 when White's c3 knight can capture it."
+        ],
+        "hints": [
+          "Which queen move to c7 connects the pieces and eyes the centre?",
+          "The bishop on d6 and knight on f6 need support before they can be active."
+        ],
+        "explanation": "Qc7 is a patient move that connects the pieces and prepares a better setup for the bishop and central pawns. Ne7, Nxe5, and b5 are playable but less direct; rushing a knight to e4 would allow Nxe4."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-bishop-vs-knight",
+      "track": "middlegame",
+      "title": "Bishop vs Knight",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Bishops prefer open positions and long diagonals; knights prefer closed structures and stable outposts.",
+      "objective": "Choose a plan based on whether the bishop or knight is the better minor piece in this position.",
+      "explanation": "The bishop and knight are worth roughly the same, but they behave differently. Bishops can influence both wings at once and thrive in open positions; knights need protected squares and are strongest in closed positions with pawns on both wings.\n\nWhen one side has the bishop pair, they often try to open the position. The side with knights seeks to block the position and find outposts. Trading one of the bishops can change the character of the game immediately.",
+      "examples": [
+        {
+          "title": "Bishop pair versus knights",
+          "description": "White has the bishop pair and doubled c-pawns; Black has knights and a solid centre.",
+          "startFen": "r1bq1rk1/pp3ppp/2n1pn2/2pp4/2PP4/P1PBPN2/5PPP/R1BQ1RK1 b - - 0 9",
+          "moves": [
+            "dxc4",
+            "Bxc4",
+            "Qc7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "dxc4",
+              "text": "dxc4 tests White's centre and fixes a target on the queenside while opening lines for the pieces."
+            },
+            {
+              "ply": 2,
+              "san": "Bxc4",
+              "text": "Bxc4 activates the bishop on the a2-g8 diagonal and keeps the bishop pair working together."
+            },
+            {
+              "ply": 3,
+              "san": "Qc7",
+              "text": "Qc7 connects the queen with the queenside and prepares ...e5 or ...Rd8 ideas."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Trading a bishop for a knight for no reason in an open position.",
+          "correction": "Keep the bishop pair when the position is open and diagonals are valuable."
+        },
+        {
+          "mistake": "Putting knights on squares that can be attacked by pawns.",
+          "correction": "Use protected outposts where pawns cannot chase the knight away."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Activate the bishop pair and prepare pressure on the long diagonal.",
+        "fen": "r1b2rk1/ppq2ppp/2n1pn2/2p5/2BP4/P1P1PN2/5PPP/R1BQ1RK1 w - - 1 11",
+        "objective": "Choose a move that improves the bishop pair's coordination.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Bb2"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Bb2",
+            "verdict": "best",
+            "explanation": "Bb2 develops the c1 bishop onto the long diagonal, where it works together with the bishop on c4."
+          },
+          {
+            "san": "Qe2",
+            "verdict": "playable",
+            "explanation": "Qe2 centralises the queen and prepares Rad1, though it does not activate the bishop."
+          },
+          {
+            "san": "Nd2",
+            "verdict": "playable",
+            "explanation": "Nd2 reroutes the knight toward the queenside, but the bishop on c1 remains passive."
+          },
+          {
+            "san": "Ng5",
+            "verdict": "inferior",
+            "explanation": "Ng5 jumps toward the kingside, where ...h6 will chase it and the bishop pair stays uncoordinated."
+          }
+        ],
+        "planPoints": [
+          "Two bishops are strongest when they control long diagonals.",
+          "The bishop on c1 needs to get out from behind the pawns.",
+          "Bb2 places it on the b2-g7 diagonal."
+        ],
+        "hints": [
+          "Which undeveloped piece is still on c1?",
+          "The long diagonal runs from b2 to g7."
+        ],
+        "explanation": "Bb2 activates the bishop on the long diagonal and completes the bishop pair's coordination. Qe2 and Nd2 are playable but leave the bishop passive; Ng5 is premature and can be met by ...h6."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-rook-activity",
+      "track": "middlegame",
+      "title": "Rook Activity",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "summary": "Rooks are powerful on open files, the seventh rank, and active central files; passive rooks can lose a game without moving.",
+      "objective": "Improve your worst-placed rook and choose an active square with a concrete purpose.",
+      "explanation": "Rooks need open lines and targets. A rook defending a passive pawn on the back rank is doing much less than a rook on an open file or the seventh rank. Rooks also work well when doubled or when they support a passed pawn.\n\nBefore moving a rook, identify a file or rank that gives it a target. Avoid placing rooks where they are immediately attacked by minor pieces or where they block your own pawns.",
+      "examples": [
+        {
+          "title": "Active rooks on the open file",
+          "description": "Both sides can use the open e-file after the central pawns are exchanged.",
+          "startFen": "rnbq1rk1/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 6 7",
+          "moves": [
+            "Re1",
+            "Re8",
+            "Nc3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Re1",
+              "text": "Re1 activates the f1 rook on the open e-file and supports the central pieces."
+            },
+            {
+              "ply": 2,
+              "san": "Re8",
+              "text": "Re8 opposes the white rook on the open file and keeps the position balanced."
+            },
+            {
+              "ply": 3,
+              "san": "Nc3",
+              "text": "Nc3 develops the b1 knight and supports the central tension."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Placing a rook on a file with no targets.",
+          "correction": "Look for an open file, a seventh-rank entry, or a pawn that can be attacked."
+        },
+        {
+          "mistake": "Using a rook to defend a pawn that another piece can defend.",
+          "correction": "Free the rook for active work whenever possible."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Activate a rook on the open e-file.",
+        "fen": "rnbq1rk1/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 0 7",
+        "objective": "Find the move that gives a rook a central file and supports the position.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Re1"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Re1",
+            "verdict": "best",
+            "explanation": "Re1 activates the f1 rook on the open e-file, supporting the central pieces and preparing to contest Black's rooks."
+          },
+          {
+            "san": "Nc3",
+            "verdict": "playable",
+            "explanation": "Nc3 develops a piece and supports the centre, but it leaves the rook on f1 without an open file."
+          },
+          {
+            "san": "Bg5",
+            "verdict": "playable",
+            "explanation": "Bg5 develops the bishop with activity, though the rook remains passive."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 gives the king luft but spends a tempo on a pawn move instead of activating a rook."
+          }
+        ],
+        "planPoints": [
+          "The e-pawns have been exchanged, leaving the e-file open.",
+          "The f1 rook can move to e1 immediately.",
+          "Develop pieces while also putting the rooks on useful files."
+        ],
+        "hints": [
+          "Which rook can move to the open e-file?",
+          "The f1 rook can move along the first rank to the open e-file."
+        ],
+        "explanation": "Re1 activates the rook on the open e-file, supports the centre, and prepares to contest Black's rooks. Nc3 and Bg5 are playable but leave the rook passive; h3 is a slow pawn move that misses the open file."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-prophylaxis",
+      "track": "middlegame",
+      "title": "Prophylaxis",
+      "category": "strategic-concepts",
+      "level": "MASTER",
+      "estimatedMinutes": 11,
+      "summary": "Prophylaxis means preventing the opponent's best plan before it happens.",
+      "objective": "Anticipate the opponent's idea and choose a move that stops it while improving your own position.",
+      "explanation": "Prophylaxis is the habit of asking what the opponent wants to do next. Instead of always pursuing your own threats, you can take a move to prevent a dangerous pawn break, an outpost, or a piece activation.\n\nGood prophylaxis is active: the move should also improve your position. A purely passive waiting move may stop one threat but allow another. The key is to identify the opponent's most important resource and take it away efficiently.",
+      "examples": [
+        {
+          "title": "Preventing the opponent's expansion",
+          "description": "White reroutes the f3 knight while Black looks for a way to expand on the queenside.",
+          "startFen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "moves": [
+            "Ne1",
+            "Nd7",
+            "Nd3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne1",
+              "text": "Ne1 reroutes the knight toward d3, where it can support b4 and c5 ideas."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "Nd7 reroutes the f6 knight to a square where it can support ...f5 or ...Nc5."
+            },
+            {
+              "ply": 3,
+              "san": "Nd3",
+              "text": "Nd3 continues the plan, placing the knight on a useful square while watching Black's queenside expansion."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Only looking at your own threats.",
+          "correction": "Ask what your opponent would play if it were their turn."
+        },
+        {
+          "mistake": "Making a purely passive move that stops one idea but creates another weakness.",
+          "correction": "Choose a prophylactic move that also improves your own pieces."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Find the prophylactic move that prevents White's queenside expansion.",
+        "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 b - - 4 10",
+        "objective": "Stop b4 before it gains space and creates problems.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "a5"
+        ],
+        "candidateMoves": [
+          {
+            "san": "a5",
+            "verdict": "best",
+            "explanation": "a5 prevents b4 by controlling the b4 square and secures the queenside before expanding."
+          },
+          {
+            "san": "f5",
+            "verdict": "playable",
+            "explanation": "f5 gains kingside space and challenges White's centre, but it does not stop b4."
+          },
+          {
+            "san": "b6",
+            "verdict": "playable",
+            "explanation": "b6 develops the queenside expansion but allows White to continue with b4 ideas."
+          },
+          {
+            "san": "Nf6",
+            "verdict": "inferior",
+            "explanation": "Nf6 reverses the knight's development and gives White time to play b4 with gain of space."
+          }
+        ],
+        "planPoints": [
+          "White wants to play b4 to expand on the queenside.",
+          "Black can prevent b4 with ...a5, controlling the b4 square.",
+          "The move also secures the a-pawn's position on the queenside."
+        ],
+        "hints": [
+          "Look for a pawn move that controls b4.",
+          "The a7 pawn can advance two squares to a5."
+        ],
+        "explanation": "a5 is classic prophylaxis: it stops b4 before White can play it and fixes the queenside pawn structure in Black's favour. f5 and b6 are playable but allow b4, while Nf6 retreats a well-placed knight and gives White time."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-initiative",
+      "track": "middlegame",
+      "title": "Initiative",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "The initiative is the ability to make threats that force the opponent to respond.",
+      "objective": "Recognise a chance to seize the initiative with a forcing move and keep the opponent on the back foot.",
+      "explanation": "Initiative is not just activity; it is the ability to dictate the tempo of the game. When you have the initiative, your moves create threats and your opponent must defend, limiting their choices.\n\nInitiative often comes from developing with tempo, creating a threat against a queen, or playing a forcing check or capture. It can disappear quickly if you play a slow move, so look for ways to keep the pressure without overextending.",
+      "examples": [
+        {
+          "title": "Developing with tempo",
+          "description": "White has a space advantage in the Scotch and looks for a move that creates an immediate threat.",
+          "startFen": "r1b1kb1r/p1ppqppp/1np5/4P3/2P5/8/PP2QPPP/RNB1KB1R w KQkq - 1 9",
+          "moves": [
+            "Nc3",
+            "Qe6"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nc3",
+              "text": "Nc3 develops the knight to a central square and supports e4 while preparing d4 ideas."
+            },
+            {
+              "ply": 2,
+              "san": "Qe6",
+              "text": "Qe6 moves the queen toward the centre but puts her on a square where she can be harassed by White's pieces."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Grabbing a pawn instead of maintaining the initiative.",
+          "correction": "If the initiative is strong, keep making threats before counting material."
+        },
+        {
+          "mistake": "Creating threats that can be easily met.",
+          "correction": "Choose forcing moves that limit the opponent's replies."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Seize the initiative with a move that develops and attacks the knight on b6.",
+        "fen": "r1b1kb1r/p1pp1ppp/1np1q3/4P3/2P5/2N5/PP2QPPP/R1B1KB1R w KQkq - 3 10",
+        "objective": "Find the developing move that gains a tempo on the knight.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Be3"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Be3",
+            "verdict": "best",
+            "explanation": "Be3 develops the bishop with tempo on the b6 knight, forcing Black to respond while White finishes development."
+          },
+          {
+            "san": "Bf4",
+            "verdict": "playable",
+            "explanation": "Bf4 develops the bishop actively, but it does not attack the b6 knight immediately."
+          },
+          {
+            "san": "h4",
+            "verdict": "playable",
+            "explanation": "h4 gains space on the kingside, but it is slow and ignores the hanging knight on b6."
+          },
+          {
+            "san": "a3",
+            "verdict": "inferior",
+            "explanation": "a3 is a quiet pawn move that lets Black consolidate without addressing the initiative."
+          }
+        ],
+        "planPoints": [
+          "The black knight on b6 is undefended or short of good squares.",
+          "The c1 bishop can develop to e3 with an attack on b6.",
+          "Develop with tempo to keep the opponent responding."
+        ],
+        "hints": [
+          "Where can the c1 bishop attack b6?",
+          "Check the diagonal from e3 to b6."
+        ],
+        "explanation": "Be3 develops the bishop and attacks the knight on b6, forcing Black to spend a move responding. That is the essence of initiative. Bf4 and h4 are slower; a3 gives Black time to untangle."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-piece-exchanges",
+      "track": "middlegame",
+      "title": "Piece Exchanges",
+      "category": "strategic-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Every exchange changes the material balance and the character of the position; trade when it improves your remaining pieces.",
+      "objective": "Decide whether to exchange pieces or keep the tension based on the resulting position.",
+      "explanation": "Exchanges are not good or bad by themselves. Trading pieces can relieve pressure, simplify a winning position, or expose a weakness; it can also give the opponent the bishop pair or free a cramped position.\n\nBefore exchanging, look at the position after the trade: which pieces remain, which pawns are weak, and whose king is safer. The best exchange is one that leaves your pieces better coordinated than the opponent's.",
+      "examples": [
+        {
+          "title": "Doubled c-pawns after the bishop exchange",
+          "description": "White has traded a bishop for a knight, leaving Black with doubled c-pawns and a bishop pair.",
+          "startFen": "r3kbnr/1ppb2pp/p4p2/2p5/4P3/8/PPP1NPPP/RNBR2K1 w kq - 1 10",
+          "moves": [
+            "Nbc3",
+            "Be7",
+            "Be3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nbc3",
+              "text": "Nbc3 develops the b1 knight and prepares to contest the central squares."
+            },
+            {
+              "ply": 2,
+              "san": "Be7",
+              "text": "Be7 develops the bishop and prepares to castle, though Black's king still needs safety."
+            },
+            {
+              "ply": 3,
+              "san": "Be3",
+              "text": "Be3 develops the bishop to an active square and prepares to castle, keeping the pieces coordinated."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Trading pieces just to simplify without checking the resulting position.",
+          "correction": "Evaluate the position after the trade: pawn structure, piece activity, and king safety."
+        },
+        {
+          "mistake": "Giving up the bishop pair in an open position for no concrete gain.",
+          "correction": "Keep bishops when long diagonals are valuable."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Choose the best way to complete development after the exchanges.",
+        "fen": "r3k1nr/1ppbb1pp/p4p2/2p5/4P3/2N1B3/PPP1NPPP/R2R2K1 b kq - 4 11",
+        "objective": "Find the move that coordinates the rooks and king.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "O-O-O"
+        ],
+        "candidateMoves": [
+          {
+            "san": "O-O-O",
+            "verdict": "best",
+            "explanation": "O-O-O connects the rooks, activates the a8 rook on the d-file, and brings the king to relative safety."
+          },
+          {
+            "san": "Be6",
+            "verdict": "playable",
+            "explanation": "Be6 develops the bishop actively, though the king remains in the centre."
+          },
+          {
+            "san": "h6",
+            "verdict": "playable",
+            "explanation": "h6 gives the king luft, but it does not solve the development problem."
+          },
+          {
+            "san": "Bc6",
+            "verdict": "inferior",
+            "explanation": "Bc6 blocks the c-file and leaves the king in the centre without improving coordination."
+          }
+        ],
+        "planPoints": [
+          "Black's queenside is open after the exchanges.",
+          "Castling long connects the rooks and activates the rook on d8.",
+          "Check that the king path is not attacked before castling."
+        ],
+        "hints": [
+          "The b8 knight and d8 queen have moved or been exchanged; check the square d8.",
+          "Castling queenside puts the rook on the d-file."
+        ],
+        "explanation": "O-O-O is the most complete move: it brings the king to safety and activates the a8 rook on the d-file, where the pieces can cooperate. Be6 and h6 are playable but leave the king in the centre; Bc6 is passive and blocks the open line."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-positional-sacrifices",
+      "track": "middlegame",
+      "title": "Positional Sacrifices",
+      "category": "strategic-concepts",
+      "level": "EXPERT",
+      "estimatedMinutes": 12,
+      "summary": "A positional sacrifice gives up material for long-term compensation such as open lines, development, or a dominant structure.",
+      "objective": "Understand long-term compensation and choose a move that activates the pieces after a positional sacrifice.",
+      "explanation": "A positional sacrifice is not a forced tactical combination. You give up material for lasting advantages: open files, the bishop pair, better development, or a dominant outpost. The Benko Gambit is a classic example: Black sacrifices a pawn to open the a- and b-files and create pressure against White's queenside.\n\nCompensation must be concrete. Count the open files, the activity of your pieces, and the opponent's ability to return material. If the opponent can consolidate, the sacrifice fails.",
+      "examples": [
+        {
+          "title": "Benko Gambit compensation",
+          "description": "Black has sacrificed a pawn for open queenside files and active bishops.",
+          "startFen": "r2q1rk1/3nppbp/b2p1np1/2pP4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 11",
+          "moves": [
+            "Qc2",
+            "Rc8",
+            "Rd1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc2",
+              "text": "Qc2 places the queen on the c-file and supports the central and queenside pieces."
+            },
+            {
+              "ply": 2,
+              "san": "Rc8",
+              "text": "Rc8 activates the rook on the open c-file, one of Black's main sources of compensation."
+            },
+            {
+              "ply": 3,
+              "san": "Rd1",
+              "text": "Rfd1 centralises the rook on the d-file, meeting Black's pressure with counterplay in the centre."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Sacrificing material for vague activity.",
+          "correction": "Name the concrete compensation: open files, development, outposts, or a weak enemy structure."
+        },
+        {
+          "mistake": "Trading pieces when you are behind in material.",
+          "correction": "Keep pieces on the board to make your activity count."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Increase the pressure generated by the positional pawn sacrifice.",
+        "fen": "2rq1rk1/3nppbp/b2p1np1/2pP4/8/2N2NP1/PPQ1PPBP/R1BR2K1 b - - 8 12",
+        "objective": "Choose an active move that mobilises the pieces on the open lines.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Qb6"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Qb6",
+            "verdict": "best",
+            "explanation": "Qb6 activates the queen on the queenside and increases pressure against b2 and d4, making the compensation count."
+          },
+          {
+            "san": "Qa5",
+            "verdict": "playable",
+            "explanation": "Qa5 is active and eyes the a-file, though it is less directly aimed at White's centre."
+          },
+          {
+            "san": "Ne8",
+            "verdict": "playable",
+            "explanation": "Ne8 reroutes the knight toward c7 or d6, but it is a slow manoeuvre."
+          },
+          {
+            "san": "e6",
+            "verdict": "inferior",
+            "explanation": "e6 blocks the light-squared bishop and gives White time to consolidate without pressure."
+          }
+        ],
+        "planPoints": [
+          "Black's compensation is open files and active bishops, not material.",
+          "The queen should join the attack on the queenside and centre.",
+          "Keep pieces active and avoid blocking your own bishops."
+        ],
+        "hints": [
+          "Look for a queen move to b6 or a5.",
+          "The b2 pawn and d4 centre are potential targets."
+        ],
+        "explanation": "Qb6 activates the queen with pressure on the queenside and centre, making the long-term compensation real. Qa5 and Ne8 are playable but slower; e6 blocks the light-squared bishop and lets White consolidate."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-restriction",
+      "track": "middlegame",
+      "title": "Restriction",
+      "category": "strategic-concepts",
+      "level": "ADVANCED",
+      "estimatedMinutes": 10,
+      "summary": "Restriction means limiting the opponent's pieces to passive squares and preventing freeing moves.",
+      "objective": "Choose a move that restricts the opponent's best piece or prevents a freeing pawn break.",
+      "explanation": "A space advantage is most effective when it restricts the opponent. Restriction is the art of taking away the moves that would free the opponent's position, especially pawn breaks and piece manoeuvres.\n\nA restricting move often looks quiet: a pawn placed to control a key square or a piece positioned to stop a break. The reward is that the opponent runs out of useful moves and must weaken their position.",
+      "examples": [
+        {
+          "title": "Keeping Black's pieces boxed in",
+          "description": "White's d5 pawn restricts Black's knights and leaves little space for counterplay.",
+          "startFen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "moves": [
+            "Ne1",
+            "Nd7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne1",
+              "text": "Ne1 reroutes the f3 knight toward d3, where it can press on c5/b4 and support the queenside."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "Nd7 reroutes the f6 knight to a less congested square and prepares ...f5 or ...Nc5."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Giving the opponent a free pawn break.",
+          "correction": "Identify their best freeing move and take it away before improving your own position."
+        },
+        {
+          "mistake": "Squeezing too hard and leaving your own pieces with no useful squares.",
+          "correction": "Keep your pieces flexible while restricting the opponent."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Restrict Black's queenside counterplay and expand on the queenside.",
+        "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 w - - 3 10",
+        "objective": "Choose the pawn move that gains space and limits the opponent's pieces.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "b4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "b4",
+            "verdict": "best",
+            "explanation": "b4 gains queenside space and restricts Black's pieces on the queenside, preparing b5 or a4."
+          },
+          {
+            "san": "a4",
+            "verdict": "playable",
+            "explanation": "a4 also gains space, but b4 is more ambitious and challenges the queenside structure directly."
+          },
+          {
+            "san": "f4",
+            "verdict": "inferior",
+            "explanation": "f4 loosens the kingside and allows ...exf4, opening lines toward White's king."
+          },
+          {
+            "san": "h3",
+            "verdict": "playable",
+            "explanation": "h3 is a useful waiting move, but it does not restrict Black or gain space."
+          }
+        ],
+        "planPoints": [
+          "White's central space allows a queenside expansion.",
+          "The b-pawn can advance two squares to b4.",
+          "Avoid weakening the king by pushing the f-pawn prematurely."
+        ],
+        "hints": [
+          "Look at the queenside pawn majority.",
+          "One move both gains space and restricts Black's pieces."
+        ],
+        "explanation": "b4 expands on the queenside and restricts Black's pieces, while keeping the kingside pawn shield intact. a4 and h3 are slower; f4 weakens the king and allows ...exf4."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-central-control",
+      "track": "middlegame",
+      "title": "Central Control",
+      "category": "strategic-concepts",
+      "level": "BEGINNER",
+      "estimatedMinutes": 8,
+      "summary": "Pieces and pawns that control the centre can move quickly to either wing and limit the opponent's options.",
+      "objective": "Recognise central control and choose a move that contests or strengthens the centre.",
+      "explanation": "The centre is the crossroads of the board. Pieces on central squares control more territory and can switch flanks faster. Controlling the centre with pawns is strong, but pieces can also control it from a distance.\n\nWhen you do not occupy the centre, contest it with pawn breaks or piece pressure. When you do occupy it, support your central pawns with pieces and avoid weakening the squares around them.",
+      "examples": [
+        {
+          "title": "Striking at the centre",
+          "description": "White has more central space; Black looks for a central break.",
+          "startFen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "moves": [
+            "cxd5",
+            "exd5",
+            "Bd3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "cxd5",
+              "text": "cxd5 exchanges a central pawn and opens the c-file, clarifying the central structure."
+            },
+            {
+              "ply": 2,
+              "san": "exd5",
+              "text": "exd5 recaptures with the e-pawn, creating a central pawn on d5 and opening the e-file."
+            },
+            {
+              "ply": 3,
+              "san": "Bd3",
+              "text": "Bd3 develops the bishop toward the kingside and supports the central tension."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Giving up the centre without challenging the opponent's pawns.",
+          "correction": "Use a pawn break or piece pressure to contest the central squares."
+        },
+        {
+          "mistake": "Overextending central pawns without support.",
+          "correction": "Keep your central chain connected and supported by pieces."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Contest the centre with a pawn break.",
+        "fen": "rnbq1rk1/p1p1bpp1/1p3n1p/3p4/3P3B/2NBPN2/PP3PPP/R2QK2R b KQ - 1 9",
+        "objective": "Choose the central pawn move that challenges White's space.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "c5"
+        ],
+        "candidateMoves": [
+          {
+            "san": "c5",
+            "verdict": "best",
+            "explanation": "c5 strikes at d4 and expands Black's control of the centre, forcing White to respond."
+          },
+          {
+            "san": "Nbd7",
+            "verdict": "playable",
+            "explanation": "Nbd7 develops the knight and supports the centre, but it does not challenge White's d4 pawn immediately."
+          },
+          {
+            "san": "Re8",
+            "verdict": "playable",
+            "explanation": "Re8 centralises the rook on the e-file, though the centre remains unchallenged."
+          },
+          {
+            "san": "a6",
+            "verdict": "inferior",
+            "explanation": "a6 is a slow queenside move that allows White to build pressure in the centre."
+          }
+        ],
+        "planPoints": [
+          "White's d4 pawn controls space in the centre.",
+          "Black's c7 pawn can advance to c5 to challenge it.",
+          "Pieces should support the central break."
+        ],
+        "hints": [
+          "Look at the c-pawn's advance from c7 to c5.",
+          "Challenge the d4 pawn directly."
+        ],
+        "explanation": "c5 is the break that tests White's centre and prevents White from building pressure unchallenged. Nbd7 and Re8 are playable but slower; a6 is too quiet and lets White improve."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-imbalances",
+      "track": "middlegame",
+      "title": "Imbalances",
+      "category": "strategic-concepts",
+      "level": "ADVANCED",
+      "estimatedMinutes": 10,
+      "summary": "Imbalances are differences between the two sides—pawn structure, bishop pair, space, piece activity—that define the best plan.",
+      "objective": "Identify the main imbalance and choose a move that plays to your strengths.",
+      "explanation": "Every position has imbalances. One side may have the bishop pair, the other better pawn structure; one may have more space, the other a safer king. Strong players identify the most important imbalance and build their plan around it.\n\nAsk two questions: what is different about the two positions, and what does that difference suggest? If you have the bishop pair, open the position; if you have a knight outpost, keep the centre closed; if you have a safer king, avoid risky attacks.",
+      "examples": [
+        {
+          "title": "Centre versus piece activity",
+          "description": "White has a broad pawn centre and the bishop pair; Black has active pieces and open lines.",
+          "startFen": "rnb2rk1/pp2ppbp/6p1/q7/3PP3/5N2/P3BPPP/1RBQK2R w K - 1 11",
+          "moves": [
+            "Qd2",
+            "Qxd2+",
+            "Bxd2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qd2",
+              "text": "Qd2 blocks the check and offers to exchange queens, simplifying toward an endgame where White's bishop pair can shine."
+            },
+            {
+              "ply": 2,
+              "san": "Qxd2+",
+              "text": "Qxd2+ trades queens, reducing Black's active counterplay and leaving White with the long-term bishop pair."
+            },
+            {
+              "ply": 3,
+              "san": "Bxd2",
+              "text": "Bxd2 recaptures with the bishop and keeps the two bishops coordinated on the queenside and kingside diagonals."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Playing the same plan in every position.",
+          "correction": "Identify the main imbalance first, then choose a plan that fits it."
+        },
+        {
+          "mistake": "Trading the pieces that give you the imbalance without a reason.",
+          "correction": "Keep the assets that make your position easier to play."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Use the open d-file and active pieces to create pressure.",
+        "fen": "rnb2rk1/pp2ppbp/6p1/8/3PP3/5N2/P2BBPPP/1R2K2R b K - 0 12",
+        "objective": "Choose a move that activates a rook on the open file.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "Rd8"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Rd8",
+            "verdict": "best",
+            "explanation": "Rd8 places the rook on the open d-file, targeting the d4 pawn and increasing pressure on White's centre."
+          },
+          {
+            "san": "Nc6",
+            "verdict": "playable",
+            "explanation": "Nc6 develops the knight and supports the centre, but it does not yet exploit the open d-file."
+          },
+          {
+            "san": "Bf5",
+            "verdict": "playable",
+            "explanation": "Bf5 develops the bishop actively, though the rook remains passive."
+          },
+          {
+            "san": "a6",
+            "verdict": "inferior",
+            "explanation": "a6 is a slow move that does nothing to use the open d-file or piece activity."
+          }
+        ],
+        "planPoints": [
+          "The d-file is open after the pawn exchanges.",
+          "Black's pieces can pressure White's central pawn on d4.",
+          "Activate the rook on the open file before making quiet pawn moves."
+        ],
+        "hints": [
+          "Which rook can move to d8?",
+          "The d-file leads directly to d4."
+        ],
+        "explanation": "Rd8 activates the rook on the open d-file and targets d4, the key point in White's pawn centre. Nc6 and Bf5 are playable but slower; a6 ignores the open line and the central tension."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-long-term-planning",
+      "track": "middlegame",
+      "title": "Long-Term Planning",
+      "category": "strategic-concepts",
+      "level": "ADVANCED",
+      "estimatedMinutes": 10,
+      "summary": "A long-term plan links your pieces and pawns to a goal that survives the opponent's best defence.",
+      "objective": "Choose a move that develops a coherent plan rather than short-term threats.",
+      "explanation": "Long-term planning means choosing a goal—for example, castling and centralising the rooks, expanding on the queenside, or blockading a weak pawn—and making moves that serve it. Plans should be concrete enough to guide your choices but flexible enough to change if the opponent creates a new threat.\n\nA good plan improves the worst piece, uses your pawn structure, and respects your opponent's counterplay. If a move does not serve the plan, ask whether it creates a concrete threat worth the diversion.",
+      "examples": [
+        {
+          "title": "A plan in the Semi-Slav",
+          "description": "White chooses castling, central expansion, and piece coordination in a quiet structure.",
+          "startFen": "r2qkb1r/pb1n1ppp/2p1pn2/1p6/3P4/2NBPN2/PP3PPP/R1BQK2R w KQkq - 2 9",
+          "moves": [
+            "O-O",
+            "Bd6",
+            "e4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "O-O",
+              "text": "O-O completes development and makes the long-term plan clear: safely castle, then expand in the centre."
+            },
+            {
+              "ply": 2,
+              "san": "Bd6",
+              "text": "Bd6 develops the bishop on an active diagonal and prepares to castle or support ...c5 ideas."
+            },
+            {
+              "ply": 3,
+              "san": "e4",
+              "text": "e4 claims central space and starts the long-term plan of expanding before Black can finish development."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Chasing every tactical threat without a plan.",
+          "correction": "Check whether the threat is real and whether responding fits your long-term goals."
+        },
+        {
+          "mistake": "Making a plan that ignores the opponent's counterplay.",
+          "correction": "Include a response to the opponent's most dangerous idea in your plan."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "Black to move. Complete your development and prepare to castle.",
+        "fen": "r2qk2r/pb1n1ppp/2pbpn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 0 10",
+        "objective": "Choose the move that best serves a safe, long-term plan.",
+        "evaluationKind": "strategic",
+        "acceptedMoves": [
+          "O-O"
+        ],
+        "candidateMoves": [
+          {
+            "san": "O-O",
+            "verdict": "best",
+            "explanation": "O-O brings the king to safety and connects the rooks, setting up the long-term plan of contesting the centre and using the bishop pair."
+          },
+          {
+            "san": "c5",
+            "verdict": "playable",
+            "explanation": "c5 expands in the centre, but it weakens the d5 square and delays castling."
+          },
+          {
+            "san": "Qe7",
+            "verdict": "playable",
+            "explanation": "Qe7 connects the pieces and prepares ...c5 or ...e5, but the king remains in the centre."
+          },
+          {
+            "san": "a6",
+            "verdict": "inferior",
+            "explanation": "a6 gains queenside space but is a slow move that delays development and king safety."
+          }
+        ],
+        "planPoints": [
+          "Black's king is still in the centre.",
+          "The bishop on f8 has already moved; castling is available.",
+          "The long-term plan needs development before expansion."
+        ],
+        "hints": [
+          "Bring the king to safety.",
+          "The f8 and g8 squares are empty."
+        ],
+        "explanation": "O-O is the natural completion of Black's development and the foundation of a safe long-term plan. c5 and Qe7 are playable but leave the king central; a6 is too slow and makes no contribution to development or king safety."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-calculation",
+      "track": "middlegame",
+      "title": "Calculation",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Calculation is the disciplined process of examining forcing moves and their consequences before playing them.",
+      "objective": "Find a forcing move that decides the position by calculation.",
+      "explanation": "Calculation starts with forcing moves: checks, captures, and threats. You calculate a short variation, check the opponent's best replies, and compare the final positions. Good calculators are not looking for long lines; they are checking the opponent's resources accurately.\n\nAlways look at your opponent's replies before committing. If a variation ends in a position you like, verify that the last move is legal and that no intermediate check or capture changes the result.",
+      "examples": [
+        {
+          "title": "The back-rank mate",
+          "description": "Black's king is trapped behind its own pawns.",
+          "startFen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "moves": [
+            "Rd8#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rd8#",
+              "text": "Rd8# checks along the eighth rank. The black king has no flight squares and no piece can block or capture the rook."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Calculating only your own moves and ignoring the opponent's best reply.",
+          "correction": "Check every forcing reply, especially checks and captures, before playing."
+        },
+        {
+          "mistake": "Stopping calculation after the first move of a line.",
+          "correction": "Continue until the position is quiet or the outcome is clear."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Calculate the forcing move that ends the game.",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "objective": "Find the checkmate in one.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "Ra8#"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Ra8#",
+            "verdict": "best",
+            "explanation": "Ra8# uses the open eighth rank to checkmate: the king has no flight squares and the pawns block its escape."
+          },
+          {
+            "san": "Ra7",
+            "verdict": "inferior",
+            "explanation": "Ra7 does not give check and allows Black to create an escape square or challenge on the seventh."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 ignores the tactical opportunity and lets Black defend the back rank."
+          },
+          {
+            "san": "Ra6",
+            "verdict": "inferior",
+            "explanation": "Ra6 is not a forcing move and gives Black time to play ...g6 or ...h6."
+          }
+        ],
+        "planPoints": [
+          "Look for checks on the back rank.",
+          "Check whether the enemy king has any flight squares.",
+          "Verify that no piece can block the check."
+        ],
+        "hints": [
+          "The black king is trapped behind its pawns on f7, g7, and h7.",
+          "Which rook move checks along the eighth rank?"
+        ],
+        "explanation": "Ra8# is a forcing check on the eighth rank. The pawns on f7, g7, and h7 block the king's escape, and there is no piece to interpose or capture the rook. Non-checking moves allow Black to create luft and eliminate the mate threat."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-candidate-moves",
+      "track": "middlegame",
+      "title": "Candidate Moves",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Listing a small set of serious candidate moves prevents you from grabbing the first idea you see.",
+      "objective": "Compare candidate moves and select the forcing combination.",
+      "explanation": "Candidate moves are the two or three moves you would seriously consider in a position. Force yourself to list them before calculating deeply. Include checks, captures, and threats, but also include one quiet move that improves your position.\n\nCompare candidates by asking what each one achieves and how the opponent can respond. Often the best move is the one that creates the most problems while leaving your own position safe.",
+      "examples": [
+        {
+          "title": "A knight fork",
+          "description": "A tactical position where the fork decides the game.",
+          "startFen": "1rq3k1/5ppp/8/5N2/8/8/5PP1/3Q2K1 w - - 0 1",
+          "moves": [
+            "Ne7+",
+            "Kh8",
+            "Nxc8",
+            "Rxc8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne7+",
+              "text": "Ne7+ checks the king on g8 and simultaneously attacks the queen on c8."
+            },
+            {
+              "ply": 2,
+              "san": "Kh8",
+              "text": "Kh8 steps off the knight's line, but the queen remains attacked."
+            },
+            {
+              "ply": 3,
+              "san": "Nxc8",
+              "text": "Nxc8 captures the queen; White has won a decisive amount of material."
+            },
+            {
+              "ply": 4,
+              "san": "Rxc8",
+              "text": "Rxc8 recaptures the knight, but Black has lost the queen for a knight."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Playing the first move that comes to mind.",
+          "correction": "List at least two or three candidate moves and compare them."
+        },
+        {
+          "mistake": "Only considering forcing moves and ignoring quiet improvements.",
+          "correction": "Include one quiet move in your candidate list to avoid tactical tunnel vision."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Find the forcing fork that wins material.",
+        "fen": "1rq3k1/5ppp/8/5N2/8/8/5PP1/3Q2K1 w - - 0 1",
+        "objective": "Compare the forcing candidates and choose the fork.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "Ne7+"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Ne7+",
+            "verdict": "best",
+            "explanation": "Ne7+ forks the king on g8 and the queen on c8, winning the queen for a knight after the forced response."
+          },
+          {
+            "san": "Nd6",
+            "verdict": "playable",
+            "explanation": "Nd6 attacks the queen on c8 but does not give check, so Black can move the queen or play ...Qe6."
+          },
+          {
+            "san": "Nh6+",
+            "verdict": "playable",
+            "explanation": "Nh6+ is a check but does not attack the queen, so it is far less forcing than Ne7+."
+          },
+          {
+            "san": "Qd5",
+            "verdict": "inferior",
+            "explanation": "Qd5 is a quiet move that gives Black time to save the queen and organise a defence."
+          }
+        ],
+        "planPoints": [
+          "Look for checks that also attack a valuable piece.",
+          "The knight on f5 can reach e7 with check.",
+          "Verify that the queen on c8 is undefended enough to win."
+        ],
+        "hints": [
+          "A knight fork can attack both the king and queen.",
+          "Which square lets the knight check the king on g8 and hit c8?"
+        ],
+        "explanation": "Ne7+ is the strongest candidate: it checks the king and forks the queen. Nd6 and Nh6+ are less forcing because they either do not check or do not attack the queen; Qd5 simply misses the tactic."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-forcing-moves",
+      "track": "middlegame",
+      "title": "Forcing Moves",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Checks, captures, and threats limit the opponent's replies and make calculation easier.",
+      "objective": "Find the most forcing move in a tactical position.",
+      "explanation": "Forcing moves are checks, captures, and immediate threats. They are valuable because they reduce the opponent's options. When calculating, start with the most forcing moves first, but do not assume the most forcing move is always best—compare the resulting position.\n\nA forcing move that leaves your pieces poorly placed may be worse than a quiet move with a decisive threat. Use forcing moves to drive the calculation, then evaluate the final position.",
+      "examples": [
+        {
+          "title": "A forcing queen check",
+          "description": "Black's king is boxed in by its own pawns.",
+          "startFen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "moves": [
+            "Qd8#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qd8#",
+              "text": "Qd8# checks along the eighth rank. The king cannot escape and there is no piece to block or capture."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Assuming a check is always best.",
+          "correction": "Compare the position after the check with other candidates."
+        },
+        {
+          "mistake": "Playing a forcing move without checking the opponent's defensive resource.",
+          "correction": "Verify that the opponent cannot interpose, capture, or counter-check."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Find the most forcing move that decides the game.",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/Q5K1 w - - 0 1",
+        "objective": "Choose the forcing checkmate.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "Qa8#"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Qa8#",
+            "verdict": "best",
+            "explanation": "Qa8# uses the back rank to checkmate; the black King has no flight squares and the queen cannot be blocked or captured."
+          },
+          {
+            "san": "Qa7",
+            "verdict": "inferior",
+            "explanation": "Qa7 is not check and gives Black time to make luft with ...h6 or ...g6."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 is a quiet pawn move that misses the immediate mate."
+          },
+          {
+            "san": "Qb2",
+            "verdict": "inferior",
+            "explanation": "Qb2 is not forcing and lets Black escape the back-rank net."
+          }
+        ],
+        "planPoints": [
+          "Start with checks and look at the back rank.",
+          "The black pawns on f7, g7, and h7 block the king's escape.",
+          "Choose the queen move that gives check along the eighth rank."
+        ],
+        "hints": [
+          "Where can the queen deliver check along the eighth rank?",
+          "The a-file is open from a1 to a8."
+        ],
+        "explanation": "Qa8# is the forcing move: it checks along the eighth rank, and the king has no escape because its own pawns block f7, g7, and h7. The other candidates are not forcing and allow Black to create luft or challenge the mating net."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-combination-recognition",
+      "track": "middlegame",
+      "title": "Combination Recognition",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 11,
+      "summary": "A combination is a sequence of forcing moves that produces a clear gain; recognise the motifs behind it.",
+      "objective": "Recognise a fork motif and calculate the winning combination.",
+      "explanation": "Combinations usually combine familiar motifs: forks, pins, skewers, discovered attacks, deflection, or back-rank mates. Recognising the pattern helps you find the first move, but you still need to calculate the forcing sequence and verify the opponent's replies.\n\nLook for pieces that are aligned with the king, undefended pieces, and squares where a knight or bishop can attack two targets at once. When you see a potential motif, calculate the forcing line to the end.",
+      "examples": [
+        {
+          "title": "Forking king and queen",
+          "description": "White's knight can attack both the king and queen from h6.",
+          "startFen": "6k1/5qpp/8/5N2/8/8/5PPP/3Q2K1 w - - 0 1",
+          "moves": [
+            "Nh6+",
+            "Kh8",
+            "Nxf7+",
+            "Kg8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nh6+",
+              "text": "Nh6+ checks the king on g8 and attacks the queen on f7, creating a fork."
+            },
+            {
+              "ply": 2,
+              "san": "Kh8",
+              "text": "Kh8 is the forced move away from the knight check."
+            },
+            {
+              "ply": 3,
+              "san": "Nxf7+",
+              "text": "Nxf7+ captures the queen with check on the king at h8."
+            },
+            {
+              "ply": 4,
+              "san": "Kg8",
+              "text": "Kg8 moves out of check, but Black has lost the queen for a knight."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Seeing the first part of a combination and stopping calculation.",
+          "correction": "Calculate the entire forcing sequence, including the opponent's best replies."
+        },
+        {
+          "mistake": "Ignoring your own king safety while attacking.",
+          "correction": "Make sure the opponent cannot counter-check or create a stronger threat."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Recognise the fork motif and win the queen.",
+        "fen": "6k1/5qpp/8/5N2/8/8/5PPP/3Q2K1 w - - 0 1",
+        "objective": "Find the check that forks the king and queen.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "Nh6+"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Nh6+",
+            "verdict": "best",
+            "explanation": "Nh6+ checks the king on g8 and attacks the queen on f7, winning the queen after the forced king move."
+          },
+          {
+            "san": "Nxg7",
+            "verdict": "playable",
+            "explanation": "Ng7 captures a pawn but does not force the king or win the queen."
+          },
+          {
+            "san": "Ne7+",
+            "verdict": "playable",
+            "explanation": "Ne7+ checks, but it does not attack the queen, so Black can reorganise."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 is a quiet move that misses the tactical motif entirely."
+          }
+        ],
+        "planPoints": [
+          "Look for a knight move that checks the king on g8 and attacks the queen on f7.",
+          "The knight can jump from f5 to h6.",
+          "Calculate the king's forced reply after the check."
+        ],
+        "hints": [
+          "One knight move attacks both g8 and f7.",
+          "The square h6 is available to the knight on f5."
+        ],
+        "explanation": "Nh6+ is the key fork: it checks the king on g8 and attacks the queen on f7. After the king moves, Nxf7 wins the queen with check. Ng7 and Ne7+ do not combine both threats, and h3 misses the tactic."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-tactical-opportunities",
+      "track": "middlegame",
+      "title": "Tactical Opportunities",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Tactical opportunities appear when pieces are loose, lines are open, or the king is exposed.",
+      "objective": "Spot an undefended piece and capture it with a forcing move.",
+      "explanation": "Tactics often begin with a simple question: which enemy pieces are undefended or poorly defended? A loose piece can be captured, forked, or pinned. Open lines toward the king create mating and skewer chances.\n\nScan the position for loose pieces, checks, and captures. The best tactical move is usually forcing and wins material or improves the position decisively.",
+      "examples": [
+        {
+          "title": "A loose queen",
+          "description": "Black's queen has landed on h4 without support.",
+          "startFen": "6k1/5ppp/8/8/7q/5N2/5PPP/R2Q2K1 w - - 0 1",
+          "moves": [
+            "Nxh4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nxh4",
+              "text": "Nxh4 captures the undefended queen with the knight, winning material immediately."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Only looking at checks and ignoring hanging pieces.",
+          "correction": "Scan for undefended pieces and captures as part of every move check."
+        },
+        {
+          "mistake": "Assuming a piece is defended without checking.",
+          "correction": "Verify the defenders and whether the capture is tactically sound."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Find the tactical opportunity and win the loose piece.",
+        "fen": "6k1/5ppp/8/8/7q/5N2/5PPP/R2Q2K1 w - - 0 1",
+        "objective": "Capture the undefended queen.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "Nxh4"
+        ],
+        "candidateMoves": [
+          {
+            "san": "Nxh4",
+            "verdict": "best",
+            "explanation": "Nxh4 captures the undefended queen with the knight. Black cannot recapture."
+          },
+          {
+            "san": "g3",
+            "verdict": "inferior",
+            "explanation": "g3 attacks the queen but gives her time to escape; the immediate capture is stronger."
+          },
+          {
+            "san": "Qd2",
+            "verdict": "playable",
+            "explanation": "Qd2 is a quiet developing move that misses the free queen."
+          },
+          {
+            "san": "h3",
+            "verdict": "inferior",
+            "explanation": "h3 ignores the loose piece and lets Black retreat with the queen."
+          }
+        ],
+        "planPoints": [
+          "Scan for undefended pieces.",
+          "The knight on f3 can capture on h4.",
+          "When a free piece is available, take it unless there is a stronger forcing move."
+        ],
+        "hints": [
+          "Which white piece attacks h4?",
+          "The queen on h4 has no defender."
+        ],
+        "explanation": "The black queen on h4 is undefended, and the knight on f3 attacks h4. Nxh4 wins the queen immediately. g3 attacks the queen but lets her escape; Qd2 and h3 miss the tactical opportunity entirely."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    },
+    {
+      "slug": "middlegame-defensive-resources",
+      "track": "middlegame",
+      "title": "Defensive Resources",
+      "category": "tactical-concepts",
+      "level": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "summary": "Defensive resources include blocks, captures, counter-checks, interpositions, and king moves that neutralize a threat.",
+      "objective": "Find a defensive move that answers the check and keeps the position healthy.",
+      "explanation": "When you are under attack, look for the most forcing defensive resource first: capture the attacker, interpose a piece, move the king, or counter-check. A good defensive move does more than stop the immediate threat—it also leaves your pieces coordinated.\n\nDo not panic. Evaluate the opponent's threats and compare candidate defences. A calm block with a developing move can be stronger than a hasty king move.",
+      "examples": [
+        {
+          "title": "Answering a check with a block",
+          "description": "White's king is in check from the bishop on b4; blocking also develops the position.",
+          "startFen": "6k1/5ppp/8/8/1b5q/8/2P2PPP/R2QK3 w - - 0 1",
+          "moves": [
+            "c3",
+            "Ba5",
+            "Qd2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "c3",
+              "text": "c3 blocks the bishop's diagonal and attacks the bishop on b4, gaining a tempo."
+            },
+            {
+              "ply": 2,
+              "san": "Ba5",
+              "text": "Ba5 retreats the bishop to a safe square and keeps it active on the a5-e1 diagonal."
+            },
+            {
+              "ply": 3,
+              "san": "Qd2",
+              "text": "Qd2 develops the queen toward the centre and connects the queenside pieces."
+            }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Moving the king whenever it is in check.",
+          "correction": "Check whether a block or capture improves your position first."
+        },
+        {
+          "mistake": "Choosing a defence that leaves a piece loose.",
+          "correction": "Make sure the defensive move also coordinates your pieces or creates a threat."
+        }
+      ],
+      "exercise": {
+        "kind": "best-move",
+        "prompt": "White to move. Find a defensive resource that answers the check without weakening the position.",
+        "fen": "6k1/5ppp/8/8/1b5q/8/2P2PPP/R2QK3 w - - 0 1",
+        "objective": "Choose a block or king move that neutralises the check.",
+        "evaluationKind": "tactical",
+        "acceptedMoves": [
+          "c3",
+          "Qd2"
+        ],
+        "candidateMoves": [
+          {
+            "san": "c3",
+            "verdict": "best",
+            "explanation": "c3 blocks the bishop's diagonal and attacks the bishop, gaining a tempo while keeping the king safe."
+          },
+          {
+            "san": "Qd2",
+            "verdict": "playable",
+            "explanation": "Qd2 blocks the check by interposing the queen, though it is less forcing than attacking the bishop."
+          },
+          {
+            "san": "Ke2",
+            "verdict": "playable",
+            "explanation": "Ke2 moves the king out of check and centralises it, but it loses castling rights and leaves the king exposed."
+          },
+          {
+            "san": "Kf1",
+            "verdict": "playable",
+            "explanation": "Kf1 is a legal king move, but it gives up castling and leaves the rook stuck."
+          }
+        ],
+        "planPoints": [
+          "White is in check from the bishop on b4 along the b4-e1 diagonal.",
+          "A block on c3 or d2 can neutralise the check.",
+          "Prefer a move that also improves piece coordination or attacks the bishop."
+        ],
+        "hints": [
+          "Can the c2 pawn block the bishop's diagonal?",
+          "The queen on d1 can interpose on d2."
+        ],
+        "explanation": "c3 is the best defensive resource because it blocks the check and attacks the bishop on b4, forcing it to retreat and gaining time. Qd2 also blocks but is less active. Ke2 and Kf1 are legal but give up castling and expose the king, so they are less desirable."
+      },
+      "sourceName": "Chesslyte original editorial content",
+      "sourceLicense": "Original Chesslyte content; positions verified with chess.js and Stockfish 19",
+      "sourceNotes": "Constructed instructional position written for Chesslyte and verified with chess.js and Stockfish 19. No historical game attribution is claimed."
+    }
+  ]
+}

@@ -91,7 +91,7 @@ async function main() {
   await seedAchievements();
   const stats = await importContent(prisma, loadContentFromDisk());
   console.log(
-    `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps.`,
+    `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps, ${stats.middlegameLessons} middlegame lessons, ${stats.endgameLessons} endgame lessons.`,
   );
   const puzzleStats = await importPuzzlesFromFile(
     prisma,

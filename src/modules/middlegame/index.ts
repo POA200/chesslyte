@@ -5,14 +5,14 @@ export const middlegameModule: ModuleDefinition = {
   id: "middlegame",
   name: "Middlegame",
   summary:
-    "Positional and tactical themes that help you find the right plan once the opening is over.",
-  status: "planned",
+    "Structured lessons on positional fundamentals, strategic concepts, and tactical calculation, with annotated examples, best-move exercises, and Stockfish practice.",
+  status: "available",
   icon: Swords,
   route: "/learn/middlegame",
   plannedFeatures: [
-    "Pawn structure, piece activity, and space",
-    "Attacking and defensive plans",
-    "Guided study of model games",
-    "Thematic middlegame exercises",
+    "34 lessons across positional fundamentals, strategy, and tactics",
+    "Annotated example lines with interactive move-by-move boards",
+    "Best-move exercises with candidate-move comparisons and hints",
+    "Play study positions against Stockfish with live analysis",
   ],
 };

@@ -19,6 +19,11 @@ repository contains:
   incremental import pipeline, 21 tactical categories, an interactive trainer
   with forced opponent replies, Puzzle Rush and Survival modes, an Elo-style
   practice rating, mistake review, theme explorer, history, and recommendations.
+- **Milestone 05 — Middlegame & Endgame Academy**: 34 structured middlegame
+  lessons and 27 endgame lessons across five curriculum levels, annotated
+  interactive examples, best-move exercises with candidate comparisons and
+  Stockfish reference analysis, play-vs-Stockfish endgame drills with validated
+  objectives, recommended learning paths, and persistent mastery/progress.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -182,6 +187,68 @@ repository contains:
   rating formula, solution/alternative-line logic, incremental deduplication,
   and attempt idempotency
 
+## Milestone 05 scope
+
+- **Structured lesson library** — `content/academy/middlegame.json` contains 34
+  lessons covering all 15 positional fundamentals, 13 strategic concepts, and 6
+  tactical concepts. `content/academy/endgame.json` contains 27 lessons covering
+  all 8 king-and-pawn topics, 6 rook endgames, 5 minor-piece endgames, 4 queen
+  endgames, and the 4 fundamental checkmates. Every lesson has a title, level,
+  category, summary, learning objective, explanation, annotated example line,
+  at least two common mistakes, a practical exercise, and source/attribution
+  metadata. Content is stored in JSON and imported into PostgreSQL; lesson text
+  is not hardcoded in frontend components.
+- **Curriculum and learning paths** — all five levels (Beginner, Intermediate,
+  Advanced, Expert, Master) are represented in both tracks. Four recommended
+  paths (Middlegame Foundations, Strategic & Tactical Mastery, Endgame
+  Essentials, and Rook, Minor & Queen Endings) cover every lesson, and the
+  library supports search plus level, category, and progress filters.
+- **Validated content import** — `npm run content:import` (also invoked by
+  `npm run db:seed`) validates every lesson with Zod and chess.js before
+  importing: FENs, every example move, one aligned annotation per ply, best-move
+  accepted/candidate legality, engine-drill objective metadata, and declared
+  curriculum slugs/categories. The import is idempotent and stores source name,
+  URL, license, notes, and retrieval timestamp.
+- **Interactive lessons** — each lesson detail page combines an objective,
+  explanation, interactive annotated board (play/pause, step forward/backward,
+  jump to any move, flip, reset, move history), common mistakes, exercise
+  preview, source attribution, lesson completion control, and previous/next
+  lesson navigation.
+- **Middlegame exercises and playground** — best-move exercises ask for the
+  move that fits the lesson's strategic or tactical criteria. The server
+  authoritatively replays the submitted UCI move, checks it against accepted
+  moves, and returns feedback with the full candidate comparison and plan.
+  Students get hints, a timer, confirmed candidate explanations, optional
+  Stockfish reference analysis, and can retry to build mastery. The practice hub
+  also provides an open-ended playground to play any study position against
+  Stockfish with live evaluation, engine lines, adjustable strength, and move
+  history.
+- **Endgame drills** — every endgame lesson includes a play-vs-Stockfish drill
+  with a concrete objective (`CHECKMATE`, `WIN`, `PROMOTION`, `DRAW`, `SURVIVE`,
+  or `PRACTICE`, with `targetPlies` where relevant) and a validated starting
+  position. Stockfish moves automatically for the opponent (including when the
+  opponent moves first), the board stays responsive while analysis runs in a
+  Web Worker, and engine failures show a retry state. Users can adjust opponent
+  skill, reveal hints and technique notes, restart, flip the board, retry freely,
+  and review live analysis. Achieved objectives and failed attempts are validated
+  server-side by replaying the complete move list; objective completion is
+  checked after each move and the result is recorded idempotently.
+- **Mastery and progress** — mastery grows from 0 to 5: each successful exercise
+  or drill completion adds one point, while failed attempts are recorded for
+  accuracy but never increase mastery. Best time is tracked from successful
+  attempts. Lesson completion also updates profile lesson counts and daily
+  activity, with manual completion toggles adjusted on undo. `/learn/progress`
+  summarizes completion, mastery, accuracy, attempts, category/path progress,
+  and recent practice. Mastery is explicitly a study-progress indicator, not an
+  over-the-board or online chess rating.
+- **Verification** — `tests/academy-content.test.ts` checks complete topic and
+  path coverage, level coverage, placeholder rejection, parser rejection cases,
+  objective evaluation, and mastery/accuracy math; `tests/academy-attempts.test.ts`
+  covers idempotent attempts, token mismatch, completion stats, and mastery
+  behavior; `tests/academy-stockfish.test.ts` runs Stockfish 19 to verify each
+  endgame drill position is active and its expected objective conditions match
+  the engine evaluation for the learner's side.
+
 ## Tech stack
 
 | Area | Choice |
@@ -249,8 +316,8 @@ remote endpoints with several DNS records connect reliably.
 ```bash
 npm run db:generate   # generate the Prisma client into src/generated/prisma
 npm run db:migrate    # apply migrations (creates prisma/migrations on first run)
-npm run db:seed       # seed achievements, import opening/trap content and the vendored puzzle subset, optional demo user
-npm run content:import  # re-import opening/trap content without reseeding users
+npm run db:seed       # seed achievements, import opening/trap/academy content and the vendored puzzle subset, optional demo user
+npm run content:import  # re-import openings, traps, and academy lessons without reseeding users
 npm run puzzles:import  # import the vendored Lichess puzzle subset (or another CSV/.zst file)
 ```
 
@@ -292,8 +359,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run db:generate` | Generate the Prisma client |
 | `npm run db:migrate` | Create and apply a development migration |
 | `npm run db:deploy` | Apply committed migrations (production) |
-| `npm run db:seed` | Seed achievements, import opening/trap content and the vendored puzzle subset, and optionally create the demo user |
-| `npm run content:import` | Validate and import curated openings, Lichess reference data, and traps |
+| `npm run db:seed` | Seed achievements, import opening/trap/academy content and the vendored puzzle subset, and optionally create the demo user |
+| `npm run content:import` | Validate and import curated openings, Lichess reference data, traps, and middlegame/endgame academy lessons |
 | `npm run puzzles:import` | Validate and incrementally import the vendored Lichess puzzle subset (or `--file` / `--download` source) |
 | `npm run db:studio` | Open Prisma Studio |
 | `npm run db:reset` | Reset the database and reseed |
@@ -330,16 +397,21 @@ The project is set up for zero-configuration Vercel deployments:
 
    ```bash
    DATABASE_URL="postgresql://..." npm run db:deploy
-   DATABASE_URL="postgresql://..." npm run db:seed   # achievements + opening/trap content + vendored puzzles
-   # or, for puzzle data only:
-   DATABASE_URL="postgresql://..." npm run puzzles:import
+   DATABASE_URL="postgresql://..." npm run db:seed   # achievements + opening/trap/academy content + vendored puzzles
+   # or, after an existing seed, refresh content without resetting users:
+   DATABASE_URL="postgresql://..." npm run content:import
    ```
 
-   The Puzzle Academy needs the Milestone 04 migration (`npm run db:deploy`) and
-   puzzle rows (`npm run puzzles:import` or a full `npm run db:seed`) in the
-   hosted database before deploying. Without those rows, pages will render
-   honest empty states instead of puzzles; apply both deliberately before
-   relying on the deployed `/puzzles` routes.
+   The Puzzle Academy and the Middlegame/Endgame Academies need their migrations
+   (`npm run db:deploy`) and content rows (`npm run puzzles:import` /
+   `npm run content:import`, or a full `npm run db:seed`) in the hosted database
+   before deploying. Without those rows, pages render honest empty states with
+   the import instruction instead of fabricated content; apply both deliberately
+   before relying on the deployed `/puzzles`, `/learn/middlegame`,
+   `/learn/endgames`, and `/learn/progress` routes. The Milestone 05 migration
+   adds the `CurriculumLevel` enum, academy lesson fields, `LessonProgress`
+   mastery/attempt fields, `AcademyPracticeAttempt`, and preserves the manual
+   puzzle GIN indexes added in Milestone 04.
 
 4. Deploy. Vercel runs `npm install` (the `postinstall` script generates the
    Prisma client) and the `vercel-build` script (`prisma generate && next build`).
@@ -532,7 +604,16 @@ quick theme toggle.
 | `/learn/openings/repertoire` | Available | Personal repertoires with custom PGN/SAN/FEN lines |
 | `/learn/traps` | Available | Verified trap library with search/filter and progress |
 | `/learn/traps/[slug]` | Available | Trap detail and Learn / Practice / Defense training modes |
-| `/learn/middlegame`, `/learn/endgames`, `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
+| `/learn/middlegame` | Available | Middlegame Academy landing: search/filterable 34-lesson library, levels, learning paths, mastery/progress |
+| `/learn/middlegame/practice` | Available | Strategic exercise queue and play-vs-Stockfish study-position playground |
+| `/learn/middlegame/[slug]` | Available | Middlegame lesson detail: objective, explanation, interactive annotated example, common mistakes, source attribution, completion |
+| `/learn/middlegame/[slug]/exercise` | Available | Best-move exercise: board play, hints, timer, candidate comparison, Stockfish reference, mastery feedback |
+| `/learn/endgames` | Available | Endgame Academy landing: search/filterable 27-lesson library, levels, learning paths, mastery/progress |
+| `/learn/endgames/practice` | Available | Endgame drill queue with search/filter and recommended next drill |
+| `/learn/endgames/[slug]` | Available | Endgame lesson detail with interactive annotated example, common mistakes, source attribution, completion |
+| `/learn/endgames/[slug]/practice` | Available | Play-vs-Stockfish endgame drill with validated objective, engine replies, hints, adjustable strength, retry, and live analysis |
+| `/learn/progress` | Available | Personal learning progress across both academies: completion, mastery, accuracy, paths, and recent practice |
+| `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
 | `/puzzles` | Available | Puzzle dashboard: practice rating, progress, daily challenge, modes, custom session form, activity and rating charts |
 | `/puzzles/train` | Available | Puzzle trainer with rated/casual/daily/theme/custom/mistake/solved/recommended modes, forced replies, hints, solutions, and navigation |
@@ -606,6 +687,25 @@ Milestone 04 coverage:
 - `tests/puzzle-attempts.test.ts` — idempotent duplicate attempt-token handling
   without statistics/rating mutation, token-mismatch rejection, and
   first-rated-attempt-only rating behavior with replay handling
+
+Milestone 05 coverage:
+
+- `tests/academy-content.test.ts` — complete 34 middlegame / 27 endgame topic
+  and category coverage, all five levels and four learning paths, source
+  metadata and placeholder rejection, Zod/chess.js parser rejection cases
+  (invalid FEN, illegal moves, annotation mismatch, duplicate rules, illegal
+  accepted/candidate moves, invalid objective metadata, terminal drill), move
+  helper normalization, objective evaluation (checkmate win/loss, promotion,
+  draw, target plies, illegal input), and mastery/accuracy math
+- `tests/academy-attempts.test.ts` — idempotent duplicate attempt tokens without
+  writing progress or study stats, token mismatch rejection, first-attempt
+  completion stats, failed-attempt handling without mastery increase, manual
+  completion/uncompletion and daily activity rollback, and exercise-completed
+  protection
+- `tests/academy-stockfish.test.ts` — boots Stockfish 19 and verifies every
+  endgame drill starts active, has a legal best move/evaluation, and its
+  objective (promotion/checkmate winning for the user, draw drills not losing)
+  matches the expected side-to-move perspective
 
 ## Chess engine
 
@@ -811,10 +911,12 @@ book.
 Milestone 01 established the foundation, Milestone 02 delivered the chess core,
 Stockfish engine, analysis workspace, and game-review foundation, Milestone 03
 delivered the opening library, content pipeline, personal repertoires,
-spaced-repetition opening practice, and verified trap training, and Milestone
-04 delivers the real-dataset Puzzle Academy with trainer, modes, puzzle rating,
-history, and recommendations. Later milestones deliver the remaining modules
-listed in `src/modules/registry.ts` — middlegame, endgames, checkmate patterns,
-chess styles, multiplayer, AI assistant, progress, and leaderboards — on top of
-this schema, design system, authentication layer, chess/engine infrastructure,
-and content pipeline.
+spaced-repetition opening practice, and verified trap training, Milestone 04
+delivered the real-dataset Puzzle Academy with trainer, modes, puzzle rating,
+history, and recommendations, and Milestone 05 delivers the Middlegame & Endgame
+Academies with structured validated lessons, interactive examples, best-move
+exercises, play-vs-Stockfish drills, learning paths, and mastery/progress.
+Later milestones deliver the remaining modules listed in
+`src/modules/registry.ts` — checkmate patterns, chess styles, multiplayer, AI
+assistant, and leaderboards — on top of this schema, design system,
+authentication layer, chess/engine infrastructure, and content pipeline.
