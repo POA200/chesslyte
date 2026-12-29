@@ -5,14 +5,14 @@ export const puzzlesModule: ModuleDefinition = {
   id: "puzzles",
   name: "Puzzles",
   summary:
-    "Tactics training built around pattern recognition, accuracy, and steady improvement.",
-  status: "planned",
+    "A real Lichess puzzle academy with rated and casual solving, timed Puzzle Rush, Survival, themes, mistake review, and an Elo-style practice rating.",
+  status: "available",
   icon: Puzzle,
   route: "/puzzles",
   plannedFeatures: [
-    "Rated tactics puzzles",
-    "Thematic puzzle sets",
-    "Attempt history and accuracy stats",
-    "Puzzle rating progression",
+    "Real Lichess puzzle dataset with validated FEN and solution moves",
+    "Rated, casual, theme, daily, custom, mistake, and solved review modes",
+    "Timed Puzzle Rush and Survival sessions with score tracking",
+    "Elo-style practice rating, history, statistics, and recommendations",
   ],
 };

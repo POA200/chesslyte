@@ -19,7 +19,8 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
-    "content:import": "tsx scripts/import-content.ts"
+    "content:import": "tsx scripts/import-content.ts",
+    "puzzles:import": "tsx scripts/import-puzzles.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "2.2.2",

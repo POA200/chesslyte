@@ -3,8 +3,10 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { achievements } from "../src/data/achievements";
 import { hashPassword } from "../src/server/auth/password";
+import path from "node:path";
 import { loadContentFromDisk } from "../src/server/content/load-content";
 import { importContent } from "../src/server/content/import";
+import { importPuzzlesFromFile } from "../src/server/content/import-puzzles";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -90,6 +92,13 @@ async function main() {
   const stats = await importContent(prisma, loadContentFromDisk());
   console.log(
     `Imported content: ${stats.curatedOpenings} curated openings, ${stats.referenceOpenings} reference openings, ${stats.curatedVariations} curated variations, ${stats.referenceVariations} reference variations, ${stats.traps} traps.`,
+  );
+  const puzzleStats = await importPuzzlesFromFile(
+    prisma,
+    path.join(process.cwd(), "content", "puzzles", "lichess-puzzles.csv.zst"),
+  );
+  console.log(
+    `Imported puzzles: ${puzzleStats.inserted} inserted, ${puzzleStats.existing} already present, ${puzzleStats.invalid} invalid skipped.`,
   );
 
   if (process.env.SEED_DEMO_USER === "true") {

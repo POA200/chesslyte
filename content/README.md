@@ -1,9 +1,10 @@
 # Chesslyte content sources
 
-This directory holds the source data used to build the opening library and trap
-library through the content-import pipeline (`npm run content:import` or
-`npm run db:seed`). The pipeline validates every move with chess.js and writes
-the resulting records plus attribution metadata into PostgreSQL.
+This directory holds the source data used to build the opening library, trap
+library, and puzzle academy through the import pipelines (`npm run
+content:import`, `npm run puzzles:import`, or `npm run db:seed`). The pipelines
+validate every move with chess.js and write the resulting records plus
+attribution metadata into PostgreSQL.
 
 ## Opening data
 
@@ -34,6 +35,18 @@ the resulting records plus attribution metadata into PostgreSQL.
   verification of final positions and defensive lines as described in the
   README.
 
+## Puzzle data
+
+- `puzzles/lichess-puzzles.csv.zst` — validated 29,013-puzzle subset of the
+  [Lichess open puzzle database](https://database.lichess.org/#puzzles) (CC0 1.0
+  Universal, retrieved 2026-12-29). It preserves original Lichess IDs, FENs, UCI
+  solution lines, ratings, themes, game URLs, opening tags, and daily dates.
+  See `puzzles/README.md` for the source archive URL, SHA-256, sampling criteria,
+  licensing, and import commands. `npm run puzzles:import` streams CSV or
+  Zstandard files, validates each FEN and solution move with chess.js, maps
+  themes to Chesslyte categories, and imports incrementally without duplicates.
+  No synthetic or randomly generated puzzle positions are used.
+
 ## Verification
 
 - `tests/openings-content.test.ts` validates curated openings, annotations,
@@ -42,3 +55,9 @@ the resulting records plus attribution metadata into PostgreSQL.
 - `tests/traps-stockfish.test.ts` runs the bundled Stockfish 19 Lite engine to
   verify mating trap lines, winning evaluations for non-mating trap endings,
   and playable defensive continuations.
+- `tests/puzzles.test.ts` validates the puzzle dataset (29,013 unique rows, all
+  21 categories, required themes, sampled chess.js replay), category mapping,
+  rating math, solution/alternative-line logic, content parsing, and incremental
+  import deduplication.
+- `tests/puzzle-attempts.test.ts` verifies idempotent attempt recording and
+  first-rated-attempt-only rating updates.

@@ -99,7 +99,7 @@ export default async function DashboardPage() {
           hint={
             overview.puzzlesAttempted > 0
               ? `${overview.puzzlesAttempted.toLocaleString()} attempts so far.`
-              : "Puzzle training is on the way."
+              : "Solve real puzzles to track accuracy and rating."
           }
           icon={Puzzle}
         />
@@ -178,18 +178,19 @@ export default async function DashboardPage() {
           <CardHeader>
             <CardTitle>Recommended practice</CardTitle>
             <CardDescription>
-              Personalised drills will appear here once puzzles are connected.
+              Puzzle training, theme focus, and weak-area recommendations are
+              available in the Puzzle Academy.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <EmptyState
               compact
               icon={Target}
-              title="No practice recommendations yet"
-              description="Complete a lesson or solve a puzzle to start receiving tailored practice suggestions."
+              title="Train your tactics"
+              description="Solve rated puzzles, take on today's daily challenge, or ask the Puzzle Academy for recommendations based on your rating and weakest themes."
               action={
                 <Button asChild variant="outline" size="sm">
-                  <Link href="/puzzles">Preview puzzles</Link>
+                  <Link href="/puzzles">Open Puzzle Academy</Link>
                 </Button>
               }
             />

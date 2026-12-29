@@ -14,6 +14,11 @@ repository contains:
   database, interactive variation explorer, personal repertoires, spaced-
   repetition opening practice, and a verified opening-trap library with Learn,
   Practice, and Defense training modes.
+- **Milestone 04 — Chess Puzzle Academy**: a real-dataset puzzle academy using a
+  validated 29,013-puzzle snapshot of the Lichess open puzzle database, with an
+  incremental import pipeline, 21 tactical categories, an interactive trainer
+  with forced opponent replies, Puzzle Rush and Survival modes, an Elo-style
+  practice rating, mistake review, theme explorer, history, and recommendations.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -114,6 +119,69 @@ repository contains:
   bundled Stockfish 19 Lite engine to confirm mating traps and that each trap's
   final position favours the trap side while the defensive line stays playable
 
+## Milestone 04 scope
+
+- **Real puzzle data** — `content/puzzles/lichess-puzzles.csv.zst` is a
+  validated 29,013-puzzle snapshot sampled from the official
+  [Lichess open puzzle database](https://database.lichess.org/#puzzles) (CC0 1.0
+  Universal). It contains 29,013 unique real puzzles across all 21 tactical
+  categories, including daily puzzles and rare themes. The source URL, full
+  archive SHA-256, sampling criteria, attribution, and import notes are
+  documented in [`content/puzzles/README.md`](./content/puzzles/README.md).
+  Positions are never randomly generated or labelled as real puzzles.
+- **Import pipeline** — `npm run puzzles:import` streams either a local CSV or
+  `.zst` archive (or downloads the full Lichess dataset with `--download`),
+  parses records, validates every FEN with chess.js, replays and validates
+  every solution UCI line, maps themes to multiple categories, derives
+  difficulty, stores attribution/licensing metadata, and inserts incrementally
+  in batches with duplicate protection. It supports `--file`, `--download`,
+  `--limit`, `--offset`, `--min-rating`, `--max-rating`, and other options;
+  `npm run db:seed` also imports the vendored subset.
+- **Puzzle categories** — 21 categories: mate in 1, mate in 2, mate in 3,
+  mate in 4+, forks, pins, skewers, discovered attacks, double attacks,
+  deflection, decoy, clearance, zwischenzug, back-rank tactics, hanging pieces,
+  trapped pieces, promotion tactics, sacrifices, defensive tactics, endgame
+  tactics, and advanced combinations. Puzzles can carry multiple themes.
+- **Puzzle trainer** — large interactive board, objective, side to move,
+  difficulty, puzzle rating, timer, hint, give-up/solution reveal, solution
+  explanation, success/failure feedback, next/restart/previous navigation,
+  keyboard shortcuts (H hint, R restart, N/→ next, ← previous), mobile-friendly
+  controls, and source attribution. The opponent's forced replies play
+  automatically; multi-move solutions and optional accepted alternative lines
+  are validated server-side against the stored solution.
+- **Training modes** — Rated, Casual, Daily Challenge, theme-specific practice,
+  Custom sessions (theme, difficulty, rating range, session length),
+  Previously solved review, Mistake review, Recommended, Puzzle Rush
+  (3 minutes / 3 lives with real timed scoring and auto-advance), and Survival
+  (one life, no clock). Rush and Survival sessions are persisted with duration,
+  score, attempted, solved, and best streak.
+- **Puzzle rating** — an Elo-style Chesslyte practice rating (initial 1200,
+  bounded 400–3000). Expected score `E = 1 / (1 + 10^((puzzleRating −
+  userRating) / 400))`; solved = 1, failed = 0; K is 40 for the first 30 rated
+  attempts, 32 through 100, and 24 thereafter; change is rounded and moves at
+  least 1 point in the appropriate direction. Only the **first rated attempt
+  per puzzle** changes the rating; replays and casual/Rush/Survival/theme/
+  daily/custom/review attempts are recorded unrated. Client attempt tokens are
+  unique and recorded idempotently so duplicate submissions cannot inflate
+  statistics. Accuracy, attempts, solve time, and rating history are tracked,
+  and the UI clearly states this is not an official FIDE, national, Lichess, or
+  Chess.com rating. The method is exported as `PUZZLE_RATING_METHOD` and shown
+  on the rating page.
+- **Recommendations and progress** — recommendations combine the current
+  practice rating, previously missed puzzles, weakest themes (low accuracy with
+  enough attempts), and the user's difficulty preference, while avoiding
+  already-solved puzzles. The dashboard, theme explorer, history, rating graph,
+  and mistake review pages report solved counts, accuracy, average solve time,
+  current/peak rating, theme strengths/weaknesses, daily activity, per-mode
+  filters, and recorded sessions.
+- **Database** — new `PuzzleMode` enum, extended `Puzzle`, `PuzzleAttempt`,
+  `UserStatistics`, and `UserSettings`, plus `PuzzleProgress`,
+  `PuzzleRatingHistory`, and `PuzzleSession`
+- **Verification** — `tests/puzzles.test.ts` and
+  `tests/puzzle-attempts.test.ts` cover the dataset, validation, categories,
+  rating formula, solution/alternative-line logic, incremental deduplication,
+  and attempt idempotency
+
 ## Tech stack
 
 | Area | Choice |
@@ -181,9 +249,16 @@ remote endpoints with several DNS records connect reliably.
 ```bash
 npm run db:generate   # generate the Prisma client into src/generated/prisma
 npm run db:migrate    # apply migrations (creates prisma/migrations on first run)
-npm run db:seed       # seed achievements, import opening/trap content, optional demo user
+npm run db:seed       # seed achievements, import opening/trap content and the vendored puzzle subset, optional demo user
 npm run content:import  # re-import opening/trap content without reseeding users
+npm run puzzles:import  # import the vendored Lichess puzzle subset (or another CSV/.zst file)
 ```
+
+`npm run puzzles:import` accepts the vendored `content/puzzles/lichess-puzzles.csv.zst`
+by default. Pass `--file <path>` to import another Lichess-format CSV/Zstandard
+file, or `--download` to fetch the full Lichess puzzle database (several
+hundred MB compressed) before importing. See [`content/puzzles/README.md`](./content/puzzles/README.md)
+for options and licensing details.
 
 Set `SEED_DEMO_USER="true"` in `.env` before seeding to create the local demo
 account:
@@ -217,8 +292,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run db:generate` | Generate the Prisma client |
 | `npm run db:migrate` | Create and apply a development migration |
 | `npm run db:deploy` | Apply committed migrations (production) |
-| `npm run db:seed` | Seed achievements, import opening/trap content, and optionally create the demo user |
+| `npm run db:seed` | Seed achievements, import opening/trap content and the vendored puzzle subset, and optionally create the demo user |
 | `npm run content:import` | Validate and import curated openings, Lichess reference data, and traps |
+| `npm run puzzles:import` | Validate and incrementally import the vendored Lichess puzzle subset (or `--file` / `--download` source) |
 | `npm run db:studio` | Open Prisma Studio |
 | `npm run db:reset` | Reset the database and reseed |
 
@@ -254,8 +330,16 @@ The project is set up for zero-configuration Vercel deployments:
 
    ```bash
    DATABASE_URL="postgresql://..." npm run db:deploy
-   DATABASE_URL="postgresql://..." npm run db:seed   # achievements + opening/trap content
+   DATABASE_URL="postgresql://..." npm run db:seed   # achievements + opening/trap content + vendored puzzles
+   # or, for puzzle data only:
+   DATABASE_URL="postgresql://..." npm run puzzles:import
    ```
+
+   The Puzzle Academy needs the Milestone 04 migration (`npm run db:deploy`) and
+   puzzle rows (`npm run puzzles:import` or a full `npm run db:seed`) in the
+   hosted database before deploying. Without those rows, pages will render
+   honest empty states instead of puzzles; apply both deliberately before
+   relying on the deployed `/puzzles` routes.
 
 4. Deploy. Vercel runs `npm install` (the `postinstall` script generates the
    Prisma client) and the `vercel-build` script (`prisma generate && next build`).
@@ -281,6 +365,7 @@ Deployment notes:
 content/
   openings/curated/    Curated opening guides (JSON, validated before import)
   openings/lichess/    Vendored Lichess chess-openings TSV data (CC0) + README
+  puzzles/             Validated 29,013-puzzle Lichess subset (CC0) + README
   traps/               Verified trap definitions (JSON)
 prisma/
   schema.prisma        Database schema (models, enums, indexes)
@@ -307,21 +392,24 @@ src/
     openings/          Opening library, board/variation explorer, detail view,
                        repertoire manager, opening practice
     traps/             Trap library, trap detail, Learn/Practice/Defense trainer
+    puzzles/           Puzzle dashboard, trainer, Rush/Survival, theme explorer,
+                       mistake review, history, rating graph, custom session form
     providers/         Theme and React Query providers
   data/                Static seed/reference data
   hooks/               Reusable client hooks
   lib/                 Env, navigation config, formatting, redirect safety, utils
   modules/             Business-logic boundaries per product module
   server/
-    actions/           Server actions (auth, settings, openings, traps)
+    actions/           Server actions (auth, settings, openings, traps, puzzles)
     auth/              Password hashing, session management, token helpers
-    content/           Content loading and database import pipeline
+    content/           Content and puzzle loading/import pipelines
     db/                Prisma client and server-side queries
+    puzzles/           Transactional puzzle attempt recording, idempotency, rating
     validation/        Zod schemas and error mapping
   types/               Shared application types
 public/engine/         Bundled Stockfish 19 Lite WASM JS/WASM, bootstrap worker,
                        GPL license, provenance/checksum notes
-scripts/               CLI scripts (content import)
+scripts/               CLI scripts (content import, puzzle import)
 tests/                 Vitest unit and engine integration tests
 ```
 
@@ -338,9 +426,9 @@ its domain logic in later milestones:
 
 `src/modules/registry.ts` is the single source of truth for module status and
 is consumed by navigation, the learning hub, and placeholder pages. The
-`chess`, `engine`, `analysis`, `openings`, and `traps` modules contain working
-implementations and are marked **Available**; remaining product modules stay
-honestly marked **Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
+`chess`, `engine`, `analysis`, `openings`, `traps`, and `puzzles` modules
+contain working implementations and are marked **Available**; remaining
+product modules stay honestly marked **Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
 `BoardPosition`) remain the common vocabulary for future modules.
 
 Separation of concerns:
@@ -388,7 +476,15 @@ Separation of concerns:
   `OpeningPracticeProgress` (mastery, accuracy, ease factor, review schedule)
 - **Trap training** — `TrapProgress` (learn/practice/defense completion and
   attempt counts)
-- **Puzzles** — `Puzzle`, `PuzzleAttempt`
+- **Puzzles** — `Puzzle` (validated FEN/UCI solution, accepted lines, themes,
+  categories, rating metadata, source attribution, daily date), `PuzzleAttempt`
+  (mode, rated flag, rating delta, idempotent `attemptToken`, session link),
+  `PuzzleProgress` (per-user attempt/solve/hint/time aggregates and
+  `ratedAttempted`/`ratedSolved`), `PuzzleRatingHistory` (one row per counted
+  rated attempt), and `PuzzleSession` (Puzzle Rush / Survival run summaries);
+  `UserStatistics` stores `puzzleRating`, `puzzlePeakRating`,
+  `puzzleRatedAttempts`, and `puzzleRatedSolved`, and `UserSettings` stores the
+  preferred puzzle difficulty
 - **Training** — `TrainingLesson`, `LessonProgress`
 - **Play** — `Game`, `GameMove`, `FriendInvitation`
 - **Achievements & rankings** — `Achievement`, `UserAchievement`, `LeaderboardStatistic`
@@ -438,7 +534,15 @@ quick theme toggle.
 | `/learn/traps/[slug]` | Available | Trap detail and Learn / Practice / Defense training modes |
 | `/learn/middlegame`, `/learn/endgames`, `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
-| `/puzzles`, `/play/friend`, `/leaderboard` | Planned | Marked development pages |
+| `/puzzles` | Available | Puzzle dashboard: practice rating, progress, daily challenge, modes, custom session form, activity and rating charts |
+| `/puzzles/train` | Available | Puzzle trainer with rated/casual/daily/theme/custom/mistake/solved/recommended modes, forced replies, hints, solutions, and navigation |
+| `/puzzles/rush` | Available | Timed Puzzle Rush (3 minutes, 3 lives) with live score/streak/lives and persisted session summary |
+| `/puzzles/survival` | Available | Survival mode (one life, no clock) with persisted session summary |
+| `/puzzles/themes` | Available | Searchable explorer for all 21 tactical categories with counts, rating ranges, and practice links |
+| `/puzzles/mistakes` | Available | Unsolved mistake review queue from failed attempts |
+| `/puzzles/history` | Available | Filterable attempt history and Puzzle Rush / Survival session scores |
+| `/puzzles/rating` | Available | Practice rating graph, rating history table, and documented calculation method |
+| `/play/friend`, `/leaderboard` | Planned | Marked development pages |
 | `/profile` | Available | Profile overview from the database |
 | `/settings` → `/settings/profile` | Available | Profile editing |
 | `/settings/account` | Available | Account details and password change |
@@ -489,6 +593,19 @@ Milestone 03 coverage:
   confirm every mating trap ends in checkmate, every non-mating trap ends with a
   winning evaluation for the trap side, and every defensive continuation stays
   playable
+
+Milestone 04 coverage:
+
+- `tests/puzzles.test.ts` — category definitions and Lichess theme mapping,
+  objective and difficulty derivation, rating/Elo math and K-factor/clamping,
+  solution replay, prefix/alternative-line matching and explanations, vendored
+  puzzle dataset integrity (29,013 unique rows, all 21 categories, required
+  themes, sample chess.js validation), invalid FEN/illegal-move rejection,
+  accepted-line/daily-date parsing, and incremental import deduplication with
+  source metadata
+- `tests/puzzle-attempts.test.ts` — idempotent duplicate attempt-token handling
+  without statistics/rating mutation, token-mismatch rejection, and
+  first-rated-attempt-only rating behavior with replay handling
 
 ## Chess engine
 
@@ -636,13 +753,68 @@ book.
   attempt count, and correct count per user and trap, and the UI updates badges
   immediately.
 
+## Puzzle data, modes, and rating
+
+- **Dataset and licensing** — the vendored
+  `content/puzzles/lichess-puzzles.csv.zst` (1.6 MB compressed) contains 29,013
+  real puzzles sampled from the official Lichess open puzzle database (CC0 1.0
+  Universal). The full archive URL, SHA-256 hash, sampling criteria, and
+  attribution are documented in
+  [`content/puzzles/README.md`](./content/puzzles/README.md). The importer
+  accepts the official CSV/Zstandard format and can ingest a larger file or the
+  full database on demand; it never synthesizes positions.
+- **Validation and incremental import** — every imported record is checked for
+  a valid FEN, a legal UCI solution line of at least two plies that is
+  consistent with the position, and optional accepted alternative lines. Rows
+  are deduplicated by `externalId`, validated with chess.js, batched with
+  `skipDuplicates`, and counted as inserted/existing/invalid. Theme tags are
+  mapped to the 21 Chesslyte categories (multiple categories per puzzle) while
+  preserving the raw themes, difficulty, rating, popularity, opening tags, and
+  source metadata.
+- **Trainer behavior** — the server validates every user move against the
+  stored solution prefix and accepted lines, automatically appends the
+  opponent's forced reply, and returns the resulting FEN, SAN/UCI move, rating
+  update, and solution explanation. Multi-move solutions advance ply by ply;
+  illegal or wrong moves get immediate feedback and record a failed attempt;
+  hints reveal the next solution move and count toward the attempt. The puzzle
+  board supports drag-and-drop, click-to-move, promotion, check/last-move
+  highlights, flip/reset, coordinates, keyboard shortcuts, and touch.
+- **Modes and sessions** — Rated (first attempt per puzzle affects rating),
+  Casual, Daily Challenge (database `DailyDate` selection with a deterministic
+  date-based fallback if no dated row is present), Theme practice, Custom
+  sessions with configurable theme/difficulty/rating range/count, Mistake
+  review, Previously solved review, Recommended, and timed Puzzle Rush / Survival
+  sessions. Rush/Survival sessions persist duration, score, attempted, solved,
+  and best streak, and appear in history.
+- **Rating and statistics** — `src/modules/puzzles/rating.ts` implements the
+  documented Elo-style practice rating (`PUZZLE_RATING_METHOD`): initial 1200,
+  expected score `1 / (1 + 10^((puzzle − user) / 400))`, K = 40/32/24 by rated
+  attempt count, bounded 400–3000, minimum ±1 change. Only the first rated
+  attempt per puzzle counts; replays and non-rated modes are recorded but do not
+  change rating. `recordPuzzleAttempt` runs in a transaction, deduplicates by
+  unique `attemptToken`, updates `PuzzleProgress`, `UserStatistics`,
+  `PuzzleRatingHistory` (rated only), and `DailyActivity`, and prevents
+  duplicate solves from inflating unique solved counts. The UI and rating page
+  state that this is a Chesslyte practice rating, not an official over-the-board
+  or online chess rating.
+- **Progress and recommendations** — solved count, attempts, accuracy, average
+  solve time, current/peak rating, strongest/weakest themes, and daily activity
+  are computed from stored attempts and progress. Recommended mode prioritizes
+  previously missed puzzles near the user's rating, then weak themes (low
+  accuracy with at least two attempts), the configured difficulty preference,
+  nearby-rated unattempted puzzles, and excludes solved/excluded puzzles.
+  History supports result and mode filters, and mistake review links directly
+  back into the trainer.
+
 ## Roadmap
 
 Milestone 01 established the foundation, Milestone 02 delivered the chess core,
-Stockfish engine, analysis workspace, and game-review foundation, and Milestone
-03 delivers the opening library, content pipeline, personal repertoires,
-spaced-repetition opening practice, and verified trap training. Later milestones
-deliver the remaining modules listed in `src/modules/registry.ts` — middlegame,
-endgames, checkmate patterns, chess styles, puzzles, multiplayer, AI assistant,
-progress, and leaderboards — on top of this schema, design system,
-authentication layer, chess/engine infrastructure, and content pipeline.
+Stockfish engine, analysis workspace, and game-review foundation, Milestone 03
+delivered the opening library, content pipeline, personal repertoires,
+spaced-repetition opening practice, and verified trap training, and Milestone
+04 delivers the real-dataset Puzzle Academy with trainer, modes, puzzle rating,
+history, and recommendations. Later milestones deliver the remaining modules
+listed in `src/modules/registry.ts` — middlegame, endgames, checkmate patterns,
+chess styles, multiplayer, AI assistant, progress, and leaderboards — on top of
+this schema, design system, authentication layer, chess/engine infrastructure,
+and content pipeline.

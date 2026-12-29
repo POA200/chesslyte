@@ -87,6 +87,19 @@ enum GameResult {
   DRAW
 }
 
+enum PuzzleMode {
+  RATED
+  CASUAL
+  RUSH
+  SURVIVAL
+  THEME
+  DAILY
+  CUSTOM
+  MISTAKE_REVIEW
+  SOLVED_REVIEW
+  RECOMMENDED
+}
+
 enum InvitationStatus {
   PENDING
   ACCEPTED
@@ -142,6 +155,9 @@ model User {
   repertoires         OpeningRepertoire[]
   openingPractice     OpeningPracticeProgress[]
   trapProgress        TrapProgress[]
+  puzzleProgress      PuzzleProgress[]
+  puzzleRatingHistory PuzzleRatingHistory[]
+  puzzleSessions      PuzzleSession[]
 
   @@index([createdAt])
 }
@@ -185,6 +201,7 @@ model UserSettings {
   showCoordinates   Boolean         @default(true)
   animationsEnabled Boolean         @default(true)
   dailyGoalMinutes  Int             @default(15)
+  puzzleDifficulty  Difficulty      @default(INTERMEDIATE)
   timezone          String?         @db.VarChar(64)
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
@@ -242,6 +259,12 @@ model UserStatistics {
   gamesWon         Int      @default(0)
   gamesDrawn       Int      @default(0)
   gamesLost        Int      @default(0)
+  /// Elo-style practice rating derived only from Chesslyte puzzle attempts.
+  /// This is not an over-the-board or online chess rating.
+  puzzleRating      Int      @default(1200)
+  puzzlePeakRating  Int      @default(1200)
+  puzzleRatedAttempts Int    @default(0)
+  puzzleRatedSolved Int      @default(0)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -515,42 +538,153 @@ model TrapProgress {
 // ─── Puzzles ────────────────────────────────────────────────────────────────
 
 model Puzzle {
-  id          String     @id @default(uuid()) @db.Uuid
-  externalId  String?    @unique @db.VarChar(80)
-  fen         String     @db.VarChar(120)
-  /// Expected moves in SAN, starting with the opponent's setup move when needed.
-  solution    String[]
-  themes      String[]   @default([])
-  rating      Int
-  difficulty  Difficulty @default(INTERMEDIATE)
-  source      String?    @db.VarChar(80)
-  isPublished Boolean    @default(false)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  id               String      @id @default(uuid()) @db.Uuid
+  externalId       String?     @unique @db.VarChar(80)
+  fen              String      @db.VarChar(120)
+  /// Full solution sequence in SAN, starting from `fen` (opponent replies included).
+  solution         String[]
+  /// Full solution sequence in UCI, starting from `fen` (opponent replies included).
+  movesUci         String[]    @default([])
+  /// Optional additional accepted solution lines (array of UCI move arrays).
+  acceptedLines    Json?
+  /// Raw Lichess theme tags, e.g. mateIn2, fork, pin.
+  themes           String[]    @default([])
+  /// Derived Chesslyte category ids from the theme map.
+  categories       String[]    @default([])
+  primaryCategory  String?     @db.VarChar(40)
+  objective        String?     @db.VarChar(160)
+  rating           Int
+  ratingDeviation  Int         @default(0)
+  popularity       Int         @default(0)
+  nbPlays          Int         @default(0)
+  difficulty       Difficulty  @default(INTERMEDIATE)
+  sideToMove       Color?
+  gameUrl          String?     @db.VarChar(500)
+  openingTags      String[]    @default([])
+  dailyDate        DateTime?   @db.Date
+  source           String?     @db.VarChar(80)
+  sourceName       String?     @db.VarChar(160)
+  sourceUrl        String?     @db.VarChar(500)
+  sourceLicense    String?     @db.VarChar(120)
+  sourceNotes      String?     @db.Text
+  sourceRetrievedAt DateTime?
+  isPublished      Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
 
-  attempts PuzzleAttempt[]
+  attempts      PuzzleAttempt[]
+  progress      PuzzleProgress[]
+  ratingHistory PuzzleRatingHistory[]
 
   @@index([isPublished, rating])
+  @@index([isPublished, difficulty, rating])
+  @@index([isPublished, dailyDate])
   @@index([rating])
 }
 
 model PuzzleAttempt {
-  id               String   @id @default(uuid()) @db.Uuid
-  userId           String   @db.Uuid
-  puzzleId         String   @db.Uuid
+  id               String     @id @default(uuid()) @db.Uuid
+  userId           String     @db.Uuid
+  puzzleId         String     @db.Uuid
+  /// Client-generated idempotency token; prevents duplicate attempt submissions.
+  attemptToken     String?    @unique @db.VarChar(80)
+  mode             PuzzleMode @default(CASUAL)
   solved           Boolean
   timeSpentSeconds Int?
-  hintsUsed        Int      @default(0)
-  /// Sequence of moves played by the user during the attempt.
+  hintsUsed        Int        @default(0)
+  /// Sequence of moves played during the attempt (UCI and metadata).
   movesPlayed      Json?
-  attemptedAt      DateTime @default(now())
+  /// True when this attempt was counted toward the puzzle rating (first rated
+  /// attempt on this puzzle only).
+  rated            Boolean    @default(false)
+  ratingBefore     Int?
+  ratingAfter      Int?
+  ratingDelta      Int?
+  sessionId        String?    @db.Uuid
+  attemptedAt      DateTime   @default(now())
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzle       Puzzle               @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  session      PuzzleSession?       @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  ratingHistory PuzzleRatingHistory?
+
+  @@index([userId, attemptedAt])
+  @@index([userId, puzzleId])
+  @@index([userId, mode, attemptedAt])
+  @@index([puzzleId])
+  @@index([sessionId])
+}
+
+/// Per-user state for each puzzle. Supports mistake review, previously solved
+/// review, theme accuracy, and prevents duplicate solves from inflating stats.
+model PuzzleProgress {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  puzzleId          String    @db.Uuid
+  attempts          Int       @default(0)
+  solvedAttempts    Int       @default(0)
+  solved            Boolean   @default(false)
+  solvedAt          DateTime?
+  lastAttemptedAt   DateTime?
+  lastSolved        Boolean?
+  bestTimeSeconds   Int?
+  totalTimeSeconds  Int       @default(0)
+  hintsUsed         Int       @default(0)
+  ratedAttempted    Boolean   @default(false)
+  ratedSolved       Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   puzzle Puzzle @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
 
-  @@index([userId, attemptedAt])
-  @@index([userId, puzzleId])
+  @@unique([userId, puzzleId])
+  @@index([userId, solved, lastAttemptedAt])
   @@index([puzzleId])
+}
+
+/// Elo-style puzzle rating history. One row per rated attempt.
+model PuzzleRatingHistory {
+  id            String     @id @default(uuid()) @db.Uuid
+  userId        String     @db.Uuid
+  puzzleId      String?    @db.Uuid
+  attemptId     String?    @unique @db.Uuid
+  rating        Int
+  ratingBefore  Int
+  ratingChange  Int
+  mode          PuzzleMode @default(RATED)
+  recordedAt    DateTime   @default(now())
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzle  Puzzle?        @relation(fields: [puzzleId], references: [id], onDelete: SetNull)
+  attempt PuzzleAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@index([userId, recordedAt])
+}
+
+/// Timed Puzzle Rush / Survival run summary.
+model PuzzleSession {
+  id              String     @id @default(uuid()) @db.Uuid
+  userId          String     @db.Uuid
+  mode            PuzzleMode
+  startedAt       DateTime   @default(now())
+  endedAt         DateTime?
+  durationSeconds Int        @default(0)
+  score           Int        @default(0)
+  attempted       Int        @default(0)
+  solved          Int        @default(0)
+  bestStreak      Int        @default(0)
+  ratingBefore    Int?
+  ratingAfter     Int?
+  config          Json?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts PuzzleAttempt[]
+
+  @@index([userId, startedAt])
+  @@index([userId, mode, startedAt])
 }
 
 // ─── Training lessons ───────────────────────────────────────────────────────
