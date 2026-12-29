@@ -14,6 +14,7 @@ import {
   rootNavItems,
   type NavItem,
 } from "@/lib/navigation";
+import { MODULE_STATUS_LABELS } from "@/modules/types";
 import { cn } from "@/lib/utils";
 
 interface SidebarNavProps {
@@ -55,7 +56,7 @@ function NavLink({
       <span className="truncate">{item.title}</span>
       {item.status !== "available" ? (
         <span className="ml-auto rounded-full border border-border/70 bg-background/60 px-1.5 py-0.5 text-[0.62rem] font-medium uppercase tracking-wide text-muted-foreground">
-          Planned
+          {MODULE_STATUS_LABELS[item.status]}
         </span>
       ) : null}
     </Link>

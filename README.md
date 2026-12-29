@@ -1,9 +1,14 @@
 # Chesslyte
 
 Chesslyte is a calm, structured chess learning and training workspace. This
-repository contains **Milestone 01 — Foundation & Design System**: the
-technical foundation, database schema, authentication, application shell, and
-design system that every later milestone builds on.
+repository contains:
+
+- **Milestone 01 — Foundation & Design System**: Next.js App Router, database
+  schema, authentication, application shell, and design system.
+- **Milestone 02 — Chess Core & Stockfish Engine**: legal chess play with
+  chess.js, a reusable chessboard and board controls, a browser-local Stockfish
+  19 WebAssembly engine in a Web Worker, an interactive analysis workspace, and
+  the game-review foundation.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -21,6 +26,34 @@ design system that every later milestone builds on.
 - Reusable loading, error, empty, and form states
 - Environment validation, linting, type checking, and unit tests
 
+## Milestone 02 scope
+
+- **Chess core** — rules delegated to `chess.js`; legal move generation, check,
+  checkmate, stalemate, castling, en passant, promotion, draw detection
+  (threefold repetition, fifty-move rule, insufficient material), move history,
+  captured material, undo/redo, FEN and PGN import/export
+- **Chessboard** — reusable `ChessBoard` and `ChessBoardView` components built on
+  `react-chessboard` with drag-and-drop, click-to-move, legal-move validation,
+  selected-move/legal-target/last-move/check highlighting, coordinates, board
+  flip, reset, promotion selection, captured pieces, move history, and FEN/PGN
+  import/export; works with mouse, touch, and keyboard-accessible controls
+- **Reusable board controls and UI** — flip, reset, undo/redo, first/previous/
+  next/last navigation, move history, captured pieces, position I/O sheet
+- **Stockfish engine** — Stockfish 19 Lite single-threaded WebAssembly build
+  loaded lazily in a Web Worker via a UCI client with initialization handshake,
+  shutdown, worker lifecycle management, search depth and time limits,
+  MultiPV candidate lines, best move, principal variations, mate detection,
+  Skill Level strength control, live engine status, clean search cancellation,
+  failure handling, loading/error states, and mobile-aware default settings
+- **Analysis workspace** — `/analysis` page with a large interactive board,
+  evaluation bar, move list and variations, engine information panel, best-move
+  suggestions, candidate variations, analysis controls, position information,
+  FEN/PGN import/export, variation stepping, and local Web Worker analysis
+- **Game review foundation** — engine-comparison review of a line with best
+  moves, inaccuracies, mistakes, blunders, missed opportunities, documented
+  per-move accuracy, side summaries, configurable analysis settings, and
+  built-in opening identification
+
 ## Tech stack
 
 | Area | Choice |
@@ -34,6 +67,9 @@ design system that every later milestone builds on.
 | Validation | Zod 4 |
 | Data fetching | React Query provider (ready for client-side data needs) + Server Components / Server Actions |
 | Theming | `next-themes` (light / dark / system) |
+| Chess rules | `chess.js` 1.4 |
+| Chessboard | `react-chessboard` 5 (Drag & Drop Kit, touch + pointer support) |
+| Engine | Stockfish 19 Lite WASM (`stockfish.js` v19.0.2), UCI over a dedicated Web Worker, bundled under `public/engine/` |
 | Tests | Vitest |
 | Lint | ESLint 10 + `eslint-config-next` |
 
@@ -198,6 +234,10 @@ src/
     dashboard/         Dashboard widgets
     settings/          Settings navigation and forms
     shared/            Brand, page header, states, form helpers
+    chess/             Reusable chessboard, board controls, move history,
+                       captured pieces, position I/O, board themes
+    analysis/          Analysis workspace, evaluation bar, engine panel,
+                       analysis controls, position info, game review panel
     providers/         Theme and React Query providers
   data/                Static seed/reference data
   hooks/               Reusable client hooks
@@ -209,7 +249,9 @@ src/
     db/                Prisma client and server-side queries
     validation/        Zod schemas and error mapping
   types/               Shared application types
-tests/                 Vitest unit tests
+public/engine/         Bundled Stockfish 19 Lite WASM JS/WASM, bootstrap worker,
+                       GPL license, provenance/checksum notes
+tests/                 Vitest unit and engine integration tests
 ```
 
 ### Module architecture
@@ -225,9 +267,10 @@ its domain logic in later milestones:
 
 `src/modules/registry.ts` is the single source of truth for module status and
 is consumed by navigation, the learning hub, and placeholder pages. The
-`chess` module already defines shared domain types (`Square`, `Piece`, `Move`,
-`BoardPosition`) so the chess core can be implemented without reshaping other
-modules.
+`chess`, `engine`, and `analysis` modules now contain working implementations
+and are marked **Available**; remaining product modules stay honestly marked
+**Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
+`BoardPosition`) remain the common vocabulary for future modules.
 
 Separation of concerns:
 
@@ -311,7 +354,8 @@ quick theme toggle.
 | `/dashboard` | Available | Real stats from the database with honest empty states |
 | `/learn` | Available | Learning hub listing module status |
 | `/learn/openings`, `/learn/traps`, `/learn/middlegame`, `/learn/endgames`, `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
-| `/puzzles`, `/play/friend`, `/analysis`, `/leaderboard` | Planned | Marked development pages |
+| `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
+| `/puzzles`, `/play/friend`, `/leaderboard` | Planned | Marked development pages |
 | `/profile` | Available | Profile overview from the database |
 | `/settings` → `/settings/profile` | Available | Profile editing |
 | `/settings/account` | Available | Account details and password change |
@@ -330,12 +374,108 @@ npm run build     # production build
 
 Tests cover redirect safety, streak calculation, Zod validation schemas
 (registration, login, profile, preferences, password change), Argon2id
-hashing/verification, and session token handling.
+hashing/verification, and session token handling, plus Milestone 02 coverage:
+
+- `tests/chess-game.test.ts` — legal/illegal moves, check/checkmate, stalemate,
+  castling, en passant, promotion, draws (threefold, fifty-move, insufficient
+  material), undo/redo, captured pieces, FEN/PGN import/export, notation helpers
+- `tests/engine-uci.test.ts` — UCI info/bestmove/id/option parsing, multiline
+  chunks, score normalization to White's perspective, mate formatting
+- `tests/stockfish-client.test.ts` — worker lifecycle, handshake, de-duplicated
+  initialization, MultiPV/skill options, time/depth limits, superseding searches,
+  cancellation, failure/error recovery, retry, shutdown
+- `tests/stockfish-real.test.ts` — boots the bundled Stockfish 19 WASM engine in
+  Node and verifies real evaluations, mate scores, best moves, and
+  position-dependent scores
+- `tests/analysis-review.test.ts` — opening book legality/matching, win
+  probability and accuracy math, classification thresholds, missed
+  opportunities, terminal checkmate handling, cancellation, settings
+  normalization
+- `tests/analysis-tree.test.ts` — move tree/variations, navigation, branching,
+  promotions, FEN loading, PGN round-trip
+
+## Chess engine
+
+- **Engine**: Stockfish 19 Lite, single-threaded WebAssembly build from the
+  `stockfish` / `stockfish.js` v19.0.2 release, vendored in
+  `public/engine/` with its GPLv3 license and checksums documented in
+  [`public/engine/README.md`](./public/engine/README.md). The lite build is
+  ~1.8 MB (rather than ~94 MB for the full build), needs no cross-origin
+  isolation, and is far stronger than human play while loading quickly and
+  meeting mobile CPU constraints.
+- **Worker lifecycle**: the engine module is code-split and loaded lazily on the
+  analysis page via dynamic import; the Web Worker is created only when
+  initialization starts. A shared singleton with reference counting prevents
+  duplicate initialization, cleans up on unmount, and terminates the worker on
+  shutdown. `public/engine/chesslyte-stockfish-worker.js` bootstraps the engine,
+  buffers early UCI messages, verifies the WASM asset is reachable, and reports
+  boot failures immediately.
+- **Protocol**: `src/modules/engine/stockfish-client.ts` implements the UCI
+  handshake (`uci` / `uciok` / `isready` / `readyok`), option configuration
+  (`MultiPV`, `Skill Level`), `position fen`, `go depth` / `go movetime`,
+  throttled `info` parsing (depth, seldepth, nodes, nps, hashfull, time,
+  MultiPV, score cp/mate, WDL, PV), `bestmove`/`ponder`, and `stop`.
+- **Search management**: new positions supersede active searches, only the
+  latest queued request runs, cancellation resolves cleanly, and a stop watchdog
+  recovers from an unresponsive worker. UI state is keyed by position/settings
+  so stale results can never appear under a different position.
+- **Strength**: Skill Level is configurable 0–20. For game review, full strength
+  (20) is always used for consistent comparisons.
+- **Mobile defaults**: coarse pointers, narrow viewports, or ≤4 logical cores
+  default to depth 10, 800 ms time cap, and 2 lines on mobile (desktop defaults:
+  depth 16, 1.5 s cap, 3 lines). All limits remain user-configurable.
+
+## Game review and accuracy calculation
+
+The game review infrastructure lives in `src/modules/analysis/review.ts` and is
+wired into the analysis page's **Game review** panel. It analyzes each position
+on the reviewed line once with the engine (N + 1 positions for N moves), skips
+the engine for already-terminal positions (checkmate/draw are scored directly),
+and compares evaluations before and after every move from the mover's
+perspective. Review depth, time cap, and centipawn thresholds are configurable
+in the panel.
+
+**Classification** (centipawn loss from the mover's perspective; default
+thresholds, all configurable):
+
+- **Best move** — the played move matches the engine's reported best move.
+- **Good** — non-best move below the inaccuracy threshold.
+- **Inaccuracy** — ≥ 50 cp loss.
+- **Mistake** — ≥ 100 cp loss.
+- **Blunder** — ≥ 250 cp loss.
+
+**Missed opportunity** — the position before the move was clearly winning for
+the mover (≥ 200 cp or a forced mate for the mover) and the played move was not
+best and either dropped at least the inaccuracy threshold or gave up the forced
+mate.
+
+**Accuracy** (`ACCURACY_METHOD_ID = "winprob-logistic-v1"`):
+
+- Win probability from the mover's perspective:
+  `100 / (1 + exp(-0.00368208 × cp))`
+- Per-move accuracy:
+  `clamp(103.1668 × exp(-0.04354 × (winProbBefore − winProbAfter)) − 3.1669, 0, 100)`
+- Forced mates map to `±mateScoreCp` (default `±10000`) for centipawn-loss and
+  win-probability comparisons.
+- A side's accuracy is the arithmetic mean of its reviewed moves' accuracies;
+  overall accuracy is the arithmetic mean across all reviewed moves.
+
+This method is documented in the UI ("How accuracy is calculated") and in
+code; it is a win-probability-based estimate, not a claim of exact or official
+accuracy. The same description is returned with every `GameReview`
+(`accuracyMethodDescription`).
+
+**Opening identification** uses a curated built-in opening book
+(`src/modules/analysis/openings.ts`) matched by SAN prefix; entries are
+validated for legality by the test suite. It identifies common openings and
+variations without an external service and reports when a line is not in the
+book.
 
 ## Roadmap
 
-Milestone 01 establishes the foundation. Later milestones deliver the modules
-listed in `src/modules/registry.ts` — chess core, engine, openings, traps,
-middlegame, endgames, checkmate patterns, chess styles, puzzles, multiplayer,
-analysis, AI assistant, progress, and leaderboards — on top of this schema,
-design system, and authentication layer.
+Milestone 01 established the foundation and Milestone 02 delivers the chess
+core, Stockfish engine, analysis workspace, and game-review foundation. Later
+milestones deliver the remaining modules listed in `src/modules/registry.ts` —
+openings, traps, middlegame, endgames, checkmate patterns, chess styles,
+puzzles, multiplayer, AI assistant, progress, and leaderboards — on top of this
+schema, design system, authentication layer, and chess/engine infrastructure.

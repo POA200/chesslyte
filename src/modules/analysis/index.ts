@@ -5,8 +5,8 @@ export const analysisModule: ModuleDefinition = {
   id: "analysis",
   name: "Analysis",
   summary:
-    "Review your games move by move with engine support and clear explanations of the turning points.",
-  status: "planned",
+    "Review positions and games move by move with Stockfish running locally in your browser, candidate lines, and engine-backed review annotations.",
+  status: "available",
   icon: LineChart,
   route: "/analysis",
   plannedFeatures: [
@@ -16,3 +16,7 @@ export const analysisModule: ModuleDefinition = {
     "Annotated turning points",
   ],
 };
+
+export * from "./openings";
+export * from "./review";
+export * from "./tree";

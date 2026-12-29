@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "src/generated/**",
     "next-env.d.ts",
+    "public/engine/**",
   ]),
 ]);
 

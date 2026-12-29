@@ -6,7 +6,7 @@ export const chessCoreModule: ModuleDefinition = {
   name: "Chess core",
   summary:
     "The shared chess domain layer that every learning module builds on: board state, legal moves, notation, and game results.",
-  status: "in-development",
+  status: "available",
   icon: ChessKnight,
   plannedFeatures: [
     "Board representation and FEN parsing",
@@ -17,3 +17,4 @@ export const chessCoreModule: ModuleDefinition = {
 };
 
 export * from "./types";
+export * from "./game";

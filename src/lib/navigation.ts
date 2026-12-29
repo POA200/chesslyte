@@ -130,8 +130,8 @@ export const navGroups: NavGroup[] = [
         title: "Analysis",
         href: "/analysis",
         icon: LineChart,
-        status: "planned",
-        description: "Review positions and games",
+        status: "available",
+        description: "Analyze positions and games with Stockfish",
       },
       {
         title: "Leaderboard",

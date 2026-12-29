@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/shared/module-page";
-import { moduleRegistry } from "@/modules/registry";
+import { AnalysisWorkspace } from "@/components/analysis/analysis-workspace";
+import { PageHeader } from "@/components/shared/page-header";
 
 export const metadata: Metadata = {
   title: "Analysis",
@@ -8,10 +8,12 @@ export const metadata: Metadata = {
 
 export default function AnalysisPage() {
   return (
-    <ModulePage
-      module={moduleRegistry.analysis}
-      backHref="/dashboard"
-      backLabel="Dashboard"
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Analysis"
+        description="Play moves on the board, load a position or PGN, and study Stockfish's evaluation, best moves, and candidate lines. The engine runs locally in a Web Worker."
+      />
+      <AnalysisWorkspace />
+    </div>
   );
 }
