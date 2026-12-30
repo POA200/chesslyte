@@ -14,7 +14,7 @@ export interface RecordAcademyAttemptInput {
   attemptToken: string;
   kind: string;
   success: boolean;
-  moves?: Array<{ san: string; uci?: string }> | null;
+  moves?: Prisma.InputJsonValue | null;
   timeSeconds?: number | null;
 }
 
@@ -141,9 +141,7 @@ export async function recordAcademyAttempt(
         attemptToken: input.attemptToken,
         kind: input.kind,
         success: input.success,
-        moves: input.moves
-          ? (input.moves as unknown as Prisma.InputJsonValue)
-          : undefined,
+        moves: input.moves ?? undefined,
         timeSeconds,
       },
       select: { id: true },

@@ -6,6 +6,15 @@ import {
   parseTraps,
 } from "@/modules/openings/content-parse";
 import { parseAcademyContentFile } from "@/modules/academy/content-parse";
+import { parseCheckmatePatternsContent } from "@/modules/checkmate-patterns/content-parse";
+import { parseChessStylesContent } from "@/modules/chess-styles/content-parse";
+import type {
+  CheckmatePatternDefinition,
+} from "@/modules/checkmate-patterns/types";
+import type {
+  ChessStyleDefinition,
+  StyleAssessmentExercise,
+} from "@/modules/chess-styles/types";
 import type { AcademyLessonContent } from "@/modules/academy/types";
 import type {
   CuratedOpening,
@@ -18,6 +27,9 @@ export interface LoadedContent {
   traps: TrapContent[];
   referenceLines: ReferenceLine[];
   academyLessons: AcademyLessonContent[];
+  checkmatePatterns: CheckmatePatternDefinition[];
+  chessStyles: ChessStyleDefinition[];
+  styleAssessmentExercises: StyleAssessmentExercise[];
 }
 
 export function loadContentFromDisk(
@@ -82,5 +94,28 @@ export function loadContentFromDisk(
     }
   }
 
-  return { curatedOpenings, traps, referenceLines, academyLessons };
+  const checkmatePatternsRaw = JSON.parse(
+    readFileSync(
+      path.join(contentRoot, "checkmate-patterns", "patterns.json"),
+      "utf8",
+    ),
+  ) as unknown;
+  const checkmatePatterns = parseCheckmatePatternsContent(
+    checkmatePatternsRaw,
+  ).patterns;
+
+  const chessStylesRaw = JSON.parse(
+    readFileSync(path.join(contentRoot, "chess-styles", "styles.json"), "utf8"),
+  ) as unknown;
+  const chessStylesContent = parseChessStylesContent(chessStylesRaw);
+
+  return {
+    curatedOpenings,
+    traps,
+    referenceLines,
+    academyLessons,
+    checkmatePatterns,
+    chessStyles: chessStylesContent.styles,
+    styleAssessmentExercises: chessStylesContent.assessment,
+  };
 }

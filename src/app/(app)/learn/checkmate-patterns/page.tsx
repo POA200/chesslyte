@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/shared/module-page";
-import { moduleRegistry } from "@/modules/registry";
+import { PageHeader } from "@/components/shared/page-header";
+import { CheckmateNav } from "@/components/checkmate/checkmate-nav";
+import { CheckmateLanding } from "@/components/checkmate/checkmate-landing";
+import { getCheckmateAcademyData } from "@/server/db/queries/checkmate";
+import { requireUser } from "@/server/auth/session";
 
 export const metadata: Metadata = {
-  title: "Checkmate Patterns",
+  title: "Checkmate Academy",
 };
 
-export default function CheckmatePatternsPage() {
+export default async function CheckmatePatternsPage() {
+  const user = await requireUser();
+  const data = await getCheckmateAcademyData(user.id);
+
   return (
-    <ModulePage
-      module={moduleRegistry.checkmatePatterns}
-      backHref="/learn"
-      backLabel="Learning hub"
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Checkmate Academy"
+        description="Learn verified mating patterns from the essential king-and-queen finish to advanced king hunts. Study each pattern move by move, understand why the defense fails, then prove recognition and calculation in practice."
+      />
+      <CheckmateNav />
+      <CheckmateLanding data={data} />
+    </div>
   );
 }

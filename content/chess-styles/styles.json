@@ -1,0 +1,2548 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "id": "aggressive",
+      "name": "Aggressive",
+      "tagline": "Attack first, create threats, and make the opponent solve problems.",
+      "philosophy": "Aggressive play seeks to seize the initiative and turn activity into concrete threats. Rather than waiting for the opponent to reveal a plan, the aggressive player opens lines, aims pieces at the king, and accepts calculated material risks when the attack justifies them. The style is not about playing every move as a sacrifice: it is about making threats that force the opponent to respond, keeping the initiative, and recognizing when a king attack or open file is worth a pawn or piece.",
+      "typicalPlans": [
+        "Open files and diagonals toward the opponent's king with pawn breaks and exchanges.",
+        "Launch pawn storms and piece sacrifices to strip away the king's pawn shelter.",
+        "Use checks and forcing moves to prevent the defender from organizing counterplay.",
+        "Rally rooks and the queen onto open files or the h-file and bring minor pieces toward the attack.",
+        "Trade defenders rather than attackers when it increases pressure on the king."
+      ],
+      "strengths": [
+        "Forcing play gives the opponent little time to coordinate a defense.",
+        "Open positions and active pieces can create practical chances even when material is balanced.",
+        "Aggressive habits train tactical vision and confidence in calculating attacks."
+      ],
+      "weaknesses": [
+        "Overextending or sacrificing without a concrete follow-up can leave the attacker materially behind.",
+        "Ignoring the opponent's counterplay can allow a counter-check or counter-sacrifice to take over the initiative.",
+        "Attacking a well-defended king without open lines can weaken your own position."
+      ],
+      "topics": [
+        {
+          "name": "King attacks",
+          "summary": "Direct pressure against the opponent's king, especially when it has weakened pawn cover or has not castled.",
+          "keyIdeas": [
+            "Open lines near the king with pawn breaks or exchanges.",
+            "Coordinate queen, bishop, knight, and rook so each piece covers an escape square.",
+            "Check whether the defender can trade queens or counterattack before committing."
+          ]
+        },
+        {
+          "name": "Sacrificial attacks",
+          "summary": "Offering material to remove a key defender, deflect the king, or open a file for the remaining attackers.",
+          "keyIdeas": [
+            "Calculate concrete lines: a sacrifice needs checks, threats, or a clear structural gain.",
+            "Look for deflections of pawns and defenders away from the king.",
+            "Do not treat an attacking sacrifice as a guaranteed checkmate pattern."
+          ]
+        },
+        {
+          "name": "Initiative",
+          "summary": "The practical advantage of making threats and forcing the opponent to react instead of executing their own plan.",
+          "keyIdeas": [
+            "Use forcing moves to gain time and develop with tempo.",
+            "Keep the opponent's king in the center or prevent castling when possible.",
+            "Be ready to switch plans if the opponent neutralizes the immediate threats."
+          ]
+        },
+        {
+          "name": "Open-file attacks",
+          "summary": "Using open files and diagonals to bring heavy pieces and rooks into the opponent's camp.",
+          "keyIdeas": [
+            "Contest or control open files with rooks and queen.",
+            "Locate targets on open lines: a backward pawn, an uncastled king, or an undefended piece.",
+            "Double rooks or lift a rook to the third rank when the position allows."
+          ]
+        },
+        {
+          "name": "Tactical pressure",
+          "summary": "Creating multiple small threats so the defender cannot meet all of them at once.",
+          "keyIdeas": [
+            "Look for loose pieces and overloaded defenders.",
+            "Use forcing checks and pawn breaks to open lines.",
+            "Keep your own pieces active and coordinated rather than chasing every pawn."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "aggressive-greek-gift",
+          "kind": "position",
+          "title": "Greek Gift Attacking Sacrifice",
+          "description": "A classic attacking sacrifice motif: White gives up the bishop on h7 to expose the king and open the h-file. This is a practical attack, not a guaranteed mate.",
+          "startFen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+          "moves": [
+            "Bxh7+",
+            "Kxh7",
+            "Ng5+",
+            "Kg8",
+            "Qh5"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Bxh7+",
+              "text": "Bxh7+! sacrifices the bishop to strip the h7 pawn shield and deflect the king."
+            },
+            {
+              "ply": 2,
+              "san": "Kxh7",
+              "text": "...Kxh7 accepts the sacrifice; ...Kh8 is also legal and declines the gift, so the motif is not a forced mate."
+            },
+            {
+              "ply": 3,
+              "san": "Ng5+",
+              "text": "Ng5+! brings the knight into the attack with check on the king."
+            },
+            {
+              "ply": 4,
+              "san": "Kg8",
+              "text": "...Kg8 is one defensive king move; Black's defense must be judged concretely."
+            },
+            {
+              "ply": 5,
+              "san": "Qh5",
+              "text": "Qh5 brings the queen toward h7 and h8 with attacking pressure, but no forced mate is assumed."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bxh7+",
+              "verdict": "best",
+              "explanation": "The thematic sacrifice opens the h-file and brings the knight and queen into the attack with tempo.",
+              "strategicConsequence": "White gains practical attacking chances, though Black can decline or defend accurately."
+            },
+            {
+              "san": "Qe2",
+              "verdict": "playable",
+              "explanation": "A quieter developing move that keeps the bishop on d3.",
+              "strategicConsequence": "White retains the bishop but gives Black time to organize kingside defense."
+            },
+            {
+              "san": "h3",
+              "verdict": "playable",
+              "explanation": "A solid waiting move that prevents ...Ng4 ideas.",
+              "strategicConsequence": "The position stays balanced and the attacking decision is postponed."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "aggressive-immortal-game",
+          "kind": "game",
+          "title": "The Immortal Game: Anderssen–Kieseritzky, London 1851",
+          "description": "A famous historical attacking game. Anderssen sacrifices material repeatedly to keep the initiative and open lines toward the black king. The annotations highlight forcing moves and attacking decisions; they are original Chesslyte text and do not make claims about the players' personalities.",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4",
+            "Bc4",
+            "Qh4+",
+            "Kf1",
+            "b5",
+            "Bxb5",
+            "Nf6",
+            "Nf3",
+            "Qh6",
+            "d3",
+            "Nh5",
+            "Nh4",
+            "Qg5",
+            "Nf5",
+            "c6",
+            "g4",
+            "Nf6",
+            "Rg1",
+            "cxb5",
+            "h4",
+            "Qg6",
+            "h5",
+            "Qg5",
+            "Qf3",
+            "Ng8",
+            "Bxf4",
+            "Qf6",
+            "Nc3",
+            "Bc5",
+            "Nd5",
+            "Qxb2",
+            "Bd6",
+            "Bxg1",
+            "e5",
+            "Qxa1+",
+            "Ke2",
+            "Na6",
+            "Nxg7+",
+            "Kd8",
+            "Qf6+",
+            "Nxf6",
+            "Be7#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "e4",
+              "text": "1.e4 opens the center immediately and frees the bishop and queen."
+            },
+            {
+              "ply": 3,
+              "san": "f4",
+              "text": "2.f4 offers a pawn for rapid development and open lines — an early aggressive commitment."
+            },
+            {
+              "ply": 6,
+              "san": "Qh4+",
+              "text": "3...Qh4+ forces White's king to move and prevents easy castling."
+            },
+            {
+              "ply": 11,
+              "san": "Nf3",
+              "text": "6.Nf3 develops with tempo, attacking the queen on h4."
+            },
+            {
+              "ply": 20,
+              "san": "Nf6",
+              "text": "10...Nf6 returns the knight to the fight and attacks the e4 pawn again."
+            },
+            {
+              "ply": 21,
+              "san": "Rg1",
+              "text": "11.Rg1 puts the rook on the g-file, preparing to attack along the open file."
+            },
+            {
+              "ply": 34,
+              "san": "Qxb2",
+              "text": "17...Qxb2 grabs material while surviving checks, but White's active pieces keep the initiative."
+            },
+            {
+              "ply": 36,
+              "san": "Bxg1",
+              "text": "18...Bxg1 captures the rook, taking more material while White's attack builds."
+            },
+            {
+              "ply": 37,
+              "san": "e5",
+              "text": "19.e5! ignores the material deficit and cramps Black's pieces while preparing the attack."
+            },
+            {
+              "ply": 41,
+              "san": "Nxg7+",
+              "text": "21.Nxg7+! throws the knight into the attack with check, driving Black's king into the center."
+            },
+            {
+              "ply": 43,
+              "san": "Qf6+",
+              "text": "22.Qf6+! is a queen sacrifice that forces ...Nxf6 and sets up the final mate."
+            },
+            {
+              "ply": 45,
+              "san": "Be7#",
+              "text": "23.Be7# is checkmate: the bishop checks the king on d8 and the remaining White pieces cover every escape."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e4",
+              "verdict": "best",
+              "explanation": "The game move: open the center and activate the pieces immediately.",
+              "strategicConsequence": "Leads to an open, fighting game where initiative matters."
+            },
+            {
+              "san": "d4",
+              "verdict": "playable",
+              "explanation": "A central pawn move that also opens lines, but with a different structure.",
+              "strategicConsequence": "Play is more likely to revolve around central space and pawn structure."
+            },
+            {
+              "san": "Nf3",
+              "verdict": "playable",
+              "explanation": "A flexible developing move that keeps the central pawn structure undecided.",
+              "strategicConsequence": "White can choose a setup later, though Black has more freedom to equalize."
+            }
+          ],
+          "historical": {
+            "white": "Adolf Anderssen",
+            "black": "Lionel Kieseritzky",
+            "event": "Casual game, London",
+            "year": 1851,
+            "result": "1-0",
+            "termination": "checkmate"
+          },
+          "sourceName": "Immortal Game score: Anderssen–Kieseritzky, London 1851 (historical game score)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Immortal_Game",
+          "sourceLicense": "Public-domain historical game score; original Chesslyte annotations",
+          "sourceNotes": "The game score was replayed move-by-move with chess.js and ends in checkmate. Annotations are original Chesslyte text focusing on attacking themes; they do not claim unverified facts about the players' styles or personalities."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "aggressive-greek-gift-exercise",
+          "title": "Choose the attacking sacrifice",
+          "prompt": "White wants to attack the castled king. Which move is the thematic sacrifice from this lesson?",
+          "fen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Bxh7+"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Bxh7+",
+              "verdict": "best",
+              "explanation": "The Greek gift sacrifice opens the h-file and attacks the king with forcing moves.",
+              "strategicConsequence": "White gets practical attacking chances, but not a guaranteed mate."
+            },
+            {
+              "san": "Qe2",
+              "verdict": "playable",
+              "explanation": "A quiet developing move that keeps the bishop on d3.",
+              "strategicConsequence": "Black has time to improve the kingside defense."
+            },
+            {
+              "san": "h3",
+              "verdict": "playable",
+              "explanation": "A useful waiting move that prevents ...Ng4.",
+              "strategicConsequence": "The position remains balanced and the attack is delayed."
+            }
+          ],
+          "hints": [
+            "Look for a sacrifice that removes the h7 pawn and opens the h-file.",
+            "The first move of the motif starts with the bishop."
+          ],
+          "explanation": "Bxh7+ is the Greek gift attacking sacrifice: it exposes the king and opens the h-file. It is an attacking motif, not a guaranteed checkmate; Black can decline with ...Kh8 or defend accurately after accepting.",
+          "strategicConsequence": "The choice commits to an attack and trades long-term material safety for immediate pressure on the king.",
+          "planPoints": [
+            "Open the h-file near the king.",
+            "Bring the knight to g5 with check.",
+            "Follow up with the queen on h5 or h4."
+          ]
+        },
+        {
+          "id": "aggressive-king-hunt-exercise",
+          "title": "Start the king hunt",
+          "prompt": "From this historical Lasker–Thomas position, White can drag the king out of its shelter. Which move begins the combination?",
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Qxh7+"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Qxh7+",
+              "verdict": "best",
+              "explanation": "The queen sacrifice drags the king to h7 and begins the forcing king hunt.",
+              "strategicConsequence": "White exposes the king and uses every piece in a mating chase."
+            },
+            {
+              "san": "Nxf6+",
+              "verdict": "playable",
+              "explanation": "A forcing check, but it does not drag the king out of the shelter in the same way.",
+              "strategicConsequence": "White keeps material balance but retains fewer attacking resources against the king."
+            },
+            {
+              "san": "Qe2",
+              "verdict": "playable",
+              "explanation": "A quiet retreat that keeps the queen safe but gives Black time to consolidate.",
+              "strategicConsequence": "The position becomes strategic rather than a forced king hunt."
+            }
+          ],
+          "hints": [
+            "Find a queen sacrifice that forces the king onto h7.",
+            "Check all forcing moves near the king before retreating."
+          ],
+          "explanation": "Qxh7+! is the start of the famous finishing combination: the queen sacrifice forces Kxh7, after which White's knights, pawns, bishop, and rook chase the king to g1 and mate with a discovered check from the rook on a1.",
+          "strategicConsequence": "The sacrifice trades material for a forcing attack where every move checks or restricts the king.",
+          "planPoints": [
+            "Sacrifice the queen to expose the king.",
+            "Use knights and pawns to keep the checks coming.",
+            "Finish with a discovered check from the rook."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "Practise short forcing sequences first, checking whether each sacrifice has a concrete follow-up.",
+        "Review positions with open files and weakened king shelters, and look for candidate checks and sacrifices.",
+        "Always check the opponent's defensive resources before committing to an attack."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    },
+    {
+      "id": "positional",
+      "name": "Positional",
+      "tagline": "Build lasting advantages through piece improvement, structure, and restriction.",
+      "philosophy": "Positional play aims for small, durable advantages that do not depend on a single tactical sequence. The positional player improves piece placement, controls key squares, fixes pawn weaknesses, and restricts the opponent's options before converting the resulting edge. It is not passive: patience is combined with constant attention to the opponent's plans and to when a favorable tactic or transformation becomes available.",
+      "typicalPlans": [
+        "Place knights on outposts that cannot be dislodged by enemy pawns.",
+        "Improve the worst-placed piece before launching a new operation.",
+        "Claim open files and seventh-rank squares with rooks.",
+        "Provoke pawn weaknesses and then blockade or attack the weak squares.",
+        "Restrict the opponent's counterplay with prophylaxis before converting an advantage."
+      ],
+      "strengths": [
+        "Long-term advantages are less affected by a single missed calculation.",
+        "Coordinated pieces create pressure across the whole board.",
+        "Positional play offers reliable plans in quiet positions and endgames."
+      ],
+      "weaknesses": [
+        "Slow play can give a tactical opponent time to create counterplay.",
+        "Overvaluing small improvements may miss a forcing tactical opportunity.",
+        "Positional advantages can be neutralised if the opponent is allowed to trade key pieces."
+      ],
+      "topics": [
+        {
+          "name": "Improving pieces",
+          "summary": "Making each piece work harder by moving it to a better square or a more active file.",
+          "keyIdeas": [
+            "Identify the least active piece and find a route to a better square.",
+            "Use quiet moves to prepare improvements before opening the position.",
+            "Trade pieces when it increases the activity of the remaining pieces."
+          ]
+        },
+        {
+          "name": "Restricting opponents",
+          "summary": "Limiting the enemy's pawn breaks, piece mobility, and counterplay so your plan can proceed.",
+          "keyIdeas": [
+            "Control key squares and block or prevent freeing pawn breaks.",
+            "Keep the opponent's pieces passive while your own pieces improve.",
+            "Prophylaxis often beats immediate action when the opponent's plan is clear."
+          ]
+        },
+        {
+          "name": "Exploiting weak squares",
+          "summary": "Using squares that can no longer be defended by pawns, especially for knights and rooks.",
+          "keyIdeas": [
+            "Look for squares that are controlled by your pieces and cannot be attacked by enemy pawns.",
+            "Place knights on outposts and support them with pawns or other pieces.",
+            "Expand into weak squares only after the opponent's defenses are tied down."
+          ]
+        },
+        {
+          "name": "Pawn structure",
+          "summary": "The fixed skeleton of the position that shapes plans, piece placement, and endgame prospects.",
+          "keyIdeas": [
+            "Identify pawn weaknesses, chains, and potential passed pawns.",
+            "Choose pawn breaks that open favorable lines without creating new weaknesses.",
+            "Avoid creating permanent weaknesses without a concrete gain."
+          ]
+        },
+        {
+          "name": "Long-term advantages",
+          "summary": "Accumulating a bishop pair, better structure, or safer king that pays off as pieces and pawns are exchanged.",
+          "keyIdeas": [
+            "Evaluate how the position will look in an endgame.",
+            "Trade defenders and keep the pieces that will maximize your advantage.",
+            "Convert slowly without giving the opponent tactical chances."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "positional-outposts",
+          "kind": "position",
+          "title": "Outpost on e5",
+          "description": "White places a knight on the e5 outpost where it is protected by the d4 pawn and cannot be chased away by a pawn. The plan focuses on piece improvement and central control.",
+          "startFen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 10",
+          "moves": [
+            "Ne5",
+            "Nd7",
+            "f4"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne5",
+              "text": "Ne5 occupies a protected outpost: the d4 pawn supports the knight and enemy pawns cannot easily challenge e5."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "...Nd7 relocates Black's knight to d7, regrouping and preparing to contest the center."
+            },
+            {
+              "ply": 3,
+              "san": "f4",
+              "text": "f4 reinforces the outpost and expands the central pawn mass; White improves pieces before opening the game."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ne5",
+              "verdict": "best",
+              "explanation": "Occupy the protected outpost immediately and increase central piece activity.",
+              "strategicConsequence": "White gets a stable, active knight on e5 and prepares kingside expansion."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "A flexible retreat/redevelopment that keeps the structure intact.",
+              "strategicConsequence": "White retains the option of cxd5 or e4 later, but the knight is less active."
+            },
+            {
+              "san": "b3",
+              "verdict": "playable",
+              "explanation": "A quiet developing move that prepares Bb2.",
+              "strategicConsequence": "Play remains flexible, though Black gets time to improve."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "positional-open-files",
+          "kind": "position",
+          "title": "Claiming an Open File",
+          "description": "A quiet position where White improves the queen and prepares to contest the b-file with a rook. The lesson is about choosing useful rook and queen moves instead of forcing matters prematurely.",
+          "startFen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "moves": [
+            "Qc2",
+            "Nf8",
+            "Rab1"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qc2",
+              "text": "Qc2 improves the queen's placement and supports central possibilities without rushing."
+            },
+            {
+              "ply": 2,
+              "san": "Nf8",
+              "text": "...Nf8 reroutes the knight to support the kingside and defend key squares."
+            },
+            {
+              "ply": 3,
+              "san": "Rab1",
+              "text": "Rab1 improves the rook and contests the b-file; White accumulates small positional gains."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qc2",
+              "verdict": "best",
+              "explanation": "A flexible queen improvement that keeps the central tension and supports future breaks.",
+              "strategicConsequence": "White improves piece coordination while keeping plans flexible."
+            },
+            {
+              "san": "Ne5",
+              "verdict": "playable",
+              "explanation": "An active central jump that occupies e5 but commits the knight early.",
+              "strategicConsequence": "White gains space, though Black can challenge the knight with ...Nd7 or ...f6."
+            },
+            {
+              "san": "Rb1",
+              "verdict": "playable",
+              "explanation": "Immediately contests the b-file with the rook.",
+              "strategicConsequence": "White improves the rook, though the queen remains on d1."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "positional-game-of-the-century",
+          "kind": "game",
+          "title": "The Game of the Century: Byrne–Fischer, New York 1956",
+          "description": "A full historical game score showing how broad central control, active piece placement, and tactical readiness can combine. The annotations identify key positional moments and the final mating net without making unverified claims about the players' personalities.",
+          "moves": [
+            "Nf3",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "d4",
+            "O-O",
+            "Bf4",
+            "d5",
+            "Qb3",
+            "dxc4",
+            "Qxc4",
+            "c6",
+            "e4",
+            "Nbd7",
+            "Rd1",
+            "Nb6",
+            "Qc5",
+            "Bg4",
+            "Bg5",
+            "Na4",
+            "Qa3",
+            "Nxc3",
+            "bxc3",
+            "Nxe4",
+            "Bxe7",
+            "Qb6",
+            "Bc4",
+            "Nxc3",
+            "Bc5",
+            "Rfe8+",
+            "Kf1",
+            "Be6",
+            "Bxb6",
+            "Bxc4+",
+            "Kg1",
+            "Ne2+",
+            "Kf1",
+            "Nxd4+",
+            "Kg1",
+            "Ne2+",
+            "Kf1",
+            "Nc3+",
+            "Kg1",
+            "axb6",
+            "Qb4",
+            "Ra4",
+            "Qxb6",
+            "Nxd1",
+            "h3",
+            "Rxa2",
+            "Kh2",
+            "Nxf2",
+            "Re1",
+            "Rxe1",
+            "Qd8+",
+            "Bf8",
+            "Nxe1",
+            "Bd5",
+            "Nf3",
+            "Ne4",
+            "Qb8",
+            "b5",
+            "h4",
+            "h5",
+            "Ne5",
+            "Kg7",
+            "Kg1",
+            "Bc5+",
+            "Kf1",
+            "Ng3+",
+            "Ke1",
+            "Bb4+",
+            "Kd1",
+            "Bb3+",
+            "Kc1",
+            "Ne2+",
+            "Kb1",
+            "Nc3+",
+            "Kc1",
+            "Rc2#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nf3",
+              "text": "1.Nf3 starts with a flexible knight development, keeping the central pawn structure undecided."
+            },
+            {
+              "ply": 3,
+              "san": "c4",
+              "text": "2.c4 claims space on the queenside and prepares a broad pawn center."
+            },
+            {
+              "ply": 7,
+              "san": "d4",
+              "text": "4.d4 builds the classical center with pawns on c4 and d4."
+            },
+            {
+              "ply": 9,
+              "san": "Bf4",
+              "text": "5.Bf4 develops the bishop actively before Black clarifies the center."
+            },
+            {
+              "ply": 15,
+              "san": "e4",
+              "text": "8.e4 establishes a broad central pawn mass."
+            },
+            {
+              "ply": 24,
+              "san": "Nxc3",
+              "text": "12...Nxc3 trades a knight for the c3 knight and changes the structure around the c-file."
+            },
+            {
+              "ply": 26,
+              "san": "Nxe4",
+              "text": "13...Nxe4 grabs the central pawn and challenges White's center."
+            },
+            {
+              "ply": 32,
+              "san": "Rfe8+",
+              "text": "16...Rfe8+ activates the rook with check along the open e-file."
+            },
+            {
+              "ply": 42,
+              "san": "Ne2+",
+              "text": "21...Ne2+ repeats the knight checks to gain time and reposition the pieces."
+            },
+            {
+              "ply": 44,
+              "san": "Nc3+",
+              "text": "22...Nc3+ continues the forcing knight maneuvers while the clock and position favor Black."
+            },
+            {
+              "ply": 70,
+              "san": "Bc5+",
+              "text": "35...Bc5+ begins the final forcing sequence against the exposed White king."
+            },
+            {
+              "ply": 72,
+              "san": "Ng3+",
+              "text": "36...Ng3+ keeps the checks coming and drives the king toward the queenside."
+            },
+            {
+              "ply": 76,
+              "san": "Bb3+",
+              "text": "38...Bb3+ confines the king and prepares the mating net."
+            },
+            {
+              "ply": 82,
+              "san": "Rc2#",
+              "text": "41...Rc2# is checkmate: the rook checks the king on c1 and every escape is covered."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf3",
+              "verdict": "best",
+              "explanation": "The game move: a flexible knight development that keeps central plans open.",
+              "strategicConsequence": "White can choose between d4, c4, and g3 setups."
+            },
+            {
+              "san": "d4",
+              "verdict": "playable",
+              "explanation": "A direct central pawn commitment.",
+              "strategicConsequence": "The game becomes a principled queen's pawn opening with clear central tension."
+            },
+            {
+              "san": "e4",
+              "verdict": "playable",
+              "explanation": "A classical king's pawn opening.",
+              "strategicConsequence": "White stakes a claim in the center but allows Black's preferred defenses."
+            }
+          ],
+          "historical": {
+            "white": "Donald Byrne",
+            "black": "Bobby Fischer",
+            "event": "Rosenwald Trophy, New York",
+            "year": 1956,
+            "result": "0-1",
+            "termination": "checkmate"
+          },
+          "sourceName": "Game of the Century score: Byrne–Fischer, New York 1956 (historical game score)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Game_of_the_Century_(chess)",
+          "sourceLicense": "Public-domain historical game score; original Chesslyte annotations",
+          "sourceNotes": "The game score was replayed move-by-move with chess.js and ends in checkmate. Annotations are original Chesslyte text focusing on positional and tactical features; no unsupported claims about the players' personalities are made."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "positional-outpost-exercise",
+          "title": "Choose the outpost move",
+          "prompt": "White has a chance to improve a piece before expanding. Which move places a knight on a protected outpost?",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 10",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Ne5"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Ne5",
+              "verdict": "best",
+              "explanation": "The knight on e5 is supported by the d4 pawn and cannot be easily dislodged by a pawn.",
+              "strategicConsequence": "White gains a stable, active piece and prepares kingside expansion."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "A flexible move that keeps the structure but leaves the knight less active.",
+              "strategicConsequence": "White keeps options open while Black can improve."
+            },
+            {
+              "san": "b3",
+              "verdict": "playable",
+              "explanation": "Develops the bishop to b2 later and keeps the center flexible.",
+              "strategicConsequence": "White gets a quiet, flexible game without occupying the outpost yet."
+            }
+          ],
+          "hints": [
+            "Look for a protected square in the center that enemy pawns cannot easily attack.",
+            "The knight starts on f3 or c3; one jump reaches e5."
+          ],
+          "explanation": "Ne5 places the knight on a protected outpost supported by the d4 pawn. The position is improved without forcing a premature confrontation, matching the positional approach of the lesson.",
+          "strategicConsequence": "A stable outpost increases piece activity and supports future central and kingside plans.",
+          "planPoints": [
+            "Use pawns to support the outpost.",
+            "Improve the least active piece first.",
+            "Wait for a favorable moment to open lines."
+          ]
+        },
+        {
+          "id": "positional-open-file-exercise",
+          "title": "Improve the queen first",
+          "prompt": "White wants to improve piece placement before committing the rooks. Which move follows the lesson's plan?",
+          "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Qc2"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Qc2",
+              "verdict": "best",
+              "explanation": "Improves the queen's placement and keeps the central tension flexible.",
+              "strategicConsequence": "White coordinates the pieces and keeps the position balanced for a favorable break."
+            },
+            {
+              "san": "Ne5",
+              "verdict": "playable",
+              "explanation": "An active knight jump to e5, though it commits the knight early.",
+              "strategicConsequence": "White gains central space but may need to respond to ...Nd7 or ...f6."
+            },
+            {
+              "san": "Rb1",
+              "verdict": "playable",
+              "explanation": "Immediately contests the b-file with a rook.",
+              "strategicConsequence": "White improves the rook, but the queen stays on its original square."
+            }
+          ],
+          "hints": [
+            "Consider a queen move that keeps the center flexible.",
+            "The example moved the queen to c2 before bringing the rook to b1."
+          ],
+          "explanation": "Qc2 improves the queen and supports central possibilities before White chooses a rook file. The lesson emphasizes piece coordination over rushing into a fixed structure.",
+          "strategicConsequence": "White gains a small positional improvement without creating weaknesses or allowing tactical counterplay.",
+          "planPoints": [
+            "Improve the queen before opening new fronts.",
+            "Keep the central tension flexible.",
+            "Prepare a rook move on the queenside."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "Play through quiet positions and make a list of each piece's best square.",
+        "Practise identifying outposts and pawn weaknesses before choosing a plan.",
+        "Review your games for moments when an opponent's counterplay could have been prevented."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    },
+    {
+      "id": "tactical",
+      "name": "Tactical",
+      "tagline": "Calculate forcing moves, spot loose pieces, and calculate combinations precisely.",
+      "philosophy": "Tactical play focuses on concrete calculation and the geometry of pieces in the position. Tactical players look for forcing moves — checks, captures, threats, and pawn breaks — and calculate candidate combinations until the resulting position is clear. This style does not mean ignoring strategy: understanding structures and plans helps you recognize which tactical opportunities are real and which are mirages.",
+      "typicalPlans": [
+        "Check forcing moves first: checks, captures, and threats that constrain the reply.",
+        "Look for forks, pins, skewers, discovered attacks, and overloaded defenders.",
+        "Calculate candidate moves and compare the resulting material and king safety.",
+        "Set up tactical pressure by coordinating pieces against loose or undefended targets.",
+        "Verify that a combination works against every opposing defense before playing it."
+      ],
+      "strengths": [
+        "Forcing calculations can win material or mate quickly when the opponent makes a concrete error.",
+        "Tactical awareness punishes loose pieces and poorly coordinated defenses.",
+        "Calculation skills improve decision-making across every playing style."
+      ],
+      "weaknesses": [
+        "Assuming a combination works without checking the opponent's best defense can lose material.",
+        "Chasing tactics while ignoring long-term weaknesses can leave your own position fragile.",
+        "Time trouble or calculation errors can turn a winning tactic into a losing one."
+      ],
+      "topics": [
+        {
+          "name": "Combinations",
+          "summary": "Sequences of forcing moves that lead to a concrete gain or checkmate.",
+          "keyIdeas": [
+            "Start combinations with forcing moves such as checks, captures, and threats.",
+            "Look for an overloaded defender or a piece that must guard two targets.",
+            "Calculate the opponent's best defense and verify the final position."
+          ]
+        },
+        {
+          "name": "Calculation",
+          "summary": "The disciplined process of evaluating candidate variations move by move.",
+          "keyIdeas": [
+            "List candidate moves before calculating deeply.",
+            "Check the opponent's most forcing replies at each step.",
+            "Stop calculating when you have a clear evaluation and check for hidden tactics."
+          ]
+        },
+        {
+          "name": "Forcing moves",
+          "summary": "Moves that limit the opponent's options by giving check, capturing, or creating an immediate threat.",
+          "keyIdeas": [
+            "Examine checks first, then captures, then threats.",
+            "Use forcing moves to gain tempo and control the flow of the game.",
+            "Remember that a forcing move is only useful if the follow-up works."
+          ]
+        },
+        {
+          "name": "Candidate moves",
+          "summary": "A short list of serious options to calculate rather than playing the first idea.",
+          "keyIdeas": [
+            "List moves that fit the position's demands, not just the flashiest check.",
+            "Compare candidate moves by the resulting position and concrete lines.",
+            "Check quiet candidate moves too; not every best move is forcing."
+          ]
+        },
+        {
+          "name": "Tactical opportunities",
+          "summary": "Recognizing loose pieces, weak back-rank defenses, pins, and tactical patterns.",
+          "keyIdeas": [
+            "Scan for undefended or poorly defended pieces after every move.",
+            "Look at the geometry of knight forks and discovered attacks.",
+            "Ask what changes after the opponent's last move."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "tactical-combination-recognition",
+          "kind": "position",
+          "title": "Knight Fork Combination",
+          "description": "A short forced combination that starts with a knight check and wins the black queen. The example illustrates how forcing moves create a fork against the king and an undefended piece.",
+          "startFen": "6k1/5qpp/8/5N2/8/8/5PPP/3Q2K1 w - - 0 1",
+          "moves": [
+            "Nh6+",
+            "Kh8",
+            "Nxf7+",
+            "Kg8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nh6+",
+              "text": "Nh6+! is a forcing knight check that eyes the queen on f7."
+            },
+            {
+              "ply": 2,
+              "san": "Kh8",
+              "text": "...Kh8 moves the king out of check; the queen remains under attack."
+            },
+            {
+              "ply": 3,
+              "san": "Nxf7+",
+              "text": "Nxf7+ captures the queen with check on the king."
+            },
+            {
+              "ply": 4,
+              "san": "Kg8",
+              "text": "...Kg8 returns the king to g8; White has won the queen for a knight."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nh6+",
+              "verdict": "best",
+              "explanation": "A forcing check that creates a fork against the queen and king.",
+              "strategicConsequence": "White wins the queen by force."
+            },
+            {
+              "san": "Ne7+",
+              "verdict": "playable",
+              "explanation": "Also a knight check, but it does not attack the queen on f7.",
+              "strategicConsequence": "White gains a check but misses the winning fork."
+            },
+            {
+              "san": "Qd8+",
+              "verdict": "playable",
+              "explanation": "A queen check that keeps the game going without winning the queen.",
+              "strategicConsequence": "White remains materially balanced instead of winning decisive material."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "tactical-candidate-moves",
+          "kind": "position",
+          "title": "Forcing Fork in a Sparse Position",
+          "description": "A sparse tactical position where the knight has two checks. One check forks the king and queen; the other only checks. Calculating candidate moves carefully separates winning from merely active play.",
+          "startFen": "1rq3k1/5ppp/8/5N2/8/8/5PP1/3Q2K1 w - - 0 1",
+          "moves": [
+            "Ne7+",
+            "Kh8",
+            "Nxc8",
+            "Rxc8"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne7+",
+              "text": "Ne7+! forks the king on g8 and the queen on c8; the check forces the king to move first."
+            },
+            {
+              "ply": 2,
+              "san": "Kh8",
+              "text": "...Kh8 steps out of check; the queen on c8 cannot be saved."
+            },
+            {
+              "ply": 3,
+              "san": "Nxc8",
+              "text": "Nxc8 captures the queen; the knight is lost on the next move but the material gain is decisive."
+            },
+            {
+              "ply": 4,
+              "san": "Rxc8",
+              "text": "...Rxc8 recaptures the knight; White has won a queen for a knight."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ne7+",
+              "verdict": "best",
+              "explanation": "Forks the king and queen with a forcing check.",
+              "strategicConsequence": "White wins the queen for a knight."
+            },
+            {
+              "san": "Nh6+",
+              "verdict": "playable",
+              "explanation": "Another knight check, but it does not attack the queen on c8.",
+              "strategicConsequence": "White wastes the tactical opportunity."
+            },
+            {
+              "san": "Qd8+",
+              "verdict": "playable",
+              "explanation": "A queen check, but it does not fork or win the queen.",
+              "strategicConsequence": "Black can respond and keep material balanced."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "tactical-opera-game",
+          "kind": "game",
+          "title": "The Opera Game: Morphy vs. Duke of Brunswick & Count Isouard, Paris 1858",
+          "description": "A classic historical miniature famous for rapid development and forcing tactics. The annotated game shows checks, open lines, and a queen sacrifice leading to a back-rank mate. Annotations are original Chesslyte text and avoid unsupported claims about the players' personalities.",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d6",
+            "d4",
+            "Bg4",
+            "dxe5",
+            "Bxf3",
+            "Qxf3",
+            "dxe5",
+            "Bc4",
+            "Nf6",
+            "Qb3",
+            "Qe7",
+            "Nc3",
+            "c6",
+            "Bg5",
+            "b5",
+            "Nxb5",
+            "cxb5",
+            "Bxb5+",
+            "Nbd7",
+            "O-O-O",
+            "Rd8",
+            "Rxd7",
+            "Rxd7",
+            "Rd1",
+            "Qe6",
+            "Bxd7+",
+            "Nxd7",
+            "Qb8+",
+            "Nxb8",
+            "Rd8#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "e4",
+              "text": "1.e4 opens lines for the queen and bishop and claims the center."
+            },
+            {
+              "ply": 5,
+              "san": "d4",
+              "text": "3.d4 challenges the center and opens the d-file for White's pieces."
+            },
+            {
+              "ply": 11,
+              "san": "Bc4",
+              "text": "6.Bc4 develops the bishop to an active diagonal aimed at f7."
+            },
+            {
+              "ply": 13,
+              "san": "Qb3",
+              "text": "7.Qb3 creates pressure on b7 and f7 and forces Black to defend concretely."
+            },
+            {
+              "ply": 17,
+              "san": "Bg5",
+              "text": "9.Bg5 pins the knight on f6 and increases pressure on the dark squares."
+            },
+            {
+              "ply": 19,
+              "san": "Nxb5",
+              "text": "10.Nxb5! sacrifices the knight on b5 to open lines toward the black king after ...cxb5."
+            },
+            {
+              "ply": 21,
+              "san": "Bxb5+",
+              "text": "11.Bxb5+ checks along the b5-e8 diagonal and forces Black to block with the knight."
+            },
+            {
+              "ply": 23,
+              "san": "O-O-O",
+              "text": "12.O-O-O develops the rook to d1 and puts the king on a safe square; the attack is faster than Black's defense."
+            },
+            {
+              "ply": 25,
+              "san": "Rxd7",
+              "text": "13.Rxd7! exchanges the rook for the knight on d7 to remove a defender and open the d-file."
+            },
+            {
+              "ply": 29,
+              "san": "Bxd7+",
+              "text": "15.Bxd7+ removes the last defender on d7 and forces the king into a mating net."
+            },
+            {
+              "ply": 31,
+              "san": "Qb8+",
+              "text": "16.Qb8+! is a queen sacrifice that deflects Black's knight to b8 and opens the back rank."
+            },
+            {
+              "ply": 33,
+              "san": "Rd8#",
+              "text": "17.Rd8# is back-rank mate: the rook checks on d8, the bishop on g5 protects it, and Black's pieces block every escape."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e4",
+              "verdict": "best",
+              "explanation": "The game move: open lines and develop quickly.",
+              "strategicConsequence": "A classical open game where tactical activity is rewarded."
+            },
+            {
+              "san": "d4",
+              "verdict": "playable",
+              "explanation": "A central queen's pawn opening.",
+              "strategicConsequence": "The position becomes more strategic and closed than the game continuation."
+            },
+            {
+              "san": "Nf3",
+              "verdict": "playable",
+              "explanation": "Flexible development before committing central pawns.",
+              "strategicConsequence": "White retains options but gives Black more freedom."
+            }
+          ],
+          "historical": {
+            "white": "Paul Morphy",
+            "black": "Duke Karl of Brunswick & Count Isouard",
+            "event": "Paris Opera House",
+            "year": 1858,
+            "result": "1-0",
+            "termination": "checkmate"
+          },
+          "sourceName": "Opera Game score: Morphy vs. Duke Karl of Brunswick & Count Isouard, Paris 1858 (historical game score)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Opera_Game",
+          "sourceLicense": "Public-domain historical game score; original Chesslyte annotations",
+          "sourceNotes": "The game score was replayed move-by-move with chess.js and ends in checkmate. Annotations are original Chesslyte text focusing on tactical themes; no unsupported claims about the players' personalities are made."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "tactical-combination-exercise",
+          "title": "Find the fork check",
+          "prompt": "White has a forcing tactical resource that wins the black queen. Which move starts it?",
+          "fen": "6k1/5qpp/8/5N2/8/8/5PPP/3Q2K1 w - - 0 1",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Nh6+"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Nh6+",
+              "verdict": "best",
+              "explanation": "The knight check forks the king and the queen on f7.",
+              "strategicConsequence": "White wins the queen with a forcing knight maneuver."
+            },
+            {
+              "san": "Ne7+",
+              "verdict": "playable",
+              "explanation": "A check, but it does not attack the queen on f7.",
+              "strategicConsequence": "White misses the winning fork."
+            },
+            {
+              "san": "Nxg7",
+              "verdict": "inferior",
+              "explanation": "The knight captures a pawn but is not protected; Black can take it with the king.",
+              "strategicConsequence": "White loses the knight for a pawn."
+            }
+          ],
+          "hints": [
+            "Look for a knight check that also attacks the queen.",
+            "The checking square is h6."
+          ],
+          "explanation": "Nh6+! checks the king on g8 and attacks the queen on f7. After ...Kh8, Nxf7+ captures the queen with check, winning decisive material.",
+          "strategicConsequence": "Forcing checks make the opponent move the king first, so the fork wins the queen.",
+          "planPoints": [
+            "List all checks first.",
+            "Check whether the checking piece attacks another target.",
+            "Verify the follow-up against the defender's forced reply."
+          ]
+        },
+        {
+          "id": "tactical-candidate-exercise",
+          "title": "Compare forcing candidates",
+          "prompt": "White has two knight checks and a queen check. Which candidate wins the queen by force?",
+          "fen": "1rq3k1/5ppp/8/5N2/8/8/5PP1/3Q2K1 w - - 0 1",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Ne7+"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Ne7+",
+              "verdict": "best",
+              "explanation": "The knight check forks the king on g8 and the queen on c8.",
+              "strategicConsequence": "White wins the queen for a knight."
+            },
+            {
+              "san": "Nh6+",
+              "verdict": "playable",
+              "explanation": "A forcing check, but the knight does not attack the queen on c8.",
+              "strategicConsequence": "White keeps the game going without winning the queen."
+            },
+            {
+              "san": "Qd8+",
+              "verdict": "playable",
+              "explanation": "A check from the queen, but it does not create a fork.",
+              "strategicConsequence": "Black can respond and keep material balanced."
+            }
+          ],
+          "hints": [
+            "Look for a knight move that attacks both the king and the queen.",
+            "The queen on c8 is on the same knight fork pattern as the king on g8."
+          ],
+          "explanation": "Ne7+! checks the king on g8 and forks the queen on c8. After ...Kh8, Nxc8 wins the queen; ...Rxc8 recaptures the knight, leaving White decisively ahead.",
+          "strategicConsequence": "Comparing candidate moves reveals that only one check attacks the queen while forcing the king to move.",
+          "planPoints": [
+            "List all forcing moves.",
+            "Look for double attacks on the king and a loose piece.",
+            "Check the opponent's best reply in each line."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "Solve short tactical puzzles and write down the forcing moves you considered.",
+        "Before every move, scan for checks, captures, threats, and loose pieces.",
+        "Practise calculating one line carefully rather than guessing at many."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    },
+    {
+      "id": "defensive",
+      "name": "Defensive",
+      "tagline": "Prevent threats early, defend accurately, and turn solid play into counterplay.",
+      "philosophy": "Defensive play is about anticipating danger, reducing the opponent's attacking potential, and keeping the position hard to crack. A defensive player looks for prophylaxis before threats arrive, chooses resilient structures, knows when to simplify, and recognizes when a well-timed counterattack or fortress is the best resource. Good defense is active: it minimizes weaknesses while preserving enough activity to punish overextension.",
+      "typicalPlans": [
+        "Identify the opponent's threat and prevent it before it becomes forcing.",
+        "Trade attacking pieces or simplify into a defensible endgame when appropriate.",
+        "Use defensive resources such as blocking, guarding key squares, and creating luft.",
+        "Keep your pieces coordinated so counterplay is available when the pressure eases.",
+        "Build a fortress or blockade if the opponent's advantage cannot be converted."
+      ],
+      "strengths": [
+        "A solid defensive approach avoids unnecessary losses and frustrates aggressive opponents.",
+        "Accurate defense often creates counterplay opportunities when the attacker overextends.",
+        "Defensive skills are essential in every game and at every level."
+      ],
+      "weaknesses": [
+        "Passive defense can allow the opponent to improve gradually without taking risks.",
+        "Overvaluing safety may miss winning tactical or positional opportunities.",
+        "Waiting too long to counterattack can leave you permanently on the back foot."
+      ],
+      "topics": [
+        {
+          "name": "Prophylaxis",
+          "summary": "Anticipating and preventing the opponent's plan before it becomes dangerous.",
+          "keyIdeas": [
+            "Ask what the opponent wants to play next.",
+            "Make small preventive moves that keep your pieces coordinated.",
+            "Keep enough activity that prophylaxis does not become passivity."
+          ]
+        },
+        {
+          "name": "Defensive resources",
+          "summary": "Concrete methods to meet threats: blocking checks, defending pieces, and creating escape squares.",
+          "keyIdeas": [
+            "Look for an interposing move that also attacks the attacker.",
+            "Use exchanges to reduce the number of attacking pieces.",
+            "Create luft for the king before threats become forcing."
+          ]
+        },
+        {
+          "name": "Simplification",
+          "summary": "Trading pieces to reduce the opponent's attacking chances or reach a favorable defensive endgame.",
+          "keyIdeas": [
+            "Offer trades when you are under pressure but not when it ruins your structure.",
+            "Simplify into positions where the opponent's active pieces lose coordination.",
+            "Evaluate the resulting endgame before trading."
+          ]
+        },
+        {
+          "name": "Counterattacking",
+          "summary": "Meeting an attack by creating threats elsewhere, forcing the opponent to respond.",
+          "keyIdeas": [
+            "Look for counter-checks and threats against the opponent's king or pieces.",
+            "Strike in the center or on the other wing when the opponent overcommits.",
+            "Calculate whether the counterattack is fast enough to beat the main threat."
+          ]
+        },
+        {
+          "name": "Fortress construction",
+          "summary": "Setting up an unbreakable defensive barrier, often in endgames, where the opponent cannot make progress.",
+          "keyIdeas": [
+            "Identify squares and pawn structures that block the opponent's penetration.",
+            "Keep pieces and pawns coordinated so no target can be attacked twice.",
+            "Avoid unnecessary pawn moves that create weaknesses in the fortress."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "defensive-resources",
+          "kind": "position",
+          "title": "Blocking Check with Tempo",
+          "description": "White is in check from the bishop on b4. The correct defensive resource is a move that blocks the check and attacks the bishop, gaining a tempo to consolidate.",
+          "startFen": "6k1/5ppp/8/8/1b5q/8/2P2PPP/R2QK3 w - - 0 1",
+          "moves": [
+            "c3",
+            "Ba5",
+            "Qd2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "c3",
+              "text": "c3 blocks the check along the b4-e1 diagonal and attacks the bishop on b4, gaining a tempo."
+            },
+            {
+              "ply": 2,
+              "san": "Ba5",
+              "text": "...Ba5 saves the bishop and retreats it from the attack; the c3 pawn now blocks the bishop's diagonal toward the king."
+            },
+            {
+              "ply": 3,
+              "san": "Qd2",
+              "text": "Qd2 develops the queen and prepares to consolidate while the king is safe."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "c3",
+              "verdict": "best",
+              "explanation": "Blocks the check while attacking the bishop, gaining tempo to consolidate.",
+              "strategicConsequence": "White keeps the king safe and develops with a useful gain of time."
+            },
+            {
+              "san": "Qd2",
+              "verdict": "playable",
+              "explanation": "Also blocks on d2, but does not attack the bishop on b4.",
+              "strategicConsequence": "White escapes check but allows Black to keep the initiative."
+            },
+            {
+              "san": "Ke2",
+              "verdict": "playable",
+              "explanation": "Moves the king out of check without addressing the bishop.",
+              "strategicConsequence": "White's king becomes more exposed, though the position remains playable."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "defensive-prophylaxis",
+          "kind": "position",
+          "title": "Prophylactic Knight Regrouping",
+          "description": "White avoids rushing into action and instead makes a quiet knight move that prepares a useful regrouping while watching Black's central pawn breaks.",
+          "startFen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "moves": [
+            "Ne1",
+            "Nd7",
+            "Nd3"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ne1",
+              "text": "Ne1 is a prophylactic regrouping move: White prepares Nd3 and keeps the center flexible without committing more pawns."
+            },
+            {
+              "ply": 2,
+              "san": "Nd7",
+              "text": "...Nd7 regroups Black's knight toward d7 and prepares central counterplay."
+            },
+            {
+              "ply": 3,
+              "san": "Nd3",
+              "text": "Nd3 completes the knight improvement; White's pieces are coordinated and Black's breaks are monitored."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ne1",
+              "verdict": "best",
+              "explanation": "A quiet regrouping move that improves the knight while keeping the center flexible.",
+              "strategicConsequence": "White maintains a solid structure and prepares a favorable piece setup."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "Another knight regrouping move, though it develops toward the queenside.",
+              "strategicConsequence": "White remains solid but gives Black time to organize."
+            },
+            {
+              "san": "Re1",
+              "verdict": "playable",
+              "explanation": "A useful rook move that supports the center.",
+              "strategicConsequence": "White improves a piece but does not address the knight's placement yet."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "defensive-resource-exercise",
+          "title": "Answer the check with tempo",
+          "prompt": "White is in check. Which defensive move blocks the check and attacks the bishop on b4?",
+          "fen": "6k1/5ppp/8/8/1b5q/8/2P2PPP/R2QK3 w - - 0 1",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "c3"
+          ],
+          "candidateMoves": [
+            {
+              "san": "c3",
+              "verdict": "best",
+              "explanation": "Blocks the b4-e1 diagonal and attacks the bishop, gaining a tempo.",
+              "strategicConsequence": "White neutralizes the check while improving the position."
+            },
+            {
+              "san": "Qd2",
+              "verdict": "playable",
+              "explanation": "Also blocks the check, but does not attack the bishop on b4.",
+              "strategicConsequence": "Black retains the initiative and can reposition the bishop."
+            },
+            {
+              "san": "Ke2",
+              "verdict": "playable",
+              "explanation": "Moves the king out of check without attacking the bishop.",
+              "strategicConsequence": "The king is less safe and Black keeps active piece play."
+            }
+          ],
+          "hints": [
+            "Look for a pawn move that blocks the diagonal and hits the bishop.",
+            "The c-pawn can advance one square."
+          ],
+          "explanation": "c3 is a defensive resource that blocks the check and attacks the bishop on b4 with tempo. Qd2 and Ke2 also answer the check, but they do not gain time against the bishop.",
+          "strategicConsequence": "A defensive move that attacks the attacking piece forces the opponent to respond and gains time to organize.",
+          "planPoints": [
+            "Block or capture the checking piece.",
+            "Look for a block that attacks another piece.",
+            "Keep the king safe and pieces coordinated."
+          ]
+        },
+        {
+          "id": "defensive-prophylaxis-exercise",
+          "title": "Choose the prophylactic regrouping",
+          "prompt": "White wants to improve the position without granting Black counterplay. Which move follows the lesson's prophylactic plan?",
+          "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Ne1"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Ne1",
+              "verdict": "best",
+              "explanation": "A prophylactic regrouping move that prepares Nd3 and keeps the center flexible.",
+              "strategicConsequence": "White improves the knight without creating weaknesses."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "Another regrouping move, but it heads toward the queenside.",
+              "strategicConsequence": "White remains solid while Black gets time to organize."
+            },
+            {
+              "san": "Re1",
+              "verdict": "playable",
+              "explanation": "Improves the rook, though the knight remains on f3.",
+              "strategicConsequence": "White is solid but has not yet solved the knight's placement."
+            }
+          ],
+          "hints": [
+            "Consider a quiet knight move that prepares a useful regrouping.",
+            "The lesson's example moves the knight to e1 and then d3."
+          ],
+          "explanation": "Ne1 is a prophylactic move that prepares Nd3 while keeping the central structure flexible. It monitors Black's pawn breaks and avoids weakening the position.",
+          "strategicConsequence": "Small preventive improvements can make it harder for the opponent to generate counterplay.",
+          "planPoints": [
+            "Ask what the opponent wants to do next.",
+            "Improve pieces without creating weaknesses.",
+            "Keep the position flexible and coordinated."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "After each opponent's move, ask what threat is being prepared before choosing your own plan.",
+        "Practise defensive puzzles where the goal is to find the only resource or the move that gains tempo.",
+        "Review games you lost to attacks and identify a moment when prophylaxis could have helped."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    },
+    {
+      "id": "dynamic",
+      "name": "Dynamic",
+      "tagline": "Embrace imbalances, piece activity, and complications to create winning chances.",
+      "philosophy": "Dynamic play thrives on activity, initiative, and unbalanced positions where the pieces matter more than static pawn structure. The dynamic player seeks positions with piece activity and imbalances — an extra pawn, a bishop pair, a space advantage, or an active rook — and is willing to complicate when the concrete calculation favors them. The goal is not chaos for its own sake, but making the opponent solve difficult problems while your pieces work at maximum energy.",
+      "typicalPlans": [
+        "Activate pieces with tempo and create threats before the opponent finishes development.",
+        "Use imbalances such as material, structure, or piece activity as the basis for a plan.",
+        "Create complications when the opponent has weaknesses but avoid unnecessary risks when the position is equal.",
+        "Trade pawns to open lines for active pieces while keeping the initiative.",
+        "Look for counterplay and tactical resources in unbalanced positions."
+      ],
+      "strengths": [
+        "Dynamic play can create practical winning chances from equal or slightly worse material.",
+        "Active pieces and initiative can force the opponent into difficult defensive decisions.",
+        "Understanding imbalances helps you evaluate unusual positions and avoid automatic moves."
+      ],
+      "weaknesses": [
+        "Overcomplicating can backfire if the concrete calculation does not support the risks.",
+        "Ignoring the opponent's counterplay can turn an active position into a losing one.",
+        "If the opponent neutralizes the initiative, the resulting static weaknesses may remain."
+      ],
+      "topics": [
+        {
+          "name": "Initiative",
+          "summary": "The ability to make threats and force the opponent to react rather than pursue their own plan.",
+          "keyIdeas": [
+            "Develop pieces with tempo and keep the opponent on the defensive.",
+            "Use forcing moves to prevent counterplay.",
+            "Know when the initiative has burned out and switch to a strategic plan."
+          ]
+        },
+        {
+          "name": "Imbalances",
+          "summary": "Differences in material, pawn structure, bishop pair, king safety, or piece activity that shape plans.",
+          "keyIdeas": [
+            "Identify what makes the position unusual and which imbalance favors you.",
+            "Trade pieces that highlight your imbalance rather than neutralise it.",
+            "Use an imbalance to create a concrete plan instead of playing aimlessly."
+          ]
+        },
+        {
+          "name": "Piece activity",
+          "summary": "Placing pieces on active squares and open lines so they influence multiple parts of the board.",
+          "keyIdeas": [
+            "Activate rooks on open files and bishops on long diagonals.",
+            "Use knights actively in the center or near weak squares.",
+            "Improve the worst piece before starting a new plan."
+          ]
+        },
+        {
+          "name": "Complications",
+          "summary": "Choosing a complex continuation that sharpens the position when the calculation is favorable.",
+          "keyIdeas": [
+            "Calculate forcing lines carefully before complicating.",
+            "Consider whether the opponent's king is less safe than yours.",
+            "Keep enough control to avoid walking into your own tactics."
+          ]
+        },
+        {
+          "name": "Counterplay",
+          "summary": "Creating threats in response to the opponent's activity instead of waiting passively.",
+          "keyIdeas": [
+            "Look for active breaks and counter-checks when under pressure.",
+            "Strike at the opponent's weaknesses while their pieces are busy.",
+            "Balance defensive solidity with the need to stay active."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "dynamic-initiative",
+          "kind": "position",
+          "title": "Developing with Initiative",
+          "description": "White develops a knight to c3 with central influence. The example shows how active development and central control can create initiative before the position is fully settled.",
+          "startFen": "r1b1kb1r/p1ppqppp/1np5/4P3/2P5/8/PP2QPPP/RNB1KB1R w KQkq - 1 9",
+          "moves": [
+            "Nc3",
+            "Qe6"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Nc3",
+              "text": "Nc3 develops the knight with active control over d5 and e4, increasing White's central influence."
+            },
+            {
+              "ply": 2,
+              "san": "Qe6",
+              "text": "...Qe6 centralizes the black queen and challenges White's central control."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc3",
+              "verdict": "best",
+              "explanation": "Develops with activity and contests key central squares.",
+              "strategicConsequence": "White keeps the initiative and can expand or improve pieces with tempo."
+            },
+            {
+              "san": "e6",
+              "verdict": "playable",
+              "explanation": "A central pawn push that also opens lines.",
+              "strategicConsequence": "White gains space but spends a tempo on pawns rather than piece development."
+            },
+            {
+              "san": "f4",
+              "verdict": "playable",
+              "explanation": "A space-grabbing pawn move that prepares piece activity.",
+              "strategicConsequence": "White gets central space but may create weaknesses around the king."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "dynamic-imbalances",
+          "kind": "position",
+          "title": "Neutralizing Check and Choosing Imbalances",
+          "description": "White is in check and must respond. Blocking with Qd2 challenges the active black queen and leads to a position with a bishop pair and central structure — an imbalance White can work with.",
+          "startFen": "rnb2rk1/pp2ppbp/6p1/q7/3PP3/5N2/P3BPPP/1RBQK2R w K - 1 11",
+          "moves": [
+            "Qd2",
+            "Qxd2+",
+            "Bxd2"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Qd2",
+              "text": "Qd2 blocks the check on the a5-e1 diagonal and challenges Black's active queen."
+            },
+            {
+              "ply": 2,
+              "san": "Qxd2+",
+              "text": "...Qxd2+ trades queens and relieves the immediate pressure on White's king."
+            },
+            {
+              "ply": 3,
+              "san": "Bxd2",
+              "text": "Bxd2 recaptures with the bishop and preserves the bishop pair, an imbalance White can use in the middlegame."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qd2",
+              "verdict": "best",
+              "explanation": "Blocks the check and offers a queen trade that keeps the bishop pair and a healthy structure.",
+              "strategicConsequence": "White enters a balanced middlegame with active bishops and central potential."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "Also blocks the check with the knight.",
+              "strategicConsequence": "White develops the knight but leaves the bishop pair less harmoniously placed."
+            },
+            {
+              "san": "Bd2",
+              "verdict": "playable",
+              "explanation": "Blocks the check with the bishop from c1.",
+              "strategicConsequence": "White keeps the queen on but slightly compromises the bishop's active role."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "dynamic-evergreen-game",
+          "kind": "game",
+          "title": "The Evergreen Game: Anderssen–Dufresne, Berlin 1852",
+          "description": "A historical game full of initiative, sacrifices, and active pieces. Use the annotations to see how repeated forcing moves and coordinated pieces create a dynamic attack. Annotations are original Chesslyte text and do not make unsupported claims about the players' personalities.",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4",
+            "Bxb4",
+            "c3",
+            "Ba5",
+            "d4",
+            "exd4",
+            "O-O",
+            "d3",
+            "Qb3",
+            "Qf6",
+            "e5",
+            "Qg6",
+            "Re1",
+            "Nge7",
+            "Ba3",
+            "b5",
+            "Qxb5",
+            "Rb8",
+            "Qa4",
+            "Bb6",
+            "Nbd2",
+            "Bb7",
+            "Ne4",
+            "Qf5",
+            "Bxd3",
+            "Qh5",
+            "Nf6+",
+            "gxf6",
+            "exf6",
+            "Rg8",
+            "Rad1",
+            "Qxf3",
+            "Rxe7+",
+            "Nxe7",
+            "Qxd7+",
+            "Kxd7",
+            "Bf5+",
+            "Ke8",
+            "Bd7+",
+            "Kf8",
+            "Bxe7#"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "e4",
+              "text": "1.e4 opens lines and claims central space immediately."
+            },
+            {
+              "ply": 7,
+              "san": "b4",
+              "text": "4.b4 offers a pawn for rapid development and open lines."
+            },
+            {
+              "ply": 13,
+              "san": "O-O",
+              "text": "7.O-O develops the rook and keeps the initiative after the early gambit."
+            },
+            {
+              "ply": 15,
+              "san": "Qb3",
+              "text": "8.Qb3 places the queen actively and creates threats on the queenside."
+            },
+            {
+              "ply": 29,
+              "san": "Ne4",
+              "text": "15.Ne4 centralizes the knight and eyes the f6 and g5 squares; White keeps every piece active in the center."
+            },
+            {
+              "ply": 33,
+              "san": "Nf6+",
+              "text": "17.Nf6+! sacrifices the knight on f6 with check to draw the g-pawn away and open lines around the king."
+            },
+            {
+              "ply": 37,
+              "san": "Rad1",
+              "text": "19.Rad1 brings the last rook into the attack; every piece now participates in the initiative."
+            },
+            {
+              "ply": 39,
+              "san": "Rxe7+",
+              "text": "20.Rxe7+! sacrifices the rook on e7 to deflect Black's knight on c6 and keep the forcing attack alive."
+            },
+            {
+              "ply": 41,
+              "san": "Qxd7+",
+              "text": "21.Qxd7+! sacrifices the queen to drag the black king to d7 and continue the forcing sequence."
+            },
+            {
+              "ply": 43,
+              "san": "Bf5+",
+              "text": "22.Bf5+ checks along the f5-d7 diagonal, forcing the king back toward e8."
+            },
+            {
+              "ply": 47,
+              "san": "Bxe7#",
+              "text": "24.Bxe7# is checkmate: the bishops coordinate and cover all escape squares."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e4",
+              "verdict": "best",
+              "explanation": "The game move: open the center and activate pieces immediately.",
+              "strategicConsequence": "Leads to open, dynamic play with chances for both sides."
+            },
+            {
+              "san": "d4",
+              "verdict": "playable",
+              "explanation": "A central queen's pawn opening.",
+              "strategicConsequence": "Play is more strategic and structure-oriented."
+            },
+            {
+              "san": "Nf3",
+              "verdict": "playable",
+              "explanation": "Flexible development that keeps central pawn choices open.",
+              "strategicConsequence": "White can choose a setup later, but Black has more freedom."
+            }
+          ],
+          "historical": {
+            "white": "Adolf Anderssen",
+            "black": "Jean Dufresne",
+            "event": "Casual game, Berlin",
+            "year": 1852,
+            "result": "1-0",
+            "termination": "checkmate"
+          },
+          "sourceName": "Evergreen Game score: Anderssen–Dufresne, Berlin 1852 (historical game score)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Evergreen_Game",
+          "sourceLicense": "Public-domain historical game score; original Chesslyte annotations",
+          "sourceNotes": "The game score was replayed move-by-move with chess.js and ends in checkmate. Annotations are original Chesslyte text focusing on dynamic themes; no unsupported claims about the players' personalities are made."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "dynamic-initiative-exercise",
+          "title": "Develop with initiative",
+          "prompt": "White wants to develop a piece while increasing central influence. Which move fits the dynamic approach?",
+          "fen": "r1b1kb1r/p1ppqppp/1np5/4P3/2P5/8/PP2QPPP/RNB1KB1R w KQkq - 1 9",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Nc3"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Nc3",
+              "verdict": "best",
+              "explanation": "Develops the knight with active control of d5 and e4.",
+              "strategicConsequence": "White keeps the initiative and improves coordination with tempo."
+            },
+            {
+              "san": "e6",
+              "verdict": "playable",
+              "explanation": "A central pawn advance that opens lines.",
+              "strategicConsequence": "White gains space but spends a tempo on pawns."
+            },
+            {
+              "san": "f4",
+              "verdict": "playable",
+              "explanation": "A space-grabbing pawn move.",
+              "strategicConsequence": "White expands but may weaken squares around the king."
+            }
+          ],
+          "hints": [
+            "Look for a developing move that influences d5 and e4.",
+            "The lesson develops the b1 knight."
+          ],
+          "explanation": "Nc3 develops the knight to an active central square and increases control over d5 and e4. The move keeps White's initiative while improving piece coordination.",
+          "strategicConsequence": "Developing with activity makes it harder for Black to neutralize White's central influence.",
+          "planPoints": [
+            "Develop pieces with tempo.",
+            "Control key central squares.",
+            "Keep the initiative before committing to a structure."
+          ]
+        },
+        {
+          "id": "dynamic-imbalance-exercise",
+          "title": "Block the check and choose your imbalance",
+          "prompt": "White is in check. Which move blocks the check and offers a trade that leaves White with a useful bishop pair?",
+          "fen": "rnb2rk1/pp2ppbp/6p1/q7/3PP3/5N2/P3BPPP/1RBQK2R w K - 1 11",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Qd2"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Qd2",
+              "verdict": "best",
+              "explanation": "Blocks the check and challenges Black's queen; after the trade White keeps the bishop pair.",
+              "strategicConsequence": "The game simplifies into a balanced middlegame with active bishops."
+            },
+            {
+              "san": "Nd2",
+              "verdict": "playable",
+              "explanation": "Blocks the check with the knight but does not challenge the queen.",
+              "strategicConsequence": "White keeps more pieces on the board but the knight is less centrally placed."
+            },
+            {
+              "san": "Bd2",
+              "verdict": "playable",
+              "explanation": "Blocks the check with the bishop, though the queen remains under pressure.",
+              "strategicConsequence": "White retains the queens but the position remains more tense."
+            }
+          ],
+          "hints": [
+            "Find a blocking move with the queen that also offers a trade.",
+            "Look at the d2 square."
+          ],
+          "explanation": "Qd2 blocks the check and challenges Black's queen. If Black trades, Bxd2 preserves the bishop pair and leaves White with a balanced structure and active pieces.",
+          "strategicConsequence": "Trading into a favorable imbalance can make a dynamic position easier to understand and play.",
+          "planPoints": [
+            "Answer the check with a move that improves coordination.",
+            "Evaluate the resulting imbalance after trades.",
+            "Keep active pieces on the board when they favor you."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "Practise rating positions by imbalances before looking at engine evaluations.",
+        "Analyse your games for moments when you could have created activity with a forcing move.",
+        "Balance dynamic risks with concrete calculation and check the opponent's counterplay."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    },
+    {
+      "id": "endgame-oriented",
+      "name": "Endgame-Oriented",
+      "tagline": "Trade toward favorable endgames and use king activity and pawn structure to win.",
+      "philosophy": "Endgame-oriented play looks beyond the middlegame to the position that will remain after pieces and pawns are exchanged. The endgame player values king activity, pawn structure, passed pawns, and favorable simplifications systems. This style is not simply about trading everything: it is about recognizing when exchanges improve your endgame prospects and when keeping pieces on the board is better. Technique and patience matter more than flashy attacks.",
+      "typicalPlans": [
+        "Simplify into a favorable endgame when exchanges improve king activity or pawn structure.",
+        "Activate the king toward the center and toward key squares.",
+        "Improve pawn structure and create or support passed pawns.",
+        "Use rooks actively behind passed pawns or on open files.",
+        "Calculate technical endgames accurately before offering exchanges."
+      ],
+      "strengths": [
+        "Endgame technique converts small advantages and draws difficult positions.",
+        "Simplification reduces the opponent's tactical chances and makes results more predictable.",
+        "King activity and pawn structure skills apply at every stage of the game."
+      ],
+      "weaknesses": [
+        "Trading too early can give up attacking chances or enter a worse endgame.",
+        "Focusing only on the endgame may lead to neglecting immediate middlegame tactics.",
+        "Technical endgames require precise calculation; a single error can throw away a win."
+      ],
+      "topics": [
+        {
+          "name": "Favorable exchanges",
+          "summary": "Trading pieces or pawns when the resulting endgame improves your structure, activity, or pawn play.",
+          "keyIdeas": [
+            "Evaluate the endgame you are entering before trading.",
+            "Trade pieces when it increases the relative value of your active king or passed pawns.",
+            "Avoid exchanges that give the opponent a fortress or active counterplay."
+          ]
+        },
+        {
+          "name": "Simplification",
+          "summary": "Reducing the number of pieces to convert an advantage or remove the opponent's tactical potential.",
+          "keyIdeas": [
+            "Simplify when ahead in material or when the opponent's active pieces are dangerous.",
+            "Keep enough pieces to convert a winning endgame.",
+            "Check the resulting pawn structure carefully."
+          ]
+        },
+        {
+          "name": "King activity",
+          "summary": "The king is a strong piece in the endgame and should be brought toward the center and key squares.",
+          "keyIdeas": [
+            "Activate the king once queens and heavy pieces are reduced or safely placed.",
+            "Use the king to support passed pawns and attack weaknesses.",
+            "In king-and-pawn endgames, calculate opposition and key squares."
+          ]
+        },
+        {
+          "name": "Pawn structure preparation",
+          "summary": "Training middlegame decisions toward a favorable pawn structure and passed pawns in the endgame.",
+          "keyIdeas": [
+            "Create passed pawns or fix enemy pawns on the wrong color squares.",
+            "Avoid unnecessary pawn moves that weaken the endgame.",
+            "Coordinate rooks and minor pieces to support the pawns that remain."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "endgame-opposition",
+          "kind": "position",
+          "title": "King Activity and Opposition",
+          "description": "In a king-and-pawn endgame, the active king and the opposition decide whether the pawn promotes. The example shows how White's king escorts the pawn toward the key squares.",
+          "startFen": "8/1k6/8/1K6/1P6/8/8/8 b - - 0 1",
+          "moves": [
+            "Ka7",
+            "Kc6",
+            "Kb8",
+            "Kb6"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ka7",
+              "text": "...Ka7 side-steps to maintain distance; the defender tries to hold the opposition and stop the pawn."
+            },
+            {
+              "ply": 2,
+              "san": "Kc6",
+              "text": "Kc6 activates the white king and takes the opposition; the king escorts the pawn toward promotion."
+            },
+            {
+              "ply": 3,
+              "san": "Kb8",
+              "text": "...Kb8 retreats to the back rank, still trying to stay in front of the pawn."
+            },
+            {
+              "ply": 4,
+              "san": "Kb6",
+              "text": "Kb6 takes the key square in front of the pawn and gains the winning king position."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ka7",
+              "verdict": "best",
+              "explanation": "A practical side-step that tries to keep the opposition and prevent the white king from penetrating.",
+              "strategicConsequence": "Black stays active, though White's king can still improve."
+            },
+            {
+              "san": "Kc7",
+              "verdict": "playable",
+              "explanation": "Another legal king move that stays near the pawn.",
+              "strategicConsequence": "White can continue improving the king and pawn."
+            },
+            {
+              "san": "Kc8",
+              "verdict": "playable",
+              "explanation": "Retreats toward the back rank.",
+              "strategicConsequence": "White gains space and can advance the king further."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "endgame-lucena-position",
+          "kind": "position",
+          "title": "Building the Lucena Bridge",
+          "description": "The Lucena position is a fundamental rook endgame. The stronger side must build a bridge to shelter the king from checks and promote the pawn. The example shows the first key moves of the technique.",
+          "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "moves": [
+            "Rc4",
+            "Rh2",
+            "Rd4+",
+            "Ke7",
+            "Kc7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Rc4",
+              "text": "Rc4! begins the Lucena bridge: the rook moves to the fourth rank to prepare a shelter for the king."
+            },
+            {
+              "ply": 2,
+              "san": "Rh2",
+              "text": "...Rh2 attacks from the side and tries to keep the white king under pressure."
+            },
+            {
+              "ply": 3,
+              "san": "Rd4+",
+              "text": "Rd4+! builds the bridge: the rook checks on the fourth rank and prepares to block a future check."
+            },
+            {
+              "ply": 4,
+              "san": "Ke7",
+              "text": "...Ke7 moves the black king off the d-file and answers the check."
+            },
+            {
+              "ply": 5,
+              "san": "Kc7",
+              "text": "Kc7 places the white king on the seventh rank and supports promotion; the Lucena technique is working."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Rc4",
+              "verdict": "best",
+              "explanation": "Starts the bridge technique: the rook takes the fourth rank to shelter the king.",
+              "strategicConsequence": "White progresses toward a winning Lucena position."
+            },
+            {
+              "san": "Rd1+",
+              "verdict": "playable",
+              "explanation": "A checking move that gains a tempo but does not build the bridge.",
+              "strategicConsequence": "Black's king moves and the technical problem remains."
+            },
+            {
+              "san": "Re1",
+              "verdict": "playable",
+              "explanation": "A rook move that keeps active placement without starting the bridge.",
+              "strategicConsequence": "White retains the theoretical win but delays the key technique."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        },
+        {
+          "id": "endgame-active-rook",
+          "kind": "position",
+          "title": "Active Rook on the Seventh Rank",
+          "description": "Rook activity is often worth more than a pawn in the endgame. Here White's rook moves to the seventh rank to attack pawns and create threats from behind.",
+          "startFen": "1r4k1/5ppp/R7/8/8/8/5PPP/6K1 w - - 0 1",
+          "moves": [
+            "Ra7",
+            "Rb6",
+            "Rc7"
+          ],
+          "annotations": [
+            {
+              "ply": 1,
+              "san": "Ra7",
+              "text": "Ra7 invades the seventh rank and attacks the pawns on f7 and g7."
+            },
+            {
+              "ply": 2,
+              "san": "Rb6",
+              "text": "...Rb6 activates Black's rook and challenges the seventh-rank invasion."
+            },
+            {
+              "ply": 3,
+              "san": "Rc7",
+              "text": "Rc7 keeps the rook active on the seventh rank while avoiding exchanges."
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ra7",
+              "verdict": "best",
+              "explanation": "Places the rook actively on the seventh rank to pressure pawns.",
+              "strategicConsequence": "White creates immediate threats and keeps the rook active."
+            },
+            {
+              "san": "Ra4",
+              "verdict": "playable",
+              "explanation": "Keeps the rook active but less advanced.",
+              "strategicConsequence": "White has fewer immediate threats against the black pawns."
+            },
+            {
+              "san": "Rd6",
+              "verdict": "playable",
+              "explanation": "A central rook placement that stays active.",
+              "strategicConsequence": "White keeps a reasonable position without invading the seventh rank."
+            }
+          ],
+          "sourceName": "Chesslyte original instructional content",
+          "sourceLicense": "Original Chesslyte content",
+          "sourceNotes": "Original instructional position and annotations created for Chesslyte. Every move was verified with chess.js."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "endgame-opposition-exercise",
+          "title": "Choose the active king move",
+          "prompt": "Black is to move in a king-and-pawn endgame. Which move follows the lesson's active king plan?",
+          "fen": "8/1k6/8/1K6/1P6/8/8/8 b - - 0 1",
+          "userSide": "BLACK",
+          "acceptedMoves": [
+            "Ka7"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Ka7",
+              "verdict": "best",
+              "explanation": "A side-step that maintains defensive distance and challenges White's king activity.",
+              "strategicConsequence": "Black keeps the position active while White tries to improve."
+            },
+            {
+              "san": "Kc7",
+              "verdict": "playable",
+              "explanation": "Stays near the pawn but allows White to improve the king's position.",
+              "strategicConsequence": "White can continue escorting the pawn."
+            },
+            {
+              "san": "Kc8",
+              "verdict": "playable",
+              "explanation": "Retreats to the back rank.",
+              "strategicConsequence": "White gains space but the endgame remains technical."
+            }
+          ],
+          "hints": [
+            "Look for the king move that keeps distance from the white king.",
+            "The lesson's move is a side-step to a7."
+          ],
+          "explanation": "Ka7 side-steps to maintain defensive distance and challenges White's king activity. The endgame lesson emphasizes active king play and careful opposition rather than passive retreat.",
+          "strategicConsequence": "Active king movement in endgames is often as important as pawn advancement.",
+          "planPoints": [
+            "Activate the king when heavy pieces are reduced.",
+            "Watch opposition and key squares.",
+            "Calculate king moves concretely."
+          ]
+        },
+        {
+          "id": "endgame-lucena-exercise",
+          "title": "Start the Lucena bridge",
+          "prompt": "White has a Lucena rook endgame. Which move begins the bridge technique?",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "userSide": "WHITE",
+          "acceptedMoves": [
+            "Rc4"
+          ],
+          "candidateMoves": [
+            {
+              "san": "Rc4",
+              "verdict": "best",
+              "explanation": "Starts the Lucena bridge by moving the rook to the fourth rank to shelter the king.",
+              "strategicConsequence": "White builds a winning bridge and prepares promotion."
+            },
+            {
+              "san": "Rd1+",
+              "verdict": "playable",
+              "explanation": "Checks the king but does not begin the bridge technique.",
+              "strategicConsequence": "White gains a tempo but still must solve the technical position."
+            },
+            {
+              "san": "Re1",
+              "verdict": "playable",
+              "explanation": "A rook move that keeps activity but delays the bridge.",
+              "strategicConsequence": "The theoretical win remains but White has not started the key plan."
+            }
+          ],
+          "hints": [
+            "The bridge technique begins with a rook move to the fourth rank.",
+            "Move the rook from c1 to the c-file's fourth rank."
+          ],
+          "explanation": "Rc4 begins the Lucena bridge: the rook controls the fourth rank and will later block a check from Black's rook to shelter the white king. Correct technique converts the theoretically winning rook endgame.",
+          "strategicConsequence": "Favorable endgame techniques convert small advantages into wins.",
+          "planPoints": [
+            "Know the Lucena bridge method.",
+            "Use the rook to block checks.",
+            "Advance the king and pawn with precise technique."
+          ]
+        }
+      ],
+      "trainingAdvice": [
+        "Practise fundamental endgames such as king-and-pawn opposition and Lucena bridge positions.",
+        "Review your middlegame decisions and identify positions where trading into a better endgame was available.",
+        "Calculate key squares and king activity before simplifying."
+      ],
+      "sourceName": "Chesslyte original instructional content with public-domain historical game scores",
+      "sourceLicense": "Original Chesslyte text; historical game scores are public domain",
+      "sourceNotes": "Style descriptions are instructional summaries, not claims about any player's personality. Historical game scores were replayed move-by-move with chess.js; annotations are original."
+    }
+  ],
+  "assessment": [
+    {
+      "slug": "assessment-greek-gift-choice",
+      "title": "Kingside decision",
+      "prompt": "White has castled and the kingside is closed. Which approach would you choose in this position?",
+      "fen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "sacrifice",
+          "label": "Bxh7+ — sacrifice the bishop for an immediate attack",
+          "description": "Open the h-file with a Greek gift sacrifice and attack the king directly.",
+          "weights": {
+            "aggressive": 3,
+            "tactical": 1
+          }
+        },
+        {
+          "id": "build-up",
+          "label": "Qe2 — improve the queen and prepare slowly",
+          "description": "Keep the bishop on d3 and build up the position before deciding on a break.",
+          "weights": {
+            "positional": 2,
+            "defensive": 1
+          }
+        },
+        {
+          "id": "solid",
+          "label": "h3 — make a solid defensive move",
+          "description": "Prevent ...Ng4 and keep the position safe before choosing a plan.",
+          "weights": {
+            "defensive": 2,
+            "positional": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-outpost-choice",
+      "title": "Central outpost or open line?",
+      "prompt": "White has a solid central structure. Which move best matches how you like to play?",
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 10",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "outpost",
+          "label": "Ne5 — occupy the protected outpost",
+          "description": "Place the knight on e5 where it is protected by the d4 pawn and improves piece activity.",
+          "weights": {
+            "positional": 3
+          }
+        },
+        {
+          "id": "open-center",
+          "label": "cxd5 — open the center immediately",
+          "description": "Exchange on d5 to open lines and create tactical possibilities.",
+          "weights": {
+            "tactical": 2,
+            "aggressive": 1
+          }
+        },
+        {
+          "id": "flexible",
+          "label": "b3 — keep the structure flexible",
+          "description": "Develop the bishop to b2 and keep the central tension for later.",
+          "weights": {
+            "positional": 1,
+            "defensive": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-defense-choice",
+      "title": "Check defense",
+      "prompt": "White is in check from the bishop on b4. How would you respond?",
+      "fen": "6k1/5ppp/8/8/1b5q/8/2P2PPP/R2QK3 w - - 0 1",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "block-tempo",
+          "label": "c3 — block and attack the bishop",
+          "description": "Interpose the pawn on c3 and gain a tempo on the bishop on b4.",
+          "weights": {
+            "defensive": 3,
+            "positional": 1
+          }
+        },
+        {
+          "id": "queen-block",
+          "label": "Qd2 — block with the queen",
+          "description": "Interpose the queen on d2 and keep the king on e1.",
+          "weights": {
+            "defensive": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "id": "king-move",
+          "label": "Ke2 — move the king out of check",
+          "description": "Step the king to e2 and leave the pawns and bishop untouched.",
+          "weights": {
+            "defensive": 2,
+            "aggressive": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-lucena-choice",
+      "title": "Rook endgame",
+      "prompt": "White has a Lucena rook endgame. Which plan would you choose?",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "bridge",
+          "label": "Rc4 — start the Lucena bridge",
+          "description": "Use the rook on the fourth rank to prepare a shelter for the king.",
+          "weights": {
+            "endgame": 4,
+            "positional": 1
+          }
+        },
+        {
+          "id": "check",
+          "label": "Rd1+ — check the king immediately",
+          "description": "Give check first and look for tactical follow-up before building the bridge.",
+          "weights": {
+            "tactical": 2,
+            "endgame": 1
+          }
+        },
+        {
+          "id": "active-rook",
+          "label": "Re1 — keep the rook active and defend",
+          "description": "Keep the rook active near the king and wait for a better moment.",
+          "weights": {
+            "defensive": 2,
+            "endgame": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-fork-choice",
+      "title": "Tactical decision",
+      "prompt": "White has several forcing checks. Which move would you look at first?",
+      "fen": "1rq3k1/5ppp/8/5N2/8/8/5PP1/3Q2K1 w - - 0 1",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "fork",
+          "label": "Ne7+ — fork the king and queen",
+          "description": "Use the knight check to attack the queen on c8 simultaneously.",
+          "weights": {
+            "tactical": 4
+          }
+        },
+        {
+          "id": "queen-check",
+          "label": "Qd8+ — check with the queen",
+          "description": "Give a forcing queen check and calculate the consequences.",
+          "weights": {
+            "tactical": 2,
+            "aggressive": 2
+          }
+        },
+        {
+          "id": "knight-check",
+          "label": "Nh6+ — check from the corner",
+          "description": "Play the other knight check and force the king to the corner.",
+          "weights": {
+            "aggressive": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-prophylaxis-choice",
+      "title": "Quiet middlegame",
+      "prompt": "White has no forced tactics. What kind of move attracts you most?",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "prophylaxis",
+          "label": "Ne1 — regroup the knight quietly",
+          "description": "Prepare Nd3 and watch Black's central pawn breaks before acting.",
+          "weights": {
+            "defensive": 2,
+            "positional": 2
+          }
+        },
+        {
+          "id": "kingside",
+          "label": "Nh4 — head toward the kingside",
+          "description": "Pursue active piece play and look for attacking chances on the kingside.",
+          "weights": {
+            "aggressive": 3,
+            "tactical": 1
+          }
+        },
+        {
+          "id": "queenside",
+          "label": "Nd2 — regroup toward the queenside",
+          "description": "Improve the knight's placement and keep the center flexible.",
+          "weights": {
+            "positional": 2,
+            "defensive": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-initiative-choice",
+      "title": "Choose a plan",
+      "prompt": "White has a space advantage and active pieces. Which direction feels most natural?",
+      "fen": "r1b1kb1r/p1ppqppp/1np5/4P3/2P5/8/PP2QPPP/RNB1KB1R w KQkq - 1 9",
+      "userSide": "WHITE",
+      "choices": [
+        {
+          "id": "develop",
+          "label": "Nc3 — develop with central influence",
+          "description": "Activate the knight and keep the initiative with central control.",
+          "weights": {
+            "aggressive": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "id": "expand",
+          "label": "f4 — grab space on the kingside",
+          "description": "Expand with pawns and create an active position with open lines.",
+          "weights": {
+            "aggressive": 2,
+            "positional": 1
+          }
+        },
+        {
+          "id": "consolidate",
+          "label": "Qd2 — consolidate the center first",
+          "description": "Improve the queen and strengthen the center before expanding.",
+          "weights": {
+            "positional": 1,
+            "defensive": 2
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assessment-endgame-king-choice",
+      "title": "King and pawn endgame",
+      "prompt": "Black is to move in a king-and-pawn endgame. Which king move would you choose?",
+      "fen": "8/1k6/8/1K6/1P6/8/8/8 b - - 0 1",
+      "userSide": "BLACK",
+      "choices": [
+        {
+          "id": "sidestep",
+          "label": "Ka7 — side-step to maintain distance",
+          "description": "Keep the king active and make White work to improve the position.",
+          "weights": {
+            "endgame": 3,
+            "defensive": 1
+          }
+        },
+        {
+          "id": "toward-center",
+          "label": "Kc7 — challenge the pawn directly",
+          "description": "Step toward the center and contest White's pawn advance actively.",
+          "weights": {
+            "aggressive": 2,
+            "endgame": 2
+          }
+        },
+        {
+          "id": "retreat",
+          "label": "Kb8 — retreat to the back rank",
+          "description": "Stay in front of the pawn and defend from the back rank.",
+          "weights": {
+            "defensive": 3,
+            "endgame": 1
+          }
+        }
+      ]
+    }
+  ]
+}

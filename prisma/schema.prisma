@@ -168,6 +168,7 @@ model User {
   puzzleSessions      PuzzleSession[]
   academyAttempts     AcademyPracticeAttempt[]
   learningProgress    LearningProgress[]
+  styleAssessments    StyleAssessmentSession[]
 
   @@index([createdAt])
 }
@@ -775,6 +776,61 @@ model AcademyPracticeAttempt {
 
   @@index([userId, createdAt])
   @@index([lessonId])
+}
+
+/// Checkmate-pattern and chess-style content is imported into TrainingLesson
+/// rows with the CHECKMATE_PATTERNS / CHESS_STYLES module values. Style
+/// assessment questions are stored separately because they are global content
+/// shared by every user's assessment sessions.
+model StyleAssessmentExercise {
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique @db.VarChar(160)
+  title       String   @db.VarChar(160)
+  sortOrder   Int      @default(0)
+  content     Json
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  responses StyleAssessmentResponse[]
+
+  @@index([isPublished, sortOrder])
+}
+
+/// One optional style-assessment run. A user may keep an incomplete run to
+/// resume and may start a fresh run later for a new result.
+model StyleAssessmentSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user      User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  responses StyleAssessmentResponse[]
+
+  @@index([userId, completedAt])
+}
+
+/// A genuine user decision from an assessment exercise. The selected choice
+/// and its tendency weights are stored so the resulting profile is
+/// reproducible from recorded answers rather than recomputed guesses.
+model StyleAssessmentResponse {
+  id           String   @id @default(uuid()) @db.Uuid
+  sessionId    String   @db.Uuid
+  exerciseId   String   @db.Uuid
+  exerciseSlug String   @db.VarChar(160)
+  choiceId     String   @db.VarChar(80)
+  weights      Json
+  createdAt    DateTime @default(now())
+
+  session  StyleAssessmentSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise StyleAssessmentExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, exerciseSlug])
+  @@index([sessionId])
+  @@index([exerciseId])
 }
 
 /// Per-user progress for the universal step-based learning engine, keyed by

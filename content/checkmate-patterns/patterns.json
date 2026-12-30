@@ -1,0 +1,2218 @@
+{
+  "version": 1,
+  "patterns": [
+    {
+      "slug": "king-queen-mate",
+      "name": "King and Queen Mate",
+      "difficulty": "BEGINNER",
+      "kind": "checkmate-pattern",
+      "order": 1,
+      "tagline": "Use the king to protect the queen and shrink the enemy king's box.",
+      "description": "The king and queen mate is the fundamental mating technique. The queen cuts off escape squares while the king protects the queen and covers the remaining exits. Here the queen steps to g7, protected by the king on f6, and checkmates the cornered king on h8.",
+      "startFen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Qg7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qg7#",
+          "text": "Qg7# is the mating move: the queen is protected by the king on f6, controls g8 and h7, and leaves the black king on h8 with no legal move or capture."
+        }
+      ],
+      "tacticalExplanation": "The queen on g7 gives check along the diagonal to h8. Because White's king on f6 protects g7, Black's king cannot capture the queen, and every adjacent escape square is covered. This is the basic checkmate to master before learning longer mating nets.",
+      "pieceCoordination": "The queen delivers the check and covers g8, h7, and g7; the king protects g7 and covers g6 and h6, preventing the defending king from approaching or capturing the queen.",
+      "whyDefenseFails": "Black has no way to capture the protected queen or step off the edge. The king and queen coordination already covers every legal escape square around h8.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to escape toward g8",
+          "refutation": "Qg7# controls g8 along the queen's diagonal, so the king cannot move there."
+        },
+        {
+          "defense": "Try to capture the checking queen",
+          "refutation": "The queen on g7 is protected by White's king on f6; capturing it is illegal."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "king-queen-mate-identify",
+          "type": "identify-pattern",
+          "title": "King and Queen Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates King and Queen Mate."
+          ],
+          "explanation": "The king and queen mate is the fundamental mating technique. The queen cuts off escape squares while the king protects the queen and covers the remaining exits. Here the queen steps to g7, protected by the king on f6, and checkmates the cornered king on h8."
+        },
+        {
+          "id": "king-queen-mate-primary",
+          "type": "find-mating-move",
+          "title": "King and Queen Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qg7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qg7#."
+          ],
+          "explanation": "The queen on g7 gives check along the diagonal to h8. Because White's king on f6 protects g7, Black's king cannot capture the queen, and every adjacent escape square is covered. This is the basic checkmate to master before learning longer mating nets."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "king-rook-mate",
+      "name": "King and Rook Mate",
+      "difficulty": "BEGINNER",
+      "kind": "checkmate-pattern",
+      "order": 2,
+      "tagline": "The rook delivers the mate while the king guards its escape squares.",
+      "description": "A lone rook needs the king's help to finish the game. The rook checks along the edge while the king covers the squares next to the defending king. In this position Rf8# places the rook on the back rank and leaves Black's king trapped in the corner.",
+      "startFen": "7k/5R2/6K1/8/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Rf8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rf8#",
+          "text": "Rf8# delivers check along the back rank; the rook covers g8 while the king on g6 controls g7 and h7."
+        }
+      ],
+      "tacticalExplanation": "Rf8# checks along the eighth rank. The rook controls g8 and h8, while the white king on g6 covers g7 and h7. Black has no piece that can block the check or capture the rook.",
+      "pieceCoordination": "The rook controls the back rank and the escape square g8; the king on g6 covers the seventh-rank escape squares g7 and h7 and keeps the defending king confined to the corner.",
+      "whyDefenseFails": "The checking rook operates from a protected distance. The defending king cannot approach it, and there is no piece available to interpose or capture on f8.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to block the rook's rank",
+          "refutation": "Black has no piece that can reach g8 or f8 to block the check."
+        },
+        {
+          "defense": "Try Kg8",
+          "refutation": "Rf8# controls g8 along the eighth rank, so the king cannot escape to g8."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "king-rook-mate-identify",
+          "type": "identify-pattern",
+          "title": "King and Rook Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/5R2/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates King and Rook Mate."
+          ],
+          "explanation": "A lone rook needs the king's help to finish the game. The rook checks along the edge while the king covers the squares next to the defending king. In this position Rf8# places the rook on the back rank and leaves Black's king trapped in the corner."
+        },
+        {
+          "id": "king-rook-mate-primary",
+          "type": "find-mating-move",
+          "title": "King and Rook Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/5R2/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rf8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rf8#."
+          ],
+          "explanation": "Rf8# checks along the eighth rank. The rook controls g8 and h8, while the white king on g6 covers g7 and h7. Black has no piece that can block the check or capture the rook."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "back-rank-mate",
+      "name": "Back-Rank Mate",
+      "difficulty": "BEGINNER",
+      "kind": "checkmate-pattern",
+      "order": 3,
+      "tagline": "A rook or queen mates on the back rank when the king is trapped by its own pawns.",
+      "description": "The back-rank mate is one of the most common practical finishes. The defending king is trapped behind its own unmoved pawn shield, and an enemy rook or queen invades the back rank. Here Re8# checks along the eighth rank and the pawns on f7, g7, and h7 take away every flight square.",
+      "startFen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+      "moves": [
+        "Re8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Re8#",
+          "text": "Re8# invades the back rank; the king on g8 is boxed in by its own pawns on f7, g7, and h7."
+        }
+      ],
+      "tacticalExplanation": "The rook on e8 gives check to the king on g8 along the eighth rank. There is no empty square for the king to move to because f7, g7, and h7 are occupied by friendly pawns, and no black piece can capture the rook or block the line.",
+      "pieceCoordination": "White's rook uses the open eighth rank to deliver the check from a distance and controls the g8 and f8 squares. Black's own pawns on f7, g7, and h7 act as the barriers that complete the mating net.",
+      "whyDefenseFails": "Black has not created luft for the king. The pawn shield cannot move out of the way during the check, and no defender can reach the eighth rank in time to interpose or capture.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to make luft with ...h6 or ...g6",
+          "refutation": "Black has no move before Re8#; if a pawn had been advanced earlier, the king would have an escape square."
+        },
+        {
+          "defense": "Try to block the check on the back rank",
+          "refutation": "No black piece can move to the eighth rank between e8 and g8, so the check cannot be blocked."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "back-rank-mate-identify",
+          "type": "identify-pattern",
+          "title": "Back-Rank Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Back-Rank Mate."
+          ],
+          "explanation": "The back-rank mate is one of the most common practical finishes. The defending king is trapped behind its own unmoved pawn shield, and an enemy rook or queen invades the back rank. Here Re8# checks along the eighth rank and the pawns on f7, g7, and h7 take away every flight square."
+        },
+        {
+          "id": "back-rank-mate-primary",
+          "type": "find-mating-move",
+          "title": "Back-Rank Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Re8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Re8#."
+          ],
+          "explanation": "The rook on e8 gives check to the king on g8 along the eighth rank. There is no empty square for the king to move to because f7, g7, and h7 are occupied by friendly pawns, and no black piece can capture the rook or block the line."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "ladder-mate",
+      "name": "Ladder Mate",
+      "difficulty": "BEGINNER",
+      "kind": "checkmate-pattern",
+      "order": 4,
+      "tagline": "Two rooks cut the board in half and push the king to the edge.",
+      "description": "The ladder mate uses two rooks (or a rook and a queen) to take away successive ranks. One rook seals the seventh rank while the other checks along the eighth. In this line Ra7 seals the seventh rank, ...Kg8 is forced, and Rb8# completes the ladder.",
+      "startFen": "7k/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+      "moves": [
+        "Ra7",
+        "Kg8",
+        "Rb8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Ra7",
+          "text": "Ra7! seals the seventh rank and leaves the black king only g8; this quiet cutoff is the first step of the ladder."
+        },
+        {
+          "ply": 2,
+          "san": "Kg8",
+          "text": "...Kg8 is forced because h8's only exit is g8, which is not attacked by Ra7."
+        },
+        {
+          "ply": 3,
+          "san": "Rb8#",
+          "text": "Rb8# completes the ladder: the rook on b8 checks along the eighth rank while Ra7 covers the seventh."
+        }
+      ],
+      "tacticalExplanation": "Ra7 is a quiet but decisive cutoff: the rook on a7 controls the entire seventh rank, leaving the black king on h8 only g8. After ...Kg8, Rb8# checks along the eighth rank while Ra7 prevents the king from dropping to the seventh.",
+      "pieceCoordination": "The two rooks work on consecutive ranks: Ra7 cuts off the seventh rank and guards g7, while Rb8 gives check on the eighth. White's king on g1 is safe, because the rooks do not need king protection to form the ladder.",
+      "whyDefenseFails": "The cutoff rook cannot be captured by the cornered king, and the only legal move ...Kg8 walks into the second rook's check. There is no piece that can block or capture either rook.",
+      "alternativeDefenses": [
+        {
+          "defense": "1...Kg8 after Ra7",
+          "refutation": "2.Rb8# stacks the second rook on the eighth rank; Ra7 still covers the seventh, leaving no escape or block."
+        },
+        {
+          "defense": "Try to attack the rooks instead of moving the king",
+          "refutation": "Ra7 is far from the king and the rook on b1 is protected; Black has no time to create counterplay before Rb8#."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "ladder-mate-identify",
+          "type": "identify-pattern",
+          "title": "Ladder Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Ladder Mate."
+          ],
+          "explanation": "The ladder mate uses two rooks (or a rook and a queen) to take away successive ranks. One rook seals the seventh rank while the other checks along the eighth. In this line Ra7 seals the seventh rank, ...Kg8 is forced, and Rb8# completes the ladder."
+        },
+        {
+          "id": "ladder-mate-primary",
+          "type": "mate-in-2",
+          "title": "Ladder Mate: find mate in 2",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Ra7",
+              "Kg8",
+              "Rb8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Ra7."
+          ],
+          "explanation": "Ra7 is a quiet but decisive cutoff: the rook on a7 controls the entire seventh rank, leaving the black king on h8 only g8. After ...Kg8, Rb8# checks along the eighth rank while Ra7 prevents the king from dropping to the seventh."
+        },
+        {
+          "id": "ladder-mate-finish",
+          "type": "mate-in-1",
+          "title": "Ladder Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 2 2",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rb8#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Rb8#."
+          ],
+          "explanation": "The final move is Rb8#: Rb8# completes the ladder: the rook on b8 checks along the eighth rank while Ra7 covers the seventh."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "corridor-mate",
+      "name": "Corridor Mate",
+      "difficulty": "BEGINNER",
+      "kind": "checkmate-pattern",
+      "order": 5,
+      "tagline": "A queen delivers mate along a narrow corridor when the king's own pieces block the exits.",
+      "description": "A corridor mate happens when the defending king is trapped on an edge file or rank with its own pieces restricting it. Here Black's knight on g8 blocks the only nearby flight square, and Qh7# checks along the h-file with the queen protected by the white king.",
+      "startFen": "6nk/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Qh7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qh7#",
+          "text": "Qh7# checks along the h-file; the queen is protected by Kg6, g7 is covered, and Black's own knight on g8 blocks the escape."
+        }
+      ],
+      "tacticalExplanation": "Qh7# checks the king on h8 vertically. White's king on g6 protects h7, so the king cannot capture. The knight on g8 occupies g8 and is also controlled by the queen, while g7 is controlled by the queen and king.",
+      "pieceCoordination": "The queen uses the h-file corridor to give check and controls g7 and g8; the king on g6 protects the queen on h7 and covers g7 and h6. Black's knight on g8 blocks its own king's escape.",
+      "whyDefenseFails": "The defending king has no adjacent square: g8 is occupied by its own knight, g7 is controlled by the queen and king, and h7 is occupied by a protected checking queen.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to capture the queen on h7",
+          "refutation": "White's king on g6 protects h7, so Kxh7 is illegal."
+        },
+        {
+          "defense": "Try to move the knight off g8 to create luft",
+          "refutation": "The knight cannot move during check, and its departure cannot stop the queen's control of g7 and g8 in time."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "corridor-mate-identify",
+          "type": "identify-pattern",
+          "title": "Corridor Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "6nk/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Corridor Mate."
+          ],
+          "explanation": "A corridor mate happens when the defending king is trapped on an edge file or rank with its own pieces restricting it. Here Black's knight on g8 blocks the only nearby flight square, and Qh7# checks along the h-file with the queen protected by the white king."
+        },
+        {
+          "id": "corridor-mate-primary",
+          "type": "find-mating-move",
+          "title": "Corridor Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "6nk/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qh7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qh7#."
+          ],
+          "explanation": "Qh7# checks the king on h8 vertically. White's king on g6 protects h7, so the king cannot capture. The knight on g8 occupies g8 and is also controlled by the queen, while g7 is controlled by the queen and king."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "smothered-mate",
+      "name": "Smothered Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 6,
+      "tagline": "A sacrifice forces the defender's own pieces to smother the king, then a knight mates.",
+      "description": "In a smothered mate, the defending king is surrounded by its own pieces and a knight delivers check that cannot be blocked or escaped. The classic finish begins with a queen sacrifice that forces the defender to place a piece next to the king. Here Qg8+! forces ...Rxg8, and Nf7# finishes the smothered mate.",
+      "startFen": "5r1k/6pp/7N/8/8/1Q6/8/7K w - - 0 1",
+      "moves": [
+        "Qg8+",
+        "Rxg8",
+        "Nf7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qg8+",
+          "text": "Qg8+! is a protected queen sacrifice; the knight on h6 protects g8, so the black king cannot take."
+        },
+        {
+          "ply": 2,
+          "san": "Rxg8",
+          "text": "...Rxg8 is forced, but the rook now occupies g8 and smothers its own king alongside the pawns on g7 and h7."
+        },
+        {
+          "ply": 3,
+          "san": "Nf7#",
+          "text": "Nf7# is the classic smothered mate: a knight check attacks h8 while the king's own pieces block every escape."
+        }
+      ],
+      "tacticalExplanation": "Qg8+ sacrifices the queen on g8. The queen is protected by the knight on h6, so ...Kxg8 is illegal; Black must play ...Rxg8, which places the rook on g8 directly beside the king on h8. White then plays Nf7#, a knight check that attacks h8 while the king has no escape because g7, h7, and g8 are occupied by Black's own pieces.",
+      "pieceCoordination": "White's queen deflects the rook onto g8 to create the smothering block, while the knight on h6 protects g8 and then jumps to f7. The knight on f7 checks h8, and White's king on h1 remains safe far from the action.",
+      "whyDefenseFails": "The queen check is protected, so the king cannot capture it; ...Rxg8 is forced. After the rook is deflected onto g8, the knight check from f7 cannot be blocked, and the king's own pieces occupy all flight squares.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try 1...Kxg8 instead of ...Rxg8",
+          "refutation": "Kxg8 is illegal because the queen on g8 is protected by the knight on h6."
+        },
+        {
+          "defense": "Try to capture the knight on f7 after ...Rxg8 Nf7+",
+          "refutation": "Black's rook on g8 and pawns on g7 and h7 cannot reach f7; the knight check is unanswerable."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "smothered-mate-identify",
+          "type": "identify-pattern",
+          "title": "Smothered Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5r1k/6pp/7N/8/8/1Q6/8/7K w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Smothered Mate."
+          ],
+          "explanation": "In a smothered mate, the defending king is surrounded by its own pieces and a knight delivers check that cannot be blocked or escaped. The classic finish begins with a queen sacrifice that forces the defender to place a piece next to the king. Here Qg8+! forces ...Rxg8, and Nf7# finishes the smothered mate."
+        },
+        {
+          "id": "smothered-mate-primary",
+          "type": "mate-in-2",
+          "title": "Smothered Mate: find mate in 2",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5r1k/6pp/7N/8/8/1Q6/8/7K w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qg8+",
+              "Rxg8",
+              "Nf7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qg8+."
+          ],
+          "explanation": "Qg8+ sacrifices the queen on g8. The queen is protected by the knight on h6, so ...Kxg8 is illegal; Black must play ...Rxg8, which places the rook on g8 directly beside the king on h8. White then plays Nf7#, a knight check that attacks h8 while the king has no escape because g7, h7, and g8 are occupied by Black's own pieces."
+        },
+        {
+          "id": "smothered-mate-finish",
+          "type": "mate-in-1",
+          "title": "Smothered Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "6rk/6pp/7N/8/8/8/8/7K w - - 0 2",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Nf7#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Nf7#."
+          ],
+          "explanation": "The final move is Nf7#: Nf7# is the classic smothered mate: a knight check attacks h8 while the king's own pieces block every escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "arabian-mate",
+      "name": "Arabian Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 7,
+      "tagline": "A rook and knight coordinate at the corner edge to trap the king.",
+      "description": "The Arabian mate pairs a rook and a knight. The rook checks along the edge while the knight protects the rook and covers the escape square. Here Rh7# places the rook next to the cornered king on h8; the knight on f6 protects h7 and controls g8.",
+      "startFen": "7k/4R3/5N2/8/8/8/8/6K1 w - - 0 1",
+      "moves": [
+        "Rh7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rh7#",
+          "text": "Rh7# checks along the edge; the knight on f6 protects the rook and covers g8, while the rook covers g7."
+        }
+      ],
+      "tacticalExplanation": "Rh7# checks along the h-file. The rook on h7 is protected by the knight on f6, so Kxh7 is illegal. The knight on f6 also controls g8, and the rook controls g7, leaving the king on h8 with no legal move.",
+      "pieceCoordination": "The rook delivers the check along the h-file and covers g7; the knight on f6 protects the rook on h7 and covers g8. The rook and knight cover the corner box together without needing the king.",
+      "whyDefenseFails": "Every escape square is covered: g8 by the knight, g7 by the rook, and h7 is occupied by a protected checking rook. The king cannot capture the rook or interpose a piece.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxh7",
+          "refutation": "The knight on f6 protects h7, so the king cannot capture the rook."
+        },
+        {
+          "defense": "Try Kg8",
+          "refutation": "The knight on f6 controls g8 while Rh7# keeps the h-file sealed."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "arabian-mate-identify",
+          "type": "identify-pattern",
+          "title": "Arabian Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/4R3/5N2/8/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Arabian Mate."
+          ],
+          "explanation": "The Arabian mate pairs a rook and a knight. The rook checks along the edge while the knight protects the rook and covers the escape square. Here Rh7# places the rook next to the cornered king on h8; the knight on f6 protects h7 and controls g8."
+        },
+        {
+          "id": "arabian-mate-primary",
+          "type": "find-mating-move",
+          "title": "Arabian Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/4R3/5N2/8/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rh7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rh7#."
+          ],
+          "explanation": "Rh7# checks along the h-file. The rook on h7 is protected by the knight on f6, so Kxh7 is illegal. The knight on f6 also controls g8, and the rook controls g7, leaving the king on h8 with no legal move."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "anastasias-mate",
+      "name": "Anastasia's Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 8,
+      "tagline": "A knight controls the escape squares while a rook invades the h-file.",
+      "description": "Anastasia's mate combines a rook checking along an open file with a knight controlling the neighboring escape squares. The defending king is trapped near the corner by its own pawn. Here Rh1# checks up the h-file; the knight on e7 covers g8 and g6, and the pawn on g7 blocks the king.",
+      "startFen": "8/4N1pk/8/8/8/8/K7/R7 w - - 0 1",
+      "moves": [
+        "Rh1#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rh1#",
+          "text": "Rh1# checks along the open h-file; the knight on e7 covers g8 and g6 while Black's own pawn on g7 blocks the remaining square."
+        }
+      ],
+      "tacticalExplanation": "The rook on h1 gives check along the open h-file. The black king on h7 cannot move to g8 or g6 because the knight on e7 covers both squares, and g7 is occupied by Black's own pawn. The king cannot approach the rook or block the file.",
+      "pieceCoordination": "The rook uses the open h-file to deliver a distant check; the knight on e7 covers the key escape squares g8 and g6. Black's own pawn on g7 completes the cage by taking away g7.",
+      "whyDefenseFails": "The knight covers both possible king escapes g8 and g6; g7 is blocked by Black's own pawn; and the rook checks from h1, far beyond the king's reach.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kg8",
+          "refutation": "The knight on e7 controls g8, and Rh1# still checks along the h-file."
+        },
+        {
+          "defense": "Try Kg6",
+          "refutation": "The knight on e7 also controls g6, so the king has no escape there."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "anastasias-mate-identify",
+          "type": "identify-pattern",
+          "title": "Anastasia's Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "8/4N1pk/8/8/8/8/K7/R7 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Anastasia's Mate."
+          ],
+          "explanation": "Anastasia's mate combines a rook checking along an open file with a knight controlling the neighboring escape squares. The defending king is trapped near the corner by its own pawn. Here Rh1# checks up the h-file; the knight on e7 covers g8 and g6, and the pawn on g7 blocks the king."
+        },
+        {
+          "id": "anastasias-mate-primary",
+          "type": "find-mating-move",
+          "title": "Anastasia's Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "8/4N1pk/8/8/8/8/K7/R7 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rh1#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rh1#."
+          ],
+          "explanation": "The rook on h1 gives check along the open h-file. The black king on h7 cannot move to g8 or g6 because the knight on e7 covers both squares, and g7 is occupied by Black's own pawn. The king cannot approach the rook or block the file."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "bodens-mate",
+      "name": "Boden's Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 9,
+      "tagline": "Two bishops cross to trap the king on the queenside.",
+      "description": "Boden's mate uses two bishops on crossing diagonals to mate a king surrounded by its own pieces. The defending king is usually caught on the queenside with a rook or pawn blocking one escape. Here Ba6# checks along the a6-c8 diagonal while the other bishop on f4 controls b8 and c7.",
+      "startFen": "2kr4/3p4/8/1B6/5B2/8/8/6K1 w - - 0 1",
+      "moves": [
+        "Ba6#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Ba6#",
+          "text": "Ba6# checks along the a6-c8 diagonal; the bishop on f4 covers b8 and c7, and Black's rook on d8 blocks its own king."
+        }
+      ],
+      "tacticalExplanation": "Ba6# gives check on the diagonal to c8. The king on c8 cannot move to b8 or c7 because the bishop on f4 controls both squares along the b8-h2 diagonal, and d8 is occupied by Black's own rook. No block or capture is available.",
+      "pieceCoordination": "The bishop from b5 moves to a6 to deliver check along the long diagonal; the bishop on f4 covers the b8 and c7 escape squares from the opposite diagonal. Black's rook on d8 blocks its own king's last flight square.",
+      "whyDefenseFails": "The two bishops cover both diagonals around the king, and the rook on d8 takes away the remaining square. There is no piece that can capture either bishop or interpose on the checking diagonal.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kb8",
+          "refutation": "The bishop on f4 controls b8 along the b8-h2 diagonal, so Kb8 is illegal."
+        },
+        {
+          "defense": "Try Kc7",
+          "refutation": "The bishop on f4 also covers c7 along the same diagonal, so the king cannot escape there."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "bodens-mate-identify",
+          "type": "identify-pattern",
+          "title": "Boden's Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "2kr4/3p4/8/1B6/5B2/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Boden's Mate."
+          ],
+          "explanation": "Boden's mate uses two bishops on crossing diagonals to mate a king surrounded by its own pieces. The defending king is usually caught on the queenside with a rook or pawn blocking one escape. Here Ba6# checks along the a6-c8 diagonal while the other bishop on f4 controls b8 and c7."
+        },
+        {
+          "id": "bodens-mate-primary",
+          "type": "find-mating-move",
+          "title": "Boden's Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "2kr4/3p4/8/1B6/5B2/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Ba6#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Ba6#."
+          ],
+          "explanation": "Ba6# gives check on the diagonal to c8. The king on c8 cannot move to b8 or c7 because the bishop on f4 controls both squares along the b8-h2 diagonal, and d8 is occupied by Black's own rook. No block or capture is available."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "damianos-mate",
+      "name": "Damiano's Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 10,
+      "tagline": "A queen mates along the h-file with a knight protecting the key square.",
+      "description": "Damiano's mate uses a queen supported by a knight to checkmate a king trapped behind a pawn on g7. Here Qh7# delivers mate on the h-file; the knight on f8 protects h7, and the pawn on g7 blocks the king's escape.",
+      "startFen": "5N1k/6p1/8/8/8/8/8/1Q4K1 w - - 0 1",
+      "moves": [
+        "Qh7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qh7#",
+          "text": "Qh7# checks along the h-file; the knight on f8 protects h7, the queen covers g8, and Black's pawn on g7 blocks the escape."
+        }
+      ],
+      "tacticalExplanation": "Qh7# checks the king on h8 along the h-file. The queen is protected by the knight on f8, so Kxh7 is illegal. Black's pawn on g7 occupies the only neighboring escape square, and the queen covers g8.",
+      "pieceCoordination": "The queen delivers the mate on h7 and controls g8 and g7; the knight on f8 protects the queen on h7. Black's own pawn on g7 acts as a blocker beside the king.",
+      "whyDefenseFails": "The checking queen cannot be captured because the knight protects h7; g7 is occupied by Black's pawn; and g8 is controlled by the queen. The defender has no way to interpose on the h-file.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxh7",
+          "refutation": "The knight on f8 protects h7, so the king cannot capture the queen."
+        },
+        {
+          "defense": "Try Kg8",
+          "refutation": "The queen on h7 controls g8 diagonally, so the king cannot escape to g8."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "damianos-mate-identify",
+          "type": "identify-pattern",
+          "title": "Damiano's Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5N1k/6p1/8/8/8/8/8/1Q4K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Damiano's Mate."
+          ],
+          "explanation": "Damiano's mate uses a queen supported by a knight to checkmate a king trapped behind a pawn on g7. Here Qh7# delivers mate on the h-file; the knight on f8 protects h7, and the pawn on g7 blocks the king's escape."
+        },
+        {
+          "id": "damianos-mate-primary",
+          "type": "find-mating-move",
+          "title": "Damiano's Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5N1k/6p1/8/8/8/8/8/1Q4K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qh7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qh7#."
+          ],
+          "explanation": "Qh7# checks the king on h8 along the h-file. The queen is protected by the knight on f8, so Kxh7 is illegal. Black's pawn on g7 occupies the only neighboring escape square, and the queen covers g8."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "epaulette-mate",
+      "name": "Epaulette Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 11,
+      "tagline": "The defender's own rooks act as epaulettes beside the king.",
+      "description": "In an epaulette mate, the defending king is flanked by its own rooks or pieces that block its escape along a rank. The queen delivers check in front of the king and is protected by a pawn or piece. Here Qg7# checks the king on g8; Black's rooks on f8 and h8 act as epaulettes, and the pawn on h6 protects the queen.",
+      "startFen": "5rkr/8/7P/4Q3/8/8/8/6K1 w - - 0 1",
+      "moves": [
+        "Qg7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qg7#",
+          "text": "Qg7# checks along the g-file; the h6 pawn protects the queen while Black's own rooks on f8 and h8 block the king's escapes."
+        }
+      ],
+      "tacticalExplanation": "Qg7# checks vertically on the g-file. The queen is protected by the white pawn on h6, so Kxg7 is impossible. The rooks on f8 and h8 occupy the king's escape squares, while the queen controls f7 and h7.",
+      "pieceCoordination": "The queen gives check on g7 and covers f7 and h7; the pawn on h6 protects the queen; Black's rooks on f8 and h8 block the king's flight squares on either side like epaulettes.",
+      "whyDefenseFails": "The rooks on f8 and h8 are Black's own pieces and cannot capture the queen or interpose on the g-file during check; the queen is protected by the pawn on h6, and f7 and h7 are controlled by the queen.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxg7",
+          "refutation": "The pawn on h6 protects the queen on g7, so the king cannot capture it."
+        },
+        {
+          "defense": "Try moving a rook to create an escape square",
+          "refutation": "Both rooks are unable to capture g7 or block the g-file, so moving them does not answer the check."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "epaulette-mate-identify",
+          "type": "identify-pattern",
+          "title": "Epaulette Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5rkr/8/7P/4Q3/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Epaulette Mate."
+          ],
+          "explanation": "In an epaulette mate, the defending king is flanked by its own rooks or pieces that block its escape along a rank. The queen delivers check in front of the king and is protected by a pawn or piece. Here Qg7# checks the king on g8; Black's rooks on f8 and h8 act as epaulettes, and the pawn on h6 protects the queen."
+        },
+        {
+          "id": "epaulette-mate-primary",
+          "type": "find-mating-move",
+          "title": "Epaulette Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5rkr/8/7P/4Q3/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qg7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qg7#."
+          ],
+          "explanation": "Qg7# checks vertically on the g-file. The queen is protected by the white pawn on h6, so Kxg7 is impossible. The rooks on f8 and h8 occupy the king's escape squares, while the queen controls f7 and h7."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "hook-mate",
+      "name": "Hook Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 12,
+      "tagline": "A rook mates on the back rank while a knight hooks the escape squares.",
+      "description": "The hook mate uses a rook and knight to trap a king on the edge. The rook captures on g8 to mate, protected by the knight on f6, while the knight also takes away h7. Black's own pawn on g7 blocks the remaining escape.",
+      "startFen": "R5rk/6p1/5N2/6P1/8/8/8/6K1 w - - 0 1",
+      "moves": [
+        "Rxg8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rxg8#",
+          "text": "Rxg8# captures the rook and mates; the knight on f6 protects g8 and covers h7, while Black's pawn on g7 blocks the last flight square."
+        }
+      ],
+      "tacticalExplanation": "Rxg8# captures the rook on g8 and checks the king on h8 along the back rank. The knight on f6 protects g8 and controls h7, while Black's pawn on g7 blocks g7. The white pawn on g5 supports the knight and helps restrict the position.",
+      "pieceCoordination": "The rook delivers check on g8 and is protected by the knight on f6; the knight covers h7 and g8; White's pawn on g5 supports the knight on f6. Black's own pawn on g7 blocks the king.",
+      "whyDefenseFails": "The king cannot capture the rook on g8 because the knight protects it; h7 is covered by the same knight; and g7 is occupied by Black's own pawn. There is no interposition against a check from an adjacent rook.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxg8",
+          "refutation": "The knight on f6 protects g8, so the king cannot capture the mating rook."
+        },
+        {
+          "defense": "Try to escape to h7",
+          "refutation": "The knight on f6 covers h7, and g7 is occupied by Black's own pawn."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "hook-mate-identify",
+          "type": "identify-pattern",
+          "title": "Hook Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "R5rk/6p1/5N2/6P1/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Hook Mate."
+          ],
+          "explanation": "The hook mate uses a rook and knight to trap a king on the edge. The rook captures on g8 to mate, protected by the knight on f6, while the knight also takes away h7. Black's own pawn on g7 blocks the remaining escape."
+        },
+        {
+          "id": "hook-mate-primary",
+          "type": "find-mating-move",
+          "title": "Hook Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "R5rk/6p1/5N2/6P1/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rxg8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rxg8#."
+          ],
+          "explanation": "Rxg8# captures the rook on g8 and checks the king on h8 along the back rank. The knight on f6 protects g8 and controls h7, while Black's pawn on g7 blocks g7. The white pawn on g5 supports the knight and helps restrict the position."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "legals-mate",
+      "name": "Legal's Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 13,
+      "tagline": "A queen sacrifice followed by a knight mate punishes a pinned bishop.",
+      "description": "Legal's mate is a classic opening trap that punishes an early pin on the f3 knight. White offers the queen on d1, then uses a bishop check and a knight mate to finish the attack. The line starts from the standard initial position and shows how rapid development and open lines can outweigh a large material sacrifice.",
+      "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6",
+        "Bc4",
+        "Bg4",
+        "Nc3",
+        "g6",
+        "Nxe5",
+        "Bxd1",
+        "Bxf7+",
+        "Ke7",
+        "Nd5#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "e4",
+          "text": "1.e4 opens the center and frees the bishop on f1; the e-pawn will support the center."
+        },
+        {
+          "ply": 2,
+          "san": "e5",
+          "text": "1...e5 mirrors with a central pawn and opens lines for Black's pieces."
+        },
+        {
+          "ply": 3,
+          "san": "Nf3",
+          "text": "2.Nf3 develops the knight and attacks the e5 pawn."
+        },
+        {
+          "ply": 4,
+          "san": "d6",
+          "text": "2...d6 defends e5 with the pawn, but the d6 pawn will become a target."
+        },
+        {
+          "ply": 5,
+          "san": "Bc4",
+          "text": "3.Bc4 develops the bishop to the active a2-g8 diagonal, eyeing f7."
+        },
+        {
+          "ply": 6,
+          "san": "Bg4",
+          "text": "3...Bg4 pins the knight on f3 to the queen on d1; this pin becomes the target of Legal's tactic."
+        },
+        {
+          "ply": 7,
+          "san": "Nc3",
+          "text": "4.Nc3 develops the other knight and supports the center; the trap is set."
+        },
+        {
+          "ply": 8,
+          "san": "g6",
+          "text": "4...g6 voluntarily creates a weakness around the king and keeps the bishop on the pin."
+        },
+        {
+          "ply": 9,
+          "san": "Nxe5",
+          "text": "5.Nxe5! captures the e5 pawn and allows the bishop to take the queen; White is sacrificing material for development and open lines."
+        },
+        {
+          "ply": 10,
+          "san": "Bxd1",
+          "text": "5...Bxd1 accepts the queen, but spends time with the bishop and opens lines toward the king."
+        },
+        {
+          "ply": 11,
+          "san": "Bxf7+",
+          "text": "6.Bxf7+! checks on f7; the bishop is protected by the knight on e5, so the king cannot capture it."
+        },
+        {
+          "ply": 12,
+          "san": "Ke7",
+          "text": "6...Ke7 is the only legal reply: the king steps onto e7, where the knight check will land."
+        },
+        {
+          "ply": 13,
+          "san": "Nd5#",
+          "text": "7.Nd5# is the finish: the knight on d5 checks the king on e7 and covers the escape squares, while the bishop on f7 and knight on e5 control the rest."
+        }
+      ],
+      "tacticalExplanation": "The tactic works because Black's queen capture 5...Bxd1 is met by 6.Bxf7+!, a protected check. The bishop on f7 is protected by the knight on e5, so the king must move to e7, where 7.Nd5# gives a knight check with every escape covered. The open lines created by the pawn moves and the uncastled king make the sacrifice sound.",
+      "pieceCoordination": "The bishop on f7 checks the king and controls e8 and g8; the knight on e5 supports the bishop and covers d7; the knight from c3 delivers the final check on d5, while the e4 pawn and remaining pieces cover the center.",
+      "whyDefenseFails": "Black's greedy queen capture leaves the king exposed. After Bxf7+ the bishop is protected by the knight on e5, so the king must step to e7, where Nd5# cannot be blocked, captured, or escaped.",
+      "alternativeDefenses": [
+        {
+          "defense": "Decline the bait with 5...Be6 instead of 5...Bxd1",
+          "refutation": "Retreating the bishop keeps the queen alive but leaves White a clean extra pawn and a lasting attack; Black avoids mate in this line only by giving up the tactical initiative."
+        },
+        {
+          "defense": "Try 6...Kd7 after Bxf7+",
+          "refutation": "Kd7 is illegal because the knight on e5 controls d7."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "legals-mate-identify",
+          "type": "identify-pattern",
+          "title": "Legal's Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Legal's Mate."
+          ],
+          "explanation": "Legal's mate is a classic opening trap that punishes an early pin on the f3 knight. White offers the queen on d1, then uses a bishop check and a knight mate to finish the attack. The line starts from the standard initial position and shows how rapid development and open lines can outweigh a large material sacrifice."
+        },
+        {
+          "id": "legals-mate-primary",
+          "type": "complete-combination",
+          "title": "Legal's Mate: complete the combination",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "e4",
+              "e5",
+              "Nf3",
+              "d6",
+              "Bc4",
+              "Bg4",
+              "Nc3",
+              "g6",
+              "Nxe5",
+              "Bxd1",
+              "Bxf7+",
+              "Ke7",
+              "Nd5#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is e4."
+          ],
+          "explanation": "The tactic works because Black's queen capture 5...Bxd1 is met by 6.Bxf7+!, a protected check. The bishop on f7 is protected by the knight on e5, so the king must move to e7, where 7.Nd5# gives a knight check with every escape covered. The open lines created by the pawn moves and the uncastled king make the sacrifice sound."
+        },
+        {
+          "id": "legals-mate-finish",
+          "type": "mate-in-1",
+          "title": "Legal's Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Nd5#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Nd5#."
+          ],
+          "explanation": "The final move is Nd5#: 7.Nd5# is the finish: the knight on d5 checks the king on e7 and covers the escape squares, while the bishop on f7 and knight on e5 control the rest."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "morphys-mate",
+      "name": "Morphy's Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 14,
+      "tagline": "A rook sacrifice deflects the king and a discovered bishop check mates.",
+      "description": "Morphy's mate uses a rook and bishop to finish a king trapped in the corner. The rook check on g7 forces the king into h8, then Rg6# uncovers the bishop on f6 along the h8 diagonal while the rook covers the remaining escape squares.",
+      "startFen": "6k1/4K1pp/5B2/8/8/8/8/6R1 w - - 0 1",
+      "moves": [
+        "Rxg7+",
+        "Kh8",
+        "Rg6#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rxg7+",
+          "text": "Rxg7+ captures the pawn with check; the rook is protected by the bishop on f6, so the king cannot capture it."
+        },
+        {
+          "ply": 2,
+          "san": "Kh8",
+          "text": "...Kh8 is forced: f8 and f7 are controlled by the white king on e7, and the rook on g7 covers the g-file and h7."
+        },
+        {
+          "ply": 3,
+          "san": "Rg6#",
+          "text": "Rg6# uncovers the bishop on f6's diagonal check to h8; the rook on g6 covers g8 and seals the escape."
+        }
+      ],
+      "tacticalExplanation": "Rxg7+ captures the pawn and checks along the g-file; the rook is protected by the bishop on f6, so the king cannot take it. After ...Kh8 is forced, Rg6# moves the rook off g7 and discovers check from the bishop on f6 to h8. The rook on g6 covers g8 and h6, so Black cannot escape or block the bishop's diagonal.",
+      "pieceCoordination": "The rook sacrifices on g7 to force the king to h8, then steps to g6 to reveal the bishop's diagonal check. The bishop on f6 supplies the discovered check on h8, and the white king on e7 covers f8 and f7.",
+      "whyDefenseFails": "After Rxg7+ the king cannot capture the protected rook and must go to h8. Then Rg6# both discovers the bishop's check and cuts off the g-file, leaving no square for the king or block.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try 1...Kxg7 after Rxg7+",
+          "refutation": "The bishop on f6 protects g7, so the king cannot capture the rook."
+        },
+        {
+          "defense": "Try to escape to f8",
+          "refutation": "White's king on e7 controls f8, and the rook check on g7 forces the king away from f8."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "morphys-mate-identify",
+          "type": "identify-pattern",
+          "title": "Morphy's Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "6k1/4K1pp/5B2/8/8/8/8/6R1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Morphy's Mate."
+          ],
+          "explanation": "Morphy's mate uses a rook and bishop to finish a king trapped in the corner. The rook check on g7 forces the king into h8, then Rg6# uncovers the bishop on f6 along the h8 diagonal while the rook covers the remaining escape squares."
+        },
+        {
+          "id": "morphys-mate-primary",
+          "type": "mate-in-2",
+          "title": "Morphy's Mate: find mate in 2",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "6k1/4K1pp/5B2/8/8/8/8/6R1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rxg7+",
+              "Kh8",
+              "Rg6#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rxg7+."
+          ],
+          "explanation": "Rxg7+ captures the pawn and checks along the g-file; the rook is protected by the bishop on f6, so the king cannot take it. After ...Kh8 is forced, Rg6# moves the rook off g7 and discovers check from the bishop on f6 to h8. The rook on g6 covers g8 and h6, so Black cannot escape or block the bishop's diagonal."
+        },
+        {
+          "id": "morphys-mate-finish",
+          "type": "mate-in-1",
+          "title": "Morphy's Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "7k/4K1Rp/5B2/8/8/8/8/8 w - - 1 2",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rg6#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Rg6#."
+          ],
+          "explanation": "The final move is Rg6#: Rg6# uncovers the bishop on f6's diagonal check to h8; the rook on g6 covers g8 and seals the escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "opera-mate",
+      "name": "Opera Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 15,
+      "tagline": "A queen sacrifice deflects the defender and a rook mates along the back rank.",
+      "description": "The Opera mate is a classic combination from the 1858 Opera Game. White sacrifices the queen on b8 to deflect Black's knight, then delivers a rook mate on d8. The position shows how a deflected defender and an open back rank combine into a forced finish.",
+      "startFen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "moves": [
+        "Qb8+",
+        "Nxb8",
+        "Rd8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qb8+",
+          "text": "Qb8+! offers the queen on b8; the queen checks along the eighth rank and forces the knight on d7 to respond."
+        },
+        {
+          "ply": 2,
+          "san": "Nxb8",
+          "text": "...Nxb8 is forced to answer the check and block the eighth rank; the knight now occupies b8 and no longer defends d8."
+        },
+        {
+          "ply": 3,
+          "san": "Rd8#",
+          "text": "Rd8# checks along the back rank; the bishop on g5 protects d8 and covers e7, while Black's own bishop on f8 and pawns block the remaining escapes."
+        }
+      ],
+      "tacticalExplanation": "Qb8+ forces ...Nxb8 because the queen checks along the eighth rank. The knight is deflected from d7, opening the d-file for Rd8#. White's bishop on g5 protects the rook on d8 and controls e7, while Black's own bishop on f8 and pawns trap the king.",
+      "pieceCoordination": "The queen sacrifice deflects the knight from d7; the rook on d1 uses the opened d-file to mate on d8; the bishop on g5 protects d8 and covers e7. Black's bishop on f8 blocks f8 and its pawns block f7 and g7.",
+      "whyDefenseFails": "After Qb8+ the knight is forced to capture on b8; the d-file opens for Rd8#, the bishop on g5 protects the rook and covers e7, and Black's own pieces block every escape.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to meet Qb8+ with another block or capture",
+          "refutation": "The h8 rook is blocked by the bishop on f8, and the knight on d7 blocks the queen's route to d7 or d8; Qb8+ forces Nxb8."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "opera-mate-identify",
+          "type": "identify-pattern",
+          "title": "Opera Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Opera Mate."
+          ],
+          "explanation": "The Opera mate is a classic combination from the 1858 Opera Game. White sacrifices the queen on b8 to deflect Black's knight, then delivers a rook mate on d8. The position shows how a deflected defender and an open back rank combine into a forced finish."
+        },
+        {
+          "id": "opera-mate-primary",
+          "type": "mate-in-2",
+          "title": "Opera Mate: find mate in 2",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qb8+",
+              "Nxb8",
+              "Rd8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qb8+."
+          ],
+          "explanation": "Qb8+ forces ...Nxb8 because the queen checks along the eighth rank. The knight is deflected from d7, opening the d-file for Rd8#. White's bishop on g5 protects the rook on d8 and controls e7, while Black's own bishop on f8 and pawns trap the king."
+        },
+        {
+          "id": "opera-mate-finish",
+          "type": "mate-in-1",
+          "title": "Opera Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rd8#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Rd8#."
+          ],
+          "explanation": "The final move is Rd8#: Rd8# checks along the back rank; the bishop on g5 protects d8 and covers e7, while Black's own bishop on f8 and pawns block the remaining escapes."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "blind-swine-mate",
+      "name": "Blind Swine Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 16,
+      "tagline": "Two rooks on the seventh rank mate a king trapped in the corner.",
+      "description": "The blind swine mate is named for the sightless-looking invasion of two rooks on the seventh rank. The rooks sacrifice and shuffle on the seventh to strip away the pawn shield, then deliver mate on the back rank. In this verified line Rgxg7+ forces the king into the corner and the two rooks coordinate to finish.",
+      "startFen": "5rk1/1R4pp/8/8/8/8/8/6RK w - - 0 1",
+      "moves": [
+        "Rgxg7+",
+        "Kh8",
+        "Rxh7+",
+        "Kg8",
+        "Rbg7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rgxg7+",
+          "text": "Rgxg7+! captures the pawn with the g-file rook; the rook on b7 protects g7 along the seventh rank, so the king cannot capture."
+        },
+        {
+          "ply": 2,
+          "san": "Kh8",
+          "text": "...Kh8 is forced because f8 is occupied by Black's own rook and the seventh-rank rook covers f7."
+        },
+        {
+          "ply": 3,
+          "san": "Rxh7+",
+          "text": "Rxh7+! captures the second pawn; the rook on b7 now protects h7 along the open seventh rank, so the king cannot take it."
+        },
+        {
+          "ply": 4,
+          "san": "Kg8",
+          "text": "...Kg8 is forced: the h-file rook covers h8 while the seventh-rank rooks control g7 and f7."
+        },
+        {
+          "ply": 5,
+          "san": "Rbg7#",
+          "text": "Rbg7# stacks the rooks on g7 and h7; Rg7 checks along the g-file, Rh7 covers h8, and Black's rook on f8 blocks the last escape."
+        }
+      ],
+      "tacticalExplanation": "The two rooks form a battery on the seventh rank. The first rook captures on g7, protected by its partner along the rank, to strip the pawn shield. After the king is forced to h8, the rook takes h7 with the same protection, forcing the king back to g8, and then Rbg7# delivers mate with the rooks supporting each other.",
+      "pieceCoordination": "The rooks work in tandem on the seventh rank: Rb7 protects the other rook's captures on g7 and h7, and later supports Rg7#. After Rbg7#, the rook on g7 checks and is protected by the rook on h7, which also controls h8; Black's own rook on f8 blocks the final escape.",
+      "whyDefenseFails": "Every rook capture on g7 and h7 is protected by the other rook along the seventh rank, so the king cannot accept either sacrifice. Black's own rook on f8 and pawns prevent any escape, and the final two-rook battery leaves no block or capture.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try 1...Kxg7 after Rgxg7+",
+          "refutation": "The rook on b7 protects g7 along the seventh rank, so the king cannot capture."
+        },
+        {
+          "defense": "Try 2...Kxh7 after Rxh7+",
+          "refutation": "The rook on b7 also protects h7 along the open seventh rank after the rook moves from g7."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "blind-swine-mate-identify",
+          "type": "identify-pattern",
+          "title": "Blind Swine Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5rk1/1R4pp/8/8/8/8/8/6RK w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Blind Swine Mate."
+          ],
+          "explanation": "The blind swine mate is named for the sightless-looking invasion of two rooks on the seventh rank. The rooks sacrifice and shuffle on the seventh to strip away the pawn shield, then deliver mate on the back rank. In this verified line Rgxg7+ forces the king into the corner and the two rooks coordinate to finish."
+        },
+        {
+          "id": "blind-swine-mate-primary",
+          "type": "mate-in-3",
+          "title": "Blind Swine Mate: find mate in 3",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5rk1/1R4pp/8/8/8/8/8/6RK w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rgxg7+",
+              "Kh8",
+              "Rxh7+",
+              "Kg8",
+              "Rbg7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rgxg7+."
+          ],
+          "explanation": "The two rooks form a battery on the seventh rank. The first rook captures on g7, protected by its partner along the rank, to strip the pawn shield. After the king is forced to h8, the rook takes h7 with the same protection, forcing the king back to g8, and then Rbg7# delivers mate with the rooks supporting each other."
+        },
+        {
+          "id": "blind-swine-mate-finish",
+          "type": "mate-in-1",
+          "title": "Blind Swine Mate: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "5rk1/1R5R/8/8/8/8/8/7K w - - 1 3",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rbg7#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Rbg7#."
+          ],
+          "explanation": "The final move is Rbg7#: Rbg7# stacks the rooks on g7 and h7; Rg7 checks along the g-file, Rh7 covers h8, and Black's rook on f8 blocks the last escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "greek-gift-sacrifice",
+      "name": "Greek Gift Sacrifice",
+      "difficulty": "INTERMEDIATE",
+      "kind": "attacking-motif",
+      "order": 17,
+      "tagline": "A bishop sacrifice on h7 opens the king and creates an attack — not a guaranteed mate.",
+      "description": "The Greek gift is an attacking sacrifice motif, not a forced checkmate pattern. White gives up the bishop on h7 to expose the castled king and bring the queen and knight into the attack. After Bxh7+ Kxh7 Ng5+ Kg8 Qh5, White has dangerous pressure, but Black's defensive resources can be tried and the sacrifice is not automatically winning or mating.",
+      "startFen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+      "moves": [
+        "Bxh7+",
+        "Kxh7",
+        "Ng5+",
+        "Kg8",
+        "Qh5"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Bxh7+",
+          "text": "Bxh7+! sacrifices the bishop to expose the king and open the h-file for the queen."
+        },
+        {
+          "ply": 2,
+          "san": "Kxh7",
+          "text": "...Kxh7 accepts the sacrifice; Black can also decline with ...Kh8, so the motif is not a forced mate."
+        },
+        {
+          "ply": 3,
+          "san": "Ng5+",
+          "text": "Ng5+! brings the knight into the attack with check on the king; the knight and queen now aim at the weakened kingside."
+        },
+        {
+          "ply": 4,
+          "san": "Kg8",
+          "text": "...Kg8 is one defensive choice; Black's king movement and piece defense determine whether the attack succeeds."
+        },
+        {
+          "ply": 5,
+          "san": "Qh5",
+          "text": "Qh5 swings the queen toward h7 and h8; White has an active attack, but the position is not a forced mate and Black can continue defending."
+        }
+      ],
+      "tacticalExplanation": "The Greek gift sacrifice trades a bishop for the h7 pawn and opens the h-file. The queen joins on h5, and the knight on g5 creates threats against h7 and the kingside dark squares. Crucially, this is an attacking sacrifice motif: Black can decline the bishop with ...Kh8, and even after accepting, accurate defense may hold. Evaluate concrete continuations rather than assuming a forced mate.",
+      "pieceCoordination": "The bishop sacrifices on h7 to remove the pawn shield and deflect the king; the knight jumps to g5 with check to support the queen's entry; the queen comes to h5 to attack h7 and h8. White's rook on f1 and queen coordinate along the h-file and kingside dark squares.",
+      "whyDefenseFails": "The defense does not automatically fail: this is an attacking sacrifice, not a guaranteed checkmate pattern. Accepting with ...Kxh7 concedes the h-file and allows Ng5+ and Qh5 with attacking chances, while declining with ...Kh8 keeps material balanced and asks White to prove compensation. The motif is only sound when concrete lines justify the sacrifice.",
+      "alternativeDefenses": [
+        {
+          "defense": "Decline the bishop with 1...Kh8",
+          "refutation": "The attack is not forced: White's bishop on h7 is attacked and White must show concrete follow-up rather than relying on a mate. The sacrifice is a practical attacking choice, not a forced win."
+        },
+        {
+          "defense": "After 1...Kxh7 2.Ng5+ choose another king move such as ...Kg6 or ...Kh6",
+          "refutation": "Black has several legal defensive king moves, including ...Kg8, ...Kh8, ...Kg6, and ...Kh6; none leads to an automatic mate from the motif alone."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "greek-gift-sacrifice-identify",
+          "type": "identify-pattern",
+          "title": "Greek Gift Sacrifice: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Greek Gift Sacrifice."
+          ],
+          "explanation": "The Greek gift is an attacking sacrifice motif, not a forced checkmate pattern. White gives up the bishop on h7 to expose the castled king and bring the queen and knight into the attack. After Bxh7+ Kxh7 Ng5+ Kg8 Qh5, White has dangerous pressure, but Black's defensive resources can be tried and the sacrifice is not automatically winning or mating. Remember: this is an attacking sacrifice motif, not a guaranteed checkmate pattern."
+        },
+        {
+          "id": "greek-gift-sacrifice-primary",
+          "type": "attacking-sacrifice",
+          "title": "Greek Gift Sacrifice: play the attacking sacrifice",
+          "prompt": "Play the attacking sacrifice sequence; the goal is the attacking motif, not a guaranteed checkmate.",
+          "fen": "5rk1/5ppp/5n2/8/8/3B1N2/5PPP/3Q1RK1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Bxh7+",
+              "Kxh7",
+              "Ng5+",
+              "Kg8",
+              "Qh5"
+            ]
+          ],
+          "hints": [
+            "This is an attacking sacrifice motif, not a guaranteed checkmate.",
+            "The first move of the demonstration is Bxh7+."
+          ],
+          "explanation": "The Greek gift sacrifice trades a bishop for the h7 pawn and opens the h-file. The queen joins on h5, and the knight on g5 creates threats against h7 and the kingside dark squares. Crucially, this is an attacking sacrifice motif: Black can decline the bishop with ...Kh8, and even after accepting, accurate defense may hold. Evaluate concrete continuations rather than assuming a forced mate."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "dovetail-mate",
+      "name": "Dovetail Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 18,
+      "tagline": "A queen mates beside the king while the defender's own pieces complete the box.",
+      "description": "The dovetail mate uses a queen to check a cornered king while the queen controls the diagonal escape and the defender's own pieces block the rest. Here Qg7# checks the king on h8, supported by the knight on e6, while Black's knight on g8 and pawn on h7 block the exits.",
+      "startFen": "6nk/4Q2p/4N3/8/8/8/8/6K1 w - - 0 1",
+      "moves": [
+        "Qg7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qg7#",
+          "text": "Qg7# checks along the diagonal to h8; the knight on e6 protects g7 while Black's own knight on g8 and pawn on h7 block the escape squares."
+        }
+      ],
+      "tacticalExplanation": "Qg7# checks along the g7-h8 diagonal. The knight on e6 protects g7, so the king cannot capture the queen. Black's own knight on g8 and pawn on h7 occupy the other escape squares, while the queen controls g8 and h7 as well.",
+      "pieceCoordination": "The queen delivers mate from g7 and controls g8 and h7; the knight on e6 protects the queen and covers f8 and g7. Black's knight on g8 and pawn on h7 act as self-blockers around the king.",
+      "whyDefenseFails": "The queen is protected by the knight on e6, so Kxg7 is impossible. The king's own knight on g8 and pawn on h7 occupy the only neighboring squares, and the queen also controls g8.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxg7",
+          "refutation": "The knight on e6 protects g7, so the king cannot capture the checking queen."
+        },
+        {
+          "defense": "Try Kg8 or Kh7",
+          "refutation": "Black's own knight occupies g8 and its own pawn occupies h7, so neither square is available."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "dovetail-mate-identify",
+          "type": "identify-pattern",
+          "title": "Dovetail Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "6nk/4Q2p/4N3/8/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Dovetail Mate."
+          ],
+          "explanation": "The dovetail mate uses a queen to check a cornered king while the queen controls the diagonal escape and the defender's own pieces block the rest. Here Qg7# checks the king on h8, supported by the knight on e6, while Black's knight on g8 and pawn on h7 block the exits."
+        },
+        {
+          "id": "dovetail-mate-primary",
+          "type": "find-mating-move",
+          "title": "Dovetail Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "6nk/4Q2p/4N3/8/8/8/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qg7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qg7#."
+          ],
+          "explanation": "Qg7# checks along the g7-h8 diagonal. The knight on e6 protects g7, so the king cannot capture the queen. Black's own knight on g8 and pawn on h7 occupy the other escape squares, while the queen controls g8 and h7 as well."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "corner-mate",
+      "name": "Corner Mate",
+      "difficulty": "INTERMEDIATE",
+      "kind": "checkmate-pattern",
+      "order": 19,
+      "tagline": "A knight and rook mate a king boxed into the corner by its own pawn.",
+      "description": "The corner mate traps the defending king in the corner with a pawn on h7, a rook controlling the open g-file, and a knight covering the escape square. Here Nf7# checks the king on h8; the rook on g1 controls g8 and g7, while the pawn on h7 blocks the corner.",
+      "startFen": "7k/7p/7N/8/8/8/8/6RK w - - 0 1",
+      "moves": [
+        "Nf7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Nf7#",
+          "text": "Nf7# is a knight check on h8; the rook on g1 covers g8 and g7, while Black's own pawn on h7 blocks the corner."
+        }
+      ],
+      "tacticalExplanation": "Nf7# is a knight check on h8. The knight on f7 cannot be blocked or captured. Black's own pawn on h7 blocks h7, and White's rook on g1 controls g8 and g7 along the open g-file.",
+      "pieceCoordination": "The knight on f7 delivers check to h8 with its L-shaped attack; the rook on g1 controls g8 and g7 along the open g-file; Black's pawn on h7 blocks the remaining square beside the king.",
+      "whyDefenseFails": "A knight check cannot be blocked; the king cannot capture the knight on f7 because it is too far away; h7 is occupied by its own pawn; and g8 and g7 are controlled by the rook on g1.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to move the king to g8",
+          "refutation": "The rook on g1 controls g8 along the open g-file."
+        },
+        {
+          "defense": "Try to block or capture the knight",
+          "refutation": "Knight checks cannot be blocked, and the king on h8 cannot reach f7; the pawn on h7 has no capture on f7."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "corner-mate-identify",
+          "type": "identify-pattern",
+          "title": "Corner Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/7p/7N/8/8/8/8/6RK w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Corner Mate."
+          ],
+          "explanation": "The corner mate traps the defending king in the corner with a pawn on h7, a rook controlling the open g-file, and a knight covering the escape square. Here Nf7# checks the king on h8; the rook on g1 controls g8 and g7, while the pawn on h7 blocks the corner."
+        },
+        {
+          "id": "corner-mate-primary",
+          "type": "find-mating-move",
+          "title": "Corner Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/7p/7N/8/8/8/8/6RK w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Nf7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Nf7#."
+          ],
+          "explanation": "Nf7# is a knight check on h8. The knight on f7 cannot be blocked or captured. Black's own pawn on h7 blocks h7, and White's rook on g1 controls g8 and g7 along the open g-file."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "bishop-knight-mate",
+      "name": "Bishop and Knight Mate",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 20,
+      "tagline": "Bishop and knight combine to cover every escape around a cornered king.",
+      "description": "The bishop and knight mate is the essential minor-piece mate. The bishop gives check along a diagonal, the knight controls the escape square on the edge, and the king protects the mating bishop. Here Bg7# checks the cornered king on h8, with the knight on e7 controlling g8 and the king on g6 protecting g7.",
+      "startFen": "5B1k/4N3/6K1/8/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Bg7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Bg7#",
+          "text": "Bg7# checks along the diagonal to h8; White's king on g6 protects the bishop and h7, while the knight on e7 controls g8."
+        }
+      ],
+      "tacticalExplanation": "Bg7# checks along the diagonal to h8. The king cannot capture the bishop because White's king on g6 protects g7. The knight on e7 controls g8, and the white king also covers h7, so the cornered king has no escape.",
+      "pieceCoordination": "The bishop on g7 delivers check and covers f8; the knight on e7 covers g8; the king on g6 protects the bishop on g7 and covers h7. Each piece covers a distinct escape square around h8.",
+      "whyDefenseFails": "The bishop is protected by the king, so Kxg7 is illegal; g8 is controlled by the knight; h7 is controlled by the white king; and there is no piece to block or capture the bishop.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxg7",
+          "refutation": "The white king on g6 protects g7, so the bishop cannot be captured."
+        },
+        {
+          "defense": "Try Kg8",
+          "refutation": "The knight on e7 controls g8, leaving no escape from the bishop check."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "bishop-knight-mate-identify",
+          "type": "identify-pattern",
+          "title": "Bishop and Knight Mate: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5B1k/4N3/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Bishop and Knight Mate."
+          ],
+          "explanation": "The bishop and knight mate is the essential minor-piece mate. The bishop gives check along a diagonal, the knight controls the escape square on the edge, and the king protects the mating bishop. Here Bg7# checks the cornered king on h8, with the knight on e7 controlling g8 and the king on g6 protecting g7."
+        },
+        {
+          "id": "bishop-knight-mate-primary",
+          "type": "find-mating-move",
+          "title": "Bishop and Knight Mate: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5B1k/4N3/6K1/8/8/8/8/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Bg7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Bg7#."
+          ],
+          "explanation": "Bg7# checks along the diagonal to h8. The king cannot capture the bishop because White's king on g6 protects g7. The knight on e7 controls g8, and the white king also covers h7, so the cornered king has no escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "two-bishops-mate",
+      "name": "Two-Bishop Mating Pattern",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 21,
+      "tagline": "Two bishops on adjacent diagonals mate a king trapped on the edge.",
+      "description": "Two bishops can create a mating net by operating on adjacent diagonals. One bishop checks the king along a long diagonal, while the other covers the neighboring escape square. In this corner setup Bb2# checks on the b2-h8 diagonal; the bishop on a2 covers g8, and the king on g6 covers h7.",
+      "startFen": "7k/8/6K1/8/8/B7/B7/8 w - - 0 1",
+      "moves": [
+        "Bb2#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Bb2#",
+          "text": "Bb2# checks along the long diagonal to h8; the bishop on a2 controls g8 and the king on g6 covers h7 and g7."
+        }
+      ],
+      "tacticalExplanation": "The bishop from a3 moves to b2, giving check along the b2-h8 diagonal. The other bishop on a2 controls g8 along the a2-g8 diagonal, and the white king on g6 covers h7 and g7. Black has no square to move to and cannot capture the distant checking bishop.",
+      "pieceCoordination": "The bishop on b2 delivers check and covers g7; the bishop on a2 covers g8; the king on g6 covers h7 and g7 and keeps the king confined to the corner. The two bishops work on crossing diagonals.",
+      "whyDefenseFails": "The checking bishop on b2 operates from a distance and cannot be captured. The bishop on a2 takes away g8, while the king covers h7 and g7, leaving no legal move.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kg8",
+          "refutation": "The bishop on a2 controls g8 along the a2-g8 diagonal."
+        },
+        {
+          "defense": "Try moving to h7 or g7",
+          "refutation": "The white king on g6 covers h7 and g7, so neither square is available."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "two-bishops-mate-identify",
+          "type": "identify-pattern",
+          "title": "Two-Bishop Mating Pattern: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/8/6K1/8/8/B7/B7/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Two-Bishop Mating Pattern."
+          ],
+          "explanation": "Two bishops can create a mating net by operating on adjacent diagonals. One bishop checks the king along a long diagonal, while the other covers the neighboring escape square. In this corner setup Bb2# checks on the b2-h8 diagonal; the bishop on a2 covers g8, and the king on g6 covers h7."
+        },
+        {
+          "id": "two-bishops-mate-primary",
+          "type": "find-mating-move",
+          "title": "Two-Bishop Mating Pattern: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/8/6K1/8/8/B7/B7/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Bb2#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Bb2#."
+          ],
+          "explanation": "The bishop from a3 moves to b2, giving check along the b2-h8 diagonal. The other bishop on a2 controls g8 along the a2-g8 diagonal, and the white king on g6 covers h7 and g7. Black has no square to move to and cannot capture the distant checking bishop."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "queen-bishop-combination",
+      "name": "Queen and Bishop Combination",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 22,
+      "tagline": "A queen and bishop coordinate to mate a king boxed in by a pawn.",
+      "description": "A queen and bishop combine naturally when the bishop controls the long diagonal and the queen finishes near the corner. Here Qh7# checks the king on h8 with the bishop on d3 supporting the queen along the d3-h7 diagonal, while Black's own pawn on g7 blocks the escape.",
+      "startFen": "7k/6p1/8/8/4Q3/3B4/8/6K1 w - - 0 1",
+      "moves": [
+        "Qh7#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qh7#",
+          "text": "Qh7# checks along the h-file; the bishop on d3 protects the queen, the queen covers g8, and Black's pawn on g7 blocks g7."
+        }
+      ],
+      "tacticalExplanation": "Qh7# checks along the h-file. The bishop on d3 protects the queen along the d3-h7 diagonal, so Kxh7 is impossible. The queen also covers g8 diagonally, while Black's own pawn on g7 occupies the last escape square.",
+      "pieceCoordination": "The bishop on d3 supports the queen on h7 along the long diagonal; the queen delivers check on h7, covers g8, and controls g7; Black's pawn on g7 blocks its own king.",
+      "whyDefenseFails": "The queen is protected by the bishop, so the king cannot capture on h7. g8 is covered by the queen, g7 is occupied by Black's pawn, and no piece can interpose on the h-file.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxh7",
+          "refutation": "The bishop on d3 protects h7 along the d3-e4-f5-g6-h7 diagonal."
+        },
+        {
+          "defense": "Try Kg8",
+          "refutation": "The queen on h7 controls g8 diagonally while giving check on the h-file."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "queen-bishop-combination-identify",
+          "type": "identify-pattern",
+          "title": "Queen and Bishop Combination: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/6p1/8/8/4Q3/3B4/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Queen and Bishop Combination."
+          ],
+          "explanation": "A queen and bishop combine naturally when the bishop controls the long diagonal and the queen finishes near the corner. Here Qh7# checks the king on h8 with the bishop on d3 supporting the queen along the d3-h7 diagonal, while Black's own pawn on g7 blocks the escape."
+        },
+        {
+          "id": "queen-bishop-combination-primary",
+          "type": "find-mating-move",
+          "title": "Queen and Bishop Combination: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/6p1/8/8/4Q3/3B4/8/6K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qh7#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qh7#."
+          ],
+          "explanation": "Qh7# checks along the h-file. The bishop on d3 protects the queen along the d3-h7 diagonal, so Kxh7 is impossible. The queen also covers g8 diagonally, while Black's own pawn on g7 occupies the last escape square."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "rook-minor-mate",
+      "name": "Rook and Minor-Piece Mating Pattern",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 23,
+      "tagline": "A rook mates on the edge while a bishop covers the escape squares.",
+      "description": "A rook supported by a minor piece can mate a king boxed into the corner. In this pattern the rook delivers check on g8 while a bishop protects the mating square and the king covers the neighboring escapes. Here Rg8# checks the king on h8; the bishop on c4 protects g8, and the king on h6 covers g7 and h7.",
+      "startFen": "7k/8/7K/8/2B5/8/6R1/8 w - - 0 1",
+      "moves": [
+        "Rg8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Rg8#",
+          "text": "Rg8# checks along the eighth rank; the bishop on c4 protects g8 and the king on h6 covers g7 and h7."
+        }
+      ],
+      "tacticalExplanation": "Rg8# checks the king on h8 along the eighth rank. The bishop on c4 protects the rook on g8 along the c4-d5-e6-f7-g8 diagonal, so the king cannot capture it. White's king on h6 covers g7 and h7, leaving no escape.",
+      "pieceCoordination": "The rook controls the eighth rank and delivers check on g8; the bishop on c4 protects g8 along the long diagonal; the king on h6 covers g7 and h7. The three pieces cover every square around the cornered king.",
+      "whyDefenseFails": "The rook is protected by the bishop, so Kxg8 is illegal. The king on h6 controls g7 and h7, and there is no piece that can block or capture the checking rook.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try Kxg8",
+          "refutation": "The bishop on c4 protects g8 along the c4-d5-e6-f7-g8 diagonal."
+        },
+        {
+          "defense": "Try escaping to g7 or h7",
+          "refutation": "The white king on h6 controls both g7 and h7."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "rook-minor-mate-identify",
+          "type": "identify-pattern",
+          "title": "Rook and Minor-Piece Mating Pattern: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "7k/8/7K/8/2B5/8/6R1/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Rook and Minor-Piece Mating Pattern."
+          ],
+          "explanation": "A rook supported by a minor piece can mate a king boxed into the corner. In this pattern the rook delivers check on g8 while a bishop protects the mating square and the king covers the neighboring escapes. Here Rg8# checks the king on h8; the bishop on c4 protects g8, and the king on h6 covers g7 and h7."
+        },
+        {
+          "id": "rook-minor-mate-primary",
+          "type": "find-mating-move",
+          "title": "Rook and Minor-Piece Mating Pattern: find the mating move",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "7k/8/7K/8/2B5/8/6R1/8 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Rg8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Rg8#."
+          ],
+          "explanation": "Rg8# checks the king on h8 along the eighth rank. The bishop on c4 protects the rook on g8 along the c4-d5-e6-f7-g8 diagonal, so the king cannot capture it. White's king on h6 covers g7 and h7, leaving no escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "complex-mating-net",
+      "name": "Complex Mating Net",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 24,
+      "tagline": "A quiet rook sacrifice sets up a forced mate in three.",
+      "description": "Complex mating nets combine a quiet sacrifice with forcing checks. In this position White plays the unassuming Re8! to attack Black's rook and set up a mating attack against the king on g8. After ...Rxe8, Qxf7+ Kh8, Qxe8# finishes the combination.",
+      "startFen": "5rk1/5ppp/8/6N1/8/1QB5/8/4R1K1 w - - 0 1",
+      "moves": [
+        "Re8",
+        "Rxe8",
+        "Qxf7+",
+        "Kh8",
+        "Qxe8#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Re8",
+          "text": "Re8! is a quiet rook sacrifice: it attacks the rook on f8 and sets up a forced mating attack, even though it is not a check."
+        },
+        {
+          "ply": 2,
+          "san": "Rxe8",
+          "text": "...Rxe8 is the natural acceptance of the sacrifice; Black's rook leaves f8 and the defense of the kingside is stretched."
+        },
+        {
+          "ply": 3,
+          "san": "Qxf7+",
+          "text": "Qxf7+! captures the pawn with check; the queen attacks g8 along the diagonal and drives the king to h8."
+        },
+        {
+          "ply": 4,
+          "san": "Kh8",
+          "text": "...Kh8 is forced by the queen check and the surrounding pieces; Black's king has no other escape."
+        },
+        {
+          "ply": 5,
+          "san": "Qxe8#",
+          "text": "Qxe8# captures the rook on e8 and mates along the eighth rank; Black's own pawns on g7 and h7 block the escape."
+        }
+      ],
+      "tacticalExplanation": "Re8! is a quiet sacrifice that attacks the f8 rook and sets up a forced mate in three. After ...Rxe8, Qxf7+! drives the king to h8, and Qxe8# wins the rook back with checkmate along the eighth rank. The knight on g5 controls h7 and f7, and Black's own pawns on g7 and h7 complete the net.",
+      "pieceCoordination": "The rook sacrifices on e8 to deflect Black's rook away from f8; the queen swings to f7 with check and then captures e8; the knight on g5 controls h7 and f7, while the bishop on c3 supports the dark squares and the pawns g7 and h7 block the king.",
+      "whyDefenseFails": "The rook sacrifice Re8! overloads the defense: ...Rxe8 allows Qxf7+ and Qxe8#; declining the rook leaves White's forced mating attack intact. The king on g8 is boxed in by its own pawns on g7 and h7, and the knight on g5 controls h7.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try 1...Rxe8 (accepting the sacrifice)",
+          "refutation": "2.Qxf7+! Kh8 3.Qxe8# wins the rook back and mates along the eighth rank."
+        },
+        {
+          "defense": "Try to ignore the rook on e8",
+          "refutation": "Re8 attacks the f8 rook and keeps a forced mate in three; every defense loses within three moves."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "complex-mating-net-identify",
+          "type": "identify-pattern",
+          "title": "Complex Mating Net: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "5rk1/5ppp/8/6N1/8/1QB5/8/4R1K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Complex Mating Net."
+          ],
+          "explanation": "Complex mating nets combine a quiet sacrifice with forcing checks. In this position White plays the unassuming Re8! to attack Black's rook and set up a mating attack against the king on g8. After ...Rxe8, Qxf7+ Kh8, Qxe8# finishes the combination."
+        },
+        {
+          "id": "complex-mating-net-primary",
+          "type": "mate-in-3",
+          "title": "Complex Mating Net: find mate in 3",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "5rk1/5ppp/8/6N1/8/1QB5/8/4R1K1 w - - 0 1",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Re8",
+              "Rxe8",
+              "Qxf7+",
+              "Kh8",
+              "Qxe8#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Re8."
+          ],
+          "explanation": "Re8! is a quiet sacrifice that attacks the f8 rook and sets up a forced mate in three. After ...Rxe8, Qxf7+! drives the king to h8, and Qxe8# wins the rook back with checkmate along the eighth rank. The knight on g5 controls h7 and f7, and Black's own pawns on g7 and h7 complete the net."
+        },
+        {
+          "id": "complex-mating-net-finish",
+          "type": "mate-in-1",
+          "title": "Complex Mating Net: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "4r2k/5Qpp/8/6N1/8/2B5/8/6K1 w - - 1 3",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qxe8#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Qxe8#."
+          ],
+          "explanation": "The final move is Qxe8#: Qxe8# captures the rook on e8 and mates along the eighth rank; Black's own pawns on g7 and h7 block the escape."
+        }
+      ],
+      "sourceName": "Chesslyte original instructional content",
+      "sourceLicense": "Original Chesslyte content",
+      "sourceNotes": "Pattern explanation and annotations are original Chesslyte text. The demonstration position and every move were verified with chess.js for legality and checkmate status."
+    },
+    {
+      "slug": "advanced-king-hunt",
+      "name": "Advanced King Hunt",
+      "difficulty": "ADVANCED",
+      "kind": "checkmate-pattern",
+      "order": 25,
+      "tagline": "A coordinated queen, knight, bishop, and rook chase the exposed king across the board to mate.",
+      "description": "The advanced king hunt is a forcing attack against a king stranded in the open. This 15-ply sequence is the finishing combination from Edward Lasker's famous 1912 game against George Alan Thomas. White sacrifices the queen on h7, then uses knights, pawns, bishop, and rook to chase the black king from h7 to g1 before Kd2# delivers a discovered mate.",
+      "startFen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "moves": [
+        "Qxh7+",
+        "Kxh7",
+        "Nxf6+",
+        "Kh6",
+        "Neg4+",
+        "Kg5",
+        "h4+",
+        "Kf4",
+        "g3+",
+        "Kf3",
+        "Be2+",
+        "Kg2",
+        "Rh2+",
+        "Kg1",
+        "Kd2#"
+      ],
+      "annotations": [
+        {
+          "ply": 1,
+          "san": "Qxh7+",
+          "text": "11.Qxh7+! sacrifices the queen to drag the king out of its shelter; the queen check on h7 forces the king to capture."
+        },
+        {
+          "ply": 2,
+          "san": "Kxh7",
+          "text": "11...Kxh7 accepts the queen sacrifice and drags the king onto h7, where the knights and bishop can join the attack."
+        },
+        {
+          "ply": 3,
+          "san": "Nxf6+",
+          "text": "12.Nxf6+! captures the bishop on f6 with check; the knight attacks h7 and forces the king to move again."
+        },
+        {
+          "ply": 4,
+          "san": "Kh6",
+          "text": "12...Kh6 steps toward the center; the king is chased into the open board."
+        },
+        {
+          "ply": 5,
+          "san": "Neg4+",
+          "text": "13.Neg4+! brings the other knight into the attack with check on h6."
+        },
+        {
+          "ply": 6,
+          "san": "Kg5",
+          "text": "13...Kg5 tries to escape the knight checks toward the center."
+        },
+        {
+          "ply": 7,
+          "san": "h4+",
+          "text": "14.h4+! pushes the h-pawn with check to drive the king off g5."
+        },
+        {
+          "ply": 8,
+          "san": "Kf4",
+          "text": "14...Kf4 continues the king's forced walk into the open board."
+        },
+        {
+          "ply": 9,
+          "san": "g3+",
+          "text": "15.g3+! advances the g-pawn with check; the pawn on g3 attacks f4 and forces the king onward."
+        },
+        {
+          "ply": 10,
+          "san": "Kf3",
+          "text": "15...Kf3 steps forward; the white pieces cover the neighboring squares."
+        },
+        {
+          "ply": 11,
+          "san": "Be2+",
+          "text": "16.Be2+! checks the king on f3 and cuts off escape squares toward the center."
+        },
+        {
+          "ply": 12,
+          "san": "Kg2",
+          "text": "16...Kg2 tries to hide near the corner but the rook joins the chase."
+        },
+        {
+          "ply": 13,
+          "san": "Rh2+",
+          "text": "17.Rh2+! swings the rook across with check; the rook cuts off the second rank and forces the king to g1."
+        },
+        {
+          "ply": 14,
+          "san": "Kg1",
+          "text": "17...Kg1 is forced as the net closes."
+        },
+        {
+          "ply": 15,
+          "san": "Kd2#",
+          "text": "18.Kd2# is a discovered check: moving the king off e1 uncovers the rook on a1 along the open first rank, mating the king on g1."
+        }
+      ],
+      "tacticalExplanation": "The combination begins with a queen sacrifice on h7 to drag the king out of its castle. Nxf6+ and Neg4+ bring the knights into the chase, while h4+ and g3+ push the king across the board. Be2+ and Rh2+ coordinate the bishop and rook, and finally Kd2# is a discovered check from the rook on a1 along the open first rank. Every move of the sequence is legal and ends in checkmate.",
+      "pieceCoordination": "The queen sacrifice decoys the king to h7; both knights check and chase it toward the center; the h- and g-pawns drive it onward; the bishop checks on e2 and cuts off squares; the rook checks on h2; finally the king move uncovers the rook on a1 for a discovered checkmate on g1.",
+      "whyDefenseFails": "The king is driven into an open board where every forcing check restricts its next square. The own pieces are far away and cannot interpose against knight, pawn, bishop, and rook checks; the final discovered check from a1 cannot be blocked or escaped.",
+      "alternativeDefenses": [
+        {
+          "defense": "Try to decline the queen with 11...Kh8 instead of 11...Kxh7",
+          "refutation": "Declining is impossible: the queen check on h7 must be answered; the king has no other legal move in this position, so Kxh7 is forced."
+        },
+        {
+          "defense": "Try 12...Kh8 after Nxf6+ instead of 12...Kh6",
+          "refutation": "Kh8 is legal too, but the attack continues with forcing checks; this lesson follows the historical continuation 12...Kh6."
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "advanced-king-hunt-identify",
+          "type": "identify-pattern",
+          "title": "Advanced King Hunt: recognize the pattern",
+          "prompt": "Study the position and choose which pattern or motif best describes the tactical idea.",
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+          "userSide": "WHITE",
+          "solutionLines": [],
+          "hints": [
+            "Look at the geometry of the attacking pieces around the defending king.",
+            "This example illustrates Advanced King Hunt."
+          ],
+          "explanation": "The advanced king hunt is a forcing attack against a king stranded in the open. This 15-ply sequence is the finishing combination from Edward Lasker's famous 1912 game against George Alan Thomas. White sacrifices the queen on h7, then uses knights, pawns, bishop, and rook to chase the black king from h7 to g1 before Kd2# delivers a discovered mate."
+        },
+        {
+          "id": "advanced-king-hunt-primary",
+          "type": "advanced-mating-net",
+          "title": "Advanced King Hunt: find the mating net",
+          "prompt": "Play the verified mating sequence from the starting position.",
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Qxh7+",
+              "Kxh7",
+              "Nxf6+",
+              "Kh6",
+              "Neg4+",
+              "Kg5",
+              "h4+",
+              "Kf4",
+              "g3+",
+              "Kf3",
+              "Be2+",
+              "Kg2",
+              "Rh2+",
+              "Kg1",
+              "Kd2#"
+            ]
+          ],
+          "hints": [
+            "Start with a forcing move — check the king whenever possible.",
+            "The first move of the demonstration is Qxh7+."
+          ],
+          "explanation": "The combination begins with a queen sacrifice on h7 to drag the king out of its castle. Nxf6+ and Neg4+ bring the knights into the chase, while h4+ and g3+ push the king across the board. Be2+ and Rh2+ coordinate the bishop and rook, and finally Kd2# is a discovered check from the rook on a1 along the open first rank. Every move of the sequence is legal and ends in checkmate."
+        },
+        {
+          "id": "advanced-king-hunt-finish",
+          "type": "mate-in-1",
+          "title": "Advanced King Hunt: finish the mate",
+          "prompt": "Find the final mating move in this position.",
+          "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BP1R/R3K1k1 w Q - 5 18",
+          "userSide": "WHITE",
+          "solutionLines": [
+            [
+              "Kd2#"
+            ]
+          ],
+          "hints": [
+            "Look for a check that covers every escape square.",
+            "The final move of the demonstration is Kd2#."
+          ],
+          "explanation": "The final move is Kd2#: 18.Kd2# is a discovered check: moving the king off e1 uncovers the rook on a1 along the open first rank, mating the king on g1."
+        }
+      ],
+      "sourceName": "Finishing combination from Edward Lasker–George Alan Thomas, London 1912 (public-domain historical game score)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Edward_Lasker",
+      "sourceLicense": "Public-domain historical game score; original Chesslyte annotations",
+      "sourceNotes": "The game score is from the historical Lasker–Thomas game; the 15-ply finishing sequence starting after 10...Qe7 was replayed move-by-move with chess.js and ends in checkmate. Annotations are original Chesslyte text and make no claims about the players' personalities."
+    }
+  ]
+}

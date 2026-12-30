@@ -19,6 +19,13 @@ import {
 } from "@/modules/openings/types";
 import { parseAcademyLessonContent } from "@/modules/academy/content-parse";
 import { difficultyFromLevel, type AcademyLessonContent } from "@/modules/academy/types";
+import type {
+  CheckmatePatternDefinition,
+} from "@/modules/checkmate-patterns/types";
+import type {
+  ChessStyleDefinition,
+  StyleAssessmentExercise,
+} from "@/modules/chess-styles/types";
 import type { LoadedContent } from "./load-content";
 
 function jsonAnnotations(
@@ -39,6 +46,9 @@ export interface ImportStats {
   traps: number;
   middlegameLessons: number;
   endgameLessons: number;
+  checkmatePatterns: number;
+  chessStyles: number;
+  styleAssessmentExercises: number;
 }
 
 function resultForFinalFen(fen: string): string {
@@ -473,6 +483,97 @@ async function upsertAcademyLessons(
   }
 }
 
+function checkmateLevel(
+  difficulty: CheckmatePatternDefinition["difficulty"],
+): "BEGINNER" | "INTERMEDIATE" | "ADVANCED" {
+  return difficulty;
+}
+
+async function upsertCheckmatePatterns(
+  prisma: PrismaClient,
+  patterns: readonly CheckmatePatternDefinition[],
+  stats: ImportStats,
+): Promise<void> {
+  const retrievedAt = new Date();
+  for (const pattern of patterns) {
+    const data = {
+      module: "CHECKMATE_PATTERNS" as const,
+      title: pattern.name,
+      summary: pattern.tagline,
+      content: pattern as unknown as Prisma.InputJsonValue,
+      difficulty: difficultyFromLevel(checkmateLevel(pattern.difficulty)),
+      level: checkmateLevel(pattern.difficulty),
+      category: pattern.difficulty.toLowerCase(),
+      objective: pattern.tacticalExplanation,
+      estimatedMinutes: pattern.moves.length > 5 ? 8 : 4,
+      sortOrder: pattern.order,
+      isPublished: true,
+      sourceName: pattern.sourceName,
+      sourceUrl: pattern.sourceUrl ?? null,
+      sourceLicense: pattern.sourceLicense,
+      sourceNotes: pattern.sourceNotes,
+      sourceRetrievedAt: retrievedAt,
+    };
+    await prisma.trainingLesson.upsert({
+      where: { slug: pattern.slug },
+      create: { slug: pattern.slug, ...data },
+      update: data,
+    });
+    stats.checkmatePatterns += 1;
+  }
+}
+
+async function upsertChessStyles(
+  prisma: PrismaClient,
+  styles: readonly ChessStyleDefinition[],
+  assessment: readonly StyleAssessmentExercise[],
+  stats: ImportStats,
+): Promise<void> {
+  const retrievedAt = new Date();
+  for (const [index, style] of styles.entries()) {
+    const slug = `style-${style.id}`;
+    const data = {
+      module: "CHESS_STYLES" as const,
+      title: style.name,
+      summary: style.tagline,
+      content: style as unknown as Prisma.InputJsonValue,
+      difficulty: "BEGINNER" as const,
+      level: "BEGINNER" as const,
+      category: "style",
+      objective: style.philosophy.slice(0, 500),
+      estimatedMinutes: 15,
+      sortOrder: index + 1,
+      isPublished: true,
+      sourceName: style.sourceName,
+      sourceUrl: style.sourceUrl ?? null,
+      sourceLicense: style.sourceLicense,
+      sourceNotes: style.sourceNotes,
+      sourceRetrievedAt: retrievedAt,
+    };
+    await prisma.trainingLesson.upsert({
+      where: { slug },
+      create: { slug, ...data },
+      update: data,
+    });
+    stats.chessStyles += 1;
+  }
+
+  for (const [index, exercise] of assessment.entries()) {
+    const data = {
+      title: exercise.title,
+      sortOrder: index + 1,
+      content: exercise as unknown as Prisma.InputJsonValue,
+      isPublished: true,
+    };
+    await prisma.styleAssessmentExercise.upsert({
+      where: { slug: exercise.slug },
+      create: { slug: exercise.slug, ...data },
+      update: data,
+    });
+    stats.styleAssessmentExercises += 1;
+  }
+}
+
 export async function importContent(
   prisma: PrismaClient,
   content: LoadedContent,
@@ -485,6 +586,9 @@ export async function importContent(
     traps: 0,
     middlegameLessons: 0,
     endgameLessons: 0,
+    checkmatePatterns: 0,
+    chessStyles: 0,
+    styleAssessmentExercises: 0,
   };
   const curatedOpeningIds = await upsertCuratedOpenings(
     prisma,
@@ -500,5 +604,12 @@ export async function importContent(
   );
   await upsertTraps(prisma, content.traps, curatedOpeningIds, stats);
   await upsertAcademyLessons(prisma, content.academyLessons, stats);
+  await upsertCheckmatePatterns(prisma, content.checkmatePatterns, stats);
+  await upsertChessStyles(
+    prisma,
+    content.chessStyles,
+    content.styleAssessmentExercises,
+    stats,
+  );
   return stats;
 }
