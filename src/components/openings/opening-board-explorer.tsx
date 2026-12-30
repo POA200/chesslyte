@@ -205,8 +205,29 @@ export function OpeningBoardExplorer({
     };
   }, [curatedVariations, referenceVariations, search]);
 
+  const totalPlies = useMemo(() => {
+    let cursor = tree;
+    let guard = 0;
+    while (guard < 500) {
+      const next = getPreferredChild(cursor, cursor.currentId);
+      if (!next) break;
+      cursor = goNext(cursor);
+      guard += 1;
+    }
+    return pathToNode(cursor, cursor.currentId).length - 1;
+  }, [tree]);
+
+  const playback = useMovePlayback({
+    currentPly,
+    totalPlies: Math.max(totalPlies, currentPly),
+    onGoToPly: useCallback((ply: number) => {
+      setTree((previous) => goToPly(previous, ply));
+    }, []),
+  });
+
   const selectVariation = useCallback(
     (variation: OpeningVariationView) => {
+      playback.pause();
       try {
         const selected = selectLineInTree(
           tree,
@@ -247,7 +268,7 @@ export function OpeningBoardExplorer({
         );
       }
     },
-    [annotationsByVariation, startFen, tree],
+    [annotationsByVariation, playback, startFen, tree],
   );
 
   const handleMove = (input: MoveInput): boolean => {
@@ -260,25 +281,6 @@ export function OpeningBoardExplorer({
     return true;
   };
 
-  const totalPlies = useMemo(() => {
-    let cursor = tree;
-    let guard = 0;
-    while (guard < 500) {
-      const next = getPreferredChild(cursor, cursor.currentId);
-      if (!next) break;
-      cursor = goNext(cursor);
-      guard += 1;
-    }
-    return pathToNode(cursor, cursor.currentId).length - 1;
-  }, [tree]);
-
-  const playback = useMovePlayback({
-    currentPly,
-    totalPlies: Math.max(totalPlies, currentPly),
-    onGoToPly: useCallback((ply: number) => {
-      setTree((previous) => goToPly(previous, ply));
-    }, []),
-  });
 
   const goToPathPly = (ply: number) => {
     playback.pause();
@@ -680,8 +682,14 @@ export function OpeningBoardExplorer({
           setTree((previous) => goToRoot(previous));
         },
         resetLabel: "Back to start",
-        onUndo: () => setTree((previous) => goPrevious(previous)),
-        onRedo: () => setTree((previous) => goNext(previous)),
+        onUndo: () => {
+          playback.pause();
+          setTree((previous) => goPrevious(previous));
+        },
+        onRedo: () => {
+          playback.pause();
+          setTree((previous) => goNext(previous));
+        },
         canUndo: Boolean(currentNode.parentId),
         canRedo: Boolean(getPreferredChild(tree, tree.currentId)),
       }}

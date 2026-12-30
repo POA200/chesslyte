@@ -130,8 +130,7 @@ export function PGNImportDialog({
     <Sheet
       open={open}
       onOpenChange={(next) => {
-        if (!next) reset();
-        else reset();
+        reset();
         onOpenChange(next);
       }}
     >

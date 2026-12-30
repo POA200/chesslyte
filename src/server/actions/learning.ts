@@ -108,13 +108,26 @@ export async function saveLearningProgressAction(
         },
       },
     });
-    const preserveBest = data.completed && Boolean(existing?.completed);
+    const preserveBest = Boolean(existing?.completed);
+    const completed = Boolean(existing?.completed || data.completed);
+    const nextStepIndex =
+      preserveBest && !data.completed ? existing!.stepIndex : data.stepIndex;
     const nextScore = preserveBest
-      ? Math.max(existing?.score ?? 0, data.score)
+      ? Math.max(existing!.score, data.score)
       : data.score;
     const nextHints = preserveBest
-      ? Math.min(existing?.hintsUsed ?? data.hintsUsed, data.hintsUsed)
+      ? Math.min(existing!.hintsUsed, data.hintsUsed)
       : data.hintsUsed;
+    const nextMistakes = preserveBest
+      ? Math.min(existing!.mistakes, data.mistakes)
+      : data.mistakes;
+    const nextTime =
+      preserveBest && existing!.timeSeconds > 0 && data.timeSeconds > 0
+        ? Math.min(existing!.timeSeconds, data.timeSeconds)
+        : data.timeSeconds;
+    const nextStepsCompleted = preserveBest
+      ? Math.max(existing!.stepsCompleted, data.stepsCompleted)
+      : data.stepsCompleted;
     const saved = await prisma.learningProgress.upsert({
       where: {
         userId_lessonKey_mode: {
@@ -130,8 +143,8 @@ export async function saveLearningProgressAction(
         mode: data.mode,
         stepIndex: data.stepIndex,
         completed: data.completed,
-        score: nextScore,
-        hintsUsed: nextHints,
+        score: data.score,
+        hintsUsed: data.hintsUsed,
         mistakes: data.mistakes,
         timeSeconds: data.timeSeconds,
         stepsCompleted: data.stepsCompleted,
@@ -140,13 +153,13 @@ export async function saveLearningProgressAction(
       },
       update: {
         module: data.module,
-        stepIndex: data.stepIndex,
-        completed: Boolean(existing?.completed || data.completed),
+        stepIndex: nextStepIndex,
+        completed,
         score: nextScore,
         hintsUsed: nextHints,
-        mistakes: data.mistakes,
-        timeSeconds: data.timeSeconds,
-        stepsCompleted: data.stepsCompleted,
+        mistakes: nextMistakes,
+        timeSeconds: nextTime,
+        stepsCompleted: nextStepsCompleted,
         stepsTotal: data.stepsTotal,
         attempts: Math.max(existing?.attempts ?? 1, data.attempts),
       },

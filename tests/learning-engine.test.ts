@@ -147,7 +147,7 @@ describe("training mode", () => {
 describe("practice mode", () => {
   it("auto-advances opponent moves and validates user moves", () => {
     const definition = lineDefinition();
-    let state = autoAdvanceAll(
+    const state = autoAdvanceAll(
       createInitialLearningState(definition, "practice"),
     );
     expect(state.stepIndex).toBe(0);
@@ -186,7 +186,7 @@ describe("practice mode", () => {
 
   it("restarts practice while preserving previous hints count semantics", () => {
     const definition = lineDefinition();
-    let state = autoAdvanceAll(
+    const state = autoAdvanceAll(
       createInitialLearningState(definition, "practice"),
     );
     const hint = requestLearningHint(state);
@@ -279,6 +279,10 @@ describe("mastery mode", () => {
     expect(restored.completed).toBe(true);
     expect(restored.mastery.completed).toBe(true);
     expect(restored.mastery.score).toBeGreaterThanOrEqual(15);
+    expect(restored.fen).toBe(
+      definition.steps[definition.steps.length - 1].fenAfter,
+    );
+    expect(restored.lastMove).toMatchObject({ from: "g1", to: "f3" });
   });
 });
 
@@ -296,6 +300,45 @@ describe("mode switching and persistence", () => {
     expect(state.mode).toBe("training");
     expect(state.stepIndex).toBe(1);
     expect(state.modeProgress.practice.stepIndex).toBe(1);
+  });
+
+  it("keeps completed practice progress when switching modes", () => {
+    const definition = lineDefinition();
+    let state = autoAdvanceAll(
+      createInitialLearningState(definition, "practice"),
+    );
+    state = submitLearningMove(state, E4).state;
+    state = autoAdvanceAll(state);
+    state = submitLearningMove(state, NF3).state;
+    expect(state.completed).toBe(true);
+
+    state = switchLearningMode(state, "mastery");
+    expect(state.mode).toBe("mastery");
+    expect(state.completed).toBe(false);
+    state = switchLearningMode(state, "practice");
+    expect(state.mode).toBe("practice");
+    expect(state.completed).toBe(true);
+    expect(state.fen).toBe(
+      definition.steps[definition.steps.length - 1].fenAfter,
+    );
+    state = switchLearningMode(state, "training");
+    expect(state.mode).toBe("training");
+    state = restartLearningMode(state);
+    expect(state.stepIndex).toBe(0);
+    expect(state.completed).toBe(false);
+    expect(state.modeProgress.training.completed).toBe(false);
+    expect(state.fen).toBe(definition.steps[0].fenAfter);
+  });
+
+  it("does not spend a hint while an opponent move is advancing", () => {
+    const definition = lineDefinition();
+    let state = createInitialLearningState(definition, "practice");
+    state = submitLearningMove(autoAdvanceAll(state), E4).state;
+    expect(state.stepIndex).toBe(1);
+    // The step now belongs to the opponent and is still auto-advancing.
+    const hint = requestLearningHint(state);
+    expect(hint.shown).toBe(false);
+    expect(hint.state.practiceHints).toBe(0);
   });
 
   it("does not advance automatic steps in training or after completion", () => {

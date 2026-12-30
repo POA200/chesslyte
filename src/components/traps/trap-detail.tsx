@@ -110,8 +110,6 @@ interface EscapedFrame {
   input: MoveInput;
 }
 
-const noop = () => undefined;
-
 function TrapDefenseWorkspace({
   trap,
   frames,
@@ -410,12 +408,6 @@ function TrapDefenseWorkspace({
       controls={{
         currentPly: localPly,
         totalPlies: frames.length,
-        onFirst: noop,
-        onPrevious: noop,
-        onNext: noop,
-        onLast: noop,
-        canGoPrevious: false,
-        canGoNext: false,
         onReset: resetDefense,
         resetLabel: "Restart defense",
       }}

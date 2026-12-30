@@ -644,7 +644,8 @@ export function MiddlegameExercise({
         score: showEngine ? evaluationScore : null,
         isAnalyzing: showEngine && positionAnalysis.isAnalyzing,
         engineLoading: showEngine && stockfish.status === "loading",
-        engineUnavailable: showEngine && stockfish.status === "error",
+        engineUnavailable: !showEngine || stockfish.status === "error",
+        unavailableLabel: showEngine ? undefined : "Hidden",
         terminalLabel,
         terminalOutcome,
       }}

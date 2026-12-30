@@ -18,8 +18,6 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-} from "@/components/ui/card";
 import { EnginePanel } from "@/components/analysis/engine-panel";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import { BOARD_THEMES } from "@/components/chess/board-theme";

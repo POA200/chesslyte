@@ -84,8 +84,8 @@ export function useMovePlayback({
   }, [resetKey]);
 
   useEffect(() => {
-    if (disabled) queueMicrotask(() => setPlaying(false));
-  }, [disabled]);
+    if (disabled || totalPlies <= 0) queueMicrotask(() => setPlaying(false));
+  }, [disabled, totalPlies]);
 
   useEffect(() => {
     if (!playing || disabled || totalPlies <= 0 || currentPly >= totalPlies) {

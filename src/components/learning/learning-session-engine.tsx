@@ -34,6 +34,7 @@ import {
   switchLearningMode,
 } from "@/modules/learning/engine";
 import {
+  LEARNING_MODES,
   LEARNING_MODE_META,
   moveInputFromStep,
   type LearningMode,
@@ -111,8 +112,6 @@ function latestProgressMode(rows: StoredLearningProgress[]): LearningMode | null
   return sorted[0]?.mode ?? null;
 }
 
-const noop = () => undefined;
-
 export function LearningSessionEngine({
   definition,
   initialMode,
@@ -153,7 +152,13 @@ export function LearningSessionEngine({
   const interactedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
   const onProgressSavedRef = useRef(onProgressSaved);
-  const completionKeyRef = useRef<string | null>(null);
+  const seenCompletedRef = useRef<Set<LearningMode>>(
+    new Set(
+      LEARNING_MODES.filter(
+        (item) => initialOptions.modeProgress?.[item]?.completed,
+      ),
+    ),
+  );
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -179,6 +184,9 @@ export function LearningSessionEngine({
         setRows(loaded);
         setLoadingProgress(false);
         if (loaded.length === 0) return;
+        for (const row of loaded) {
+          if (row.completed) seenCompletedRef.current.add(row.mode);
+        }
         const options = progressOptionsFromRows(loaded);
         setState((previous) => {
           if (!previous) {
@@ -254,14 +262,17 @@ export function LearningSessionEngine({
     return undefined;
   }, [persist, progressHydrated, state]);
 
-  // Notify completion once per completed state.
+  // Notify completion only when a mode transitions to completed during this
+  // session, never when restored progress or a mode switch loads an already
+  // completed sequence.
   useEffect(() => {
-    if (!state?.completed) return;
-    const key = `${state.definition.lessonKey}:${state.mode}:${
-      state.mode === "mastery" ? state.mastery.completedAt : state.stepIndex
-    }:${state.mode === "mastery" ? state.mastery.attempts : ""}`;
-    if (completionKeyRef.current === key) return;
-    completionKeyRef.current = key;
+    if (!state) return;
+    if (!state.completed) {
+      seenCompletedRef.current.delete(state.mode);
+      return;
+    }
+    if (seenCompletedRef.current.has(state.mode)) return;
+    seenCompletedRef.current.add(state.mode);
     onCompleteRef.current?.(persistenceSnapshot(state));
   }, [state]);
 
@@ -564,24 +575,12 @@ export function LearningSessionEngine({
       : {
           currentPly: currentStep?.stepNumber ?? 0,
           totalPlies: stepsTotal,
-          onFirst: noop,
-          onPrevious: noop,
-          onNext: noop,
-          onLast: noop,
-          canGoPrevious: false,
-          canGoNext: false,
           onReset: handleRestart,
           resetLabel: "Restart mode",
         }
     : {
         currentPly: 0,
         totalPlies: stepsTotal,
-        onFirst: noop,
-        onPrevious: noop,
-        onNext: noop,
-        onLast: noop,
-        canGoPrevious: false,
-        canGoNext: false,
       };
 
   const instruction =

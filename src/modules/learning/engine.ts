@@ -182,9 +182,19 @@ export function createInitialLearningState(
   }
   const next = stateAtStep(state, state.stepIndex);
   if (mode === "mastery") {
+    const completed = baseProgress.mastery.completed;
+    const lastStep = definition.steps[definition.steps.length - 1];
     return {
       ...next,
-      completed: baseProgress.mastery.completed,
+      ...(completed
+        ? {
+            completed: true,
+            fen: lastStep.fenAfter,
+            lastMove: lastStep.move
+              ? { from: lastStep.move.from, to: lastStep.move.to }
+              : null,
+          }
+        : {}),
       mastery: {
         ...next.mastery,
         startedAt: next.mastery.startedAt ?? Date.now(),
@@ -193,9 +203,15 @@ export function createInitialLearningState(
     };
   }
   if (mode === "practice") {
+    if (!baseProgress.practice.completed) return next;
+    const lastStep = definition.steps[definition.steps.length - 1];
     return {
       ...next,
-      completed: baseProgress.practice.completed,
+      completed: true,
+      fen: lastStep.fenAfter,
+      lastMove: lastStep.move
+        ? { from: lastStep.move.from, to: lastStep.move.to }
+        : null,
     };
   }
   return next;
@@ -367,6 +383,7 @@ export function switchLearningMode(
   mode: LearningMode,
 ): LearningSessionState {
   if (mode === state.mode) return state;
+  const { definition } = state;
   const savedCurrentProgress: ModeProgress = {
     stepIndex: state.stepIndex,
     completed: state.completed,
@@ -393,7 +410,21 @@ export function switchLearningMode(
           }
         : state.mastery,
   };
-  return stateAtStep(nextBase, nextBase.stepIndex);
+  const next = stateAtStep(nextBase, nextBase.stepIndex);
+  if (mode !== "training" && modeProgress[mode].completed) {
+    const lastStep = definition.steps[definition.steps.length - 1];
+    if (lastStep) {
+      return {
+        ...next,
+        completed: true,
+        fen: lastStep.fenAfter,
+        lastMove: lastStep.move
+          ? { from: lastStep.move.from, to: lastStep.move.to }
+          : null,
+      };
+    }
+  }
+  return next;
 }
 
 export function restartLearningMode(
@@ -401,12 +432,22 @@ export function restartLearningMode(
 ): LearningSessionState {
   const { definition, mode } = state;
   if (mode === "training") {
-    return {
-      ...createInitialLearningState(definition, "training", {
-        modeProgress: state.modeProgress,
-      }),
-      mastery: state.mastery,
-    };
+    const startIndex = clampIndex(definition, definition.trainingStartPly ?? 0);
+    return stateAtStep(
+      {
+        ...state,
+        stepIndex: startIndex,
+        completed: false,
+        hintVisible: false,
+        hintUsedForCurrentStep: false,
+        feedback: null,
+        modeProgress: {
+          ...state.modeProgress,
+          training: { stepIndex: startIndex, completed: false },
+        },
+      },
+      startIndex,
+    );
   }
   if (mode === "practice") {
     const startIndex = clampIndex(definition, definition.practiceStartPly ?? 0);
@@ -670,6 +711,13 @@ export function requestLearningHint(
       state,
       shown: false,
       message: "Training mode already shows the move.",
+    };
+  }
+  if (isAutomaticStep(step, state.definition)) {
+    return {
+      state,
+      shown: false,
+      message: "Wait for the opponent's move before asking for a hint.",
     };
   }
   if (state.mode === "practice") {
