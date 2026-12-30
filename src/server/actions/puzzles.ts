@@ -7,7 +7,6 @@ import { isPuzzleCategoryId } from "@/modules/puzzles/categories";
 import {
   attemptModeToDb,
   type PuzzleAttemptMode,
-  type PuzzleLineMove,
   type PuzzleMoveSubmissionResult,
   type PuzzleProgressSummary,
   type PuzzleRatingSnapshot,
@@ -16,13 +15,14 @@ import {
   type PuzzleTrainingMode,
 } from "@/modules/puzzles/types";
 import {
-  buildPuzzleLineSet,
-  matchingLinesForMove,
-  matchingLinesForPrefix,
-  moveToLineMove,
   parseAcceptedLinesJson,
   replayUciLine,
 } from "@/modules/puzzles/solution";
+import {
+  getPuzzleHint,
+  normalizePuzzlePrefix,
+  validatePuzzleMove,
+} from "@/modules/puzzles/validator";
 import { getSessionUser } from "@/server/auth/session";
 import { prisma } from "@/server/db/client";
 import {
@@ -84,6 +84,8 @@ const submitMoveSchema = z.object({
   timeSpentSeconds: z.number().min(0).max(86400).default(0),
   hintsUsed: z.number().int().min(0).max(100).default(0),
   sessionId: UUID.optional().nullable(),
+  finalizeIncorrect: z.boolean().optional().default(false),
+  wrongMoves: z.array(UCI_MOVE).max(200).optional(),
 });
 
 const revealSolutionSchema = z.object({
@@ -184,30 +186,16 @@ export async function getPuzzleHintAction(input: {
   }
   const puzzle = await getPuzzleForAttempt(parsed.data.puzzleId);
   if (!puzzle) return { ok: false, error: "Puzzle not found." };
-  const lineSet = buildPuzzleLineSet(
-    puzzle.fen,
-    puzzle.movesUci,
-    parseAcceptedLinesJson(puzzle.acceptedLines),
-  );
-  if (!lineSet) return { ok: false, error: "This puzzle has invalid solution data." };
-  const prefix = parsed.data.playedMoves;
-  if (prefix.length % 2 !== 0) {
-    return { ok: false, error: "Wait for the opponent's reply before requesting a hint." };
-  }
-  const matching = matchingLinesForPrefix(lineSet.linesUci, prefix);
-  if (matching.length === 0) {
-    return { ok: false, error: "This puzzle state is out of sync. Restart the puzzle." };
-  }
-  const line = matching[0];
-  const nextUci = line[prefix.length];
-  if (!nextUci) return { ok: false, error: "This puzzle is already complete." };
-  const replay = replayUciLine(puzzle.fen, line.slice(0, prefix.length + 1));
-  const move = replay?.moves[replay.moves.length - 1];
-  if (!move) return { ok: false, error: "Could not calculate the hint." };
-  return {
-    ok: true,
-    data: { uci: move.uci, san: move.san, from: move.from, to: move.to },
-  };
+  const result = getPuzzleHint({
+    puzzle: {
+      fen: puzzle.fen,
+      movesUci: puzzle.movesUci,
+      acceptedLines: parseAcceptedLinesJson(puzzle.acceptedLines),
+    },
+    playedMoves: parsed.data.playedMoves,
+  });
+  if (!result.ok) return { ok: false, error: result.error };
+  return { ok: true, data: result.data };
 }
 
 function jsonMoves(moves: string[], extra?: Record<string, unknown>): Prisma.InputJsonValue {
@@ -223,6 +211,8 @@ export async function submitPuzzleMoveAction(input: {
   timeSpentSeconds: number;
   hintsUsed: number;
   sessionId?: string | null;
+  finalizeIncorrect?: boolean;
+  wrongMoves?: string[];
 }): Promise<ActionResult<PuzzleMoveSubmissionResult>> {
   const user = await getPuzzleActionUser();
   if (!user) return { ok: false, error: "Please sign in to practise puzzles." };
@@ -234,29 +224,33 @@ export async function submitPuzzleMoveAction(input: {
   const puzzle = await getPuzzleForAttempt(data.puzzleId);
   if (!puzzle) return { ok: false, error: "Puzzle not found." };
   const acceptedLines = parseAcceptedLinesJson(puzzle.acceptedLines);
-  const lineSet = buildPuzzleLineSet(puzzle.fen, puzzle.movesUci, acceptedLines);
-  if (!lineSet) return { ok: false, error: "This puzzle has invalid solution data." };
-
-  const prefix = data.playedMoves;
-  if (prefix.length % 2 !== 0) {
-    return { ok: false, error: "Wait for the opponent's reply." };
-  }
-  const prefixMatches = matchingLinesForPrefix(lineSet.linesUci, prefix);
-  if (prefixMatches.length === 0) {
-    return { ok: false, error: "This puzzle state is out of sync. Restart the puzzle." };
-  }
-  const replayPrefix = replayUciLine(puzzle.fen, prefix);
-  if (!replayPrefix) {
-    return { ok: false, error: "This puzzle state is out of sync. Restart the puzzle." };
-  }
-  const currentFen = replayPrefix.finalFen;
-  const currentMove = moveToLineMove(currentFen, data.move);
-  if (!currentMove) return { ok: false, error: "That move is not legal in this position." };
-
-  const matchingMoveLines = matchingLinesForMove(lineSet.linesUci, prefix, data.move);
+  const validation = validatePuzzleMove({
+    puzzle: { fen: puzzle.fen, movesUci: puzzle.movesUci, acceptedLines },
+    playedMoves: data.playedMoves,
+    move: data.move,
+    finalizeIncorrect: data.finalizeIncorrect,
+  });
+  if (!validation.ok) return { ok: false, error: validation.error };
+  const outcome = validation.data;
   const dbMode = attemptModeToDb(data.mode);
 
-  if (matchingMoveLines.length === 0) {
+  if (outcome.result === "incorrect" && outcome.retryable) {
+    // Wrong moves are retryable by default: keep the board where it was and
+    // do not finalize or record the attempt, so the groove stays hidden.
+    return {
+      ok: true,
+      data: {
+        result: "incorrect",
+        retryable: true,
+        userMove: outcome.userMove,
+        fenAfterUser: outcome.fenAfterUser,
+        fen: outcome.fen,
+        lastMove: outcome.lastMove,
+      },
+    };
+  }
+
+  if (outcome.result === "incorrect") {
     const solution = solutionForPuzzleRow(puzzle);
     try {
       const recorded = await recordPuzzleAttempt({
@@ -267,17 +261,21 @@ export async function submitPuzzleMoveAction(input: {
         solved: false,
         timeSpentSeconds: data.timeSpentSeconds,
         hintsUsed: data.hintsUsed,
-        movesPlayed: jsonMoves([...prefix, data.move], { wrongMove: data.move }),
+        movesPlayed: jsonMoves([...data.playedMoves, data.move], {
+          wrongMove: data.move,
+          wrongMoves: data.wrongMoves ?? [],
+        }),
         sessionId: data.sessionId ?? null,
       });
       return {
         ok: true,
         data: {
           result: "incorrect",
-          userMove: currentMove,
-          fenAfterUser: currentFen,
-          fen: currentFen,
-          lastMove: { from: currentMove.from, to: currentMove.to },
+          retryable: false,
+          userMove: outcome.userMove,
+          fenAfterUser: outcome.fenAfterUser,
+          fen: outcome.fen,
+          lastMove: outcome.lastMove,
           solution: solution ?? undefined,
           rating: recorded.rating,
           progress: recorded.progress,
@@ -290,30 +288,7 @@ export async function submitPuzzleMoveAction(input: {
     }
   }
 
-  const line = matchingMoveLines[0];
-  const historyAfterUser = [...prefix, data.move];
-  const replayAfterUser = replayUciLine(puzzle.fen, historyAfterUser);
-  const userMove = replayAfterUser?.moves[replayAfterUser.moves.length - 1];
-  if (!userMove) return { ok: false, error: "Could not apply the move." };
-
-  let opponentReply: PuzzleLineMove | undefined;
-  let finalHistory = historyAfterUser;
-  let finalFen = userMove.fenAfter;
-  let lastMove = { from: userMove.from, to: userMove.to };
-
-  if (historyAfterUser.length < line.length) {
-    const opponentUci = line[historyAfterUser.length];
-    finalHistory = [...historyAfterUser, opponentUci];
-    const replayFinal = replayUciLine(puzzle.fen, finalHistory);
-    if (!replayFinal || replayFinal.moves.length !== finalHistory.length) {
-      return { ok: false, error: "Could not apply the opponent's reply." };
-    }
-    opponentReply = replayFinal.moves[replayFinal.moves.length - 1];
-    finalFen = replayFinal.finalFen;
-    lastMove = { from: opponentReply.from, to: opponentReply.to };
-  }
-
-  const solved = finalHistory.length >= line.length;
+  const solved = outcome.result === "solved";
   let solution: PuzzleSolution | undefined;
   let rating: PuzzleRatingSnapshot | undefined;
   let progress: PuzzleProgressSummary | undefined;
@@ -330,7 +305,9 @@ export async function submitPuzzleMoveAction(input: {
         solved: true,
         timeSpentSeconds: data.timeSpentSeconds,
         hintsUsed: data.hintsUsed,
-        movesPlayed: jsonMoves(finalHistory),
+        movesPlayed: jsonMoves(outcome.history, {
+          wrongMoves: data.wrongMoves ?? [],
+        }),
         sessionId: data.sessionId ?? null,
       });
       rating = recorded.rating;
@@ -345,12 +322,13 @@ export async function submitPuzzleMoveAction(input: {
   return {
     ok: true,
     data: {
-      result: solved ? "solved" : "correct",
-      userMove,
-      ...(opponentReply ? { opponentReply } : {}),
-      fenAfterUser: userMove.fenAfter,
-      fen: finalFen,
-      lastMove,
+      result: outcome.result,
+      retryable: false,
+      userMove: outcome.userMove,
+      ...(outcome.opponentReply ? { opponentReply: outcome.opponentReply } : {}),
+      fenAfterUser: outcome.fenAfterUser,
+      fen: outcome.fen,
+      lastMove: outcome.lastMove,
       ...(solution ? { solution } : {}),
       ...(rating ? { rating } : {}),
       ...(progress ? { progress } : {}),
@@ -387,11 +365,11 @@ export async function revealPuzzleSolutionAction(input: {
   const puzzle = await getPuzzleForAttempt(data.puzzleId);
   if (!puzzle) return { ok: false, error: "Puzzle not found." };
   const acceptedLines = parseAcceptedLinesJson(puzzle.acceptedLines);
-  const lineSet = buildPuzzleLineSet(puzzle.fen, puzzle.movesUci, acceptedLines);
-  if (!lineSet) return { ok: false, error: "This puzzle has invalid solution data." };
-  if (matchingLinesForPrefix(lineSet.linesUci, data.playedMoves).length === 0) {
-    return { ok: false, error: "This puzzle state is out of sync. Restart the puzzle." };
-  }
+  const prefixCheck = normalizePuzzlePrefix(
+    { fen: puzzle.fen, movesUci: puzzle.movesUci, acceptedLines },
+    data.playedMoves,
+  );
+  if (!prefixCheck.ok) return { ok: false, error: prefixCheck.error };
   const solution = solutionForPuzzleRow(puzzle);
   if (!solution) return { ok: false, error: "Could not load the solution." };
   try {
@@ -403,10 +381,11 @@ export async function revealPuzzleSolutionAction(input: {
       solved: false,
       timeSpentSeconds: data.timeSpentSeconds,
       hintsUsed: data.hintsUsed,
-      movesPlayed: jsonMoves(data.playedMoves, { revealed: true }),
+      movesPlayed: jsonMoves(prefixCheck.prefix, { revealed: true }),
       sessionId: data.sessionId ?? null,
     });
-    const finalMove = lineSet.mainLineMoves[lineSet.mainLineMoves.length - 1];
+    const finalLine = replayUciLine(puzzle.fen, solution.mainLineUci);
+    const finalMove = finalLine?.moves[finalLine.moves.length - 1] ?? null;
     return {
       ok: true,
       data: {

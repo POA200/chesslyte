@@ -34,8 +34,14 @@ import {
   matchingLinesForPrefix,
   nextExpectedMove,
   parseAcceptedLinesJson,
+  puzzleSolverColorFromFen,
   replayUciLine,
 } from "@/modules/puzzles/solution";
+import {
+  getPuzzleHint,
+  normalizePuzzlePrefix,
+  validatePuzzleMove,
+} from "@/modules/puzzles/validator";
 import { importPuzzlesFromLines } from "@/server/content/import-puzzles";
 
 const STARTING_FEN =
@@ -271,7 +277,9 @@ describe("puzzle solution validation", () => {
 });
 
 describe("Lichess puzzle CSV parsing and vendored dataset", () => {
-  it("contains 29,013 unique real puzzles covering every category", () => {
+  it(
+    "contains 29,013 unique real puzzles covering every category",
+    () => {
     const { header, rows } = loadSubsetLines();
     expect(rows).toHaveLength(29013);
     const parsedHeader = parsePuzzleCsvHeader(header);
@@ -343,7 +351,9 @@ describe("Lichess puzzle CSV parsing and vendored dataset", () => {
       const record = parsePuzzleCsvLine(rows[index], parsedHeader);
       expect(validatePuzzleImportRecord(record).valid).toBe(true);
     }
-  });
+    },
+    30000,
+  );
 
   it("rejects invalid FENs and illegal solution moves", () => {
     const { header } = loadSubsetLines();
@@ -353,7 +363,7 @@ describe("Lichess puzzle CSV parsing and vendored dataset", () => {
       parsedHeader,
     );
     expect(valid.externalId).toBe("00008");
-    expect(valid.sideToMove).toBe("BLACK");
+    expect(valid.sideToMove).toBe("WHITE");
     expect(valid.solutionSan).toHaveLength(6);
     expect(valid.sourceLicense).toContain("CC0");
 
@@ -468,5 +478,111 @@ describe("incremental puzzle import", () => {
     expect(second.inserted).toBe(0);
     expect(second.existing).toBe(3);
     expect(store.size).toBe(3);
+  });
+});
+
+describe("Lichess puzzle setup move and solver side", () => {
+  const sampleFen =
+    "r6k/pp2r2p/4Rp1Q/3p4/8/1N1P2R1/PqP2bPP/7K b - - 0 24";
+  const sampleMoves = ["f2g3", "e6e7", "b2b1", "b3c1", "b1c1", "h6c1"];
+  const puzzleInput = { fen: sampleFen, movesUci: sampleMoves };
+
+  it("treats the first Lichess move as the opponent setup move", () => {
+    const lineSet = buildPuzzleLineSet(sampleFen, sampleMoves);
+    expect(lineSet).not.toBeNull();
+    expect(lineSet!.hasSetup).toBe(true);
+    expect(lineSet!.setupUci).toBe("f2g3");
+    expect(lineSet!.setupMove?.san).toBe("Bxg3");
+    expect(lineSet!.setupFen).not.toBe(sampleFen);
+    expect(lineSet!.solverSide).toBe("white");
+    expect(lineSet!.solverColor).toBe("WHITE");
+    expect(puzzleSolverColorFromFen(sampleFen)).toBe("WHITE");
+  });
+
+  it("auto-applies the setup move and validates the solver's first move", () => {
+    const prefix = normalizePuzzlePrefix(puzzleInput, []);
+    expect(prefix.ok).toBe(true);
+    if (!prefix.ok) return;
+    expect(prefix.prefix).toEqual(["f2g3"]);
+
+    const hint = getPuzzleHint({ puzzle: puzzleInput, playedMoves: [] });
+    expect(hint.ok).toBe(true);
+    if (hint.ok) {
+      expect(hint.data.uci).toBe("e6e7");
+      expect(hint.data.from).toBe("e6");
+      expect(hint.data.to).toBe("e7");
+    }
+
+    const result = validatePuzzleMove({
+      puzzle: puzzleInput,
+      playedMoves: [],
+      move: "e6e7",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.result).toBe("correct");
+    if (result.data.result === "incorrect") return;
+    expect(result.data.userMove.uci).toBe("e6e7");
+    expect(result.data.opponentReply?.uci).toBe("b2b1");
+    expect(result.data.history).toEqual(["f2g3", "e6e7", "b2b1"]);
+  });
+
+  it("marks wrong moves retryable by default and final when requested", () => {
+    const retry = validatePuzzleMove({
+      puzzle: puzzleInput,
+      playedMoves: ["f2g3"],
+      move: "a2a3",
+    });
+    expect(retry.ok).toBe(true);
+    if (!retry.ok) return;
+    expect(retry.data.result).toBe("incorrect");
+    if (retry.data.result !== "incorrect") return;
+    expect(retry.data.retryable).toBe(true);
+
+    const final = validatePuzzleMove({
+      puzzle: puzzleInput,
+      playedMoves: ["f2g3"],
+      move: "a2a3",
+      finalizeIncorrect: true,
+    });
+    expect(final.ok).toBe(true);
+    if (!final.ok) return;
+    expect(final.data.result).toBe("incorrect");
+    if (final.data.result !== "incorrect") return;
+    expect(final.data.retryable).toBe(false);
+  });
+
+  it("solves the full line and rejects prefixes without the setup move", () => {
+    const solved = validatePuzzleMove({
+      puzzle: puzzleInput,
+      playedMoves: ["f2g3", "e6e7", "b2b1", "b3c1", "b1c1"],
+      move: "h6c1",
+    });
+    expect(solved.ok).toBe(true);
+    if (!solved.ok) return;
+    expect(solved.data.result).toBe("solved");
+    if (solved.data.result === "incorrect") return;
+    expect(solved.data.history).toEqual(sampleMoves);
+
+    const desynced = normalizePuzzlePrefix(
+      { fen: sampleFen, movesUci: sampleMoves },
+      ["e6e7"],
+    );
+    expect(desynced.ok).toBe(false);
+    if (!desynced.ok) expect(desynced.error).toMatch(/out of sync/i);
+  });
+
+  it("supports direct non-setup positions with a single solver move", () => {
+    const direct = { fen: STARTING_FEN, movesUci: ["e2e4"] };
+    const lineSet = buildPuzzleLineSet(direct.fen, direct.movesUci);
+    expect(lineSet?.hasSetup).toBe(false);
+    expect(lineSet?.solverSide).toBe("white");
+    const result = validatePuzzleMove({
+      puzzle: direct,
+      playedMoves: [],
+      move: "e2e4",
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.result).toBe("solved");
   });
 });

@@ -307,3 +307,26 @@ export function identifyOpening(
     matchedPlies: best.moves.length,
   };
 }
+
+/**
+ * True when the move sequence is still inside some verified opening book
+ * line (i.e. a legal prefix of a known opening). Useful for classifying
+ * opening-book moves while a game is in the book.
+ */
+export function matchesOpeningBookPrefix(
+  moves: readonly string[],
+): boolean {
+  const normalized = moves.map(normalizeSanForBook);
+  return OPENING_BOOK.some(
+    (entry) =>
+      normalized.length <= entry.moves.length &&
+      normalized.every((move, index) => entry.moves[index] === move),
+  );
+}
+
+/** Number of plies of the game that match the longest named opening line. */
+export function openingBookMatchedPlies(
+  moves: readonly string[],
+): number {
+  return identifyOpening(moves)?.matchedPlies ?? 0;
+}

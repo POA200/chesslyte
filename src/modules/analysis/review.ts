@@ -1,3 +1,4 @@
+import { Chess } from "chess.js";
 import {
   ChessGame,
   getStatusForFen,
@@ -20,8 +21,12 @@ import type {
 import { identifyOpening, type OpeningMatch } from "./openings";
 
 export type MoveClassification =
+  | "brilliant"
+  | "great"
   | "best"
+  | "excellent"
   | "good"
+  | "book"
   | "inaccuracy"
   | "mistake"
   | "blunder";
@@ -54,6 +59,31 @@ export const DEFAULT_REVIEW_SETTINGS: ReviewSettings = {
 };
 
 export const ACCURACY_METHOD_ID = "winprob-logistic-v1";
+
+/**
+ * Documented move classification rules. All evaluation comparisons use the
+ * mover's perspective, with mate scores mapped to +/-mateScoreCp.
+ *
+ * 1. Book: the move is inside the longest named opening line matched by the
+ *    game (verified opening book prefix, never guessed from move number).
+ * 2. Brilliant (!!): engine-best move that sacrifices material (moved piece
+ *    value exceeds captured value by at least 2 points and lands on a square
+ *    attacked by the opponent), turning a non-winning position into a clearly
+ *    winning one.
+ * 3. Great (!): engine-best move that turns a non-winning position into a
+ *    clearly winning one (>= 150 cp or a forced mate) without a sacrifice.
+ * 4. Best (star): the engine's top choice.
+ * 5. Excellent (check): a non-best move losing at most 10 cp.
+ * 6. Good: a non-best move below the inaccuracy threshold.
+ * 7. Inaccuracy (?!) / Mistake (?) / Blunder (??): centipawn loss at or above
+ *    the configured thresholds.
+ * 8. Missed win: flag on a non-best move from a winning position (>= 150 cp
+ *    or forced mate) that drops at least the inaccuracy threshold or loses the
+ *    forced mate. It is shown alongside the move's classification.
+ */
+export const CLASSIFICATION_RULES_DESCRIPTION =
+  "Book moves come from the verified opening book. Brilliant moves are sound material sacrifices that turn a non-winning position into a winning one. Great moves are engine-best moves that turn a non-winning position into a clearly winning one without sacrificing material. Best is the engine top choice; Excellent loses at most 10 cp; Good stays below the inaccuracy threshold. Inaccuracy, Mistake, and Blunder follow the configured centipawn-loss thresholds from the mover's perspective. A Missed win flags a winning position that was let slip.";
+
 
 export const ACCURACY_METHOD_DESCRIPTION =
   "Per-move win probability = 100 / (1 + exp(-0.00368208 × centipawns)) from the mover's perspective. Per-move accuracy = clamp(103.1668 × exp(-0.04354 × (winProbBefore - winProbAfter)) - 3.1669, 0, 100). Centipawn loss compares the engine score before the move with the score after the move (both from the mover's perspective); forced mates map to ±mateScoreCp. A side's accuracy is the arithmetic mean of its reviewed moves' accuracies.";
@@ -112,6 +142,7 @@ export interface GameMoveReview {
   accuracy: number;
   classification: MoveClassification;
   isBestMove: boolean;
+  isBookMove: boolean;
   /**
    * True when the mover was winning (>= winningThresholdCp or had a forced
    * mate) and chose a non-best move that dropped at least the inaccuracy
@@ -154,6 +185,8 @@ export interface ReviewGameOptions {
   settings?: Partial<ReviewSettings>;
   analyze: PositionAnalyzer;
   onProgress?: (progress: ReviewProgress) => void;
+  /** Called after each scored move so the UI can show partial results. */
+  onReviewUpdate?: (review: GameReview) => void;
   signal?: AbortSignal;
 }
 
@@ -283,19 +316,71 @@ async function evaluatePosition(
   };
 }
 
-function classifyMove({
+const PIECE_VALUES: Record<string, number> = {
+  p: 1,
+  n: 3,
+  b: 3,
+  r: 5,
+  q: 9,
+  k: 0,
+};
+
+function isMaterialSacrifice(record: GameMoveRecord): boolean {
+  try {
+    const before = new Chess(record.fenBefore);
+    const source = before.get(record.from);
+    const target = before.get(record.to);
+    const movedValue = source ? PIECE_VALUES[source.type] ?? 0 : 0;
+    const capturedValue = target ? PIECE_VALUES[target.type] ?? 0 : 0;
+    if (movedValue - capturedValue < 2) return false;
+    const after = new Chess(record.fenAfter);
+    const opponent = record.color === "white" ? "b" : "w";
+    return after.isAttacked(record.to, opponent);
+  } catch {
+    return false;
+  }
+}
+
+export function classifyReviewMove({
   cpLoss,
   isBestMove,
+  isBookMove = false,
+  record,
+  before,
+  after,
   classificationThresholds,
+  winningThresholdCp = 150,
 }: {
   cpLoss: number;
   isBestMove: boolean;
+  isBookMove?: boolean;
+  record: GameMoveRecord;
+  before: EvaluatedPosition;
+  after: EvaluatedPosition;
   classificationThresholds: Pick<
     ReviewSettings,
     "inaccuracyThresholdCp" | "mistakeThresholdCp" | "blunderThresholdCp"
   >;
+  winningThresholdCp?: number;
 }): MoveClassification {
-  if (isBestMove) return "best";
+  if (isBookMove) return "book";
+  if (isBestMove) {
+    const moverSign = record.color === "white" ? 1 : -1;
+    const beforeMateForMover =
+      before.score.type === "mate" && before.score.value * moverSign > 0;
+    const afterMateForMover =
+      (after.score.type === "mate" && after.score.value * moverSign > 0) ||
+      (after.terminal === "checkmate" && after.winner === record.color);
+    const beforeCp = before.whiteCp * moverSign;
+    const afterCp = after.whiteCp * moverSign;
+    const wasWinning = beforeMateForMover || beforeCp >= winningThresholdCp;
+    const nowWinning = afterMateForMover || afterCp >= winningThresholdCp;
+    if (!wasWinning && nowWinning) {
+      return isMaterialSacrifice(record) ? "brilliant" : "great";
+    }
+    return "best";
+  }
+  if (cpLoss <= 10) return "excellent";
   if (cpLoss >= classificationThresholds.blunderThresholdCp) return "blunder";
   if (cpLoss >= classificationThresholds.mistakeThresholdCp) return "mistake";
   if (cpLoss >= classificationThresholds.inaccuracyThresholdCp) {
@@ -314,8 +399,12 @@ function buildSummary(
 ): ReviewSummary {
   const forColor = moves.filter((move) => move.color === color);
   const counts: Record<MoveClassification, number> = {
+    brilliant: 0,
+    great: 0,
     best: 0,
+    excellent: 0,
     good: 0,
+    book: 0,
     inaccuracy: 0,
     mistake: 0,
     blunder: 0,
@@ -369,35 +458,17 @@ function replayMoves(
   return { game, records, fens };
 }
 
-/**
- * Reviews a line of moves by comparing engine evaluations before and after
- * every move. Positions are analyzed once each (N + 1 positions for N moves).
- */
-export async function reviewGameMoves(
-  options: ReviewGameOptions,
-): Promise<GameReview> {
-  const settings = normalizeReviewSettings(options.settings);
-  const { records, fens } = replayMoves(options.initialFen, options.moves);
-  const signal = options.signal;
-  const total = fens.length;
-  const evaluations: EvaluatedPosition[] = [];
-
-  for (let index = 0; index < fens.length; index += 1) {
-    if (signal?.aborted) throw new ReviewCancelledError();
-    const fen = fens[index];
-    options.onProgress?.({
-      completed: index,
-      total,
-      phase: "analyzing",
-      currentFen: fen,
-    });
-    const evaluation = await evaluatePosition(fen, options.analyze, settings, signal);
-    evaluations.push(evaluation);
-  }
-
-  options.onProgress?.({ completed: total, total, phase: "scoring" });
-
-  const reviews: GameMoveReview[] = records.map((record, index) => {
+function buildMoveReviews(input: {
+  records: readonly GameMoveRecord[];
+  evaluations: readonly EvaluatedPosition[];
+  bookMatchedPlies: number;
+  settings: ReviewSettings;
+}): GameMoveReview[] {
+  const { records, evaluations, bookMatchedPlies, settings } = input;
+  const reviews: GameMoveReview[] = [];
+  const moveCount = Math.min(records.length, Math.max(0, evaluations.length - 1));
+  for (let index = 0; index < moveCount; index += 1) {
+    const record = records[index];
     const before = evaluations[index];
     const after = evaluations[index + 1];
     const moverSign = record.color === "white" ? 1 : -1;
@@ -411,13 +482,17 @@ export async function reviewGameMoves(
     const playedUci = normalizeUci(record.uci);
     const bestMoveUci = normalizeUci(before.bestMove);
     const isBestMove =
-      playedUci !== null &&
-      bestMoveUci !== null &&
-      playedUci === bestMoveUci;
-    const classification = classifyMove({
+      playedUci !== null && bestMoveUci !== null && playedUci === bestMoveUci;
+    const isBookMove = index < bookMatchedPlies;
+    const classification = classifyReviewMove({
       cpLoss,
       isBestMove,
+      isBookMove,
+      record,
+      before,
+      after,
       classificationThresholds: settings,
+      winningThresholdCp: Math.max(150, settings.winningThresholdCp),
     });
 
     const beforeMateForMover =
@@ -438,7 +513,7 @@ export async function reviewGameMoves(
       ? uciToSan(before.fen, before.bestMove)
       : null;
 
-    return {
+    reviews.push({
       ply: index + 1,
       moveNumber: record.moveNumber,
       color: record.color,
@@ -458,27 +533,98 @@ export async function reviewGameMoves(
       accuracy,
       classification,
       isBestMove,
+      isBookMove,
       missedOpportunity,
-    };
-  });
+    });
+  }
+  return reviews;
+}
 
+function buildGameReview(input: {
+  initialFen: string;
+  reviews: readonly GameMoveReview[];
+  opening: OpeningMatch | null;
+  settings: ReviewSettings;
+}): GameReview {
+  const { initialFen, reviews, opening, settings } = input;
   const white = buildSummary(reviews, "white");
   const black = buildSummary(reviews, "black");
   const overallAccuracy =
     reviews.length > 0
-      ? reviews.reduce((sum, move) => sum + move.accuracy, 0) /
-        reviews.length
+      ? reviews.reduce((sum, move) => sum + move.accuracy, 0) / reviews.length
       : 0;
-
   return {
-    initialFen: fens[0],
-    moves: reviews,
+    initialFen,
+    moves: [...reviews],
     white,
     black,
     overallAccuracy,
-    opening: identifyOpening(records.map((record) => record.san)),
+    opening,
     settings,
     accuracyMethod: ACCURACY_METHOD_ID,
     accuracyMethodDescription: ACCURACY_METHOD_DESCRIPTION,
   };
+}
+
+/**
+ * Reviews a line of moves by comparing engine evaluations before and after
+ * every move. Positions are analyzed once each (N + 1 positions for N moves).
+ * Optional `onReviewUpdate` streams partial reviews as positions complete.
+ */
+export async function reviewGameMoves(
+  options: ReviewGameOptions,
+): Promise<GameReview> {
+  const settings = normalizeReviewSettings(options.settings);
+  const { records, fens } = replayMoves(options.initialFen, options.moves);
+  const opening = identifyOpening(records.map((record) => record.san));
+  const bookMatchedPlies = opening?.matchedPlies ?? 0;
+  const signal = options.signal;
+  const total = fens.length;
+  const evaluations: EvaluatedPosition[] = [];
+
+  for (let index = 0; index < fens.length; index += 1) {
+    if (signal?.aborted) throw new ReviewCancelledError();
+    const fen = fens[index];
+    options.onProgress?.({
+      completed: index,
+      total,
+      phase: "analyzing",
+      currentFen: fen,
+    });
+    const evaluation = await evaluatePosition(fen, options.analyze, settings, signal);
+    evaluations.push(evaluation);
+    if (options.onReviewUpdate && index >= 1) {
+      const partialReviews = buildMoveReviews({
+        records,
+        evaluations,
+        bookMatchedPlies,
+        settings,
+      });
+      options.onReviewUpdate(
+        buildGameReview({
+          initialFen: fens[0],
+          reviews: partialReviews,
+          opening,
+          settings,
+        }),
+      );
+    }
+  }
+
+  options.onProgress?.({ completed: total, total, phase: "scoring" });
+
+  const reviews = buildMoveReviews({
+    records,
+    evaluations,
+    bookMatchedPlies,
+    settings,
+  });
+  const review = buildGameReview({
+    initialFen: fens[0],
+    reviews,
+    opening,
+    settings,
+  });
+  options.onReviewUpdate?.(review);
+  return review;
 }

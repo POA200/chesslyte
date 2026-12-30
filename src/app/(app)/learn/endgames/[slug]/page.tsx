@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AcademyNav } from "@/components/academy/academy-nav";
 import { AcademyLessonDetail } from "@/components/academy/academy-lesson-detail";
 import {
   getAcademyLessonDetail,
@@ -28,10 +27,5 @@ export default async function EndgameLessonPage({
   const lesson = await getAcademyLessonDetail("endgame", slug, user.id);
   if (!lesson) notFound();
 
-  return (
-    <div className="space-y-5">
-      <AcademyNav />
-      <AcademyLessonDetail lesson={lesson} />
-    </div>
-  );
+  return <AcademyLessonDetail lesson={lesson} />;
 }

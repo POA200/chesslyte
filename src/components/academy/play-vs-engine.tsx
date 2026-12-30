@@ -10,10 +10,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
-  Cpu,
   Lightbulb,
-  Loader2,
-  Play,
   RefreshCw,
   RotateCcw,
   Target,
@@ -22,18 +19,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { EnginePanel } from "@/components/analysis/engine-panel";
-import { EvaluationBar } from "@/components/analysis/evaluation-bar";
-import { BoardControls } from "@/components/chess/board-controls";
+import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import { BOARD_THEMES } from "@/components/chess/board-theme";
-import { ChessBoardView } from "@/components/chess/chess-board-view";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
+import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { MasteryDots } from "@/components/academy/mastery-dots";
 import { academyTrackBase } from "@/components/academy/links";
 import { usePositionAnalysis } from "@/hooks/use-position-analysis";
@@ -162,7 +153,7 @@ export function PlayVsEngine({
   const [engineRetry, setEngineRetry] = useState(0);
   const [engineSkill, setEngineSkill] = useState(baseEngine.skillLevel);
   const [hintsShown, setHintsShown] = useState(0);
-  const [orientation, setOrientation] = useState<"white" | "black">(
+  const orientationState = useBoardOrientation(
     userColor === "w" ? "white" : "black",
   );
   const [elapsed, setElapsed] = useState(0);
@@ -654,428 +645,384 @@ export function PlayVsEngine({
   const engineErrorText = engineError ?? stockfish.error ?? liveAnalysis.error;
   const base = academyTrackBase("endgame");
 
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Link
-          href={`/learn/endgames/${lessonSlug}`}
-          className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to lesson
-        </Link>
-        <Badge variant="outline">{lessonTitle}</Badge>
-        <Badge variant="outline">
-          {ACADEMY_OBJECTIVE_LABELS[exercise.objectiveType]}
-        </Badge>
-        <Badge variant="outline">You play {userSideLabel}</Badge>
-      </div>
+  const annotationsForBoard = useMemo(() => {
+    if (!arrows || arrows.length === 0) return null;
+    return {
+      arrows: arrows.map((arrow) => ({
+        from: arrow.startSquare as Square,
+        to: arrow.endSquare as Square,
+        color: arrow.color,
+      })),
+    };
+  }, [arrows]);
 
-      <Card size="sm" className="border-primary/25 bg-primary/5 shadow-none">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Target className="size-4 text-primary" aria-hidden="true" />
-            Your task
-          </CardTitle>
-          <CardDescription>{exercise.prompt}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <p className="text-sm font-medium text-foreground">{exercise.objective}</p>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {ACADEMY_EVALUATION_NOTES[exercise.evaluationKind]}
-          </p>
-        </CardContent>
-      </Card>
-
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-        <div className="min-w-0 space-y-4">
-          <div className="flex items-stretch gap-3 sm:gap-4">
-            <EvaluationBar
-              score={evaluationScore}
-              orientation={orientation}
-              isAnalyzing={
-                engineBusy ||
-                (active && isUserTurn && liveAnalysis.isAnalyzing)
-              }
-              terminalLabel={terminalLabel}
-              terminalOutcome={terminalOutcome}
-              className="py-0.5"
-            />
-            <div className="mx-auto min-w-0 max-w-[44rem] flex-1">
-              <ChessBoardView
-                fen={fen}
-                orientation={orientation}
-                onMove={handleUserMove}
-                interactive={canInteract}
-                lastMove={lastMove}
-                arrows={arrows}
-                boardTheme="forest"
-                showAnimations
-              />
-            </div>
-          </div>
-
-          <div className="mx-auto flex w-full max-w-[44rem] flex-wrap items-center gap-2">
-            <BoardControls
-              orientation={orientation}
-              onFlip={() =>
-                setOrientation((value) =>
-                  value === "white" ? "black" : "white",
-                )
-              }
-              onReset={handleReset}
-              className="flex-1"
-            />
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium tabular-nums text-muted-foreground">
-              <Clock className="size-3.5" aria-hidden="true" />
-              {formatElapsed(elapsed)}
-            </div>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleReset}
-            >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              Restart drill
-            </Button>
-          </div>
-
-          <div className="mx-auto flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3 text-sm">
-            <label
-              htmlFor="endgame-engine-strength"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Opponent strength
-            </label>
-            <select
-              id="endgame-engine-strength"
-              value={engineSkill}
-              disabled={!active || engineBusy}
-              onChange={(event) => setEngineSkill(Number(event.target.value))}
-              className="h-8 rounded-lg border border-input bg-background px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-            >
-              {skillChoices.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <span className="text-xs text-muted-foreground">
-              Used for Stockfish&apos;s replies; the reference analysis uses full
-              strength.
-            </span>
-          </div>
-
-          {active ? (
-            <div
-              aria-live="polite"
-              className={cn(
-                "mx-auto flex w-full max-w-[44rem] items-center gap-2 rounded-xl border p-3 text-sm",
-                isUserTurn && !engineBusy
-                  ? "border-primary/25 bg-primary/5"
-                  : "border-border bg-card text-muted-foreground",
-              )}
-            >
-              {engineBusy || !isUserTurn ? (
-                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Play className="size-4 text-primary" aria-hidden="true" />
-              )}
-              {engineBusy || !isUserTurn
-                ? "Stockfish is thinking…"
-                : `Your move — play as ${userSideLabel}.`}
-            </div>
-          ) : null}
-
-          {engineErrorText && active ? (
-            <div
-              role="alert"
-              className="mx-auto flex w-full max-w-[44rem] flex-wrap items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-            >
-              <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
-              <span className="min-w-0 flex-1">{engineErrorText}</span>
-              <Button
-                type="button"
-                size="xs"
-                variant="outline"
-                onClick={handleRetryEngine}
-              >
-                <RefreshCw className="size-3" aria-hidden="true" />
-                Retry engine
-              </Button>
-            </div>
-          ) : null}
-
-          {result ? (
-            <Card
-              size="sm"
-              className={cn(
-                "mx-auto w-full max-w-[44rem] shadow-none",
-                result.kind === "success"
-                  ? "border-success/35"
-                  : "border-destructive/35",
-              )}
-            >
-              <CardHeader>
-                <div className="flex items-start gap-2.5">
-                  {result.kind === "success" ? (
-                    <CheckCircle2
-                      className="mt-0.5 size-5 shrink-0 text-success"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <XCircle
-                      className="mt-0.5 size-5 shrink-0 text-destructive"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div className="space-y-1">
-                    <CardTitle className="text-base">
-                      {result.kind === "success"
-                        ? "Objective achieved"
-                        : "Not yet — objective not met"}
-                    </CardTitle>
-                    <CardDescription aria-live="polite">
-                      {result.reason}
-                    </CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-                  <span className="rounded-md border border-border px-2 py-1 tabular-nums">
-                    {result.plies} {result.plies === 1 ? "ply" : "plies"} played
-                  </span>
-                  <span className="rounded-md border border-border px-2 py-1 tabular-nums">
-                    Time {formatElapsed(result.timeSeconds)}
-                  </span>
-                  <span className="rounded-md border border-border px-2 py-1">
-                    {result.saveState === "saving"
-                      ? "Saving progress…"
-                      : result.saveState === "saved"
-                        ? "Progress saved"
-                        : result.saveState === "error"
-                          ? "Progress not saved"
-                          : ""}
-                  </span>
-                </div>
-                {result.saveState === "error" ? (
-                  <div
-                    role="alert"
-                    className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive"
-                  >
-                    <p>{result.saveError ?? "Could not save this result."}</p>
-                    {result.kind === "success" ? (
-                      <Button
-                        type="button"
-                        size="xs"
-                        variant="outline"
-                        onClick={retrySaveSuccess}
-                      >
-                        Retry saving progress
-                      </Button>
-                    ) : null}
-                  </div>
-                ) : null}
-                <p className="text-sm leading-relaxed text-foreground">
-                  {exercise.explanation}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleReset}
-                  >
-                    <RotateCcw className="size-4" aria-hidden="true" />
-                    Retry position
-                  </Button>
-                  {result.kind === "success" && nextLesson ? (
-                    <Button asChild>
-                      <Link href={`${base}/${nextLesson.slug}`}>
-                        Next lesson: {nextLesson.title}
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  ) : null}
-                  {result.kind === "success" && !nextLesson ? (
-                    <Button asChild>
-                      <Link href="/learn/endgames">Back to Endgame Academy</Link>
-                    </Button>
-                  ) : null}
-                  <Button asChild variant="ghost">
-                    <Link href={`/learn/endgames/${lessonSlug}`}>
-                      Read the lesson
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ) : null}
-
-          <Card size="sm" className="mx-auto w-full max-w-[44rem] shadow-none">
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-base">Move history</CardTitle>
-                <span className="text-xs text-muted-foreground">
-                  {moves.length} {moves.length === 1 ? "ply" : "plies"}
-                </span>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <MoveHistory
-                entries={historyEntries}
-                currentPly={moves.length > 0 ? moves.length : null}
-                emptyMessage="Make a move on the board to begin the drill."
-                scrollClassName="max-h-56"
-              />
-            </CardContent>
-          </Card>
+  const instruction = (
+    <div className="flex h-full flex-col justify-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-3 py-2 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Badge variant="secondary" className="shrink-0 text-[0.65rem]">
+            <Target className="mr-1 size-3" aria-hidden="true" />
+            {ACADEMY_OBJECTIVE_LABELS[exercise.objectiveType]}
+          </Badge>
+          <p className="truncate text-sm font-semibold">{exercise.objective}</p>
         </div>
+        <div className="flex shrink-0 items-center gap-1.5 text-xs tabular-nums text-muted-foreground">
+          <Clock className="size-3.5" aria-hidden="true" />
+          {formatElapsed(elapsed)}
+        </div>
+      </div>
+      <p className="line-clamp-2 text-xs leading-relaxed text-foreground/90">
+        {exercise.prompt}
+      </p>
+      <p
+        role={result?.kind === "failure" || engineErrorText ? "alert" : "status"}
+        className={cn(
+          "line-clamp-1 text-[0.68rem] font-medium",
+          result?.kind === "failure" || (active && engineErrorText)
+            ? "text-destructive"
+            : result?.kind === "success"
+              ? "text-success"
+              : "text-muted-foreground",
+        )}
+      >
+        {result
+          ? result.reason
+          : active
+            ? engineBusy || !isUserTurn
+              ? "Stockfish is thinking…"
+              : `Your move — play as ${userSideLabel}.`
+            : ACADEMY_EVALUATION_NOTES[exercise.evaluationKind]}
+      </p>
+    </div>
+  );
 
-        <aside className="min-w-0 space-y-4">
-          <EnginePanel
-            status={stockfish.status}
-            info={stockfish.info}
-            error={engineError ?? stockfish.error ?? liveAnalysis.error}
-            snapshot={activeSnapshot}
-            isAnalyzing={
-              engineBusy || (active && isUserTurn && liveAnalysis.isAnalyzing)
-            }
-            fen={fen}
-            bestMoveUci={bestMoveUci}
-            selectedLine={selectedLine}
-            onSelectLine={handleSelectLine}
-            onPlayMove={handlePlayEngineMove}
-            onRetry={handleRetryEngine}
-            onStop={liveAnalysis.stopAnalysis}
-            disabled={!canInteract}
-            gameOverLabel={
-              status.isGameOver
-                ? status.label
-                : phase === "success"
-                  ? "Objective achieved"
-                  : phase === "failed"
-                    ? "Drill attempt ended"
-                    : null
-            }
-          />
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="text-base">Your progress</CardTitle>
-              <CardDescription>
-                Mastery {masteryLabel(progress.mastery)} ({progress.mastery}/5)
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/20 p-2.5">
-                <span className="text-sm font-medium">Mastery</span>
-                <MasteryDots mastery={progress.mastery} showLabel />
-              </div>
-              <dl className="grid grid-cols-2 gap-2 text-sm">
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Attempts</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.attempts}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Completed</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.correct}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Accuracy</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.attempts > 0
-                      ? `${academyAccuracy(progress)}%`
-                      : "—"}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Best time</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.bestTimeSeconds !== null
-                      ? formatElapsed(progress.bestTimeSeconds)
-                      : "—"}
-                  </dd>
-                </div>
-              </dl>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {ACADEMY_MASTERY_DESCRIPTION}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Lightbulb className="size-4 text-primary" aria-hidden="true" />
-                Hints &amp; technique
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <ul className="space-y-2">
-                {exercise.planPoints.map((point, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
-                  >
-                    <span
-                      className="mt-[0.38rem] size-1.5 shrink-0 rounded-full bg-primary/60"
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              {hintsShown > 0 ? (
-                <ul className="space-y-2 border-t border-border pt-3">
-                  {exercise.hints.slice(0, hintsShown).map((hint, index) => (
-                    <li
-                      key={index}
-                      className="rounded-lg border border-border/70 bg-muted/20 p-2.5 text-xs leading-relaxed"
-                    >
-                      {hint}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="w-full"
-                disabled={hintsShown >= exercise.hints.length || !active}
-                onClick={() =>
-                  setHintsShown((value) =>
-                    Math.min(exercise.hints.length, value + 1),
-                  )
-                }
-              >
-                <Lightbulb className="size-3.5" aria-hidden="true" />
-                {hintsShown >= exercise.hints.length
-                  ? "All hints shown"
-                  : `Show hint (${hintsShown + 1}/${exercise.hints.length})`}
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardContent className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-              <Cpu className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-              <p>
-                Stockfish 19 runs locally in a Web Worker. Analysis is superseded
-                when the position changes, and the engine strength selector only
-                changes the opponent&apos;s replies so your reference evaluation
-                stays honest.
-              </p>
-            </CardContent>
-          </Card>
-        </aside>
+  const progressPanel = (
+    <div className="space-y-3 text-sm">
+      <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/20 p-2.5">
+        <span className="text-sm font-medium">Mastery</span>
+        <MasteryDots mastery={progress.mastery} showLabel />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Mastery {masteryLabel(progress.mastery)} ({progress.mastery}/5)
+      </p>
+      <dl className="grid grid-cols-2 gap-2 text-sm">
+        <div className="rounded-lg border border-border/70 p-2.5">
+          <dt className="text-xs text-muted-foreground">Attempts</dt>
+          <dd className="mt-0.5 font-semibold tabular-nums">{progress.attempts}</dd>
+        </div>
+        <div className="rounded-lg border border-border/70 p-2.5">
+          <dt className="text-xs text-muted-foreground">Completed</dt>
+          <dd className="mt-0.5 font-semibold tabular-nums">{progress.correct}</dd>
+        </div>
+        <div className="rounded-lg border border-border/70 p-2.5">
+          <dt className="text-xs text-muted-foreground">Accuracy</dt>
+          <dd className="mt-0.5 font-semibold tabular-nums">
+            {progress.attempts > 0 ? `${academyAccuracy(progress)}%` : "—"}
+          </dd>
+        </div>
+        <div className="rounded-lg border border-border/70 p-2.5">
+          <dt className="text-xs text-muted-foreground">Best time</dt>
+          <dd className="mt-0.5 font-semibold tabular-nums">
+            {progress.bestTimeSeconds !== null
+              ? formatElapsed(progress.bestTimeSeconds)
+              : "—"}
+          </dd>
+        </div>
+      </dl>
+      <p className="text-[0.68rem] leading-relaxed text-muted-foreground">
+        {ACADEMY_MASTERY_DESCRIPTION}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" size="sm" variant="outline" onClick={handleReset}>
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          Restart drill
+        </Button>
+        {result?.kind === "success" && nextLesson ? (
+          <Button asChild size="sm">
+            <Link href={`${base}/${nextLesson.slug}`}>
+              Next lesson
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </Button>
+        ) : null}
+        {result?.kind === "success" && !nextLesson ? (
+          <Button asChild size="sm">
+            <Link href="/learn/endgames">Back to Academy</Link>
+          </Button>
+        ) : null}
+        <Button asChild variant="ghost" size="sm">
+          <Link href={`/learn/endgames/${lessonSlug}`}>Read the lesson</Link>
+        </Button>
       </div>
     </div>
+  );
+
+  const resultPanel = result ? (
+    <div className="space-y-3 text-sm">
+      <div
+        className={cn(
+          "space-y-1 rounded-lg border p-2.5",
+          result.kind === "success"
+            ? "border-success/35 bg-success-soft/40"
+            : "border-destructive/35 bg-destructive/5",
+        )}
+      >
+        <p className="flex items-center gap-2 font-medium">
+          {result.kind === "success" ? (
+            <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
+          ) : (
+            <XCircle className="size-4 text-destructive" aria-hidden="true" />
+          )}
+          {result.kind === "success"
+            ? "Objective achieved"
+            : "Not yet — objective not met"}
+        </p>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {result.reason}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+        <span className="rounded-md border border-border px-2 py-1 tabular-nums">
+          {result.plies} {result.plies === 1 ? "ply" : "plies"} played
+        </span>
+        <span className="rounded-md border border-border px-2 py-1 tabular-nums">
+          Time {formatElapsed(result.timeSeconds)}
+        </span>
+        <span className="rounded-md border border-border px-2 py-1">
+          {result.saveState === "saving"
+            ? "Saving progress…"
+            : result.saveState === "saved"
+              ? "Progress saved"
+              : result.saveState === "error"
+                ? "Progress not saved"
+                : ""}
+        </span>
+      </div>
+      {result.saveState === "error" ? (
+        <div
+          role="alert"
+          className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive"
+        >
+          <p>{result.saveError ?? "Could not save this result."}</p>
+          {result.kind === "success" ? (
+            <Button type="button" size="xs" variant="outline" onClick={retrySaveSuccess}>
+              Retry saving progress
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="leading-relaxed">{exercise.explanation}</p>
+    </div>
+  ) : null;
+
+  const engineStrengthSelect = (
+    <label className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <span>Opponent strength</span>
+      <select
+        value={engineSkill}
+        disabled={!active || engineBusy}
+        onChange={(event) => setEngineSkill(Number(event.target.value))}
+        className="h-8 rounded-lg border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+      >
+        {skillChoices.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  const hintsPanel = (
+    <div className="space-y-3 text-sm">
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {ACADEMY_EVALUATION_NOTES[exercise.evaluationKind]}
+      </p>
+      {engineStrengthSelect}
+      <ul className="space-y-2">
+        {exercise.planPoints.map((point, index) => (
+          <li key={index} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+            <span className="mt-[0.38rem] size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      {hintsShown > 0 ? (
+        <ul className="space-y-2 border-t border-border pt-3">
+          {exercise.hints.slice(0, hintsShown).map((hint, index) => (
+            <li
+              key={index}
+              className="rounded-lg border border-border/70 bg-muted/20 p-2.5 text-xs leading-relaxed"
+            >
+              {hint}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="w-full"
+        disabled={hintsShown >= exercise.hints.length || !active}
+        onClick={() =>
+          setHintsShown((value) => Math.min(exercise.hints.length, value + 1))
+        }
+      >
+        <Lightbulb className="size-3.5" aria-hidden="true" />
+        {hintsShown >= exercise.hints.length
+          ? "All hints shown"
+          : `Show hint (${hintsShown + 1}/${exercise.hints.length})`}
+      </Button>
+    </div>
+  );
+
+  const enginePanelContent = (
+    <div className="space-y-3">
+      {engineErrorText && active ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive"
+        >
+          <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1">{engineErrorText}</span>
+          <Button type="button" size="xs" variant="outline" onClick={handleRetryEngine}>
+            <RefreshCw className="size-3" aria-hidden="true" />
+            Retry
+          </Button>
+        </div>
+      ) : null}
+      <EnginePanel
+        status={stockfish.status}
+        info={stockfish.info}
+        error={engineError ?? stockfish.error ?? liveAnalysis.error}
+        snapshot={activeSnapshot}
+        isAnalyzing={engineBusy || (active && isUserTurn && liveAnalysis.isAnalyzing)}
+        fen={fen}
+        bestMoveUci={bestMoveUci}
+        selectedLine={selectedLine}
+        onSelectLine={handleSelectLine}
+        onPlayMove={handlePlayEngineMove}
+        onRetry={handleRetryEngine}
+        onStop={liveAnalysis.stopAnalysis}
+        disabled={!canInteract}
+        gameOverLabel={
+          status.isGameOver
+            ? status.label
+            : phase === "success"
+              ? "Objective achieved"
+              : phase === "failed"
+                ? "Drill attempt ended"
+                : null
+        }
+      />
+    </div>
+  );
+
+  const movesPanel = (
+    <div className="space-y-3">
+      <MoveHistory
+        entries={historyEntries}
+        currentPly={moves.length > 0 ? moves.length : null}
+        emptyMessage="Make a move on the board to begin the drill."
+        scrollClassName="max-h-[50vh]"
+      />
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" size="sm" variant="outline" onClick={handleReset}>
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          Restart drill
+        </Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <UniversalChessWorkspace
+      fen={fen}
+      orientation={orientationState.orientation}
+      onFlip={orientationState.flip}
+      isManualOrientation={orientationState.isManual}
+      onReturnToAutoOrientation={orientationState.resetToAuto}
+      onMove={handleUserMove}
+      interactive={canInteract}
+      lastMove={lastMove}
+      annotations={annotationsForBoard}
+      evaluation={{
+        score: evaluationScore,
+        isAnalyzing: engineBusy || (active && isUserTurn && liveAnalysis.isAnalyzing),
+        engineLoading: stockfish.status === "loading",
+        engineUnavailable: stockfish.status === "error",
+        terminalLabel,
+        terminalOutcome,
+      }}
+      instruction={instruction}
+      topBar={
+        <div className="flex min-w-0 items-center gap-2">
+          <Button asChild variant="ghost" size="icon-sm" className="shrink-0 rounded-xl" title="Back to lesson">
+            <Link href={`/learn/endgames/${lessonSlug}`} aria-label="Back to lesson">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+          <p className="truncate text-sm font-semibold">Drill · {lessonTitle}</p>
+          <Badge variant="outline" className="hidden shrink-0 text-[0.62rem] sm:inline-flex">
+            You play {userSideLabel}
+          </Badge>
+        </div>
+      }
+      topBarActions={
+        <Button asChild size="sm" variant="outline" className="h-9 rounded-xl">
+          <Link href={`/learn/endgames/${lessonSlug}`}>
+            <span className="hidden sm:inline">Lesson</span>
+            <ArrowRight className="size-3.5 sm:hidden" aria-hidden="true" />
+          </Link>
+        </Button>
+      }
+      controls={{
+        onReset: handleReset,
+        resetLabel: "Restart drill",
+      }}
+      sidePanel={
+        <div className="space-y-4">
+          {progressPanel}
+          {resultPanel ? (
+            <div className="border-t border-border pt-3">{resultPanel}</div>
+          ) : null}
+        </div>
+      }
+      sidePanelTitle="Drill workspace"
+      panels={[
+        {
+          id: "result",
+          label: "Result & progress",
+          description: "Objective status, mastery, and saving state",
+          content: (
+            <div className="space-y-4">
+              {resultPanel}
+              {progressPanel}
+            </div>
+          ),
+        },
+        {
+          id: "hints",
+          label: "Hints & technique",
+          description: "Plan points, hints, and opponent strength",
+          icon: <Lightbulb className="size-4" aria-hidden="true" />,
+          content: hintsPanel,
+        },
+        {
+          id: "engine",
+          label: "Engine analysis",
+          description: "Stockfish reference analysis",
+          content: enginePanelContent,
+        },
+        {
+          id: "moves",
+          label: "Move history",
+          description: "Moves played in this drill",
+          content: movesPanel,
+        },
+      ]}
+      menuTitle={`Drill · ${lessonTitle}`}
+    />
   );
 }

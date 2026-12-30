@@ -42,6 +42,7 @@ export interface PuzzleOutcome {
   hintsUsed: number;
   timeSeconds: number;
   wrongMove: { san: string; from: Square; to: Square } | null;
+  wrongAttempts?: number;
 }
 
 export interface UsePuzzleAttemptOptions {
@@ -50,6 +51,11 @@ export interface UsePuzzleAttemptOptions {
   sessionId?: string | null;
   onFinished?: (outcome: PuzzleOutcome) => void;
   onCorrectStep?: () => void;
+  /**
+   * When true (default) incorrect moves snap back and the solver can try
+   * again. Rush/Survival pass false so a wrong move ends that puzzle.
+   */
+  allowRetry?: boolean;
 }
 
 function createToken(): string {
@@ -64,18 +70,41 @@ function createToken(): string {
   );
 }
 
+function initialSetupHistory(puzzle: PuzzleClientPayload): MoveHistoryEntry[] {
+  if (!puzzle.setupMove) return [];
+  return [
+    {
+      ply: 1,
+      moveNumber: puzzle.setupMove.moveNumber,
+      color: puzzle.setupMove.color,
+      san: puzzle.setupMove.san,
+    },
+  ];
+}
+
 export function usePuzzleAttempt({
   puzzle,
   mode,
   sessionId = null,
   onFinished,
   onCorrectStep,
+  allowRetry = true,
 }: UsePuzzleAttemptOptions) {
-  const [fen, setFen] = useState(puzzle.fen);
-  const [lastMove, setLastMove] = useState<{ from: Square; to: Square } | null>(
-    null,
+  const [initialHistory] = useState<MoveHistoryEntry[]>(() =>
+    initialSetupHistory(puzzle),
   );
-  const [history, setHistory] = useState<MoveHistoryEntry[]>([]);
+  const [fen, setFen] = useState(() => puzzle.setupFen || puzzle.fen);
+  const [lastMove, setLastMove] = useState<{ from: Square; to: Square } | null>(
+    () =>
+      puzzle.setupMove
+        ? {
+            from: puzzle.setupMove.from as Square,
+            to: puzzle.setupMove.to as Square,
+          }
+        : null,
+  );
+  const [history, setHistory] = useState<MoveHistoryEntry[]>(initialHistory);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   const [status, setStatus] = useState<PuzzleAttemptStatus>("ready");
   const [feedback, setFeedback] = useState<PuzzleFeedback | null>(null);
   const [hint, setHint] = useState<{ from: Square; to: Square; san: string } | null>(
@@ -88,8 +117,11 @@ export function usePuzzleAttempt({
   const [outcome, setOutcome] = useState<PuzzleOutcome | null>(null);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
-  const playedMovesRef = useRef<string[]>([]);
-  const historyRef = useRef<MoveHistoryEntry[]>([]);
+  const playedMovesRef = useRef<string[]>(
+    puzzle.setupMove ? [puzzle.setupMove.uci] : [],
+  );
+  const historyRef = useRef<MoveHistoryEntry[]>(initialHistory);
+  const wrongMovesRef = useRef<string[]>([]);
   const hintsUsedRef = useRef(0);
   const busyRef = useRef(false);
   const mountedRef = useRef(true);
@@ -166,6 +198,8 @@ export function usePuzzleAttempt({
         timeSpentSeconds: elapsedNow(),
         hintsUsed: hintsUsedRef.current,
         sessionId,
+        finalizeIncorrect: !allowRetry,
+        wrongMoves: wrongMovesRef.current,
       })
         .then((result) => {
           if (!mountedRef.current) return;
@@ -180,6 +214,17 @@ export function usePuzzleAttempt({
           }
           const data = result.data;
           if (data.result === "incorrect") {
+            if (data.retryable) {
+              busyRef.current = false;
+              setStatus("ready");
+              wrongMovesRef.current = [...wrongMovesRef.current, uci];
+              setWrongAttempts((count) => count + 1);
+              setFeedback({
+                kind: "error",
+                text: `Not the solution — ${data.userMove.san} is not the best move. Try again.`,
+              });
+              return;
+            }
             busyRef.current = false;
             setHint(null);
             const nextSolution = data.solution ?? null;
@@ -210,6 +255,7 @@ export function usePuzzleAttempt({
               hintsUsed: hintsUsedRef.current,
               timeSeconds: elapsedNow(),
               wrongMove: wrong,
+              wrongAttempts: wrongAttempts,
             };
             finishWithOutcome(nextOutcome);
             return;
@@ -262,6 +308,7 @@ export function usePuzzleAttempt({
               hintsUsed: hintsUsedRef.current,
               timeSeconds: elapsedNow(),
               wrongMove: null,
+              wrongAttempts,
             };
             finishWithOutcome(nextOutcome);
           };
@@ -331,7 +378,19 @@ export function usePuzzleAttempt({
         });
       return true;
     },
-    [elapsedNow, fen, finishWithOutcome, lastMove, mode, puzzle, sessionId, setHistoryBoth, status],
+    [
+      allowRetry,
+      elapsedNow,
+      fen,
+      finishWithOutcome,
+      lastMove,
+      mode,
+      puzzle,
+      sessionId,
+      setHistoryBoth,
+      status,
+      wrongAttempts,
+    ],
   );
 
   const requestHint = useCallback(async () => {
@@ -417,9 +476,10 @@ export function usePuzzleAttempt({
       hintsUsed: hintsUsedRef.current,
       timeSeconds: elapsedNow(),
       wrongMove: null,
+      wrongAttempts,
     };
     finishWithOutcome(nextOutcome);
-  }, [elapsedNow, finishWithOutcome, lastMove, mode, puzzle, sessionId, status]);
+  }, [elapsedNow, finishWithOutcome, lastMove, mode, puzzle, sessionId, status, wrongAttempts]);
 
   return {
     fen,
@@ -429,6 +489,7 @@ export function usePuzzleAttempt({
     feedback,
     hint,
     hintsUsed,
+    wrongAttempts,
     solution,
     rating,
     progress,

@@ -1,14 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Chess } from "chess.js";
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Cpu,
-  Loader2,
-  Play,
   RefreshCw,
   RotateCcw,
 } from "lucide-react";
@@ -17,14 +16,11 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { EnginePanel } from "@/components/analysis/engine-panel";
-import { EvaluationBar } from "@/components/analysis/evaluation-bar";
-import { BoardControls } from "@/components/chess/board-controls";
 import { BOARD_THEMES } from "@/components/chess/board-theme";
-import { ChessBoardView } from "@/components/chess/chess-board-view";
+import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { usePositionAnalysis } from "@/hooks/use-position-analysis";
 import { useStockfish } from "@/hooks/use-stockfish";
@@ -73,8 +69,10 @@ export interface PlaygroundPosition {
 
 export function MiddlegamePlayground({
   positions,
+  queueContent,
 }: {
   positions: PlaygroundPosition[];
+  queueContent?: ReactNode;
 }) {
   const initial = positions[0];
   const [selectedSlug, setSelectedSlug] = useState(initial?.slug ?? "");
@@ -91,8 +89,8 @@ export function MiddlegamePlayground({
   const [engineRetry, setEngineRetry] = useState(0);
   const [engineSkill, setEngineSkill] = useState(8);
   const [compact, setCompact] = useState(false);
-  const [orientation, setOrientation] = useState<"white" | "black">(
-    initial ? (sideToMoveFromFen(initial.fen) === "black" ? "black" : "white") : "white",
+  const orientationState = useBoardOrientation(
+    startFen ? sideToMoveFromFen(startFen) : "white",
   );
   const [selectedLineState, setSelectedLineState] = useState<{
     line: number;
@@ -343,11 +341,23 @@ export function MiddlegamePlayground({
     const next = positions.find((item) => item.slug === slug);
     if (!next) return;
     setSelectedSlug(slug);
-    setOrientation(
-      sideToMoveFromFen(next.fen) === "black" ? "black" : "white",
-    );
     resetPosition(next.fen);
   };
+
+  const canInteract =
+    isUserTurn && !engineBusy && !status.isGameOver && !engineError;
+  const engineErrorText = engineError ?? stockfish.error ?? liveAnalysis.error;
+
+  const annotationsForBoard = useMemo(() => {
+    if (!arrows || arrows.length === 0) return null;
+    return {
+      arrows: arrows.map((arrow) => ({
+        from: arrow.startSquare as Square,
+        to: arrow.endSquare as Square,
+        color: arrow.color,
+      })),
+    };
+  }, [arrows]);
 
   if (!initial) {
     return (
@@ -360,234 +370,255 @@ export function MiddlegamePlayground({
     );
   }
 
-  const canInteract =
-    isUserTurn && !engineBusy && !status.isGameOver && !engineError;
-  const engineErrorText = engineError ?? stockfish.error ?? liveAnalysis.error;
-
-  return (
-    <div className="space-y-4">
-      <div className="grid gap-3 rounded-xl border border-border bg-card p-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-        <div className="space-y-1">
-          <label
-            htmlFor="middle-playground-position"
-            className="text-xs font-medium text-muted-foreground"
-          >
-            Starting position
-          </label>
-          <select
-            id="middle-playground-position"
-            value={selectedSlug}
-            onChange={(event) => handleSelectPosition(event.target.value)}
-            className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {positions.map((position) => (
-              <option key={position.slug} value={position.slug}>
-                {position.title}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex flex-wrap items-end gap-2">
-          <div className="space-y-1">
-            <label
-              htmlFor="middle-playground-strength"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Engine strength
-            </label>
-            <select
-              id="middle-playground-strength"
-              value={engineSkill}
-              disabled={engineBusy}
-              onChange={(event) => setEngineSkill(Number(event.target.value))}
-              className="h-9 rounded-lg border border-input bg-background px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-            >
-              {ENGINE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => resetPosition(startFen)}
-          >
-            <RotateCcw className="size-3.5" aria-hidden="true" />
-            Reset
-          </Button>
-          {selected ? (
-            <Button asChild size="sm" variant="outline">
-              <Link href={`/learn/middlegame/${selected.slug}/exercise`}>
-                Full exercise
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </Button>
-          ) : null}
-        </div>
-      </div>
-
-      {selected ? (
-        <div className="rounded-xl border border-primary/25 bg-primary/5 p-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline">
-              You play {userColor === "white" ? "White" : "Black"}
-            </Badge>
-            {status.isGameOver ? (
-              <Badge variant="outline">{status.label}</Badge>
-            ) : null}
-          </div>
-          <p className="mt-1.5 text-sm leading-relaxed text-foreground">
-            {selected.prompt}
+  const instruction = (
+    <div className="flex h-full flex-col justify-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-3 py-2 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Badge variant="secondary" className="shrink-0 text-[0.65rem]">
+            You play {userColor === "white" ? "White" : "Black"}
+          </Badge>
+          <p className="truncate text-sm font-semibold">
+            {selected?.title ?? "Middlegame playground"}
           </p>
         </div>
-      ) : null}
+        {status.isGameOver ? (
+          <Badge variant="outline" className="shrink-0">
+            {status.label}
+          </Badge>
+        ) : null}
+      </div>
+      <p className="line-clamp-2 text-xs leading-relaxed text-foreground/90">
+        {selected?.prompt ?? "Choose a study position to explore."}
+      </p>
+      <p
+        role={engineErrorText ? "alert" : "status"}
+        className={cn(
+          "line-clamp-1 text-[0.68rem] font-medium",
+          engineErrorText
+            ? "text-destructive"
+            : isUserTurn && !engineBusy
+              ? "text-success"
+              : "text-muted-foreground",
+        )}
+      >
+        {engineErrorText
+          ? engineErrorText
+          : engineBusy || !isUserTurn
+            ? "Stockfish is thinking…"
+            : status.isGameOver
+              ? status.label
+              : "Your move — play your idea against Stockfish."}
+      </p>
+    </div>
+  );
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-        <div className="min-w-0 space-y-4">
-          <div className="flex items-stretch gap-3 sm:gap-4">
-            <EvaluationBar
-              score={evaluationScore}
-              orientation={orientation}
-              isAnalyzing={!engineBusy && liveAnalysis.isAnalyzing}
-              terminalLabel={terminalLabel}
-              terminalOutcome={terminalOutcome}
-              className="py-0.5"
-            />
-            <div className="mx-auto min-w-0 max-w-[44rem] flex-1">
-              <ChessBoardView
-                fen={fen}
-                orientation={orientation}
-                onMove={handleUserMove}
-                interactive={canInteract}
-                lastMove={lastMove}
-                arrows={arrows}
-                boardTheme="forest"
-                showAnimations
-              />
-            </div>
-          </div>
-
-          <div className="mx-auto flex w-full max-w-[44rem] flex-wrap items-center gap-2">
-            <BoardControls
-              orientation={orientation}
-              onFlip={() =>
-                setOrientation((value) =>
-                  value === "white" ? "black" : "white",
-                )
-              }
-              onReset={() => resetPosition(startFen)}
-              className="flex-1"
-            />
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium",
-                isUserTurn && !engineBusy
-                  ? "text-foreground"
-                  : "text-muted-foreground",
-              )}
-              aria-live="polite"
-            >
-              {engineBusy || !isUserTurn ? (
-                <>
-                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-                  Stockfish thinking…
-                </>
-              ) : status.isGameOver ? (
-                "Game over"
-              ) : (
-                <>
-                  <Play className="size-3.5" aria-hidden="true" />
-                  Your move
-                </>
-              )}
-            </span>
-          </div>
-
-          {engineErrorText ? (
-            <div
-              role="alert"
-              className="mx-auto flex w-full max-w-[44rem] flex-wrap items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-            >
-              <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
-              <span className="min-w-0 flex-1">{engineErrorText}</span>
-              <Button
-                type="button"
-                size="xs"
-                variant="outline"
-                onClick={() => {
-                  setEngineError(null);
-                  setEngineRetry((value) => value + 1);
-                  void stockfish.retry();
-                }}
-              >
-                <RefreshCw className="size-3" aria-hidden="true" />
-                Retry engine
-              </Button>
-            </div>
-          ) : null}
-
-          <Card size="sm" className="mx-auto w-full max-w-[44rem] shadow-none">
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-base">Moves</CardTitle>
-                <span className="text-xs text-muted-foreground">
-                  {moves.length} {moves.length === 1 ? "ply" : "plies"}
-                </span>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <MoveHistory
-                entries={historyEntries}
-                currentPly={moves.length > 0 ? moves.length : null}
-                emptyMessage="Make a move on the board; Stockfish replies automatically."
-                scrollClassName="max-h-52"
-              />
-            </CardContent>
-          </Card>
-        </div>
-
-        <aside className="min-w-0 space-y-4">
-          <EnginePanel
-            status={stockfish.status}
-            info={stockfish.info}
-            error={engineErrorText ?? liveAnalysis.error}
-            snapshot={activeSnapshot}
-            isAnalyzing={
-              engineBusy || (!engineBusy && isUserTurn && liveAnalysis.isAnalyzing)
-            }
-            fen={fen}
-            bestMoveUci={bestMoveUci}
-            selectedLine={selectedLine}
-            onSelectLine={handleSelectLine}
-            onPlayMove={(uci) => {
-              if (!canInteract) return;
-              const input = parseUciMove(uci);
-              if (input) handleUserMove(input);
-            }}
-            onRetry={() => {
+  const setupPanel = (
+    <div className="space-y-3">
+      <div className="space-y-1">
+        <label
+          htmlFor="middle-playground-position"
+          className="text-xs font-medium text-muted-foreground"
+        >
+          Starting position
+        </label>
+        <select
+          id="middle-playground-position"
+          value={selectedSlug}
+          onChange={(event) => handleSelectPosition(event.target.value)}
+          className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {positions.map((position) => (
+            <option key={position.slug} value={position.slug}>
+              {position.title}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="space-y-1">
+        <label
+          htmlFor="middle-playground-strength"
+          className="text-xs font-medium text-muted-foreground"
+        >
+          Engine strength
+        </label>
+        <select
+          id="middle-playground-strength"
+          value={engineSkill}
+          disabled={engineBusy}
+          onChange={(event) => setEngineSkill(Number(event.target.value))}
+          className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+        >
+          {ENGINE_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => resetPosition(startFen)}
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          Reset
+        </Button>
+        {selected ? (
+          <Button asChild size="sm" variant="outline">
+            <Link href={`/learn/middlegame/${selected.slug}/exercise`}>
+              Full exercise
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </Button>
+        ) : null}
+      </div>
+      {engineErrorText ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-2.5 text-xs text-destructive"
+        >
+          <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1">{engineErrorText}</span>
+          <Button
+            type="button"
+            size="xs"
+            variant="outline"
+            onClick={() => {
               setEngineError(null);
               setEngineRetry((value) => value + 1);
               void stockfish.retry();
             }}
-            onStop={liveAnalysis.stopAnalysis}
-            disabled={!canInteract}
-            gameOverLabel={status.isGameOver ? status.label : null}
-          />
-          <Card size="sm" className="shadow-none">
-            <CardContent className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-              <Cpu className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-              <p>
-                Play out any strategic position against Stockfish. The engine
-                runs locally in a Web Worker, so the board stays responsive
-                while it analyses and replies.
-              </p>
-            </CardContent>
-          </Card>
-        </aside>
+          >
+            <RefreshCw className="size-3" aria-hidden="true" />
+            Retry
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+
+  const movesPanel = (
+    <div className="space-y-3">
+      <MoveHistory
+        entries={historyEntries}
+        currentPly={moves.length > 0 ? moves.length : null}
+        emptyMessage="Make a move on the board; Stockfish replies automatically."
+        scrollClassName="max-h-[50vh]"
+      />
+      <div className="flex items-start gap-2 rounded-lg border border-border bg-muted/20 p-2.5 text-xs leading-relaxed text-muted-foreground">
+        <Cpu className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <p>
+          Play out any strategic position against Stockfish. The engine runs
+          locally in a Web Worker, so the board stays responsive while it
+          analyses and replies.
+        </p>
       </div>
     </div>
+  );
+
+  const enginePanelContent = (
+    <EnginePanel
+      status={stockfish.status}
+      info={stockfish.info}
+      error={engineErrorText ?? liveAnalysis.error}
+      snapshot={activeSnapshot}
+      isAnalyzing={engineBusy || (!engineBusy && isUserTurn && liveAnalysis.isAnalyzing)}
+      fen={fen}
+      bestMoveUci={bestMoveUci}
+      selectedLine={selectedLine}
+      onSelectLine={handleSelectLine}
+      onPlayMove={(uci) => {
+        if (!canInteract) return;
+        const input = parseUciMove(uci);
+        if (input) handleUserMove(input);
+      }}
+      onRetry={() => {
+        setEngineError(null);
+        setEngineRetry((value) => value + 1);
+        void stockfish.retry();
+      }}
+      onStop={liveAnalysis.stopAnalysis}
+      disabled={!canInteract}
+      gameOverLabel={status.isGameOver ? status.label : null}
+    />
+  );
+
+  const panels = [
+    {
+      id: "positions",
+      label: "Positions & controls",
+      description: "Choose a study position and engine strength",
+      content: setupPanel,
+    },
+    {
+      id: "engine",
+      label: "Engine analysis",
+      description: "Stockfish candidate lines and evaluation",
+      content: enginePanelContent,
+    },
+    {
+      id: "moves",
+      label: "Move history",
+      description: "Moves played in this study line",
+      content: movesPanel,
+    },
+    ...(queueContent
+      ? [
+          {
+            id: "queue",
+            label: "Exercise queue",
+            description: "All strategic exercises in the academy",
+            content: queueContent,
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <UniversalChessWorkspace
+      fen={fen}
+      orientation={orientationState.orientation}
+      onFlip={orientationState.flip}
+      isManualOrientation={orientationState.isManual}
+      onReturnToAutoOrientation={orientationState.resetToAuto}
+      onMove={handleUserMove}
+      interactive={canInteract}
+      lastMove={lastMove}
+      annotations={annotationsForBoard}
+      evaluation={{
+        score: evaluationScore,
+        isAnalyzing: !engineBusy && liveAnalysis.isAnalyzing,
+        engineLoading: stockfish.status === "loading",
+        engineUnavailable: stockfish.status === "error",
+        terminalLabel,
+        terminalOutcome,
+      }}
+      instruction={instruction}
+      topBar={
+        <div className="flex min-w-0 items-center gap-2">
+          <Button asChild variant="ghost" size="icon-sm" className="shrink-0 rounded-xl" title="Back to Middlegame Academy">
+            <Link href="/learn/middlegame" aria-label="Back to Middlegame Academy">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+          <p className="truncate text-sm font-semibold">Middlegame practice</p>
+        </div>
+      }
+      controls={{
+        onReset: () => resetPosition(startFen),
+        resetLabel: "Reset position",
+      }}
+      sidePanel={
+        <div className="space-y-4">
+          {setupPanel}
+          <div className="border-t border-border pt-3">{movesPanel}</div>
+        </div>
+      }
+      sidePanelTitle="Playground workspace"
+      panels={panels}
+      menuTitle="Middlegame practice"
+    />
   );
 }

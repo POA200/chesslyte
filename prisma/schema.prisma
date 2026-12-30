@@ -167,6 +167,7 @@ model User {
   puzzleRatingHistory PuzzleRatingHistory[]
   puzzleSessions      PuzzleSession[]
   academyAttempts     AcademyPracticeAttempt[]
+  learningProgress    LearningProgress[]
 
   @@index([createdAt])
 }
@@ -774,6 +775,34 @@ model AcademyPracticeAttempt {
 
   @@index([userId, createdAt])
   @@index([lessonId])
+}
+
+/// Per-user progress for the universal step-based learning engine, keyed by
+/// lessonKey (e.g. "academy:middlegame-piece-activity" or "trap:slug") and
+/// learning mode. Stores completion, mastery score, hints, mistakes and time.
+model LearningProgress {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  lessonKey      String   @db.VarChar(180)
+  module         String   @db.VarChar(40)
+  mode           String   @db.VarChar(20)
+  stepIndex      Int      @default(0)
+  completed      Boolean  @default(false)
+  score          Int      @default(0)
+  hintsUsed      Int      @default(0)
+  mistakes       Int      @default(0)
+  timeSeconds    Int      @default(0)
+  stepsCompleted Int      @default(0)
+  stepsTotal     Int      @default(0)
+  attempts       Int      @default(1)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonKey, mode])
+  @@index([userId, module])
+  @@index([userId, updatedAt])
 }
 
 // ─── Games & multiplayer ────────────────────────────────────────────────────

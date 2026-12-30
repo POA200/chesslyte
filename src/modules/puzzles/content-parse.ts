@@ -6,7 +6,12 @@ import {
   objectiveForPuzzle,
   primaryCategoryForThemes,
 } from "./categories";
-import { colorFromFen, isValidUciMove, replayUciLine } from "./solution";
+import {
+  colorFromFen,
+  isValidUciMove,
+  puzzleSolverColorFromFen,
+  replayUciLine,
+} from "./solution";
 
 export const PUZZLE_SOURCE_NAME = "Lichess puzzle database";
 export const PUZZLE_SOURCE_URL = "https://database.lichess.org/#puzzles";
@@ -195,7 +200,7 @@ export function parsePuzzleCsvLine(
     throw new Error("Solution must contain at least two plies.");
   }
   if (movesUci.length % 2 !== 0) {
-    throw new Error("Lichess puzzle solutions must end with the opponent reply.");
+    throw new Error("Lichess puzzle solutions must end with the solver's move.");
   }
   for (const move of movesUci) {
     if (!isValidUciMove(move)) {
@@ -205,6 +210,21 @@ export function parsePuzzleCsvLine(
   const replayed = replayUciLine(fen, movesUci);
   if (!replayed || replayed.moves.length !== movesUci.length) {
     throw new Error("Solution moves are illegal from the puzzle FEN.");
+  }
+  const fenSide = colorFromFen(fen);
+  const firstColor = replayed.moves[0]?.color;
+  const expectedFenSide = fenSide === "WHITE" ? "white" : "black";
+  if (firstColor !== expectedFenSide) {
+    throw new Error(
+      "Lichess puzzle solution must begin with the opponent's setup move.",
+    );
+  }
+  const lastColor = replayed.moves[replayed.moves.length - 1]?.color;
+  const expectedSolverSide = fenSide === "WHITE" ? "black" : "white";
+  if (lastColor !== expectedSolverSide) {
+    throw new Error(
+      "Lichess puzzle solution must end with the solving side's move.",
+    );
   }
 
   const ratingRaw = field(values, header, "rating");
@@ -263,7 +283,9 @@ export function parsePuzzleCsvLine(
     popularity,
     nbPlays,
     difficulty: difficultyForRating(rating),
-    sideToMove: colorFromFen(fen),
+    // The solver plays after the opponent setup move, so the solving side is
+    // the opposite of the raw FEN side to move for Lichess puzzles.
+    sideToMove: puzzleSolverColorFromFen(fen),
     gameUrl,
     openingTags,
     dailyDate,

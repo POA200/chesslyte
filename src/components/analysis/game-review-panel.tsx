@@ -35,23 +35,18 @@ import {
 } from "@/components/ui/select";
 import type {
   GameReview,
-  MoveClassification,
   ReviewProgress,
   ReviewSettings,
 } from "@/modules/analysis/review";
 import type { EngineStatus } from "@/modules/engine/types";
 import { cn } from "@/lib/utils";
-import { CLASSIFICATION_META } from "./classification-meta";
+import {
+  CLASSIFICATION_META,
+  CLASSIFICATION_ORDER,
+} from "./classification-meta";
 
 const REVIEW_DEPTH_OPTIONS = [8, 10, 12, 14, 16, 18, 20];
 const REVIEW_TIME_OPTIONS = [500, 800, 1000, 2000];
-const CLASSIFICATION_ORDER: readonly MoveClassification[] = [
-  "best",
-  "good",
-  "inaccuracy",
-  "mistake",
-  "blunder",
-];
 
 function ThresholdInput({
   id,

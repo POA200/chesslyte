@@ -92,8 +92,12 @@ export function attemptModeToDb(mode: PuzzleAttemptMode): PuzzleMode {
   return TRAINING_TO_PUZZLE_MODE[mode];
 }
 
+/**
+ * Lichess puzzle FENs are positions before the opponent's setup move, so the
+ * solving side is the opposite of the FEN side to move.
+ */
 export function puzzleSideFromFen(fen: string): Color {
-  return fen.split(" ")[1] === "b" ? "BLACK" : "WHITE";
+  return fen.split(" ")[1] === "b" ? "WHITE" : "BLACK";
 }
 
 export interface PuzzleLineMove {
@@ -120,16 +124,33 @@ export interface PuzzleSolution {
   sourceNotes: string | null;
 }
 
+export interface PuzzleSetupMove {
+  uci: string;
+  san: string;
+  from: string;
+  to: string;
+  promotion: string | null;
+  color: "white" | "black";
+  moveNumber: number;
+  fenAfter: string;
+}
+
 export interface PuzzleClientPayload {
   id: string;
   externalId: string | null;
+  /** Original Lichess FEN (position before the opponent's setup move). */
   fen: string;
   rating: number;
   ratingDeviation: number;
   popularity: number;
   nbPlays: number;
   difficulty: Difficulty;
+  /** The side that must solve the puzzle (not necessarily the raw FEN side to move). */
   sideToMove: Color;
+  /** Opponent setup move applied automatically before the solver moves. */
+  setupMove: PuzzleSetupMove | null;
+  /** Position after the setup move where the solver starts. */
+  setupFen: string;
   themes: string[];
   themeLabels: string[];
   categories: string[];
@@ -166,6 +187,8 @@ export interface PuzzleProgressSummary {
 
 export interface PuzzleMoveSubmissionResult {
   result: "correct" | "solved" | "incorrect";
+  /** Wrong move can be retried without ending the puzzle. */
+  retryable?: boolean;
   userMove: PuzzleLineMove;
   opponentReply?: PuzzleLineMove;
   fenAfterUser: string;

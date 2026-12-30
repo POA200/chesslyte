@@ -1,29 +1,24 @@
+"use client";
+
+import { useMemo } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Clock,
-  ExternalLink,
   Play,
   Target,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { AnnotatedExampleBoard } from "@/components/academy/annotated-example-board";
+import { LearningSessionEngine } from "@/components/learning/learning-session-engine";
 import { LessonCompleteButton } from "@/components/academy/lesson-complete-button";
 import { MasteryDots } from "@/components/academy/mastery-dots";
 import { academyPracticeHref, academyTrackBase } from "@/components/academy/links";
 import { getAcademyCategory } from "@/modules/academy/curriculum";
+import { buildAcademyExampleSession } from "@/modules/learning/builders";
 import { academyAccuracy, masteryLabel } from "@/modules/academy/progress";
 import {
   ACADEMY_EVALUATION_LABELS,
@@ -32,6 +27,8 @@ import {
   ACADEMY_OBJECTIVE_LABELS,
   type AcademyLessonDetailView,
 } from "@/modules/academy/types";
+import { sideToMoveFromFen } from "@/modules/chess/game";
+import { boardSideFromColor } from "@/modules/chess/orientation";
 
 function formatDateTime(iso: string | null): string {
   if (!iso) return "Not practised yet";
@@ -62,277 +59,279 @@ export function AcademyLessonDetail({
       ? ACADEMY_OBJECTIVE_LABELS[exercise.objectiveType]
       : ACADEMY_EVALUATION_LABELS[exercise.evaluationKind];
   const accuracy = academyAccuracy(progress);
+  const example = content.examples[0] ?? null;
+  const userSide = useMemo(() => {
+    if (exercise.kind === "play-vs-engine") {
+      return boardSideFromColor(
+        exercise.userSide ?? sideToMoveFromFen(exercise.fen),
+      );
+    }
+    return boardSideFromColor(sideToMoveFromFen(exercise.fen));
+  }, [exercise]);
 
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2">
-        <Link
-          href={base}
-          className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to {lesson.track === "middlegame" ? "Middlegame Academy" : "Endgame Academy"}
-        </Link>
-      </div>
+  const definition = useMemo(() => {
+    if (!example) return null;
+    return buildAcademyExampleSession({
+      lessonKey: `academy:${lesson.track}:${content.slug}`,
+      lessonTitle: content.title,
+      module: lesson.track,
+      example,
+      description: content.objective,
+      hints: exercise.hints,
+      includeIntroStep: true,
+      userSide,
+      sourceName: lesson.sourceName,
+      sourceUrl: lesson.sourceUrl ?? undefined,
+      sourceLicense: lesson.sourceLicense,
+    });
+  }, [
+    content.objective,
+    content.slug,
+    content.title,
+    example,
+    exercise.hints,
+    lesson.sourceLicense,
+    lesson.sourceName,
+    lesson.sourceUrl,
+    lesson.track,
+    userSide,
+  ]);
 
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{category?.label ?? content.category}</Badge>
-          <Badge variant="outline">
-            {content.level.charAt(0) + content.level.slice(1).toLowerCase()}
-          </Badge>
-          <Badge variant="outline" className="gap-1">
-            <Clock className="size-3" aria-hidden="true" />
-            {content.estimatedMinutes} min
-          </Badge>
-          {progress.completed ? (
-            <Badge
-              variant="outline"
-              className="gap-1 border-success/25 bg-success-soft text-success"
-            >
-              <CheckCircle2 className="size-3" aria-hidden="true" />
-              Completed
-            </Badge>
-          ) : null}
+  if (!definition) {
+    return (
+      <div className="flex h-[calc(100dvh-4rem)] items-center justify-center p-6">
+        <div className="max-w-md space-y-3 rounded-xl border border-border bg-card p-6 text-center">
+          <p className="font-medium">This lesson has no interactive example yet.</p>
+          <p className="text-sm text-muted-foreground">{content.summary}</p>
+          <Button asChild size="sm">
+            <Link href={practiceHref}>
+              <Play className="size-4" aria-hidden="true" />
+              Open exercise
+            </Link>
+          </Button>
         </div>
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-[1.75rem]">
-          {content.title}
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground text-pretty sm:text-base">
-          {content.summary}
+      </div>
+    );
+  }
+
+  const leading = (
+    <Button
+      asChild
+      variant="ghost"
+      size="icon-sm"
+      className="shrink-0 rounded-xl"
+      title={`Back to ${lesson.track === "middlegame" ? "Middlegame" : "Endgame"} Academy`}
+    >
+      <Link href={base} aria-label="Back to academy">
+        <ArrowLeft className="size-4" aria-hidden="true" />
+      </Link>
+    </Button>
+  );
+
+  const headerActions = (
+    <Button asChild size="sm" className="h-9 rounded-xl">
+      <Link href={practiceHref}>
+        <Play className="size-3.5" aria-hidden="true" />
+        <span className="hidden sm:inline">
+          {exercise.kind === "best-move" ? "Exercise" : "Practise vs engine"}
+        </span>
+      </Link>
+    </Button>
+  );
+
+  const progressPanel = (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <Badge variant="outline">{category?.label ?? content.category}</Badge>
+        <Badge variant="outline">
+          {content.level.charAt(0) + content.level.slice(1).toLowerCase()}
+        </Badge>
+        <Badge variant="outline" className="gap-1">
+          <Clock className="size-3" aria-hidden="true" />
+          {content.estimatedMinutes} min
+        </Badge>
+      </div>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {content.summary}
+      </p>
+      <div className="space-y-2 rounded-lg border border-border bg-muted/20 p-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-medium">Lesson mastery</span>
+          <MasteryDots mastery={progress.mastery} showLabel />
+        </div>
+        <p className="text-[0.68rem] text-muted-foreground">
+          Mastery {masteryLabel(progress.mastery)} ({progress.mastery}/5)
+        </p>
+        <dl className="grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-md border border-border/70 p-2">
+            <dt className="text-muted-foreground">Attempts</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums">{progress.attempts}</dd>
+          </div>
+          <div className="rounded-md border border-border/70 p-2">
+            <dt className="text-muted-foreground">Correct</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums">{progress.correct}</dd>
+          </div>
+          <div className="rounded-md border border-border/70 p-2">
+            <dt className="text-muted-foreground">Accuracy</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums">
+              {progress.attempts > 0 ? `${accuracy}%` : "—"}
+            </dd>
+          </div>
+          <div className="rounded-md border border-border/70 p-2">
+            <dt className="text-muted-foreground">Best time</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums">
+              {formatSeconds(progress.bestTimeSeconds)}
+            </dd>
+          </div>
+        </dl>
+        <p className="text-[0.68rem] leading-relaxed text-muted-foreground">
+          Last practised: {formatDateTime(progress.lastPracticedAt)}
         </p>
       </div>
+      <LessonCompleteButton
+        key={lesson.id}
+        lessonId={lesson.id}
+        completed={progress.completed}
+        exerciseCompleted={progress.exerciseCompleted}
+      />
+    </div>
+  );
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
-        <div className="min-w-0 space-y-5">
-          <Card size="sm" className="border-primary/25 bg-primary/5 shadow-none">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Target className="size-4 text-primary" aria-hidden="true" />
-                Learning objective
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm leading-relaxed text-foreground">{content.objective}</p>
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <BookOpen className="size-4 text-primary" aria-hidden="true" />
-                Explanation
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3 text-sm leading-relaxed text-foreground">
-                {content.explanation.split(/\n\n+/).map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <section aria-labelledby="examples-heading" className="space-y-3">
-            <div className="space-y-1">
-              <h2 id="examples-heading" className="font-heading text-lg font-semibold tracking-tight">
-                Interactive example{content.examples.length > 1 ? "s" : ""}
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Step through the annotated line, flip the board, or select any move
-                to jump to that position.
+  const extraPanels = [
+    {
+      id: "notes",
+      label: "Lesson notes",
+      description: content.summary,
+      icon: <BookOpen className="size-4" aria-hidden="true" />,
+      content: (
+        <div className="space-y-4 text-sm">
+          <section className="space-y-1.5">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <Target className="size-3.5 text-primary" aria-hidden="true" />
+              Learning objective
+            </h3>
+            <p className="leading-relaxed">{content.objective}</p>
+          </section>
+          <section className="space-y-2 border-t border-border pt-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <BookOpen className="size-3.5 text-primary" aria-hidden="true" />
+              Explanation
+            </h3>
+            {content.explanation.split(/\n\n+/).map((paragraph, index) => (
+              <p key={index} className="leading-relaxed">
+                {paragraph}
               </p>
-            </div>
-            {content.examples.map((example, index) => (
-              <AnnotatedExampleBoard
-                key={`${content.slug}-example-${index}`}
-                example={example}
-                index={index}
-              />
             ))}
           </section>
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <AlertTriangle className="size-4 text-primary" aria-hidden="true" />
-                Common mistakes
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {content.commonMistakes.map((item, index) => (
-                <div
-                  key={index}
-                  className="rounded-lg border border-border/70 bg-muted/20 p-3"
-                >
-                  <p className="text-sm font-medium text-foreground">{item.mistake}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {item.correction}
-                  </p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="text-base">Source &amp; attribution</CardTitle>
-              <CardDescription>
-                Positions are validated with chess.js before import; endgame drills
-                are checked against Stockfish.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
-              <p>
-                <span className="font-medium">Source:</span> {lesson.sourceName}
-              </p>
-              {lesson.sourceUrl ? (
-                <p className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-medium">Reference:</span>
-                  <a
-                    href={lesson.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 break-all text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {lesson.sourceUrl}
-                    <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-                  </a>
+          <section className="space-y-2 border-t border-border pt-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <AlertTriangle className="size-3.5 text-primary" aria-hidden="true" />
+              Common mistakes
+            </h3>
+            {content.commonMistakes.map((item, index) => (
+              <div
+                key={index}
+                className="rounded-lg border border-border/70 bg-muted/20 p-2.5"
+              >
+                <p className="font-medium">{item.mistake}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {item.correction}
                 </p>
-              ) : null}
-              <p className="text-muted-foreground">
-                <span className="font-medium text-foreground">License:</span>{" "}
-                {lesson.sourceLicense}
-              </p>
-              <p className="text-muted-foreground">
-                <span className="font-medium text-foreground">Notes:</span>{" "}
-                {lesson.sourceNotes}
-              </p>
-            </CardContent>
-          </Card>
+              </div>
+            ))}
+          </section>
+          <section className="space-y-1.5 border-t border-border pt-3 text-xs text-muted-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-wide">
+              How mastery works
+            </h3>
+            <p className="leading-relaxed">{ACADEMY_MASTERY_DESCRIPTION}</p>
+          </section>
         </div>
-
-        <aside className="min-w-0 space-y-4 xl:sticky xl:top-20">
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="text-base">Your progress</CardTitle>
-              <CardDescription>
-                Mastery {masteryLabel(progress.mastery)} ({progress.mastery}/5)
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/20 p-2.5">
-                <span className="text-sm font-medium">Mastery</span>
-                <MasteryDots mastery={progress.mastery} showLabel />
-              </div>
-              <dl className="grid grid-cols-2 gap-2 text-sm">
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Attempts</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.attempts}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Correct</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.correct}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Accuracy</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {progress.attempts > 0 ? `${accuracy}%` : "—"}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-border/70 p-2.5">
-                  <dt className="text-xs text-muted-foreground">Best time</dt>
-                  <dd className="mt-0.5 font-semibold tabular-nums">
-                    {formatSeconds(progress.bestTimeSeconds)}
-                  </dd>
-                </div>
-              </dl>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Last practised: {formatDateTime(progress.lastPracticedAt)}
-              </p>
-              <div className="space-y-2 border-t border-border pt-3">
-                <Button asChild className="w-full">
-                  <Link href={practiceHref}>
-                    <Play className="size-4" aria-hidden="true" />
-                    {exercise.kind === "best-move"
-                      ? "Start best-move exercise"
-                      : "Practise against Stockfish"}
-                  </Link>
-                </Button>
-                <LessonCompleteButton
-                  key={lesson.id}
-                  lessonId={lesson.id}
-                  completed={progress.completed}
-                  exerciseCompleted={progress.exerciseCompleted}
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardHeader>
-              <CardTitle className="text-base">Exercise preview</CardTitle>
-              <CardDescription>
-                {exercise.kind === "best-move"
-                  ? ACADEMY_EVALUATION_LABELS[exercise.evaluationKind]
-                  : ACADEMY_OBJECTIVE_LABELS[exercise.objectiveType]}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2.5">
-              <p className="text-sm leading-relaxed">{exercise.prompt}</p>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Goal: {objectiveLabel}
-              </p>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {ACADEMY_EVALUATION_NOTES[exercise.evaluationKind]}
-              </p>
-              <Button asChild size="sm" variant="outline" className="w-full">
-                <Link href={practiceHref}>
-                  {exercise.kind === "best-move"
-                    ? "Open exercise board"
-                    : "Open practice board"}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card size="sm" className="shadow-none">
-            <CardContent className="space-y-2 text-xs leading-relaxed text-muted-foreground">
-              <p className="font-medium text-foreground">How mastery works</p>
-              <p>{ACADEMY_MASTERY_DESCRIPTION}</p>
-            </CardContent>
-          </Card>
-        </aside>
-      </div>
-
-      <nav
-        aria-label="Lesson navigation"
-        className="flex flex-col gap-2 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between"
-      >
-        {lesson.previous ? (
-          <Button asChild variant="outline" className="justify-start sm:max-w-[45%]">
-            <Link href={`${base}/${lesson.previous.slug}`}>
-              <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{lesson.previous.title}</span>
+      ),
+    },
+    {
+      id: "exercise",
+      label: "Exercise",
+      description: objectiveLabel,
+      icon: <Play className="size-4" aria-hidden="true" />,
+      content: (
+        <div className="space-y-3 text-sm">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {exercise.kind === "best-move"
+                ? ACADEMY_EVALUATION_LABELS[exercise.evaluationKind]
+                : ACADEMY_OBJECTIVE_LABELS[exercise.objectiveType]}
+            </p>
+            <p className="leading-relaxed">{exercise.prompt}</p>
+            <p className="text-sm font-medium">{exercise.objective}</p>
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {ACADEMY_EVALUATION_NOTES[exercise.evaluationKind]}
+          </p>
+          {exercise.planPoints.length > 0 ? (
+            <ul className="space-y-1.5 border-t border-border pt-3">
+              {exercise.planPoints.map((point, index) => (
+                <li key={index} className="flex items-start gap-2 text-xs leading-relaxed">
+                  <span className="mt-[0.38rem] size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <Button asChild size="sm" className="w-full">
+            <Link href={practiceHref}>
+              {exercise.kind === "best-move"
+                ? "Open best-move exercise"
+                : "Practise against Stockfish"}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
           </Button>
-        ) : (
-          <span />
-        )}
-        {lesson.next ? (
-          <Button asChild variant="outline" className="justify-end sm:max-w-[45%]">
-            <Link href={`${base}/${lesson.next.slug}`}>
-              <span className="truncate">{lesson.next.title}</span>
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </Button>
-        ) : null}
-      </nav>
-    </div>
+        </div>
+      ),
+    },
+    {
+      id: "source",
+      label: "Source & attribution",
+      description: "Where this lesson's positions come from",
+      content: (
+        <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+          <p>
+            <span className="font-medium text-foreground">Source:</span>{" "}
+            {lesson.sourceName}
+          </p>
+          {lesson.sourceUrl ? (
+            <p>
+              <span className="font-medium text-foreground">Reference:</span>{" "}
+              <a
+                href={lesson.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="break-all text-primary underline-offset-4 hover:underline"
+              >
+                {lesson.sourceUrl}
+              </a>
+            </p>
+          ) : null}
+          <p>
+            <span className="font-medium text-foreground">License:</span>{" "}
+            {lesson.sourceLicense}
+          </p>
+          <p>
+            <span className="font-medium text-foreground">Notes:</span>{" "}
+            {lesson.sourceNotes}
+          </p>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <LearningSessionEngine
+      definition={definition}
+      leading={leading}
+      headerActions={headerActions}
+      sidePanelExtra={progressPanel}
+      extraPanels={extraPanels}
+    />
   );
 }

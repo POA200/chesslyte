@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageHeader } from "@/components/shared/page-header";
-import { PuzzlesNav } from "@/components/puzzles/puzzles-nav";
 import { PuzzleTrainer } from "@/components/puzzles/puzzle-trainer";
 import { isPuzzleCategoryId, getPuzzleCategory } from "@/modules/puzzles/categories";
 import {
   PUZZLE_DIFFICULTIES,
-  PUZZLE_MODE_LABELS,
   isPuzzleTrainingMode,
   type PuzzleSelectionResult,
   type PuzzleTrainingMode,
@@ -14,7 +10,6 @@ import {
 import { selectPuzzleForSession } from "@/server/db/queries/puzzles";
 import { requireUser } from "@/server/auth/session";
 import type { Difficulty } from "@/generated/prisma/enums";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Puzzle Trainer",
@@ -125,67 +120,25 @@ export default async function PuzzleTrainPage({
   });
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Puzzle trainer"
-        description="Solve real, validated Lichess puzzles with automatic forced replies, hints, solution explanations, and persistent progress."
-      />
-      <PuzzlesNav />
-      <nav
-        aria-label="Puzzle training modes"
-        className="flex flex-wrap items-center gap-1.5"
-      >
-        {MODE_TABS.map((tab) => (
-          <Link
-            key={tab.mode}
-            href={tab.href}
-            aria-current={mode === tab.mode ? "page" : undefined}
-            className={cn(
-              "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              mode === tab.mode
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            {tab.label}
-          </Link>
-        ))}
-        <Link
-          href="/puzzles/themes"
-          className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Theme explorer
-        </Link>
-        {mode === "custom" ? (
-          <Link
-            href="/puzzles#custom-session"
-            className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Edit custom filters
-          </Link>
-        ) : null}
-      </nav>
-
-      <PuzzleTrainer
-        key={trainerKey}
-        initialPuzzle={selection.puzzle}
-        initialMessage={selection.message ?? null}
-        mode={mode}
-        filters={{
-          theme: themeRelevant ? theme : null,
-          difficulty,
-          ratingMin,
-          ratingMax,
-          count,
-          puzzleId,
-        }}
-        focusLabels={focusLabels}
-      />
-      <p className="text-xs text-muted-foreground">
-        Mode: {PUZZLE_MODE_LABELS[mode]}
-        {count ? ` · target ${count} puzzles` : ""}
-        {puzzleId ? ` · specific puzzle selected from review` : ""}
-      </p>
-    </div>
+    <PuzzleTrainer
+      key={trainerKey}
+      initialPuzzle={selection.puzzle}
+      initialMessage={selection.message ?? null}
+      mode={mode}
+      filters={{
+        theme: themeRelevant ? theme : null,
+        difficulty,
+        ratingMin,
+        ratingMax,
+        count,
+        puzzleId,
+      }}
+      focusLabels={focusLabels}
+      modeLinks={MODE_TABS.map(({ mode: tabMode, href, label }) => ({
+        mode: tabMode,
+        href,
+        label,
+      }))}
+    />
   );
 }

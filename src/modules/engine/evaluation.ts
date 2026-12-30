@@ -56,6 +56,34 @@ export function formatWhiteScore(whiteScore: EngineScore): string {
   return `${pawns > 0 ? "+" : "-"}${Math.abs(pawns).toFixed(2)}`;
 }
 
+/**
+ * Compact display used by the universal evaluation bar. Positive values
+ * always favour White, negative values favour Black. Mate scores include an
+ * explicit leading sign: +M3 for White, -M2 for Black.
+ */
+export function formatCompactEvaluation(score: EngineScore): string {
+  if (score.type === "mate") {
+    const moves = Math.abs(score.value);
+    if (moves === 0) return "0.00";
+    return `${score.value > 0 ? "+" : "-"}M${moves}`;
+  }
+  const pawns = score.value / 100;
+  if (Math.abs(pawns) < 0.005) return "0.00";
+  return `${pawns > 0 ? "+" : "-"}${Math.abs(pawns).toFixed(2)}`;
+}
+
+/** Converts a White-perspective score to White's share of the evaluation bar. */
+export function evaluationBarWhitePercentage(score: EngineScore | null): number {
+  if (!score) return 50;
+  if (score.type === "mate") {
+    if (score.value > 0) return 100;
+    if (score.value < 0) return 0;
+    return 50;
+  }
+  const clamped = Math.max(-MATE_SCORE_CP, Math.min(MATE_SCORE_CP, score.value));
+  return 100 / (1 + Math.exp(-0.00368208 * clamped));
+}
+
 export function formatScoreForSideToMove(score: EngineScore): string {
   return formatWhiteScore(score);
 }

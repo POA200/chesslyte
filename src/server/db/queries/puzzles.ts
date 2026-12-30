@@ -8,7 +8,7 @@ import {
 } from "@/modules/puzzles/categories";
 import {
   parseAcceptedLinesJson,
-  puzzleSideFromFen,
+  puzzleSetupFromLine,
   buildPuzzleSolution,
 } from "@/modules/puzzles/solution";
 import {
@@ -34,6 +34,7 @@ export const PUZZLE_CLIENT_SELECT = {
   id: true,
   externalId: true,
   fen: true,
+  movesUci: true,
   rating: true,
   ratingDeviation: true,
   popularity: true,
@@ -58,7 +59,20 @@ type PuzzleClientRow = PrismaTypes.PuzzleGetPayload<{
 }>;
 
 export function toPuzzleClientPayload(puzzle: PuzzleClientRow): PuzzleClientPayload {
-  const sideToMove = puzzle.sideToMove ?? puzzleSideFromFen(puzzle.fen);
+  const setup = puzzleSetupFromLine(puzzle.fen, puzzle.movesUci ?? []);
+  const sideToMove = setup.solverColor;
+  const setupMove = setup.setupMove
+    ? {
+        uci: setup.setupMove.uci,
+        san: setup.setupMove.san,
+        from: setup.setupMove.from,
+        to: setup.setupMove.to,
+        promotion: setup.setupMove.uci[4] ?? null,
+        color: setup.setupMove.color,
+        moveNumber: setup.setupMove.moveNumber,
+        fenAfter: setup.setupMove.fenAfter,
+      }
+    : null;
   const categoryLabels = puzzle.categories
     .map((id) => getPuzzleCategory(id)?.label)
     .filter((label): label is string => Boolean(label));
@@ -72,6 +86,8 @@ export function toPuzzleClientPayload(puzzle: PuzzleClientRow): PuzzleClientPayl
     nbPlays: puzzle.nbPlays,
     difficulty: puzzle.difficulty,
     sideToMove,
+    setupMove,
+    setupFen: setup.setupFen,
     themes: puzzle.themes,
     themeLabels: puzzle.themes.map(puzzleThemeLabel),
     categories: puzzle.categories,

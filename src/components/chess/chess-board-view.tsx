@@ -8,7 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Chessboard, type Arrow } from "react-chessboard";
+import { Chessboard } from "react-chessboard";
 import { Check, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +23,12 @@ import {
 } from "@/modules/chess/game";
 import type { PieceColor, Square } from "@/modules/chess/types";
 import { cn } from "@/lib/utils";
+import {
+  mergeAnnotations,
+  type BoardAnnotations,
+  type BoardArrow,
+} from "@/modules/chess/annotations";
+import { BoardAnnotationLayer } from "./board-annotation-layer";
 import { BOARD_THEMES, type BoardThemeName } from "./board-theme";
 
 const PROMOTION_SYMBOLS: Record<
@@ -51,7 +57,10 @@ export interface ChessBoardViewProps {
   showCoordinates?: boolean;
   showAnimations?: boolean;
   boardTheme?: BoardThemeName;
-  arrows?: Arrow[];
+  /** Legacy arrow prop; rendered through the universal annotation layer. */
+  arrows?: Array<{ startSquare: string; endSquare: string; color?: string }>;
+  /** Universal annotation layer (arrows, highlights, piece markers, badges). */
+  annotations?: BoardAnnotations | null;
   allowDrawingArrows?: boolean;
   className?: string;
   boardStyle?: CSSProperties;
@@ -76,6 +85,7 @@ export function ChessBoardView({
   showAnimations = true,
   boardTheme = "forest",
   arrows,
+  annotations = null,
   allowDrawingArrows = false,
   className,
   boardStyle,
@@ -95,7 +105,7 @@ export function ChessBoardView({
     [fen, status.isCheck],
   );
   const effectiveCheckSquare =
-    checkSquare === undefined ? derivedCheckSquare : checkSquare;
+    annotations?.checkSquare ?? (checkSquare === undefined ? derivedCheckSquare : checkSquare);
 
   const movesByFrom = useMemo(() => {
     const map = new Map<Square, LegalMove[]>();
@@ -265,6 +275,19 @@ export function ChessBoardView({
     [activeSource, movesByFrom],
   );
 
+  const resolvedAnnotations = useMemo<BoardAnnotations>(() => {
+    const legacyArrows: BoardArrow[] = (arrows ?? []).map((arrow) => ({
+      from: arrow.startSquare as Square,
+      to: arrow.endSquare as Square,
+      color: arrow.color,
+    }));
+    const base = annotations ?? {};
+    return mergeAnnotations(
+      legacyArrows.length > 0 ? { arrows: legacyArrows } : null,
+      base,
+    );
+  }, [annotations, arrows]);
+
   const squareStyles = useMemo(() => {
     const styles: Record<string, CSSProperties> = {};
     const ensure = (square: string) => {
@@ -294,7 +317,7 @@ export function ChessBoardView({
   }, [activeMoves, activeSource, effectiveCheckSquare, lastMove, theme]);
 
   return (
-    <div className={cn("relative w-full select-none", className)}>
+    <div className={cn("relative aspect-square w-full select-none", className)}>
       <Chessboard
         options={{
           position: fen,
@@ -305,7 +328,6 @@ export function ChessBoardView({
           allowDragging: canInteract,
           allowDrawingArrows,
           allowDragOffBoard: false,
-          arrows,
           darkSquareStyle: { backgroundColor: theme.dark },
           lightSquareStyle: { backgroundColor: theme.light },
           darkSquareNotationStyle: {
@@ -341,6 +363,10 @@ export function ChessBoardView({
             setDragSource(null);
           },
         }}
+      />
+      <BoardAnnotationLayer
+        annotations={resolvedAnnotations}
+        orientation={orientation}
       />
 
       {pendingPromotion ? (

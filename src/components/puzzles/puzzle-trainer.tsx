@@ -2,10 +2,23 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Loader2, Puzzle, RotateCcw } from "lucide-react";
+import {
+  ChevronDown,
+  Loader2,
+  Puzzle,
+  RotateCcw,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PuzzlePlay } from "@/components/puzzles/puzzle-play";
 import { PuzzleCompletedView } from "@/components/puzzles/puzzle-completed-view";
@@ -19,6 +32,7 @@ import {
   type PuzzleTrainingMode,
 } from "@/modules/puzzles/types";
 import type { Difficulty } from "@/generated/prisma/enums";
+import { cn } from "@/lib/utils";
 import { getNextPuzzleAction } from "@/server/actions/puzzles";
 
 export interface PuzzleTrainerFilters {
@@ -30,12 +44,30 @@ export interface PuzzleTrainerFilters {
   puzzleId?: string | null;
 }
 
+export interface PuzzleModeLink {
+  mode: PuzzleTrainingMode;
+  label: string;
+  href: string;
+}
+
 interface PuzzleTrainerProps {
   initialPuzzle: PuzzleClientPayload | null;
   initialMessage?: string | null;
   mode: PuzzleTrainingMode;
   filters: PuzzleTrainerFilters;
   focusLabels?: string[];
+  modeLinks?: PuzzleModeLink[];
+}
+
+function FullBleedStatus({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      data-full-bleed="true"
+      className="flex h-[calc(100dvh-4rem)] items-center justify-center overflow-y-auto bg-background p-4"
+    >
+      <Card className="w-full max-w-lg shadow-none">{children}</Card>
+    </div>
+  );
 }
 
 export function PuzzleTrainer({
@@ -44,6 +76,7 @@ export function PuzzleTrainer({
   mode,
   filters,
   focusLabels = [],
+  modeLinks = [],
 }: PuzzleTrainerProps) {
   const roundRef = useRef(0);
   const [active, setActive] = useState<{
@@ -62,60 +95,66 @@ export function PuzzleTrainer({
   const [ignoreLimit, setIgnoreLimit] = useState(false);
   const sessionLimit = filters.count && filters.count > 0 ? filters.count : null;
 
-  const handleFinished = useCallback((outcome: PuzzleOutcome) => {
-    const nextEntries = [...entriesRef.current, outcome];
-    entriesRef.current = nextEntries;
-    setEntries(nextEntries);
-    setViewIndex(nextEntries.length - 1);
-    setActive(null);
-    setNotice(null);
-    setErrorMessage(null);
-    if (sessionLimit && nextEntries.length >= sessionLimit) {
-      setSessionFinished(true);
-    }
-  }, [sessionLimit]);
+  const handleFinished = useCallback(
+    (outcome: PuzzleOutcome) => {
+      const nextEntries = [...entriesRef.current, outcome];
+      entriesRef.current = nextEntries;
+      setEntries(nextEntries);
+      setViewIndex(nextEntries.length - 1);
+      setActive(null);
+      setNotice(null);
+      setErrorMessage(null);
+      if (sessionLimit && nextEntries.length >= sessionLimit) {
+        setSessionFinished(true);
+      }
+    },
+    [sessionLimit],
+  );
 
-  const loadNext = useCallback(async (options?: { force?: boolean }) => {
-    if (loadingNext) return;
-    const ignore = ignoreLimit || Boolean(options?.force);
-    if (sessionLimit && !ignore && entriesRef.current.length >= sessionLimit) {
-      setSessionFinished(true);
-      return;
-    }
-    setLoadingNext(true);
-    setErrorMessage(null);
-    setNotice(null);
-    const excludeIds = [
-      ...new Set(entriesRef.current.map((entry) => entry.puzzle.id)),
-    ];
-    const result = await getNextPuzzleAction({
-      mode,
-      theme: filters.theme ?? undefined,
-      difficulty: filters.difficulty ?? undefined,
-      ratingMin: filters.ratingMin ?? undefined,
-      ratingMax: filters.ratingMax ?? undefined,
-      puzzleId: null,
-      excludeIds,
-    });
-    setLoadingNext(false);
-    if (!result.ok || !result.data) {
-      setErrorMessage(
-        result.ok ? "Could not load the next puzzle." : result.error,
-      );
-      return;
-    }
-    if (!result.data.puzzle) {
-      setNotice(
-        result.data.message ??
-          "No matching puzzles remain in the current dataset for this mode.",
-      );
-      return;
-    }
-    roundRef.current += 1;
-    setViewIndex(null);
-    setSessionFinished(false);
-    setActive({ puzzle: result.data.puzzle, round: roundRef.current });
-  }, [filters, ignoreLimit, loadingNext, mode, sessionLimit]);
+  const loadNext = useCallback(
+    async (options?: { force?: boolean }) => {
+      if (loadingNext) return;
+      const ignore = ignoreLimit || Boolean(options?.force);
+      if (sessionLimit && !ignore && entriesRef.current.length >= sessionLimit) {
+        setSessionFinished(true);
+        return;
+      }
+      setLoadingNext(true);
+      setErrorMessage(null);
+      setNotice(null);
+      const excludeIds = [
+        ...new Set(entriesRef.current.map((entry) => entry.puzzle.id)),
+      ];
+      const result = await getNextPuzzleAction({
+        mode,
+        theme: filters.theme ?? undefined,
+        difficulty: filters.difficulty ?? undefined,
+        ratingMin: filters.ratingMin ?? undefined,
+        ratingMax: filters.ratingMax ?? undefined,
+        puzzleId: null,
+        excludeIds,
+      });
+      setLoadingNext(false);
+      if (!result.ok || !result.data) {
+        setErrorMessage(
+          result.ok ? "Could not load the next puzzle." : result.error,
+        );
+        return;
+      }
+      if (!result.data.puzzle) {
+        setNotice(
+          result.data.message ??
+            "No matching puzzles remain in the current dataset for this mode.",
+        );
+        return;
+      }
+      roundRef.current += 1;
+      setViewIndex(null);
+      setSessionFinished(false);
+      setActive({ puzzle: result.data.puzzle, round: roundRef.current });
+    },
+    [filters, ignoreLimit, loadingNext, mode, sessionLimit],
+  );
 
   const handleNext = useCallback(() => {
     if (viewIndex !== null && viewIndex < entriesRef.current.length - 1) {
@@ -197,155 +236,258 @@ export function PuzzleTrainer({
   const currentEntry = viewIndex !== null ? entries[viewIndex] : null;
   const customProgress =
     sessionLimit !== null
-      ? `${Math.min(entries.length + (active ? 1 : 0), sessionLimit)} of ${sessionLimit}`
+      ? `${Math.min(entries.length + (active ? 1 : 0), sessionLimit)}/${sessionLimit}`
       : null;
 
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="default">{PUZZLE_MODE_LABELS[mode]}</Badge>
-          {themeLabel ? <Badge variant="outline">{themeLabel}</Badge> : null}
-          {filters.difficulty ? (
-            <Badge variant="outline">
-              {PUZZLE_DIFFICULTY_LABELS[filters.difficulty]}
-            </Badge>
-          ) : null}
-          {filters.ratingMin !== null && filters.ratingMin !== undefined ? (
-            <Badge variant="outline">
-              {filters.ratingMin}
-              {filters.ratingMax !== null && filters.ratingMax !== undefined
-                ? `–${filters.ratingMax}`
-                : "+"}
-            </Badge>
-          ) : null}
-          {customProgress ? (
-            <Badge variant="secondary">Puzzle {customProgress}</Badge>
-          ) : null}
-          {focusLabels.length > 0 ? (
-            <Badge variant="outline">
-              Focus: {focusLabels.join(", ")}
-            </Badge>
-          ) : null}
-        </div>
-        <p className="text-xs text-muted-foreground">
-          {PUZZLE_MODE_DESCRIPTIONS[mode]}
-        </p>
-      </div>
-
-      {sessionFinished ? (
-        <Card className="border-primary/25 bg-primary/5 shadow-none">
-          <CardContent className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm font-medium">Custom session complete</p>
-              <p className="text-sm text-muted-foreground">
-                You attempted {entries.length} of {sessionLimit} puzzles. Continue
-                with more puzzles from the same filters or start another session.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => {
-                  setIgnoreLimit(true);
-                  setSessionFinished(false);
-                  void loadNext({ force: true });
-                }}
-              >
-                Continue with more
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/puzzles">Back to dashboard</Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
-
-      {errorMessage ? (
-        <div
-          role="alert"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-        >
-          <span>{errorMessage}</span>
+  const modeMenu =
+    modeLinks.length > 1 ? (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            size="xs"
+            className="shrink-0 gap-1 rounded-lg"
+            title="Switch training mode"
+          >
+            {PUZZLE_MODE_LABELS[mode]}
+            <ChevronDown className="size-3" aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel>Training mode</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          {modeLinks.map((link) => (
+            <DropdownMenuItem key={link.mode} asChild>
+              <Link
+                href={link.href}
+                className={cn(
+                  "flex items-center justify-between gap-2",
+                  link.mode === mode && "font-medium text-primary",
+                )}
+              >
+                {link.label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ) : null;
+
+  const compactStatus = (
+    <div className="flex min-w-0 items-center gap-1.5">
+      <Badge
+        variant="outline"
+        className="hidden shrink-0 text-[0.65rem] sm:inline-flex"
+        title={PUZZLE_MODE_DESCRIPTIONS[mode]}
+      >
+        {PUZZLE_MODE_LABELS[mode]}
+      </Badge>
+      {themeLabel ? (
+        <Badge
+          variant="outline"
+          className="hidden max-w-32 truncate text-[0.65rem] md:inline-flex"
+        >
+          {themeLabel}
+        </Badge>
+      ) : null}
+      {filters.difficulty ? (
+        <Badge
+          variant="outline"
+          className="hidden text-[0.65rem] lg:inline-flex"
+        >
+          {PUZZLE_DIFFICULTY_LABELS[filters.difficulty]}
+        </Badge>
+      ) : null}
+      {filters.ratingMin !== null && filters.ratingMin !== undefined ? (
+        <Badge
+          variant="outline"
+          className="hidden text-[0.65rem] xl:inline-flex"
+        >
+          {filters.ratingMin}
+          {filters.ratingMax !== null && filters.ratingMax !== undefined
+            ? `–${filters.ratingMax}`
+            : "+"}
+        </Badge>
+      ) : null}
+      {customProgress ? (
+        <Badge
+          variant="secondary"
+          className="shrink-0 text-[0.65rem] tabular-nums"
+        >
+          {customProgress}
+        </Badge>
+      ) : null}
+      {focusLabels.length > 0 ? (
+        <Badge
+          variant="outline"
+          className="hidden max-w-40 truncate text-[0.65rem] lg:inline-flex"
+          title={`Focus: ${focusLabels.join(", ")}`}
+        >
+          Focus: {focusLabels.join(", ")}
+        </Badge>
+      ) : null}
+      {modeMenu}
+    </div>
+  );
+
+  const noticeOrError = errorMessage ?? notice;
+
+  if (active) {
+    return (
+      <PuzzlePlay
+        key={`${active.puzzle.id}:${active.round}`}
+        puzzle={active.puzzle}
+        mode={mode}
+        onFinished={handleFinished}
+        onRestart={handleRestart}
+        allowHint
+        allowGiveUp
+        showNavigation={false}
+        headerSlot={compactStatus}
+      />
+    );
+  }
+
+  if (currentEntry) {
+    const headerSlot = (
+      <div className="flex min-w-0 items-center gap-1.5">
+        {compactStatus}
+        {sessionFinished ? (
+          <div className="flex shrink-0 items-center gap-1">
+            <Badge variant="secondary" className="hidden text-[0.65rem] md:inline-flex">
+              Session complete
+            </Badge>
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={() => {
+                setIgnoreLimit(true);
+                setSessionFinished(false);
+                void loadNext({ force: true });
+              }}
+            >
+              More
+            </Button>
+          </div>
+        ) : null}
+        {errorMessage ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            className="shrink-0"
             onClick={() => void loadNext()}
             disabled={loadingNext}
+            title={errorMessage}
           >
             {loadingNext ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="size-3 animate-spin" aria-hidden="true" />
             ) : (
-              <RotateCcw className="size-4" aria-hidden="true" />
+              <RotateCcw className="size-3" aria-hidden="true" />
             )}
             Retry
           </Button>
-        </div>
-      ) : null}
+        ) : null}
+        {notice ? (
+          <span className="hidden max-w-48 truncate text-xs text-muted-foreground md:inline">
+            {notice}
+          </span>
+        ) : null}
+      </div>
+    );
+    return (
+      <PuzzleCompletedView
+        key={`${currentEntry.puzzle.id}:${viewIndex}`}
+        outcome={currentEntry}
+        headerSlot={headerSlot}
+        hasPrevious={viewIndex !== null && viewIndex > 0}
+        onPrevious={handlePrevious}
+        onNext={handleNext}
+        nextDisabled={Boolean(sessionFinished)}
+        loadingNext={loadingNext}
+        onRestart={handleRestart}
+      />
+    );
+  }
 
-      {notice ? (
-        <Card className="shadow-none">
-          <CardContent className="space-y-3 py-5">
-            <p className="text-sm font-medium">No puzzle to load</p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {notice}
+  if (loadingNext) {
+    return (
+      <FullBleedStatus>
+        <CardContent className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+          Loading next puzzle…
+        </CardContent>
+      </FullBleedStatus>
+    );
+  }
+
+  if (noticeOrError) {
+    return (
+      <FullBleedStatus>
+        <CardContent className="space-y-3 py-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-medium">
+              {errorMessage ? "Could not load puzzle" : "No puzzle to load"}
             </p>
-            <div className="flex flex-wrap gap-2">
+            {modeMenu}
+          </div>
+          <p
+            role={errorMessage ? "alert" : undefined}
+            className={cn(
+              "text-sm leading-relaxed",
+              errorMessage ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            {noticeOrError}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {errorMessage ? (
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => void loadNext()}
+                disabled={loadingNext}
+              >
+                {loadingNext ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                )}
+                Retry
+              </Button>
+            ) : (
               <Button asChild size="sm">
                 <Link href="/puzzles/train?mode=casual">Try casual puzzles</Link>
               </Button>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/puzzles/themes">Browse themes</Link>
-              </Button>
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/puzzles">Back to dashboard</Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
+            )}
+            <Button asChild variant="outline" size="sm">
+              <Link href="/puzzles/themes">Browse themes</Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/puzzles">Back to dashboard</Link>
+            </Button>
+          </div>
+        </CardContent>
+      </FullBleedStatus>
+    );
+  }
 
-      {active ? (
-        <PuzzlePlay
-          key={`${active.puzzle.id}:${active.round}`}
-          puzzle={active.puzzle}
-          mode={mode}
-          onFinished={handleFinished}
-          onRestart={handleRestart}
-          allowHint
-          allowGiveUp
-          showNavigation={false}
+  return (
+    <FullBleedStatus>
+      <CardContent className="space-y-4 py-6">
+        <EmptyState
+          icon={Puzzle}
+          title="No puzzle loaded"
+          description="Choose a different training mode or start a new session."
+          action={
+            <Button asChild size="sm">
+              <Link href="/puzzles/train?mode=rated">Start rated puzzles</Link>
+            </Button>
+          }
         />
-      ) : currentEntry ? (
-        <PuzzleCompletedView
-          key={`${currentEntry.puzzle.id}:${viewIndex}`}
-          outcome={currentEntry}
-          hasPrevious={viewIndex !== null && viewIndex > 0}
-          onPrevious={handlePrevious}
-          onNext={handleNext}
-          nextDisabled={Boolean(sessionFinished)}
-          loadingNext={loadingNext}
-          onRestart={handleRestart}
-        />
-      ) : !notice && !errorMessage ? (
-        <Card className="shadow-none">
-          <CardContent className="py-6">
-            <EmptyState
-              icon={Puzzle}
-              title="No puzzle loaded"
-              description="Choose a different training mode or start a new session."
-              action={
-                <Button asChild size="sm">
-                  <Link href="/puzzles/train?mode=rated">Start rated puzzles</Link>
-                </Button>
-              }
-            />
-          </CardContent>
-        </Card>
-      ) : null}
-    </div>
+      </CardContent>
+    </FullBleedStatus>
   );
 }

@@ -212,3 +212,8 @@
     scroll-behavior: auto !important;
   }
 }
+/* Full-bleed chess workspaces fill the viewport below the app header. */
+.app-main-inner:has([data-full-bleed="true"]) {
+  max-width: none;
+  padding: 0;
+}

@@ -1,21 +1,14 @@
 "use client";
 
-import {
-  ChevronFirst,
-  ChevronLast,
-  ChevronLeft,
-  ChevronRight,
-  FlipVertical2,
-  Redo2,
-  RotateCcw,
-  Undo2,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import type { PlaybackSpeed } from "@/hooks/use-move-playback";
+import type { BoardSide } from "@/modules/chess/orientation";
+import { ChessBoardControls } from "./chess-board-controls";
 
 export interface BoardControlsProps {
-  orientation?: "white" | "black";
+  orientation?: BoardSide;
+  isManualOrientation?: boolean;
   onFlip?: () => void;
+  onReturnToAutoOrientation?: () => void;
   onReset?: () => void;
   onUndo?: () => void;
   onRedo?: () => void;
@@ -27,14 +20,24 @@ export interface BoardControlsProps {
   onLast?: () => void;
   canGoPrevious?: boolean;
   canGoNext?: boolean;
+  playing?: boolean;
+  onPlayToggle?: () => void;
+  playbackSpeed?: PlaybackSpeed;
+  onPlaybackSpeedChange?: (speed: PlaybackSpeed) => void;
   onAnalyze?: () => void;
   analyzeLabel?: string;
   className?: string;
 }
 
+/**
+ * Legacy alias kept for existing callers. New work should use
+ * `<ChessBoardControls />` or `UniversalChessWorkspace` directly.
+ */
 export function BoardControls({
   orientation = "white",
+  isManualOrientation,
   onFlip,
+  onReturnToAutoOrientation,
   onReset,
   onUndo,
   onRedo,
@@ -46,150 +49,39 @@ export function BoardControls({
   onLast,
   canGoPrevious = false,
   canGoNext = false,
+  playing,
+  onPlayToggle,
+  playbackSpeed,
+  onPlaybackSpeedChange,
   onAnalyze,
-  analyzeLabel = "Analyze",
+  analyzeLabel,
   className,
 }: BoardControlsProps) {
-  const hasNavigation = Boolean(onFirst || onPrevious || onNext || onLast);
-  const hasHistory = Boolean(onUndo || onRedo || onReset);
-
   return (
-    <div
-      className={cn(
-        "flex flex-wrap items-center gap-1.5",
-        className,
-      )}
-      role="toolbar"
-      aria-label="Board controls"
-    >
-      {hasNavigation ? (
-        <div className="flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5">
-          {onFirst ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onFirst}
-              disabled={!canGoPrevious}
-              aria-label="Go to starting position"
-              title="Starting position"
-            >
-              <ChevronFirst className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onPrevious ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onPrevious}
-              disabled={!canGoPrevious}
-              aria-label="Step backward"
-              title="Step backward"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onNext ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onNext}
-              disabled={!canGoNext}
-              aria-label="Step forward"
-              title="Step forward"
-            >
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onLast ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onLast}
-              disabled={!canGoNext}
-              aria-label="Go to end of line"
-              title="End of line"
-            >
-              <ChevronLast className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {hasHistory ? (
-        <div className="flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5">
-          {onUndo ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onUndo}
-              disabled={!canUndo}
-              aria-label="Undo move"
-              title="Undo move"
-            >
-              <Undo2 className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onRedo ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onRedo}
-              disabled={!canRedo}
-              aria-label="Redo move"
-              title="Redo move"
-            >
-              <Redo2 className="size-4" aria-hidden="true" />
-            </Button>
-          ) : null}
-          {onReset ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={onReset}
-              aria-label="Reset board"
-              title="Reset board"
-            >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {onFlip ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-sm"
-          onClick={onFlip}
-          aria-label={
-            orientation === "white"
-              ? "Flip board to view from Black's side"
-              : "Flip board to view from White's side"
-          }
-          title="Flip board"
-        >
-          <FlipVertical2 className="size-4" aria-hidden="true" />
-        </Button>
-      ) : null}
-
-      {onAnalyze ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onAnalyze}
-          className="ml-auto"
-        >
-          {analyzeLabel}
-        </Button>
-      ) : null}
-    </div>
+    <ChessBoardControls
+      orientation={orientation}
+      isManualOrientation={isManualOrientation}
+      onFlip={onFlip}
+      onReturnToAutoOrientation={onReturnToAutoOrientation}
+      onReset={onReset}
+      onUndo={onUndo}
+      onRedo={onRedo}
+      canUndo={canUndo}
+      canRedo={canRedo}
+      onFirst={onFirst}
+      onPrevious={onPrevious}
+      onNext={onNext}
+      onLast={onLast}
+      canGoPrevious={canGoPrevious}
+      canGoNext={canGoNext}
+      playing={playing}
+      onPlayToggle={onPlayToggle}
+      showPlay={Boolean(onPlayToggle)}
+      playbackSpeed={playbackSpeed}
+      onPlaybackSpeedChange={onPlaybackSpeedChange}
+      onAnalyze={onAnalyze}
+      analyzeLabel={analyzeLabel}
+      className={className}
+    />
   );
 }

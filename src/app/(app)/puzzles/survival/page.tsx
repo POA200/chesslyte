@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/shared/page-header";
-import { PuzzlesNav } from "@/components/puzzles/puzzles-nav";
 import { PuzzleRush } from "@/components/puzzles/puzzle-rush";
 import {
   getPuzzleDifficultyPreference,
@@ -22,18 +20,11 @@ export default async function PuzzleSurvivalPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Survival mode"
-        description="No clock and one life. Keep finding the solution to every real puzzle until the first mistake ends the run."
-      />
-      <PuzzlesNav />
-      <PuzzleRush
-        variant="survival"
-        initialPuzzle={selection.puzzle}
-        initialMessage={selection.message}
-        preferredDifficulty={difficulty}
-      />
-    </div>
+    <PuzzleRush
+      variant="survival"
+      initialPuzzle={selection.puzzle}
+      initialMessage={selection.message}
+      preferredDifficulty={difficulty}
+    />
   );
 }

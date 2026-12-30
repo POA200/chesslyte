@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Clock,
   Heart,
   Loader2,
   Play,
@@ -41,6 +40,28 @@ function formatClock(totalSeconds: number): string {
   const minutes = Math.floor(safe / 60);
   const seconds = safe % 60;
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+}
+
+function FullBleedStatus({
+  children,
+  scroll = false,
+}: {
+  children: React.ReactNode;
+  scroll?: boolean;
+}) {
+  return (
+    <div
+      data-full-bleed="true"
+      className={cn(
+        "flex h-[calc(100dvh-4rem)] overflow-y-auto bg-background p-4",
+        !scroll && "items-center justify-center",
+      )}
+    >
+      <div className={cn("w-full max-w-lg", scroll ? "m-auto" : "")}>
+        <Card className="shadow-none">{children}</Card>
+      </div>
+    </div>
+  );
 }
 
 export interface PuzzleRushProps {
@@ -294,7 +315,7 @@ export function PuzzleRush({
 
   if (!initialPuzzle && phase !== "running" && phase !== "finished") {
     return (
-      <Card className="shadow-none">
+      <FullBleedStatus>
         <CardContent className="py-6">
           <EmptyState
             icon={isRush ? Timer : Heart}
@@ -310,13 +331,13 @@ export function PuzzleRush({
             }
           />
         </CardContent>
-      </Card>
+      </FullBleedStatus>
     );
   }
 
   if (phase === "idle" || phase === "starting") {
     return (
-      <Card className="shadow-none">
+      <FullBleedStatus>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {isRush ? (
@@ -378,7 +399,7 @@ export function PuzzleRush({
             </Button>
           </div>
         </CardContent>
-      </Card>
+      </FullBleedStatus>
     );
   }
 
@@ -386,161 +407,210 @@ export function PuzzleRush({
     const accuracy =
       attempted > 0 ? Math.round((solvedCount / attempted) * 100) : 0;
     return (
-      <div className="mx-auto max-w-2xl">
-        <Card className="shadow-none">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Trophy className="size-5 text-highlight" aria-hidden="true" />
-              {isRush ? "Puzzle Rush complete" : "Survival complete"}
-            </CardTitle>
-            <CardDescription>{finishReason || "Run complete."}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Score
-                </p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums">{score}</p>
-              </div>
-              <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Solved
-                </p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums">
-                  {solvedCount}/{attempted}
-                </p>
-              </div>
-              <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Accuracy
-                </p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums">
-                  {accuracy}%
-                </p>
-              </div>
-              <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Best streak
-                </p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums">
-                  {bestStreak}
-                </p>
-              </div>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Duration: {formatClock(elapsed)} · Puzzle rating unchanged (unrated
-              mode).
-            </p>
-            {saveError ? (
-              <p role="alert" className="text-sm text-destructive">
-                {saveError}
+      <FullBleedStatus scroll>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Trophy className="size-5 text-highlight" aria-hidden="true" />
+            {isRush ? "Puzzle Rush complete" : "Survival complete"}
+          </CardTitle>
+          <CardDescription>{finishReason || "Run complete."}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Score
               </p>
-            ) : null}
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{score}</p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Solved
+              </p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">
+                {solvedCount}/{attempted}
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Accuracy
+              </p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">
+                {accuracy}%
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/30 p-3 text-center">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Best streak
+              </p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">
+                {bestStreak}
+              </p>
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Duration: {formatClock(elapsed)} · Puzzle rating unchanged (unrated
+            mode).
+          </p>
+          {saveError ? (
+            <p role="alert" className="text-sm text-destructive">
+              {saveError}
+            </p>
+          ) : null}
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" onClick={() => void startRun()}>
+              <RotateCcw className="size-4" aria-hidden="true" />
+              Play again
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/puzzles/history">View history</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link href="/puzzles">Back to dashboard</Link>
+            </Button>
+          </div>
+        </CardContent>
+      </FullBleedStatus>
+    );
+  }
+
+  if (!active) {
+    if (errorMessage) {
+      return (
+        <FullBleedStatus>
+          <CardContent className="space-y-3 py-5">
+            <p className="text-sm font-medium">Could not load the next puzzle</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errorMessage}
+            </p>
             <div className="flex flex-wrap gap-2">
-              <Button type="button" onClick={() => void startRun()}>
-                <RotateCcw className="size-4" aria-hidden="true" />
-                Play again
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => void loadNextPuzzle()}
+                disabled={loadingNext}
+              >
+                {loadingNext ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                )}
+                Retry
               </Button>
-              <Button asChild variant="outline">
-                <Link href="/puzzles/history">View history</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/puzzles">Back to dashboard</Link>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void finishRun("Run ended.")}
+              >
+                End run
               </Button>
             </div>
           </CardContent>
-        </Card>
+        </FullBleedStatus>
+      );
+    }
+    return (
+      <FullBleedStatus>
+        <CardContent className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+          Loading next puzzle…
+        </CardContent>
+      </FullBleedStatus>
+    );
+  }
+
+  const liveStatus = (
+    <div className="flex min-w-0 items-center gap-1.5">
+      <Badge variant="default" className="shrink-0 gap-1 px-2 py-0.5 text-[0.65rem]">
+        {isRush ? (
+          <Timer className="size-3" aria-hidden="true" />
+        ) : (
+          <Heart className="size-3" aria-hidden="true" />
+        )}
+        {isRush ? formatClock(secondsLeft) : formatClock(elapsed)}
+      </Badge>
+      <Badge variant="secondary" className="shrink-0 px-2 py-0.5 text-[0.65rem] tabular-nums">
+        {score}
+      </Badge>
+      <Badge variant="outline" className="hidden shrink-0 px-2 py-0.5 text-[0.65rem] tabular-nums sm:inline-flex">
+        Streak {streak}
+      </Badge>
+      <div
+        className="flex shrink-0 items-center gap-0.5"
+        aria-label={`${Math.max(0, lives)} of ${maxLives} lives remaining`}
+      >
+        {Array.from({ length: maxLives }).map((_, index) => (
+          <Heart
+            key={index}
+            className={cn(
+              "size-3.5",
+              index < lives
+                ? "fill-destructive text-destructive"
+                : "text-muted-foreground/40",
+            )}
+            aria-hidden="true"
+          />
+        ))}
       </div>
+      {loadingNext ? (
+        <Loader2
+          className="size-3.5 shrink-0 animate-spin text-muted-foreground"
+          aria-label="Loading next puzzle"
+        />
+      ) : null}
+    </div>
+  );
+
+  if (errorMessage) {
+    return (
+      <FullBleedStatus>
+        <CardContent className="space-y-3 py-5">
+          <p className="text-sm font-medium">Could not load the next puzzle</p>
+          <p role="alert" className="text-sm text-destructive">
+            {errorMessage}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => void loadNextPuzzle()}
+              disabled={loadingNext}
+            >
+              {loadingNext ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <RotateCcw className="size-4" aria-hidden="true" />
+              )}
+              Retry
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => void finishRun("Run ended.")}
+            >
+              End run
+            </Button>
+          </div>
+        </CardContent>
+      </FullBleedStatus>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="default" className="gap-1.5">
-            {isRush ? (
-              <Timer className="size-3.5" aria-hidden="true" />
-            ) : (
-              <Heart className="size-3.5" aria-hidden="true" />
-            )}
-            {isRush ? "Puzzle Rush" : "Survival"}
-          </Badge>
-          <Badge variant="outline" className="tabular-nums">
-            <Clock className="size-3.5" aria-hidden="true" />
-            {isRush ? formatClock(secondsLeft) : formatClock(elapsed)}
-          </Badge>
-          <Badge variant="secondary" className="tabular-nums">
-            Score {score}
-          </Badge>
-          <Badge variant="outline" className="tabular-nums">
-            Streak {streak}
-          </Badge>
-        </div>
-        <div className="flex items-center gap-2 text-sm">
-          <div
-            className="flex items-center gap-1"
-            aria-label={`${Math.max(0, lives)} of ${maxLives} lives remaining`}
-          >
-            {Array.from({ length: maxLives }).map((_, index) => (
-              <Heart
-                key={index}
-                className={cn(
-                  "size-4",
-                  index < lives
-                    ? "fill-destructive text-destructive"
-                    : "text-muted-foreground/40",
-                )}
-                aria-hidden="true"
-              />
-            ))}
-          </div>
-          {loadingNext ? (
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-              Next puzzle…
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      {errorMessage ? (
-        <div
-          role="alert"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-        >
-          <span>{errorMessage}</span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => void loadNextPuzzle()}
-            disabled={loadingNext}
-          >
-            Retry
-          </Button>
-        </div>
-      ) : null}
-
-      {active ? (
-        <PuzzlePlay
-          key={`${active.puzzle.id}:${active.round}`}
-          puzzle={active.puzzle}
-          mode={variant}
-          sessionId={sessionId}
-          onFinished={handleOutcome}
-          allowHint={false}
-          allowGiveUp={false}
-          showNavigation={false}
-          compactResult
-        />
-      ) : (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-12 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          Loading next puzzle…
-        </div>
-      )}
-    </div>
+    <PuzzlePlay
+      key={`${active.puzzle.id}:${active.round}`}
+      puzzle={active.puzzle}
+      mode={variant}
+      sessionId={sessionId}
+      onFinished={handleOutcome}
+      allowHint={false}
+      allowGiveUp={false}
+      showNavigation={false}
+      compactResult
+      retryOnIncorrect={false}
+      headerSlot={liveStatus}
+    />
   );
 }

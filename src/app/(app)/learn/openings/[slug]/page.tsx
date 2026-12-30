@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { OpeningsNav } from "@/components/openings/openings-nav";
 import { OpeningDetail } from "@/components/openings/opening-detail";
 import {
   getOpeningDetail,
@@ -33,17 +32,14 @@ export default async function OpeningDetailPage({
   if (!opening) notFound();
 
   return (
-    <div className="space-y-6">
-      <OpeningsNav />
-      <OpeningDetail
-        opening={opening}
-        repertoires={repertoires.map((repertoire) => ({
-          id: repertoire.id,
-          name: repertoire.name,
-          side: repertoire.side,
-          itemCount: repertoire.itemCount,
-        }))}
-      />
-    </div>
+    <OpeningDetail
+      opening={opening}
+      repertoires={repertoires.map((repertoire) => ({
+        id: repertoire.id,
+        name: repertoire.name,
+        side: repertoire.side,
+        itemCount: repertoire.itemCount,
+      }))}
+    />
   );
 }

@@ -44,6 +44,20 @@ export function colorFromFen(fen: string): Color {
   return fen.split(" ")[1] === "b" ? "BLACK" : "WHITE";
 }
 
+export function oppositeColor(color: Color): Color {
+  return color === "WHITE" ? "BLACK" : "WHITE";
+}
+
+/**
+ * Lichess puzzle FENs describe the position *before* the opponent's setup
+ * move, so the side to move in the raw FEN is the opponent and the puzzle
+ * solver plays the opposite colour. Use this only when the puzzle dataset is
+ * known to follow the Lichess convention (all vendored puzzles do).
+ */
+export function puzzleSolverColorFromFen(fen: string): Color {
+  return oppositeColor(colorFromFen(fen));
+}
+
 export interface ReplayedLine {
   moves: PuzzleLineMove[];
   finalFen: string;
@@ -107,6 +121,56 @@ export interface PuzzleLineSet {
   mainLineSan: string[];
   finalFen: string;
   mainLineMoves: PuzzleLineMove[];
+  /** True when the first stored move is the opponent's setup move. */
+  hasSetup: boolean;
+  /** Opponent setup move (Lichess convention) or null for direct positions. */
+  setupMove: PuzzleLineMove | null;
+  setupUci: string | null;
+  /** Position after the setup move — where the solver starts. */
+  setupFen: string;
+  solverColor: Color;
+  solverSide: "white" | "black";
+}
+
+/**
+ * Interprets a stored puzzle solution. Lichess puzzles store the position
+ * before the opponent's setup move and include that setup move as the first
+ * element of the move list, so the actual solving side is the opposite of the
+ * raw FEN side to move. Solutions that start directly with the side to move
+ * (length 1 or a custom non-Lichess position) are still handled gracefully.
+ */
+export function puzzleSetupFromLine(
+  fen: string,
+  movesUci: readonly string[],
+  replayed?: ReplayedLine | null,
+): {
+  hasSetup: boolean;
+  setupMove: PuzzleLineMove | null;
+  setupUci: string | null;
+  setupFen: string;
+  solverColor: Color;
+  solverSide: "white" | "black";
+} {
+  const line = replayed ?? replayUciLine(fen, movesUci);
+  const fenSide = colorFromFen(fen);
+  const first = line?.moves[0] ?? null;
+  const hasSetup =
+    Boolean(first) &&
+    movesUci.length >= 2 &&
+    toPrismaColor(first!.color === "white" ? "w" : "b") === fenSide;
+  const solverColor = hasSetup
+    ? oppositeColor(fenSide)
+    : first
+      ? toPrismaColor(first.color === "white" ? "w" : "b")
+      : puzzleSolverColorFromFen(fen);
+  return {
+    hasSetup,
+    setupMove: hasSetup ? first : null,
+    setupUci: hasSetup ? movesUci[0] : null,
+    setupFen: hasSetup && first ? first.fenAfter : fen,
+    solverColor,
+    solverSide: solverColor === "WHITE" ? "white" : "black",
+  };
 }
 
 export function buildPuzzleLineSet(
@@ -126,6 +190,7 @@ export function buildPuzzleLineSet(
     linesUci.push([...line]);
     linesSan.push(replayed.moves.map((move) => move.san));
   }
+  const setup = puzzleSetupFromLine(fen, movesUci, main);
   return {
     linesUci,
     linesSan,
@@ -133,6 +198,7 @@ export function buildPuzzleLineSet(
     mainLineSan: main.moves.map((move) => move.san),
     finalFen: main.finalFen,
     mainLineMoves: main.moves,
+    ...setup,
   };
 }
 
@@ -272,7 +338,7 @@ export function buildPuzzleSolution(input: {
 }
 
 export function puzzleSideFromFen(fen: string): Color {
-  return colorFromFen(fen);
+  return puzzleSolverColorFromFen(fen);
 }
 
 export function sideToColorLabel(side: Color): "White" | "Black" {
