@@ -498,35 +498,6 @@ function StyleLearnView({
     setPly(0);
   };
 
-  const handleMove = useCallback(
-    (input: MoveInput): boolean => {
-      if (safePly !== 0) return false;
-      const chess = new Chess(currentFen);
-      let move;
-      try {
-        move = chess.move({
-          from: input.from,
-          to: input.to,
-          promotion: input.promotion
-            ? promotionToSymbol(input.promotion)
-            : undefined,
-        });
-      } catch {
-        return false;
-      }
-      if (!move) return false;
-      const matchedIndex = replay.moves.findIndex(
-        (item) => item.from === move!.from && item.to === move!.to,
-      );
-      if (matchedIndex >= 0) {
-        setPly(matchedIndex + 1);
-        return true;
-      }
-      return false;
-    },
-    [currentFen, replay.moves, safePly],
-  );
-
   const instruction = (
     <div className="flex h-full flex-col justify-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-3 py-2 shadow-sm">
       <div className="flex items-center justify-between gap-2">
@@ -755,8 +726,7 @@ function StyleLearnView({
       onFlip={orientationState.flip}
       isManualOrientation={orientationState.isManual}
       onReturnToAutoOrientation={orientationState.resetToAuto}
-      onMove={handleMove}
-      interactive={safePly === 0 && !playback.playing}
+      interactive={false}
       lastMove={
         currentMove
           ? {

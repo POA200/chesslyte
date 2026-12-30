@@ -119,7 +119,7 @@ export function CheckmateLanding({ data }: { data: CheckmateLandingData }) {
         </Card>
         <Card size="sm" className="shadow-none">
           <CardContent className="space-y-1">
-            <p className="text-xs text-muted-foreground">Mastered patterns</p>
+            <p className="text-xs text-muted-foreground">Patterns completed</p>
             <p className="text-2xl font-semibold tabular-nums">
               {data.overview.patternsCompleted}
               <span className="text-sm font-normal text-muted-foreground">

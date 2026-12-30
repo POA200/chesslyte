@@ -44,7 +44,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates King and Queen Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The king and queen mate is the fundamental mating technique. The queen cuts off escape squares while the king protects the queen and covers the remaining exits. Here the queen steps to g7, protected by the king on f6, and checkmates the cornered king on h8."
         },
@@ -114,7 +114,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates King and Rook Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "A lone rook needs the king's help to finish the game. The rook checks along the edge while the king covers the squares next to the defending king. In this position Rf8# places the rook on the back rank and leaves Black's king trapped in the corner."
         },
@@ -184,7 +184,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Back-Rank Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The back-rank mate is one of the most common practical finishes. The defending king is trapped behind its own unmoved pawn shield, and an enemy rook or queen invades the back rank. Here Re8# checks along the eighth rank and the pawns on f7, g7, and h7 take away every flight square."
         },
@@ -266,7 +266,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Ladder Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The ladder mate uses two rooks (or a rook and a queen) to take away successive ranks. One rook seals the seventh rank while the other checks along the eighth. In this line Ra7 seals the seventh rank, ...Kg8 is forced, and Rb8# completes the ladder."
         },
@@ -356,7 +356,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Corridor Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "A corridor mate happens when the defending king is trapped on an edge file or rank with its own pieces restricting it. Here Black's knight on g8 blocks the only nearby flight square, and Qh7# checks along the h-file with the queen protected by the white king."
         },
@@ -438,7 +438,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Smothered Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "In a smothered mate, the defending king is surrounded by its own pieces and a knight delivers check that cannot be blocked or escaped. The classic finish begins with a queen sacrifice that forces the defender to place a piece next to the king. Here Qg8+! forces ...Rxg8, and Nf7# finishes the smothered mate."
         },
@@ -528,7 +528,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Arabian Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The Arabian mate pairs a rook and a knight. The rook checks along the edge while the knight protects the rook and covers the escape square. Here Rh7# places the rook next to the cornered king on h8; the knight on f6 protects h7 and controls g8."
         },
@@ -598,7 +598,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Anastasia's Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Anastasia's mate combines a rook checking along an open file with a knight controlling the neighboring escape squares. The defending king is trapped near the corner by its own pawn. Here Rh1# checks up the h-file; the knight on e7 covers g8 and g6, and the pawn on g7 blocks the king."
         },
@@ -668,7 +668,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Boden's Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Boden's mate uses two bishops on crossing diagonals to mate a king surrounded by its own pieces. The defending king is usually caught on the queenside with a rook or pawn blocking one escape. Here Ba6# checks along the a6-c8 diagonal while the other bishop on f4 controls b8 and c7."
         },
@@ -738,7 +738,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Damiano's Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Damiano's mate uses a queen supported by a knight to checkmate a king trapped behind a pawn on g7. Here Qh7# delivers mate on the h-file; the knight on f8 protects h7, and the pawn on g7 blocks the king's escape."
         },
@@ -808,7 +808,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Epaulette Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "In an epaulette mate, the defending king is flanked by its own rooks or pieces that block its escape along a rank. The queen delivers check in front of the king and is protected by a pawn or piece. Here Qg7# checks the king on g8; Black's rooks on f8 and h8 act as epaulettes, and the pawn on h6 protects the queen."
         },
@@ -878,7 +878,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Hook Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The hook mate uses a rook and knight to trap a king on the edge. The rook captures on g8 to mate, protected by the knight on f6, while the knight also takes away h7. Black's own pawn on g7 blocks the remaining escape."
         },
@@ -1020,7 +1020,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Legal's Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Legal's mate is a classic opening trap that punishes an early pin on the f3 knight. White offers the queen on d1, then uses a bishop check and a knight mate to finish the attack. The line starts from the standard initial position and shows how rapid development and open lines can outweigh a large material sacrifice."
         },
@@ -1132,7 +1132,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Morphy's Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Morphy's mate uses a rook and bishop to finish a king trapped in the corner. The rook check on g7 forces the king into h8, then Rg6# uncovers the bishop on f6 along the h8 diagonal while the rook covers the remaining escape squares."
         },
@@ -1230,7 +1230,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Opera Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The Opera mate is a classic combination from the 1858 Opera Game. White sacrifices the queen on b8 to deflect Black's knight, then delivers a rook mate on d8. The position shows how a deflected defender and an open back rank combine into a forced finish."
         },
@@ -1344,7 +1344,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Blind Swine Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The blind swine mate is named for the sightless-looking invasion of two rooks on the seventh rank. The rooks sacrifice and shuffle on the seventh to strip away the pawn shield, then deliver mate on the back rank. In this verified line Rgxg7+ forces the king into the corner and the two rooks coordinate to finish."
         },
@@ -1460,7 +1460,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Greek Gift Sacrifice."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The Greek gift is an attacking sacrifice motif, not a forced checkmate pattern. White gives up the bishop on h7 to expose the castled king and bring the queen and knight into the attack. After Bxh7+ Kxh7 Ng5+ Kg8 Qh5, White has dangerous pressure, but Black's defensive resources can be tried and the sacrifice is not automatically winning or mating. Remember: this is an attacking sacrifice motif, not a guaranteed checkmate pattern."
         },
@@ -1534,7 +1534,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Dovetail Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The dovetail mate uses a queen to check a cornered king while the queen controls the diagonal escape and the defender's own pieces block the rest. Here Qg7# checks the king on h8, supported by the knight on e6, while Black's knight on g8 and pawn on h7 block the exits."
         },
@@ -1604,7 +1604,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Corner Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The corner mate traps the defending king in the corner with a pawn on h7, a rook controlling the open g-file, and a knight covering the escape square. Here Nf7# checks the king on h8; the rook on g1 controls g8 and g7, while the pawn on h7 blocks the corner."
         },
@@ -1674,7 +1674,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Bishop and Knight Mate."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The bishop and knight mate is the essential minor-piece mate. The bishop gives check along a diagonal, the knight controls the escape square on the edge, and the king protects the mating bishop. Here Bg7# checks the cornered king on h8, with the knight on e7 controlling g8 and the king on g6 protecting g7."
         },
@@ -1744,7 +1744,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Two-Bishop Mating Pattern."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Two bishops can create a mating net by operating on adjacent diagonals. One bishop checks the king along a long diagonal, while the other covers the neighboring escape square. In this corner setup Bb2# checks on the b2-h8 diagonal; the bishop on a2 covers g8, and the king on g6 covers h7."
         },
@@ -1814,7 +1814,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Queen and Bishop Combination."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "A queen and bishop combine naturally when the bishop controls the long diagonal and the queen finishes near the corner. Here Qh7# checks the king on h8 with the bishop on d3 supporting the queen along the d3-h7 diagonal, while Black's own pawn on g7 blocks the escape."
         },
@@ -1884,7 +1884,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Rook and Minor-Piece Mating Pattern."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "A rook supported by a minor piece can mate a king boxed into the corner. In this pattern the rook delivers check on g8 while a bishop protects the mating square and the king covers the neighboring escapes. Here Rg8# checks the king on h8; the bishop on c4 protects g8, and the king on h6 covers g7 and h7."
         },
@@ -1978,7 +1978,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Complex Mating Net."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "Complex mating nets combine a quiet sacrifice with forcing checks. In this position White plays the unassuming Re8! to attack Black's rook and set up a mating attack against the king on g8. After ...Rxe8, Qxf7+ Kh8, Qxe8# finishes the combination."
         },
@@ -2154,7 +2154,7 @@
           "solutionLines": [],
           "hints": [
             "Look at the geometry of the attacking pieces around the defending king.",
-            "This example illustrates Advanced King Hunt."
+            "Focus on which piece gives check, which escape squares are covered, and whether the defender's own pieces block any squares."
           ],
           "explanation": "The advanced king hunt is a forcing attack against a king stranded in the open. This 15-ply sequence is the finishing combination from Edward Lasker's famous 1912 game against George Alan Thomas. White sacrifices the queen on h7, then uses knights, pawns, bishop, and rook to chase the black king from h7 to g1 before Kd2# delivers a discovered mate."
         },

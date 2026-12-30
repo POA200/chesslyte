@@ -73,7 +73,7 @@ export const CHECKMATE_PRACTICE_FILTERS: readonly {
   },
   {
     id: "advanced-mating-net",
-    label: "Advanced nets",
+    label: "Advanced nets & motifs",
     types: ["advanced-mating-net", "attacking-sacrifice"],
   },
 ];
@@ -91,21 +91,23 @@ export function toClientExercise(
   exercise: CheckmatePracticeExercise,
   allPatterns: readonly CheckmatePatternDefinition[],
 ): CheckmatePracticeExerciseClient {
+  const isIdentify = exercise.type === "identify-pattern";
   return {
     id: exercise.id,
     patternSlug: pattern.slug,
-    patternName: pattern.name,
+    // Identification exercises must not reveal the answer through the title or
+    // labels before the learner has chosen an option.
+    patternName: isIdentify ? "Pattern recognition" : pattern.name,
     difficulty: pattern.difficulty,
     type: exercise.type,
-    title: exercise.title,
+    title: isIdentify ? "Identify the mating pattern" : exercise.title,
     prompt: exercise.prompt,
     fen: exercise.fen,
     userSide: getExerciseUserSide(exercise),
     hints: exercise.hints,
-    options:
-      exercise.type === "identify-pattern"
-        ? buildIdentifyOptions(pattern, allPatterns)
-        : undefined,
+    options: isIdentify
+      ? buildIdentifyOptions(pattern, allPatterns)
+      : undefined,
     isMotif: exercise.type === "attacking-sacrifice" ? true : undefined,
   };
 }

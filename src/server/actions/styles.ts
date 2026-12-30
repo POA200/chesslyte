@@ -126,9 +126,6 @@ export async function submitStyleExerciseAction(input: {
   });
   revalidateStyles(style.id);
 
-  const matchedCandidate = exercise.candidateMoves.find(
-    (candidate) => normalizeAcademySan(candidate.san) === playedSan,
-  );
   return {
     ok: true,
     data: {
@@ -148,7 +145,6 @@ export async function submitStyleExerciseAction(input: {
             ? `Your move: ${candidate.explanation}`
             : candidate.explanation,
       })),
-      ...(matchedCandidate ? {} : {}),
     },
   };
 }

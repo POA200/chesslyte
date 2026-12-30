@@ -36,6 +36,21 @@ export function StyleAssessmentWorkspace({
 }: {
   data: StyleAssessmentPageData;
 }) {
+  // Remount when a retake creates a new session so local answers/profile state
+  // never leaks from the previous attempt.
+  return (
+    <StyleAssessmentWorkspaceContent
+      key={data.sessionId ?? "no-session"}
+      data={data}
+    />
+  );
+}
+
+function StyleAssessmentWorkspaceContent({
+  data,
+}: {
+  data: StyleAssessmentPageData;
+}) {
   const router = useRouter();
   const initialAnswers = useMemo(() => {
     const map: Record<string, string> = {};

@@ -345,7 +345,14 @@ export async function getAcademyProgressOverview(
     getAcademyLandingData("middlegame", userId),
     getAcademyLandingData("endgame", userId),
     prisma.academyPracticeAttempt.findMany({
-      where: { userId },
+      where: {
+        userId,
+        lesson: {
+          module: {
+            in: [TrainingModule.MIDDLEGAME, TrainingModule.ENDGAME],
+          },
+        },
+      },
       orderBy: { createdAt: "desc" },
       take: 20,
       select: {

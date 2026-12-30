@@ -531,6 +531,35 @@ function CheckmatePracticeRunner({
     [elapsed, exercise, onResult, resetTimer, router, solved, submitting],
   );
 
+  const isIdentify = exercise.type === "identify-pattern";
+
+  const answerChoices = isIdentify ? (
+    <div className="space-y-1.5">
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        Answer choices
+      </p>
+      <div className="space-y-1">
+        {exercise.options?.map((option) => (
+          <button
+            key={option.patternSlug}
+            type="button"
+            disabled={submitting || solved}
+            onClick={() => handleIdentify(option.patternSlug)}
+            className={cn(
+              "w-full rounded-lg border border-border/70 px-2.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60",
+            )}
+          >
+            {option.name}
+          </button>
+        ))}
+      </div>
+      <p className="text-[0.65rem] leading-relaxed text-muted-foreground">
+        There is one correct pattern for this position. A wrong choice can be
+        retried without losing your attempt history.
+      </p>
+    </div>
+  ) : null;
+
   const hintsPanel = (
     <div className="space-y-3">
       {feedback ? (
@@ -669,48 +698,28 @@ function CheckmatePracticeRunner({
           {exercise.prompt}
         </p>
       </div>
+      {answerChoices}
       {hintsPanel}
     </div>
   );
 
   const instruction =
-    exercise.type === "identify-pattern" ? (
+    isIdentify ? (
       <div className="flex h-full flex-col justify-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-3 py-1.5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <Badge variant="secondary" className="shrink-0 text-[0.65rem]">
-              <Sparkles className="mr-1 size-3" aria-hidden="true" />
-              Identify
-            </Badge>
-            <p className="truncate text-sm font-semibold">{exercise.patternName}</p>
-          </div>
+          <Badge variant="secondary" className="shrink-0 text-[0.65rem]">
+            <Sparkles className="mr-1 size-3" aria-hidden="true" />
+            Identify pattern
+          </Badge>
           <span className="flex shrink-0 items-center gap-1 text-xs tabular-nums text-muted-foreground">
             <Clock className="size-3.5" aria-hidden="true" />
             {formatElapsed(elapsed)}
           </span>
         </div>
-        <p className="line-clamp-1 text-[0.7rem] leading-relaxed text-foreground/90">
-          {exercise.prompt}
-        </p>
-        <div className="grid grid-cols-2 gap-1">
-          {exercise.options?.map((option) => (
-            <Button
-              key={option.patternSlug}
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={submitting || solved}
-              onClick={() => handleIdentify(option.patternSlug)}
-              className="h-6 justify-start px-1.5 text-[0.65rem]"
-            >
-              <span className="truncate">{option.name}</span>
-            </Button>
-          ))}
-        </div>
         <p
           role={error || feedback?.correct === false ? "alert" : "status"}
           className={cn(
-            "line-clamp-1 text-[0.65rem] font-medium",
+            "line-clamp-1 text-[0.68rem] font-medium",
             error || feedback?.correct === false
               ? "text-destructive"
               : feedback?.correct
@@ -725,6 +734,23 @@ function CheckmatePracticeRunner({
                 ? feedback.message
                 : "Choose the pattern that best matches the position.")}
         </p>
+        <select
+          aria-label={exercise.prompt}
+          value=""
+          disabled={submitting || solved}
+          onChange={(event) => {
+            const selected = event.target.value;
+            if (selected) void handleIdentify(selected);
+          }}
+          className="h-8 w-full rounded-lg border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <option value="">Choose a pattern…</option>
+          {exercise.options?.map((option) => (
+            <option key={option.patternSlug} value={option.patternSlug}>
+              {option.name}
+            </option>
+          ))}
+        </select>
       </div>
     ) : (
       <div className="flex h-full flex-col justify-center gap-1 overflow-hidden rounded-xl border border-border bg-card px-3 py-2 shadow-sm">
@@ -791,12 +817,8 @@ function CheckmatePracticeRunner({
       onFlip={orientationState.flip}
       isManualOrientation={orientationState.isManual}
       onReturnToAutoOrientation={orientationState.resetToAuto}
-      onMove={
-        exercise.type === "identify-pattern" ? undefined : handleMove
-      }
-      interactive={
-        exercise.type !== "identify-pattern" && !solved && !submitting
-      }
+      onMove={isIdentify ? undefined : handleMove}
+      interactive={!isIdentify && !solved && !submitting}
       lastMove={lastMove}
       showEvaluationBar={false}
       instruction={instruction}
@@ -828,11 +850,23 @@ function CheckmatePracticeRunner({
           variant="ghost"
           size="sm"
           className="h-8 rounded-xl px-2"
-          title="Open pattern lesson"
+          title={
+            isIdentify && !solved
+              ? "Back to Checkmate Academy"
+              : "Open pattern lesson"
+          }
         >
-          <Link href={`/learn/checkmate-patterns/${exercise.patternSlug}`}>
+          <Link
+            href={
+              isIdentify && !solved
+                ? "/learn/checkmate-patterns"
+                : `/learn/checkmate-patterns/${exercise.patternSlug}`
+            }
+          >
             <BookOpen className="size-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Lesson</span>
+            <span className="hidden sm:inline">
+              {isIdentify && !solved ? "Academy" : "Lesson"}
+            </span>
           </Link>
         </Button>
       }

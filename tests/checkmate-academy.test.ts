@@ -111,6 +111,12 @@ describe("checkmate academy content", () => {
           const slugs = client.options?.map((option) => option.patternSlug) ?? [];
           expect(new Set(slugs).size).toBe(4);
           expect(slugs).toContain(pattern.slug);
+          expect(client.patternName).toBe("Pattern recognition");
+          expect(client.patternName).not.toBe(pattern.name);
+          expect(client.title.toLowerCase()).not.toContain(pattern.name.toLowerCase());
+          for (const hint of client.hints) {
+            expect(hint.toLowerCase()).not.toContain(pattern.name.toLowerCase());
+          }
           expect(JSON.stringify(client)).not.toContain("solutionLines");
           expect(client).not.toHaveProperty("explanation");
           continue;
