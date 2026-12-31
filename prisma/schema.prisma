@@ -116,6 +116,11 @@ enum InvitationStatus {
   EXPIRED
 }
 
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+}
+
 enum LeaderboardCategory {
   XP
   PUZZLES
@@ -169,6 +174,9 @@ model User {
   academyAttempts     AcademyPracticeAttempt[]
   learningProgress    LearningProgress[]
   styleAssessments    StyleAssessmentSession[]
+  friendshipsSent     Friendship[]              @relation("FriendshipRequester")
+  friendshipsReceived Friendship[]              @relation("FriendshipAddressee")
+  lastSeenAt          DateTime?
 
   @@index([createdAt])
 }
@@ -214,6 +222,8 @@ model UserSettings {
   dailyGoalMinutes  Int             @default(15)
   puzzleDifficulty  Difficulty      @default(INTERMEDIATE)
   timezone          String?         @db.VarChar(64)
+  allowFriendRequests Boolean       @default(true)
+  showOnlineStatus    Boolean       @default(true)
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
 
@@ -865,6 +875,8 @@ model LearningProgress {
 
 model Game {
   id                          String      @id @default(uuid()) @db.Uuid
+  hostId                      String?     @db.Uuid
+  hostColorPreference         String      @default("random") @db.VarChar(12)
   whitePlayerId               String?     @db.Uuid
   blackPlayerId               String?     @db.Uuid
   /// Display name for opponents that are not registered users (engine, guests).
@@ -878,6 +890,22 @@ model Game {
   rated                       Boolean     @default(false)
   startedAt                   DateTime?
   endedAt                     DateTime?
+  roomCode                    String?     @unique @db.VarChar(12)
+  spectatorCode               String?     @unique @db.VarChar(64)
+  isPublic                    Boolean     @default(false)
+  expiresAt                   DateTime?
+  whiteReady                  Boolean     @default(false)
+  blackReady                  Boolean     @default(false)
+  whiteTimeMs                 Int?
+  blackTimeMs                 Int?
+  turnStartedAt               DateTime?
+  whiteLastSeenAt             DateTime?
+  blackLastSeenAt             DateTime?
+  drawOfferedBy               String?     @db.Uuid
+  rematchRequestedBy          String?     @db.Uuid
+  rematchGameId               String?     @db.Uuid
+  pgn                         String?     @db.Text
+  finalFen                    String?     @db.VarChar(120)
   createdAt                   DateTime    @default(now())
   updatedAt                   DateTime    @updatedAt
 
@@ -888,6 +916,7 @@ model Game {
 
   @@index([whitePlayerId, createdAt])
   @@index([blackPlayerId, createdAt])
+  @@index([hostId, status])
   @@index([status])
 }
 
@@ -928,6 +957,24 @@ model FriendInvitation {
   @@index([senderId, status])
   @@index([recipientId, status])
   @@index([expiresAt])
+}
+
+/// Friend relationships. Pending requests are accepted or declined by the
+/// addressee; accepted rows are treated as mutual friendships.
+model Friendship {
+  id          String           @id @default(uuid()) @db.Uuid
+  requesterId String           @db.Uuid
+  addresseeId String           @db.Uuid
+  status      FriendshipStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  requester User @relation("FriendshipRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User @relation("FriendshipAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, addresseeId])
+  @@index([addresseeId, status])
+  @@index([requesterId, status])
 }
 
 // ─── Achievements & leaderboards ────────────────────────────────────────────

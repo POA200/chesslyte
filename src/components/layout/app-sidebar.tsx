@@ -13,12 +13,12 @@ export function AppSidebar() {
       <div className="shrink-0 border-t border-sidebar-border p-3">
         <div className="rounded-xl border border-sidebar-border bg-background/40 p-3">
           <p className="text-xs font-medium text-foreground">
-            Openings, puzzles &amp; academies live
+            Learn, train &amp; play live
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Opening library, verified trap training, the real-dataset Puzzle
-            Academy, and the Middlegame &amp; Endgame Academies are available.
-            Modules marked “Planned” are on the way.
+            Openings, traps, puzzles, all academies, and private multiplayer
+            games with server-validated clocks are available. Modules marked
+            “Planned” are on the way.
           </p>
         </div>
       </div>

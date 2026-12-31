@@ -74,9 +74,9 @@ export default async function DashboardPage() {
             {getGreeting()}, {firstName}.
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
-            Your workspace is ready. Openings, traps, puzzles, and the
-            Middlegame and Endgame Academies are live, with progress and study
-            activity tracked in one place.
+            Your workspace is ready. Openings, traps, puzzles, the Checkmate
+            Academy, Chess Styles, and private games with friends are live,
+            with progress and activity tracked in one place.
           </p>
         </div>
         <Button asChild className="h-10 shrink-0 px-4">
