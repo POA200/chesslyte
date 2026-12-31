@@ -787,6 +787,7 @@ export function LiveGameView({
       }
       checkSquare={state.checkSquare as Square | null}
       showEvaluationBar={false}
+      disableAiContext
       topBar={
         <div className="flex min-w-0 items-center gap-2">
           <Button type="button" variant="ghost" size="icon-sm" asChild>

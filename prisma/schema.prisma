@@ -121,6 +121,30 @@ enum FriendshipStatus {
   ACCEPTED
 }
 
+enum AiRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum AiExplanationStyle {
+  BEGINNER
+  ADVANCED
+}
+
+enum AiConversationKind {
+  GENERAL
+  REVIEW
+  COACH
+  CONTEXTUAL
+}
+
+enum AiUsageKind {
+  CHAT
+  REVIEW
+  COACH
+}
+
 enum LeaderboardCategory {
   XP
   PUZZLES
@@ -177,6 +201,9 @@ model User {
   friendshipsSent     Friendship[]              @relation("FriendshipRequester")
   friendshipsReceived Friendship[]              @relation("FriendshipAddressee")
   lastSeenAt          DateTime?
+  aiSettings          AiSettings?
+  aiConversations     AiConversation[]
+  aiUsageEvents       AiUsageEvent[]
 
   @@index([createdAt])
 }
@@ -1025,4 +1052,72 @@ model LeaderboardStatistic {
 
   @@unique([userId, category])
   @@index([category, score(sort: Desc)])
+}
+
+
+// ─── AI assistant ───────────────────────────────────────────────────────────
+
+/// Per-user AI assistant preferences. Disabling AI hides the floating assistant
+/// and rejects AI requests while leaving all chess features untouched.
+model AiSettings {
+  userId                String              @id @db.Uuid
+  enabled               Boolean             @default(true)
+  explanationStyle      AiExplanationStyle  @default(BEGINNER)
+  showFloatingAssistant Boolean             @default(true)
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Persistent assistant conversation. providerSessionId is sent as the stable
+/// OpenCode session header so upstream prompt caching can be reused.
+model AiConversation {
+  id                String              @id @default(uuid()) @db.Uuid
+  userId            String              @db.Uuid
+  title             String              @db.VarChar(120)
+  kind              AiConversationKind  @default(GENERAL)
+  explanationStyle  AiExplanationStyle  @default(BEGINNER)
+  providerSessionId String              @db.VarChar(80)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AiMessage {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @db.Uuid
+  role           AiRole
+  content        String   @db.Text
+  contextJson    Json?
+  model          String?  @db.VarChar(80)
+  inputTokens    Int      @default(0)
+  outputTokens   Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+/// Lightweight audit/cost tracking for every provider call attempt.
+model AiUsageEvent {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String       @db.Uuid
+  kind         AiUsageKind
+  model        String       @db.VarChar(80)
+  success      Boolean
+  inputTokens  Int          @default(0)
+  outputTokens Int          @default(0)
+  latencyMs    Int          @default(0)
+  errorCode    String?      @db.VarChar(60)
+  createdAt    DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

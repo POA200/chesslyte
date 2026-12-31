@@ -18,6 +18,7 @@ import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-hist
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useMovePlayback } from "@/hooks/use-move-playback";
 import { useWorkspaceEvaluation } from "@/hooks/use-workspace-evaluation";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import type { BoardAnnotations } from "@/modules/chess/annotations";
 import { STARTING_FEN } from "@/modules/chess/game";
 import { boardSideFromColor } from "@/modules/chess/orientation";
@@ -138,6 +139,16 @@ export function VariationExplorer({
   const currentFen =
     ply === 0 ? STARTING_FEN : (frames[ply - 1]?.fenAfter ?? STARTING_FEN);
   const currentFrame = ply > 0 ? (frames[ply - 1] ?? null) : null;
+  const aiContext = useMemo(
+    () => ({
+      ...(selectedLine ? { openingName: selectedLine.openingName } : {}),
+      fen: currentFen,
+      moves: frames.slice(0, ply).map((frame) => frame.san),
+      ...(currentFrame?.san ? { selectedMove: currentFrame.san } : {}),
+    }),
+    [currentFen, currentFrame, frames, ply, selectedLine],
+  );
+  useAiContextPublisher("variation-explorer", aiContext);
   const currentAnnotation = useMemo(() => {
     if (ply < 1) return null;
     return annotations.find((note) => note.ply === ply) ?? null;

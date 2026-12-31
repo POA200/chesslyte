@@ -12,6 +12,7 @@ import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-hist
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useMovePlayback } from "@/hooks/use-move-playback";
 import { useWorkspaceEvaluation } from "@/hooks/use-workspace-evaluation";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import type { BoardAnnotations } from "@/modules/chess/annotations";
 import {
   createAnalysisTree,
@@ -294,6 +295,16 @@ export function OpeningBoardExplorer({
   const currentFen = currentNode.fen;
   const evaluation = useWorkspaceEvaluation({ fen: currentFen });
   const currentMove = currentNode.move;
+  const aiContext = useMemo(
+    () => ({
+      openingName,
+      fen: currentFen,
+      moves: currentMoves.map((move) => move.san),
+      ...(currentMove?.san ? { selectedMove: currentMove.san } : {}),
+    }),
+    [currentFen, currentMove, currentMoves, openingName],
+  );
+  useAiContextPublisher(`opening-board:${openingId}`, aiContext);
 
   const annotations = useMemo<BoardAnnotations>(() => {
     if (!currentMove) return {};

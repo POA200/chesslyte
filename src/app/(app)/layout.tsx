@@ -1,5 +1,9 @@
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { FloatingAiAssistant } from "@/components/ai/floating-ai-assistant";
+import type { AiSettingsData } from "@/modules/ai-assistant/types";
+import { getAiConfig } from "@/server/ai/config";
+import { getAiSettingsForUser } from "@/server/ai/settings";
 import { requireUser } from "@/server/auth/session";
 
 export default async function AppLayout({
@@ -8,6 +12,20 @@ export default async function AppLayout({
   children: React.ReactNode;
 }) {
   const user = await requireUser();
+  let aiConfig = getAiConfig();
+  let aiSettings: AiSettingsData = {
+    enabled: true,
+    explanationStyle: "BEGINNER",
+    showFloatingAssistant: true,
+  };
+  try {
+    aiSettings = await getAiSettingsForUser(user.id);
+  } catch {
+    // AI settings are optional; chess features must never depend on them.
+  }
+  if (!aiConfig.globallyEnabled) {
+    aiConfig = { ...aiConfig, configured: false, config: null };
+  }
 
   return (
     <div className="min-h-dvh bg-background">
@@ -24,6 +42,11 @@ export default async function AppLayout({
           </div>
         </main>
       </div>
+      <FloatingAiAssistant
+        configured={aiConfig.configured}
+        model={aiConfig.configured ? aiConfig.model : null}
+        settings={aiSettings}
+      />
     </div>
   );
 }

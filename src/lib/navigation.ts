@@ -11,6 +11,7 @@ import {
   Palette,
   Puzzle,
   Settings,
+  Sparkles,
   Swords,
   Target,
   TriangleAlert,
@@ -106,6 +107,20 @@ export const navGroups: NavGroup[] = [
         icon: Palette,
         status: "available",
         description: "Playing styles, annotated games, and assessment",
+      },
+      {
+        title: "Personalized Coach",
+        href: "/coach",
+        icon: Target,
+        status: "available",
+        description: "Training recommendations from your real progress",
+      },
+      {
+        title: "AI Assistant",
+        href: "/assistant",
+        icon: Sparkles,
+        status: "available",
+        description: "Contextual explanations, game review, and chat history",
       },
       {
         title: "Practice",

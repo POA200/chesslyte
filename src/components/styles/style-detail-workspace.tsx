@@ -1,5 +1,7 @@
 "use client";
 
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -89,6 +91,14 @@ export function StyleDetailWorkspace({
   initialMode?: StyleWorkspaceMode;
 }) {
   const [mode, setMode] = useState<StyleWorkspaceMode>(initialMode);
+  useAiContextPublisher(`chess-style:${style.id}`, {
+    lesson: {
+      title: style.name,
+      summary: `${style.tagline} ${style.philosophy}`.slice(0, 600),
+      category: "Chess styles",
+      keyPoints: style.typicalPlans.slice(0, 4).map((plan) => plan.slice(0, 220)),
+    },
+  });
   if (style.examples.length === 0) {
     return (
       <div className="mx-auto max-w-xl py-10">
@@ -480,6 +490,38 @@ function StyleLearnView({
     };
   }, [currentMove]);
 
+  useAiContextPublisher(`style-example:${style.id}:${example.id}`, {
+    lesson: {
+      title: `${style.name}: ${example.title}`,
+      summary: example.description.slice(0, 600),
+      category: "Chess styles",
+      keyPoints: style.typicalPlans.slice(0, 4).map((plan) => plan.slice(0, 220)),
+    },
+    fen: currentFen,
+    moves: replay.moves.slice(0, safePly).map((move) => move.san),
+    ...(currentMove?.san ? { selectedMove: currentMove.san } : {}),
+    ...(activeSnapshot && activeSnapshot.lines[0]
+      ? {
+          engine: {
+            source: "stockfish" as const,
+            fen: currentFen,
+            depth: activeSnapshot.depth,
+            score: activeSnapshot.lines[0].score,
+            bestMove: activeSnapshot.lines[0].pv[0] ?? null,
+            pv: activeSnapshot.lines[0].pv.slice(0, 12),
+            pvSan: pvToSan(currentFen, activeSnapshot.lines[0].pv).slice(0, 12),
+            lines: activeSnapshot.lines.slice(0, 3).map((line) => ({
+              multipv: line.multipv,
+              depth: line.depth,
+              score: line.score,
+              pv: line.pv.slice(0, 12),
+              pvSan: pvToSan(currentFen, line.pv).slice(0, 12),
+            })),
+          },
+        }
+      : {}),
+  });
+
   const entries = useMemo<MoveHistoryEntry[]>(
     () =>
       replay.moves.map((move) => ({
@@ -856,6 +898,20 @@ function StylePracticeRunner({
   const [hintsShown, setHintsShown] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const startedAtRef = useRef<number | null>(null);
+
+  useAiContextPublisher(`style-exercise:${style.id}:${exercise.id}`, {
+    lesson: {
+      title: `${style.name}: ${exercise.title}`,
+      summary: exercise.prompt.slice(0, 600),
+      category: "Chess styles",
+      keyPoints: style.typicalPlans.slice(0, 4).map((plan) => plan.slice(0, 220)),
+    },
+    puzzle: {
+      objective: exercise.prompt.slice(0, 240),
+      theme: style.name.slice(0, 80),
+    },
+    fen,
+  });
 
   useEffect(() => {
     startedAtRef.current = Date.now();

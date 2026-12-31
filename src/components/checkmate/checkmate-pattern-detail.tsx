@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { LearningSessionEngine } from "@/components/learning/learning-session-engine";
 import { MasteryDots } from "@/components/academy/mastery-dots";
 import { masteryLabel } from "@/modules/academy/progress";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import {
   buildCheckmatePatternSession,
   CHECKMATE_EXERCISE_TYPE_LABELS,
@@ -48,6 +49,22 @@ export function CheckmatePatternDetail({
     () => buildCheckmatePatternSession(pattern),
     [pattern],
   );
+  const aiContext = useMemo(
+    () => ({
+      lesson: {
+        title: pattern.name,
+        summary: `${pattern.tagline} ${pattern.description}`.slice(0, 600),
+        category: "Checkmate patterns",
+        keyPoints: [
+          pattern.tacticalExplanation.slice(0, 220),
+          pattern.pieceCoordination.slice(0, 220),
+          pattern.whyDefenseFails.slice(0, 220),
+        ],
+      },
+    }),
+    [pattern],
+  );
+  useAiContextPublisher(`checkmate-pattern:${pattern.slug}`, aiContext);
   const primaryExercise =
     pattern.exercises.find((exercise) => exercise.type !== "identify-pattern") ??
     pattern.exercises[0];

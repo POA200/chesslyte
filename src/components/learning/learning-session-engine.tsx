@@ -16,6 +16,7 @@ import { UniversalChessWorkspace } from "@/components/chess/universal-chess-work
 import type { ChessWorkspacePanel } from "@/components/chess/chess-context-menu";
 import type { BoardThemeName } from "@/components/chess/board-theme";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import { useMovePlayback } from "@/hooks/use-move-playback";
 import { useWorkspaceEvaluation } from "@/hooks/use-workspace-evaluation";
 import {
@@ -361,6 +362,33 @@ export function LearningSessionEngine({
   }, [playback, state]);
 
   const currentStep = state ? currentLearningStep(state) : null;
+  const openingMeta = definition.metadata?.opening;
+  const openingName = Array.isArray(openingMeta) ? openingMeta[0] : openingMeta;
+  const aiContext = useMemo(() => {
+    const moveSteps =
+      state && state.stepIndex >= 0
+        ? definition.steps.slice(0, state.stepIndex + 1)
+        : [];
+    const moves = moveSteps
+      .map((step) => step.move?.san)
+      .filter((san): san is string => Boolean(san));
+    return {
+      lesson: {
+        title: definition.title,
+        ...(definition.description || definition.subtitle
+          ? { summary: (definition.description ?? definition.subtitle ?? "").slice(0, 600) }
+          : {}),
+        ...(definition.module ? { category: definition.module } : {}),
+        ...(definition.hints?.length
+          ? { keyPoints: definition.hints.slice(0, 5).map((hint) => hint.slice(0, 220)) }
+          : {}),
+      },
+      ...(openingName ? { openingName } : {}),
+      ...(moves.length > 0 ? { moves } : {}),
+      ...(currentStep?.move?.san ? { selectedMove: currentStep.move.san } : {}),
+    };
+  }, [currentStep, definition, openingName, state]);
+  useAiContextPublisher(`learning-session:${definition.id}`, aiContext);
   const userTurnStep = state
     ? Boolean(currentStep?.move && currentStep.move.color === definition.userSide)
     : false;

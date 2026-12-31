@@ -7,6 +7,7 @@ import {
   Monitor,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ const sections = [
     icon: SlidersHorizontal,
   },
   { href: "/settings/appearance", label: "Appearance", icon: Monitor },
+  { href: "/settings/ai", label: "AI", icon: Sparkles },
 ];
 
 export function SettingsNav() {

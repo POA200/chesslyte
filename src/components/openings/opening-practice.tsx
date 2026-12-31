@@ -250,6 +250,9 @@ export function OpeningPractice({
 
   const definition = useMemo(() => {
     if (!selectedItem) return null;
+    const openingName = selectedItem.openingSlug
+      ? curatedOpenings.find((opening) => opening.slug === selectedItem.openingSlug)?.name
+      : undefined;
     return buildOpeningVariationSession({
       lessonKey: `opening-practice:${selectedItem.targetKey}:${trainedSide}`,
       openingSlug: selectedItem.openingSlug ?? undefined,
@@ -261,9 +264,10 @@ export function OpeningPractice({
       startFen: selectedItem.startFen,
       metadata: {
         source: selectedItem.sourceLabel,
+        ...(openingName ? { opening: openingName } : {}),
       },
     });
-  }, [selectedItem, trainedSide]);
+  }, [curatedOpenings, selectedItem, trainedSide]);
 
   const handleComplete = useCallback(
     async (snapshot: {

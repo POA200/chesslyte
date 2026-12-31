@@ -24,6 +24,19 @@ repository contains:
   interactive examples, best-move exercises with candidate comparisons and
   Stockfish reference analysis, play-vs-Stockfish endgame drills with validated
   objectives, recommended learning paths, and persistent mastery/progress.
+- **Milestone 06 — Checkmate Academy & Chess Style Training**: a structured
+  checkmate pattern encyclopedia with verified move sequences and interactive
+  boards, checkmate practice modes with mastery tracking, six chess style
+  courses with annotated examples and Stockfish comparisons, and an optional
+  style assessment that reports playing tendencies.
+- **Milestone 07 — Multiplayer Chess & Friends**: private rooms with room codes
+  and invite links, server-authoritative clocks and legal-move validation,
+  real-time synchronisation, draw/resign/rematch flows, friends and invitations,
+  spectator mode, and persistent game history with replay and PGN export.
+- **Milestone 08 — Chessly AI Assistant**: a contextual OpenCode-backed chess
+  tutor with a floating assistant, task-scoped context, persisted conversations,
+  Stockfish-grounded game review, personalised coach recommendations, usage
+  tracking, rate limits, and per-user AI controls.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -372,8 +385,16 @@ Open [http://localhost:3000](http://localhost:3000).
 | `DATABASE_URL` | Yes | PostgreSQL connection string. Validated at startup in `src/lib/env.ts`. |
 | `NEXT_PUBLIC_APP_URL` | No | Public base URL, used for metadata and secure-cookie detection. Falls back to the Vercel deployment URL on Vercel, otherwise `http://localhost:3000`. |
 | `SEED_DEMO_USER` | No | Development only. `"true"` makes `db:seed` create the demo account. |
+| `OPENCODE_API_KEY` | No | Server-only OpenCode Console API key (Bearer `oc_sk_…`). Leave empty to disable AI requests; chess features continue to work. |
+| `OPENCODE_BASE_URL` | No | Server-only OpenCode inference base URL. Defaults to `https://opencode.ai/inference`; requests use `/openai/v1/chat/completions`. |
+| `OPENCODE_MODEL` | No | Model identifier. Defaults to `gpt-5.4-mini`. |
+| `OPENCODE_TIMEOUT_MS` | No | Server-side AI request timeout in milliseconds (default 30000, clamped 3000–120000). |
+| `AI_ASSISTANT_ENABLED` | No | Set to `"false"` to disable AI globally; the rest of Chesslyte stays available. |
+| `AI_RATE_LIMIT_PER_MINUTE` | No | Per-user AI request limit per minute (default 12). |
+| `AI_RATE_LIMIT_PER_DAY` | No | Per-user AI request limit per 24 hours (default 120). |
 
-Missing or malformed variables fail fast with a clear error message.
+Missing or malformed variables fail fast with a clear error message. AI
+credentials are read on the server only and are never sent to the browser.
 
 ## Deploying to Vercel
 
@@ -613,7 +634,14 @@ quick theme toggle.
 | `/learn/endgames/[slug]` | Available | Endgame lesson detail with interactive annotated example, common mistakes, source attribution, completion |
 | `/learn/endgames/[slug]/practice` | Available | Play-vs-Stockfish endgame drill with validated objective, engine replies, hints, adjustable strength, retry, and live analysis |
 | `/learn/progress` | Available | Personal learning progress across both academies: completion, mastery, accuracy, paths, and recent practice |
-| `/learn/checkmate-patterns`, `/learn/chess-styles`, `/learn/practice` | Planned | Marked development pages |
+| `/learn/checkmate-patterns` | Available | Checkmate Academy landing: beginner, intermediate, and advanced patterns |
+| `/learn/checkmate-patterns/[slug]` | Available | Checkmate pattern detail: interactive board, verified moves, explanation, and practice |
+| `/learn/checkmate-patterns/practice` | Available | Checkmate practice: pattern identification, mating move, combinations, and mate in 1–3 |
+| `/learn/chess-styles` | Available | Chess Styles landing: aggressive, positional, tactical, defensive, dynamic, and endgame-oriented |
+| `/learn/chess-styles/[slug]` | Available | Style detail: philosophy, plans, strengths/weaknesses, annotated examples, exercises, Stockfish comparisons |
+| `/learn/chess-styles/assessment` | Available | Optional style assessment using practical positions, saved as playing tendencies |
+| `/learn/chess-styles/profile` | Available | Personal style profile with tendency breakdown and weaker-area training links |
+| `/learn/practice` | Planned | Marked development page |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
 | `/puzzles` | Available | Puzzle dashboard: practice rating, progress, daily challenge, modes, custom session form, activity and rating charts |
 | `/puzzles/train` | Available | Puzzle trainer with rated/casual/daily/theme/custom/mistake/solved/recommended modes, forced replies, hints, solutions, and navigation |
@@ -623,12 +651,21 @@ quick theme toggle.
 | `/puzzles/mistakes` | Available | Unsolved mistake review queue from failed attempts |
 | `/puzzles/history` | Available | Filterable attempt history and Puzzle Rush / Survival session scores |
 | `/puzzles/rating` | Available | Practice rating graph, rating history table, and documented calculation method |
-| `/play/friend`, `/leaderboard` | Planned | Marked development pages |
+| `/play/friend` | Available | Play a Friend: private rooms, room codes, invite links, time controls, friends and invitations |
+| `/play/friend/game/[id]` | Available | Live multiplayer game: server-authoritative clocks, moves, draw/resign, rematch, spectator mode |
+| `/play/friend/join/[code]` | Available | Join a private room from an invite link or room code |
+| `/play/friend/history` | Available | Completed game history with replay and PGN export |
+| `/play/friend/history/[id]` | Available | Move-by-move replay and PGN export for a completed game |
+| `/leaderboard` | Planned | Marked development page |
+| `/assistant` | Available | AI Assistant: contextual tutor chat, quick actions, saved conversation history |
+| `/assistant/review` | Available | AI game review: server Stockfish analysis first, then grounded AI explanations |
+| `/coach` | Available | Personalized coach: deterministic recommendations from recorded progress |
 | `/profile` | Available | Profile overview from the database |
 | `/settings` → `/settings/profile` | Available | Profile editing |
 | `/settings/account` | Available | Account details and password change |
 | `/settings/preferences` | Available | Board/piece defaults, daily goal, sound/animation toggles |
 | `/settings/appearance` | Available | Theme selection |
+| `/settings/ai` | Available | AI enable/disable, floating assistant visibility, explanation style, and usage summary |
 | `/api/health` | Available | Database connectivity check |
 | `/api/openings/variations/[id]` | Available | Authenticated move-annotation lookup for Lichess reference variations |
 
@@ -706,6 +743,20 @@ Milestone 05 coverage:
   endgame drill starts active, has a legal best move/evaluation, and its
   objective (promotion/checkmate winning for the user, draw drills not losing)
   matches the expected side-to-move perspective
+
+Milestone 06–08 coverage:
+
+- `tests/checkmate-academy.test.ts` — checkmate pattern coverage, legal
+  positions, verified move sequences, and practice exercise validation
+- `tests/chess-styles.test.ts` — six style curricula, annotated examples,
+  alternative move comparisons, assessment scoring, and tendency profiles
+- `tests/multiplayer-logic.test.ts` — room codes, time controls, clock
+  calculations, and multiplayer state rules
+- `tests/ai-assistant.test.ts` — AI context sanitisation and task trimming,
+  invalid FEN/Stockfish-claim response guards, OpenCode chat-completions request
+  formatting, typed error/timeout/empty-response handling without secret
+  leakage, and genuine server-side Stockfish analysis (including native `fetch`
+  preservation)
 
 ## Chess engine
 
@@ -913,10 +964,14 @@ Stockfish engine, analysis workspace, and game-review foundation, Milestone 03
 delivered the opening library, content pipeline, personal repertoires,
 spaced-repetition opening practice, and verified trap training, Milestone 04
 delivered the real-dataset Puzzle Academy with trainer, modes, puzzle rating,
-history, and recommendations, and Milestone 05 delivers the Middlegame & Endgame
+history, and recommendations, Milestone 05 delivered the Middlegame & Endgame
 Academies with structured validated lessons, interactive examples, best-move
-exercises, play-vs-Stockfish drills, learning paths, and mastery/progress.
-Later milestones deliver the remaining modules listed in
-`src/modules/registry.ts` — checkmate patterns, chess styles, multiplayer, AI
-assistant, and leaderboards — on top of this schema, design system,
-authentication layer, chess/engine infrastructure, and content pipeline.
+exercises, play-vs-Stockfish drills, learning paths, and mastery/progress,
+Milestone 06 delivered the Checkmate Academy, Chess Style Academy, pattern and
+style practice, and optional style assessment, Milestone 07 delivered private
+real-time multiplayer with friends, invitations, spectators, and game history,
+and Milestone 08 delivered the contextual AI chess tutor, game review,
+personalised coach, and AI settings. Remaining planned modules in
+`src/modules/registry.ts` — leaderboards and the focused practice hub — build on
+this schema, design system, authentication layer, chess/engine infrastructure,
+and content pipeline.

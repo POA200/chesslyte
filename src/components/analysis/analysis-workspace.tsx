@@ -28,6 +28,7 @@ import {
   getCapturedMaterial,
   getStatusForFen,
   parseUciMove,
+  pvToSan,
   type GameMoveRecord,
   type MoveInput,
 } from "@/modules/chess/game";
@@ -77,6 +78,7 @@ import {
 import { parsePgnGame, type ParsedPgnGame } from "@/modules/analysis/pgn";
 import { toWhitePerspective } from "@/modules/engine/evaluation";
 import type { EngineScore } from "@/modules/engine/types";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_ANALYSIS_SETTINGS: AnalysisSettings = {
@@ -279,6 +281,50 @@ export function AnalysisWorkspace() {
     (multipv: number) => setSelectedLineState({ line: multipv, fen: currentFen }),
     [currentFen],
   );
+
+  const aiContext = useMemo(() => {
+    const snapshot = activeSnapshot;
+    const selectedLineData =
+      snapshot?.lines.find((item) => item.multipv === selectedLine) ??
+      snapshot?.lines[0];
+    const engine =
+      snapshot && selectedLineData
+        ? {
+            source: "stockfish" as const,
+            fen: currentFen,
+            depth: snapshot.depth,
+            score: selectedLineData.score,
+            bestMove: bestMoveUci,
+            pv: selectedLineData.pv.slice(0, 12),
+            pvSan: pvToSan(currentFen, selectedLineData.pv).slice(0, 12),
+            lines: snapshot.lines.slice(0, 3).map((line) => ({
+              multipv: line.multipv,
+              depth: line.depth,
+              score: line.score,
+              pv: line.pv.slice(0, 12),
+              pvSan: pvToSan(currentFen, line.pv).slice(0, 12),
+            })),
+          }
+        : undefined;
+    return {
+      fen: currentFen,
+      pgn: currentPgn,
+      moves: currentMoves.map((move) => move.san),
+      ...(currentNode.move?.san ? { selectedMove: currentNode.move.san } : {}),
+      ...(opening?.name ? { openingName: opening.name } : {}),
+      ...(engine ? { engine } : {}),
+    };
+  }, [
+    activeSnapshot,
+    bestMoveUci,
+    currentNode.move,
+    currentFen,
+    currentMoves,
+    currentPgn,
+    opening,
+    selectedLine,
+  ]);
+  useAiContextPublisher("analysis", aiContext);
 
   const reviewMovesByPly = useMemo(() => {
     const map = new Map<number, GameReview["moves"][number]>();

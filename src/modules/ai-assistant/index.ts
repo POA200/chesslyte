@@ -5,13 +5,14 @@ export const aiAssistantModule: ModuleDefinition = {
   id: "ai-assistant",
   name: "AI Assistant",
   summary:
-    "A study companion that explains positions, suggests training plans, and answers your questions.",
-  status: "planned",
+    "A contextual study companion that explains positions, reviews games, and builds personalised training plans.",
+  status: "available",
   icon: Sparkles,
+  route: "/assistant",
   plannedFeatures: [
-    "Plain-language position explanations",
-    "Personalised training suggestions",
-    "Questions about your games",
-    "Concept explanations on demand",
+    "Contextual explanations for positions, moves, variations, openings, tactics, and endgames",
+    "AI-assisted game review grounded in real Stockfish analysis",
+    "Personalised training recommendations from recorded progress",
+    "Persistent conversations, usage tracking, and per-user AI controls",
   ],
 };

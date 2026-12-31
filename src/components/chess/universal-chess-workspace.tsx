@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import type { BoardAnnotations } from "@/modules/chess/annotations";
 import type { BoardSide } from "@/modules/chess/orientation";
 import type { MoveInput } from "@/modules/chess/game";
@@ -17,6 +17,7 @@ import {
 } from "./chess-context-menu";
 import type { BoardThemeName } from "./board-theme";
 import { EvaluationBar } from "./evaluation-bar";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 
 export interface WorkspaceEvaluation {
   score: EngineScore | null;
@@ -83,6 +84,8 @@ export interface UniversalChessWorkspaceProps {
   topBarActions?: ReactNode;
   /** Optional overlay rendered over the board (e.g. result banner). */
   boardOverlay?: ReactNode;
+  /** Disable publishing this board position to the AI assistant context. */
+  disableAiContext?: boolean;
   className?: string;
 }
 
@@ -112,9 +115,15 @@ export function UniversalChessWorkspace({
   menuTitle = "Workspace menu",
   topBarActions,
   boardOverlay,
+  disableAiContext = false,
   className,
 }: UniversalChessWorkspaceProps) {
   const measureRef = useRef<HTMLDivElement | null>(null);
+  const aiContextOwner = useId();
+  useAiContextPublisher(
+    `workspace:${aiContextOwner}`,
+    disableAiContext ? null : { fen },
+  );
   // h-6 (24px) + mb-1 (4px)
   const reservedEvaluationHeight = showEvaluationBar ? 28 : 0;
   const measuredSize = useBoardSize(measureRef, {

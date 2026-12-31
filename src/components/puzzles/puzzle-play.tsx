@@ -1,5 +1,7 @@
 "use client";
 
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
+
 import { useCallback, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -102,6 +104,15 @@ export function PuzzlePlay({
   headerSlot,
   retryOnIncorrect = true,
 }: PuzzlePlayProps) {
+  useAiContextPublisher(`puzzle:${puzzle.id}`, {
+    puzzle: {
+      objective: puzzle.objective.slice(0, 240),
+      ...(puzzle.categoryLabels[0] ?? puzzle.themeLabels[0]
+        ? { theme: (puzzle.categoryLabels[0] ?? puzzle.themeLabels[0]).slice(0, 80) }
+        : {}),
+    },
+  });
+
   const orientationState = useBoardOrientation(
     puzzle.sideToMove === "BLACK" ? "black" : "white",
   );

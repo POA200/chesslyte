@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
+import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import {
   promotionToSymbol,
   type MoveInput,
@@ -301,6 +302,20 @@ function CheckmatePracticeRunner({
   const [hintsShown, setHintsShown] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const startedAtRef = useRef<number | null>(null);
+
+  useAiContextPublisher(`checkmate-exercise:${exercise.id}`, {
+    lesson: {
+      title: exercise.patternName,
+      summary: exercise.prompt.slice(0, 600),
+      category: "Checkmate patterns",
+    },
+    puzzle: {
+      objective: exercise.prompt.slice(0, 240),
+      theme: CHECKMATE_EXERCISE_TYPE_LABELS[exercise.type],
+    },
+    fen,
+    ...(priorMoves.length > 0 ? { moves: priorMoves.slice(-80) } : {}),
+  });
 
   useEffect(() => {
     startedAtRef.current = Date.now();

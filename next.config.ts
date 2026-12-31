@@ -13,6 +13,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/**": [
+      "./public/engine/stockfish-19-lite-single.js",
+      "./public/engine/stockfish-19-lite-single.wasm",
+    ],
+  },
   async headers() {
     return [
       {
