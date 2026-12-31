@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { Prisma } from "@/generated/prisma/client";
+import { ActivityResult, ActivityType, Prisma } from "@/generated/prisma/client";
 import { isPuzzleCategoryId } from "@/modules/puzzles/categories";
 import {
   attemptModeToDb,
@@ -31,6 +31,10 @@ import {
   solutionForPuzzleRow,
 } from "@/server/db/queries/puzzles";
 import { recordPuzzleAttempt } from "@/server/puzzles/attempts";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 
 type ActionResult<T = undefined> =
   | { ok: true; data?: T }
@@ -463,27 +467,61 @@ export async function finishPuzzleSessionAction(input: {
   try {
     const session = await prisma.puzzleSession.findFirst({
       where: { id: parsed.data.sessionId, userId: user.id },
-      select: { id: true, mode: true },
+      select: { id: true, mode: true, endedAt: true },
     });
     if (!session) return { ok: false, error: "Session not found." };
-    const stats = await prisma.userStatistics.findUnique({
-      where: { userId: user.id },
-      select: { puzzleRating: true },
-    });
-    await prisma.puzzleSession.update({
-      where: { id: session.id },
-      data: {
-        endedAt: new Date(),
+    if (session.endedAt) {
+      return { ok: true };
+    }
+    await prisma.$transaction(async (tx) => {
+      const stats = await tx.userStatistics.findUnique({
+        where: { userId: user.id },
+        select: { puzzleRating: true },
+      });
+      await tx.puzzleSession.update({
+        where: { id: session.id },
+        data: {
+          endedAt: new Date(),
+          durationSeconds: parsed.data.durationSeconds,
+          score: parsed.data.score,
+          attempted: parsed.data.attempted,
+          solved: parsed.data.solved,
+          bestStreak: parsed.data.bestStreak,
+          ratingAfter: stats?.puzzleRating ?? null,
+        },
+      });
+      const qualifiedSession = parsed.data.attempted > 0;
+      await recordActivityInTx(tx, {
+        userId: user.id,
+        type:
+          session.mode === "RUSH"
+            ? ActivityType.PUZZLE_RUSH
+            : ActivityType.PUZZLE_SURVIVAL,
+        module: "PUZZLES",
+        result: qualifiedSession
+          ? ActivityResult.SUCCESS
+          : ActivityResult.FAILURE,
         durationSeconds: parsed.data.durationSeconds,
-        score: parsed.data.score,
-        attempted: parsed.data.attempted,
-        solved: parsed.data.solved,
-        bestStreak: parsed.data.bestStreak,
-        ratingAfter: stats?.puzzleRating ?? null,
-      },
-    });
+        sourceId: session.id,
+        sourceLabel: session.mode,
+        eventKey: `puzzle-session:${session.id}`,
+        ...(qualifiedSession
+          ? { xpKey: `puzzle-session:${session.id}` }
+          : {}),
+        metadata: {
+          mode: session.mode,
+          score: parsed.data.score,
+          attempted: parsed.data.attempted,
+          solved: parsed.data.solved,
+          bestStreak: parsed.data.bestStreak,
+        },
+      });
+    }, PROGRESS_TX_OPTIONS);
     revalidatePath("/puzzles/history");
     revalidatePath(session.mode === "RUSH" ? "/puzzles/rush" : "/puzzles/survival");
+    revalidatePath("/dashboard");
+    revalidatePath("/profile");
+    revalidatePath("/leaderboard");
     return { ok: true };
   } catch (error) {
     console.error("Failed to finish puzzle session:", error);

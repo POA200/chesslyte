@@ -43,6 +43,11 @@ async function seedAchievements() {
     });
   }
 
+  await prisma.achievement.updateMany({
+    where: { slug: { notIn: achievements.map((achievement) => achievement.slug) } },
+    data: { isActive: false },
+  });
+
   console.log(`Seeded ${achievements.length} achievements.`);
 }
 

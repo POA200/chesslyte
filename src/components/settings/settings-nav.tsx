@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CircleUserRound,
+  Bell,
   Monitor,
   ShieldCheck,
   SlidersHorizontal,
@@ -20,6 +21,8 @@ const sections = [
     icon: SlidersHorizontal,
   },
   { href: "/settings/appearance", label: "Appearance", icon: Monitor },
+  { href: "/settings/privacy", label: "Privacy", icon: ShieldCheck },
+  { href: "/settings/notifications", label: "Notifications", icon: Bell },
   { href: "/settings/ai", label: "AI", icon: Sparkles },
 ];
 

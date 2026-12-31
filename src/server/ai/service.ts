@@ -147,6 +147,11 @@ export async function runAssistantRequest(
   if (!settings.enabled) {
     return { ok: false, code: "disabled", error: userFacingError("disabled") };
   }
+  const privacySettings = await prisma.userSettings.findUnique({
+    where: { userId: input.userId },
+    select: { aiHistoryEnabled: true },
+  });
+  const historyEnabled = privacySettings?.aiHistoryEnabled !== false;
 
   let task = input.task;
   if (task === "chat" && TRAINING_QUESTION.test(input.message)) {
@@ -225,7 +230,15 @@ export async function runAssistantRequest(
   } | null = null;
   let createdNew = false;
 
-  if (input.conversationId) {
+  if (!historyEnabled) {
+    conversation = {
+      id: `ephemeral-${randomUUID()}`,
+      title: titleFor(task, message, input.titleHint),
+      providerSessionId: `ses_${randomUUID().replace(/-/g, "")}`,
+      explanationStyle: normalizedStyle,
+    };
+    createdNew = true;
+  } else if (input.conversationId) {
     const existing = await prisma.aiConversation.findFirst({
       where: { id: input.conversationId, userId: input.userId },
       select: {
@@ -263,15 +276,17 @@ export async function runAssistantRequest(
     createdNew = true;
   }
 
-  const previousMessages = await prisma.aiMessage.findMany({
-    where: {
-      conversationId: conversation.id,
-      role: { in: ["USER", "ASSISTANT"] },
-    },
-    orderBy: { createdAt: "desc" },
-    take: AI_MAX_RECENT_MESSAGES,
-    select: { role: true, content: true },
-  });
+  const previousMessages = historyEnabled
+    ? await prisma.aiMessage.findMany({
+        where: {
+          conversationId: conversation.id,
+          role: { in: ["USER", "ASSISTANT"] },
+        },
+        orderBy: { createdAt: "desc" },
+        take: AI_MAX_RECENT_MESSAGES,
+        select: { role: true, content: true },
+      })
+    : [];
   const history: ProviderMessage[] = [];
   let historyChars = 0;
   for (const row of previousMessages) {
@@ -313,47 +328,68 @@ export async function runAssistantRequest(
     const sanitized = sanitizeAssistantContent(response.content, combined);
     const finalContent = sanitized.content.slice(0, 12_000);
 
-    const saved = await prisma.$transaction(async (tx) => {
-      await tx.aiMessage.create({
-        data: {
-          conversationId: conversation.id,
-          role: "USER",
-          content: message,
-          contextJson: cleanJson(combined),
-        },
-      });
-      const assistantMessage = await tx.aiMessage.create({
-        data: {
-          conversationId: conversation.id,
-          role: "ASSISTANT",
-          content: finalContent,
-          model: response.model,
-          inputTokens: response.inputTokens,
-          outputTokens: response.outputTokens,
-        },
-      });
-      await tx.aiConversation.update({
-        where: { id: conversation.id },
-        data: { updatedAt: new Date(), explanationStyle: normalizedStyle },
-      });
-      await tx.aiUsageEvent.create({
-        data: {
-          userId: input.userId,
-          kind: usageKindFor(task),
-          model: response.model,
-          success: true,
-          inputTokens: response.inputTokens,
-          outputTokens: response.outputTokens,
-          latencyMs,
-        },
-      });
-      return assistantMessage;
-    });
+    const saved = historyEnabled
+      ? await prisma.$transaction(async (tx) => {
+          await tx.aiMessage.create({
+            data: {
+              conversationId: conversation.id,
+              role: "USER",
+              content: message,
+              contextJson: cleanJson(combined),
+            },
+          });
+          const assistantMessage = await tx.aiMessage.create({
+            data: {
+              conversationId: conversation.id,
+              role: "ASSISTANT",
+              content: finalContent,
+              model: response.model,
+              inputTokens: response.inputTokens,
+              outputTokens: response.outputTokens,
+            },
+          });
+          await tx.aiConversation.update({
+            where: { id: conversation.id },
+            data: { updatedAt: new Date(), explanationStyle: normalizedStyle },
+          });
+          await tx.aiUsageEvent.create({
+            data: {
+              userId: input.userId,
+              kind: usageKindFor(task),
+              model: response.model,
+              success: true,
+              inputTokens: response.inputTokens,
+              outputTokens: response.outputTokens,
+              latencyMs,
+            },
+          });
+          return assistantMessage;
+        })
+      : await prisma.$transaction(async (tx) => {
+          await tx.aiUsageEvent.create({
+            data: {
+              userId: input.userId,
+              kind: usageKindFor(task),
+              model: response.model,
+              success: true,
+              inputTokens: response.inputTokens,
+              outputTokens: response.outputTokens,
+              latencyMs,
+            },
+          });
+          return {
+            id: randomUUID(),
+            role: "ASSISTANT",
+            content: finalContent,
+            model: response.model,
+            createdAt: new Date(),
+          };
+        });
 
     return {
       ok: true,
       data: {
-        conversationId: conversation.id,
+        conversationId: historyEnabled ? conversation.id : "",
         title: conversation.title,
         reply: messageDto(saved),
         contextNotes: [...contextNotes, ...sanitized.notes],
@@ -395,7 +431,7 @@ export async function runAssistantRequest(
     } catch (usageError) {
       console.error("Failed to record AI usage failure:", usageError);
     }
-    if (createdNew) {
+    if (createdNew && historyEnabled) {
       await prisma.aiConversation
         .delete({ where: { id: conversation.id } })
         .catch(() => undefined);

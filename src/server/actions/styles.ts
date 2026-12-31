@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { Chess } from "chess.js";
 import { z } from "zod";
-import type { Prisma } from "@/generated/prisma/client";
+import { ActivityResult, ActivityType, type Prisma } from "@/generated/prisma/client";
 import { normalizeAcademySan, sanToUci } from "@/modules/academy/chess";
 import { parseStyleAssessmentExercise } from "@/modules/chess-styles/content-parse";
 import type { StyleExerciseFeedback } from "@/modules/chess-styles/types";
@@ -14,6 +14,10 @@ import { getStyleExerciseForAction } from "@/server/db/queries/styles";
 import { recordAcademyAttempt } from "@/server/academy/attempts";
 import { getSessionUser } from "@/server/auth/session";
 import { prisma } from "@/server/db/client";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 
 type ActionResult<T = undefined> =
   | { ok: true; data?: T }
@@ -247,10 +251,25 @@ export async function submitStyleAssessmentAnswerAction(input: {
   );
   let completed = Boolean(session.completedAt);
   if (allAnswered && !session.completedAt) {
-    await prisma.styleAssessmentSession.update({
-      where: { id: session.id },
-      data: { completedAt: new Date() },
-    });
+    const completedAt = new Date();
+    await prisma.$transaction(async (tx) => {
+      await tx.styleAssessmentSession.update({
+        where: { id: session.id },
+        data: { completedAt },
+      });
+      await recordActivityInTx(tx, {
+        userId: user.id,
+        type: ActivityType.STYLE_ASSESSMENT,
+        module: "CHESS_STYLES",
+        result: ActivityResult.SUCCESS,
+        occurredAt: completedAt,
+        sourceId: session.id,
+        sourceLabel: "Chess style assessment",
+        eventKey: `style-assessment:${session.id}`,
+        xpKey: `style-assessment:${session.id}`,
+        metadata: { sessionId: session.id },
+      });
+    }, PROGRESS_TX_OPTIONS);
     completed = true;
   }
 

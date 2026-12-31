@@ -1,5 +1,6 @@
 "use client";
 
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Chess } from "chess.js";
@@ -74,6 +75,7 @@ export function MiddlegamePlayground({
   positions: PlaygroundPosition[];
   queueContent?: ReactNode;
 }) {
+  const preferences = useUserPreferences();
   const initial = positions[0];
   const [selectedSlug, setSelectedSlug] = useState(initial?.slug ?? "");
   const selected = positions.find((item) => item.slug === selectedSlug) ?? initial;
@@ -87,7 +89,7 @@ export function MiddlegamePlayground({
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState<string | null>(null);
   const [engineRetry, setEngineRetry] = useState(0);
-  const [engineSkill, setEngineSkill] = useState(8);
+  const [engineSkill, setEngineSkill] = useState(preferences.defaultEngineStrength);
   const [compact, setCompact] = useState(false);
   const orientationState = useBoardOrientation(
     startFen ? sideToMoveFromFen(startFen) : "white",

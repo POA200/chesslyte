@@ -5,13 +5,14 @@ export const progressModule: ModuleDefinition = {
   id: "progress",
   name: "Progress",
   summary:
-    "Track study time, streaks, and activity so you can see your habit and skill growth over time.",
-  status: "in-development",
+    "Track study time, streaks, XP, accuracy, and activity from one centralized activity service across every learning module.",
+  status: "available",
   icon: ChartNoAxesColumnIncreasing,
+  route: "/progress",
   plannedFeatures: [
-    "Daily activity and streak history",
-    "Weekly study summaries",
-    "Skill breakdown across modules",
-    "Personal goals and milestones",
+    "Centralized activity tracking across modules",
+    "Daily streaks with timezone-aware day boundaries",
+    "Training XP and achievements",
+    "Activity, accuracy, and completion charts",
   ],
 };

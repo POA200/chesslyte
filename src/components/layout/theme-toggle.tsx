@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useIsMounted } from "@/hooks/use-is-mounted";
+import { updateThemePreferenceAction } from "@/server/actions/settings";
 
 const themeOptions = [
   { value: "light", label: "Light", icon: Sun },
@@ -50,7 +51,10 @@ export function ThemeToggle() {
         </DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={activeValue}
-          onValueChange={(value) => setTheme(value)}
+          onValueChange={(value) => {
+            setTheme(value);
+            void updateThemePreferenceAction(value).catch(() => undefined);
+          }}
         >
           {themeOptions.map((option) => (
             <DropdownMenuRadioItem

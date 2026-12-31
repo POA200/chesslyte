@@ -1,5 +1,6 @@
 "use client";
 
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
@@ -44,10 +45,10 @@ export interface ChessBoardProps {
  */
 export function ChessBoard({
   initialFen = STARTING_FEN,
-  initialOrientation = "white",
-  boardTheme = "forest",
-  showCoordinates = true,
-  showAnimations = true,
+  initialOrientation,
+  boardTheme,
+  showCoordinates,
+  showAnimations,
   showHistory = true,
   showCapturedPieces = true,
   showControls = true,
@@ -55,9 +56,11 @@ export function ChessBoard({
   className,
   boardClassName,
 }: ChessBoardProps) {
+  const preferences = useUserPreferences();
   const game = useChessGame(initialFen);
   const [orientation, setOrientation] = useState<"white" | "black">(
-    initialOrientation,
+    initialOrientation ??
+      (preferences.boardOrientation === "BLACK" ? "black" : "white"),
   );
 
   const historyEntries = useMemo<MoveHistoryEntry[]>(

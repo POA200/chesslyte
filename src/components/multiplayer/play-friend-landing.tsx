@@ -1,5 +1,6 @@
 "use client";
 
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -83,14 +84,19 @@ function StatusDot({ friend }: { friend: FriendSummary }) {
   );
 }
 
-export function PlayFriendLanding({ data }: { data: MultiplayerLandingData }) {
+export function PlayFriendLanding({
+  data,
+}: {
+  data: MultiplayerLandingData;
+}) {
+  const preferences = useUserPreferences();
   const router = useRouter();
   const [modal, setModal] = useState<Modal>(null);
   const [pending, setPending] = useState<string | null>(null);
 
   // Create room form
   const [colorPreference, setColorPreference] = useState<"white" | "black" | "random">("random");
-  const [timeControlKey, setTimeControlKey] = useState("10+0");
+  const [timeControlKey, setTimeControlKey] = useState(preferences.defaultTimeControl || "10+0");
   const [rated, setRated] = useState(false);
   const [isPublic, setIsPublic] = useState(false);
 

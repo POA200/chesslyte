@@ -13,6 +13,7 @@ export default async function SettingsProfilePage() {
   const profile = (await getProfileSettings(user.id)) ?? {
     displayName: user.displayName,
     bio: null,
+    avatarUrl: user.avatarUrl,
   };
 
   return (
@@ -23,6 +24,7 @@ export default async function SettingsProfilePage() {
       <ProfileForm
         initialDisplayName={profile.displayName}
         initialBio={profile.bio}
+        initialAvatarUrl={profile.avatarUrl}
       />
     </SettingsSection>
   );

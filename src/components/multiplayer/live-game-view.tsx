@@ -20,6 +20,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { CapturedPieces } from "@/components/chess/captured-pieces";
 import {
   MoveHistory,
@@ -178,6 +179,7 @@ export function LiveGameView({
   refreshState,
 }: LiveGameViewProps) {
   const router = useRouter();
+  const preferences = useUserPreferences();
   const viewerColor: MultiplayerColor | null =
     state.viewerRole === "white" || state.viewerRole === "black"
       ? state.viewerRole
@@ -196,6 +198,12 @@ export function LiveGameView({
     viewerColor !== null &&
     state.turn === viewerColor;
   const interactive = myTurn && pending !== "move";
+  const shouldConfirmResignation = () =>
+    !preferences.confirmResignation ||
+    window.confirm("Resign this game? Your opponent will win immediately.");
+  const shouldConfirmDrawOffer = () =>
+    !preferences.confirmDrawOffers ||
+    window.confirm("Offer a draw to your opponent?");
 
   useEffect(() => {
     if (state.status === "IN_PROGRESS" && state.inCheck && myTurn) {
@@ -477,11 +485,12 @@ export function LiveGameView({
               size="sm"
               variant="outline"
               disabled={pending === "draw"}
-              onClick={() =>
+              onClick={() => {
+                if (!shouldConfirmDrawOffer()) return;
                 void runAction("draw", () =>
                   offerDrawAction({ gameId: state.id }),
-                )
-              }
+                );
+              }}
             >
               Cancel draw offer
             </Button>
@@ -523,11 +532,12 @@ export function LiveGameView({
             size="sm"
             variant="outline"
             disabled={pending === "draw"}
-            onClick={() =>
+            onClick={() => {
+              if (!shouldConfirmDrawOffer()) return;
               void runAction("draw", () =>
                 offerDrawAction({ gameId: state.id }),
-              )
-            }
+              );
+            }}
           >
             <Handshake className="size-3.5" aria-hidden="true" />
             Offer draw
@@ -541,7 +551,7 @@ export function LiveGameView({
           variant="destructive"
           disabled={pending === "resign"}
           onClick={() => {
-            if (!window.confirm("Resign this game?")) return;
+            if (!shouldConfirmResignation()) return;
             void runAction("resign", () => resignAction({ gameId: state.id }));
           }}
         >
@@ -736,11 +746,12 @@ export function LiveGameView({
               disabled={
                 pending === "draw" || state.drawOfferedBy === currentUserId
               }
-              onClick={() =>
+              onClick={() => {
+                if (!shouldConfirmDrawOffer()) return;
                 void runAction("draw", () =>
                   offerDrawAction({ gameId: state.id }),
-                )
-              }
+                );
+              }}
               className="h-10 sm:h-11"
             >
               <Handshake className="size-4" aria-hidden="true" />
@@ -753,7 +764,7 @@ export function LiveGameView({
             variant="destructive"
             disabled={pending === "resign"}
             onClick={() => {
-              if (!window.confirm("Resign this game?")) return;
+              if (!shouldConfirmResignation()) return;
               void runAction("resign", () => resignAction({ gameId: state.id }));
             }}
             className="h-10 sm:h-11"

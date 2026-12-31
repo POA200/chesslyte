@@ -232,7 +232,6 @@ function StyleAssessmentWorkspaceContent({
                 fen={current.fen}
                 orientation={orientationState.orientation}
                 interactive={false}
-                boardTheme="forest"
                 showAnimations
               />
               <BoardControls

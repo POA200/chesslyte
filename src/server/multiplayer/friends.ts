@@ -1,5 +1,5 @@
 import "server-only";
-import type { Prisma } from "@/generated/prisma/client";
+import { NotificationType, type Prisma } from "@/generated/prisma/client";
 import { getTimeControl } from "@/modules/multiplayer/types";
 import type { FriendRelationship, FriendSearchResult } from "@/modules/multiplayer/types";
 import {
@@ -13,6 +13,15 @@ import {
 } from "@/server/multiplayer/engine";
 import { expireStaleRooms, friendSummary, isUuid } from "@/server/multiplayer/queries";
 import { prisma } from "@/server/db/client";
+import { createNotification } from "@/server/notifications/service";
+
+async function displayNameForUser(userId: string): Promise<string> {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { username: true, profile: { select: { displayName: true } } },
+  });
+  return user?.profile?.displayName?.trim() || user?.username || "A player";
+}
 
 export const searchUserSelect = {
   id: true,
@@ -136,6 +145,28 @@ export async function sendFriendRequest(
     });
     return { ok: true as const, data: { autoAccepted: false, targetName } };
   });
+  if (result.ok) {
+    const senderName = await displayNameForUser(userId);
+    if (result.data.autoAccepted) {
+      await createNotification({
+        userId: target.id,
+        type: NotificationType.FRIEND_ACCEPTED,
+        title: "Friend request accepted",
+        body: `You and ${senderName} are now friends.`,
+        href: "/play/friend",
+        metadata: { userId },
+      });
+    } else {
+      await createNotification({
+        userId: target.id,
+        type: NotificationType.FRIEND_REQUEST,
+        title: "New friend request",
+        body: `${senderName} sent you a friend request.`,
+        href: "/play/friend",
+        metadata: { requesterId: userId },
+      });
+    }
+  }
   return result;
 }
 
@@ -147,7 +178,7 @@ export async function respondFriendRequest(
   if (!isUuid(requestId)) return { ok: false, error: "Request not found." };
   const request = await prisma.friendship.findUnique({
     where: { id: requestId },
-    select: { id: true, addresseeId: true, status: true },
+    select: { id: true, requesterId: true, addresseeId: true, status: true },
   });
   if (!request || request.addresseeId !== userId) {
     return { ok: false, error: "Friend request not found." };
@@ -159,6 +190,15 @@ export async function respondFriendRequest(
     await prisma.friendship.update({
       where: { id: request.id },
       data: { status: "ACCEPTED" },
+    });
+    const accepterName = await displayNameForUser(userId);
+    await createNotification({
+      userId: request.requesterId,
+      type: NotificationType.FRIEND_ACCEPTED,
+      title: "Friend request accepted",
+      body: `${accepterName} accepted your friend request.`,
+      href: "/play/friend",
+      metadata: { userId },
     });
   } else {
     await prisma.friendship.delete({ where: { id: request.id } });
@@ -239,6 +279,23 @@ export interface SendGameInvitationInput {
   timeControlKey?: string;
   rated?: boolean;
   isPublic?: boolean;
+}
+
+async function notifyGameInvitation(
+  recipientId: string,
+  senderId: string,
+  gameId: string,
+  roomCode: string,
+): Promise<void> {
+  const senderName = await displayNameForUser(senderId);
+  await createNotification({
+    userId: recipientId,
+    type: NotificationType.GAME_INVITATION,
+    title: "Game invitation",
+    body: `${senderName} invited you to a chess game.`,
+    href: `/play/friend/game/${gameId}`,
+    metadata: { gameId, roomCode, senderId },
+  });
 }
 
 export async function sendGameInvitation(
@@ -344,6 +401,7 @@ export async function sendGameInvitation(
             respondedAt: null,
           },
         });
+        await notifyGameInvitation(input.friendId, input.userId, gameId, roomCode);
         return {
           ok: true,
           data: { invitationId: existingInvitation.id, gameId, roomCode },
@@ -360,6 +418,7 @@ export async function sendGameInvitation(
         },
         select: { id: true },
       });
+      await notifyGameInvitation(input.friendId, input.userId, gameId, roomCode);
       return {
         ok: true,
         data: { invitationId: invitation.id, gameId, roomCode },

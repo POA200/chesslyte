@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { ActivityResult, ActivityType } from "@/generated/prisma/client";
 import { Color } from "@/generated/prisma/enums";
 import { STARTING_FEN, isValidFen } from "@/modules/chess/game";
 import { parseUserMoveInput } from "@/modules/openings/content-parse";
@@ -9,6 +10,10 @@ import { applyPracticeResult, type PracticeProgressState } from "@/modules/openi
 import { serializePracticeProgress } from "@/server/db/queries/openings";
 import { getSessionUser } from "@/server/auth/session";
 import { prisma } from "@/server/db/client";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 
 type ActionResult<T = undefined> =
   | { ok: true; data?: T }
@@ -99,27 +104,56 @@ export async function setOpeningCompletedAction(input: {
   });
   if (!opening) return { ok: false, error: "Opening not found." };
   try {
-    await prisma.openingProgress.upsert({
-      where: {
-        userId_openingId: { userId: user.id, openingId: opening.id },
-      },
-      create: {
-        userId: user.id,
-        openingId: opening.id,
-        completed: parsed.data.completed,
-        completedAt: parsed.data.completed ? new Date() : null,
-      },
-      update: {
-        completed: parsed.data.completed,
-        completedAt: parsed.data.completed ? new Date() : null,
-      },
-    });
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.openingProgress.findUnique({
+        where: {
+          userId_openingId: { userId: user.id, openingId: opening.id },
+        },
+        select: { completed: true },
+      });
+      const completedAt = parsed.data.completed
+        ? (existing?.completed ? undefined : new Date())
+        : null;
+      await tx.openingProgress.upsert({
+        where: {
+          userId_openingId: { userId: user.id, openingId: opening.id },
+        },
+        create: {
+          userId: user.id,
+          openingId: opening.id,
+          completed: parsed.data.completed,
+          completedAt: parsed.data.completed ? new Date() : null,
+        },
+        update: {
+          completed: parsed.data.completed,
+          completedAt: parsed.data.completed
+            ? (completedAt ?? new Date())
+            : null,
+        },
+      });
+      if (parsed.data.completed && !existing?.completed) {
+        await recordActivityInTx(tx, {
+          userId: user.id,
+          type: ActivityType.OPENING_PRACTICE,
+          module: "OPENINGS",
+          result: ActivityResult.SUCCESS,
+          sourceId: opening.id,
+          sourceLabel: opening.slug,
+          eventKey: `opening-guide:${opening.id}`,
+          xpKey: `opening-guide:${opening.id}`,
+          metadata: { openingId: opening.id, slug: opening.slug },
+        });
+      }
+    }, PROGRESS_TX_OPTIONS);
   } catch (error) {
     console.error("Failed to update opening completion:", error);
     return { ok: false, error: "Could not save your progress. Please try again." };
   }
   revalidatePath("/learn/openings");
   revalidatePath(`/learn/openings/${opening.slug}`);
+  revalidatePath("/dashboard");
+  revalidatePath("/profile");
+  revalidatePath("/leaderboard");
   return { ok: true };
 }
 
@@ -448,60 +482,89 @@ export async function recordPracticeResultAction(input: {
     return { ok: false, error: "Unknown practice target." };
   }
 
-  const existing = await prisma.openingPracticeProgress.findUnique({
-    where: {
-      userId_targetKey: {
+  const saved = await prisma.$transaction(async (tx) => {
+    const existing = await tx.openingPracticeProgress.findUnique({
+      where: {
+        userId_targetKey: {
+          userId: user.id,
+          targetKey: parsed.data.targetKey,
+        },
+      },
+    });
+    const next = applyPracticeResult(
+      toPracticeProgressState(existing),
+      parsed.data.correct,
+    );
+    const savedRow = await tx.openingPracticeProgress.upsert({
+      where: {
+        userId_targetKey: {
+          userId: user.id,
+          targetKey: parsed.data.targetKey,
+        },
+      },
+      create: {
         userId: user.id,
         targetKey: parsed.data.targetKey,
+        openingId,
+        variationId,
+        repertoireItemId,
+        attempts: next.attempts,
+        correct: next.correct,
+        streak: next.streak,
+        bestStreak: next.bestStreak,
+        mastery: next.mastery,
+        easeFactor: next.easeFactor,
+        intervalDays: next.intervalDays,
+        lastPracticedAt: next.lastPracticedAt,
+        nextReviewAt: next.nextReviewAt,
       },
-    },
-  });
-  const next = applyPracticeResult(
-    toPracticeProgressState(existing),
-    parsed.data.correct,
-  );
-  const saved = await prisma.openingPracticeProgress.upsert({
-    where: {
-      userId_targetKey: {
-        userId: user.id,
-        targetKey: parsed.data.targetKey,
+      update: {
+        openingId,
+        variationId,
+        repertoireItemId,
+        attempts: next.attempts,
+        correct: next.correct,
+        streak: next.streak,
+        bestStreak: next.bestStreak,
+        mastery: next.mastery,
+        easeFactor: next.easeFactor,
+        intervalDays: next.intervalDays,
+        lastPracticedAt: next.lastPracticedAt,
+        nextReviewAt: next.nextReviewAt,
       },
-    },
-    create: {
+    });
+    await recordActivityInTx(tx, {
       userId: user.id,
-      targetKey: parsed.data.targetKey,
-      openingId,
-      variationId,
-      repertoireItemId,
-      attempts: next.attempts,
-      correct: next.correct,
-      streak: next.streak,
-      bestStreak: next.bestStreak,
-      mastery: next.mastery,
-      easeFactor: next.easeFactor,
-      intervalDays: next.intervalDays,
-      lastPracticedAt: next.lastPracticedAt,
-      nextReviewAt: next.nextReviewAt,
-    },
-    update: {
-      openingId,
-      variationId,
-      repertoireItemId,
-      attempts: next.attempts,
-      correct: next.correct,
-      streak: next.streak,
-      bestStreak: next.bestStreak,
-      mastery: next.mastery,
-      easeFactor: next.easeFactor,
-      intervalDays: next.intervalDays,
-      lastPracticedAt: next.lastPracticedAt,
-      nextReviewAt: next.nextReviewAt,
-    },
-  });
+      type: ActivityType.OPENING_PRACTICE,
+      module: "OPENINGS",
+      result: parsed.data.correct
+        ? ActivityResult.SUCCESS
+        : ActivityResult.FAILURE,
+      sourceId: openingId ?? variationId ?? repertoireItemId ?? null,
+      sourceLabel: parsed.data.targetKey.slice(0, 160),
+      ...(parsed.data.correct
+        ? {
+            xpKey: `opening-practice:${(
+              openingId ?? variationId ?? repertoireItemId ?? parsed.data.targetKey
+            ).slice(0, 90)}:{date}`,
+          }
+        : {}),
+      metadata: {
+        targetKey: parsed.data.targetKey,
+        correct: parsed.data.correct,
+        mastery: next.mastery,
+        streak: next.streak,
+      },
+    });
+    return savedRow;
+  }, PROGRESS_TX_OPTIONS);
   const progress = serializePracticeProgress(saved);
   if (!progress) return { ok: false, error: "Could not save progress." };
   revalidatePath("/learn/openings/practice");
   revalidatePath("/learn/openings/repertoire");
   revalidatePath("/learn/openings");
+  revalidatePath("/dashboard");
+  revalidatePath("/profile");
+  revalidatePath("/leaderboard");
   return { ok: true, data: { progress } };
 }

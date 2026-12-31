@@ -1,5 +1,6 @@
 "use client";
 
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -125,11 +126,12 @@ export function PlayVsEngine({
   nextLesson,
 }: PlayVsEngineProps) {
   const router = useRouter();
+  const preferences = useUserPreferences();
   const exerciseRef = useRef(exercise);
   exerciseRef.current = exercise;
   const initialFenRef = useRef(exercise.fen);
   const baseEngine = exercise.engine ?? {
-    skillLevel: 5,
+    skillLevel: preferences.defaultEngineStrength,
     depth: 8,
     movetimeMs: 350,
   };

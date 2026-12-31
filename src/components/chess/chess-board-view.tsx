@@ -29,7 +29,21 @@ import {
   type BoardArrow,
 } from "@/modules/chess/annotations";
 import { BoardAnnotationLayer } from "./board-annotation-layer";
-import { BOARD_THEMES, type BoardThemeName } from "./board-theme";
+import {
+  BOARD_THEMES,
+  boardThemeNameFromSetting,
+  type BoardThemeName,
+} from "./board-theme";
+import {
+  pieceSetNameFromSetting,
+  piecesForSet,
+  type PieceSetName,
+} from "./board-pieces";
+import {
+  animationDurationForSpeed,
+  useUserPreferences,
+  type AnimationSpeedSetting,
+} from "@/components/providers/user-preferences-provider";
 
 const PROMOTION_SYMBOLS: Record<
   PromotionPiece,
@@ -57,6 +71,13 @@ export interface ChessBoardViewProps {
   showCoordinates?: boolean;
   showAnimations?: boolean;
   boardTheme?: BoardThemeName;
+  pieceSet?: PieceSetName;
+  legalMoveIndicators?: boolean;
+  highlightLastMove?: boolean;
+  highlightCheck?: boolean;
+  animationSpeed?: AnimationSpeedSetting;
+  autoQueen?: boolean;
+  soundEnabled?: boolean;
   /** Legacy arrow prop; rendered through the universal annotation layer. */
   arrows?: Array<{ startSquare: string; endSquare: string; color?: string }>;
   /** Universal annotation layer (arrows, highlights, piece markers, badges). */
@@ -81,9 +102,16 @@ export function ChessBoardView({
   interactive = true,
   lastMove = null,
   checkSquare,
-  showCoordinates = true,
-  showAnimations = true,
-  boardTheme = "forest",
+  showCoordinates,
+  showAnimations,
+  boardTheme,
+  pieceSet,
+  legalMoveIndicators,
+  highlightLastMove,
+  highlightCheck,
+  animationSpeed,
+  autoQueen,
+  soundEnabled,
   arrows,
   annotations = null,
   allowDrawingArrows = false,
@@ -91,7 +119,28 @@ export function ChessBoardView({
   boardStyle,
   onMoveError,
 }: ChessBoardViewProps) {
-  const theme = BOARD_THEMES[boardTheme] ?? BOARD_THEMES.forest;
+  const preferences = useUserPreferences();
+  const resolvedThemeName =
+    boardTheme ?? boardThemeNameFromSetting(preferences.boardTheme);
+  const resolvedPieceSet =
+    pieceSet ?? pieceSetNameFromSetting(preferences.pieceSet);
+  const resolvedShowCoordinates = showCoordinates ?? preferences.showCoordinates;
+  const resolvedSpeed = animationSpeed ?? preferences.animationSpeed;
+  const resolvedAnimations =
+    showAnimations ?? resolvedSpeed !== "OFF";
+  const resolvedShowLegalMoves =
+    legalMoveIndicators ?? preferences.legalMoveIndicators;
+  const resolvedHighlightLastMove =
+    highlightLastMove ?? preferences.highlightLastMove;
+  const resolvedHighlightCheck = highlightCheck ?? preferences.highlightCheck;
+  const resolvedAutoQueen = autoQueen ?? preferences.autoQueen;
+  const resolvedSoundEnabled = soundEnabled ?? preferences.soundEnabled;
+  const theme = BOARD_THEMES[resolvedThemeName] ?? BOARD_THEMES.forest;
+  const pieces = useMemo(() => piecesForSet(resolvedPieceSet), [resolvedPieceSet]);
+  const animationDuration = animationDurationForSpeed(
+    resolvedSpeed,
+    resolvedAnimations,
+  );
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
   const [dragSource, setDragSource] = useState<Square | null>(null);
   const [pendingPromotion, setPendingPromotion] =
@@ -132,6 +181,38 @@ export function ChessBoardView({
       promotionFocusRef.current?.focus();
     }
   }, [pendingPromotion]);
+
+  const previousSoundFen = useRef(fen);
+  useEffect(() => {
+    if (previousSoundFen.current === fen) return;
+    previousSoundFen.current = fen;
+    if (!resolvedSoundEnabled || !interactive || typeof window === "undefined") {
+      return;
+    }
+    try {
+      const AudioCtor =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtor) return;
+      const context = new AudioCtor();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.value = 320;
+      gain.gain.setValueAtTime(0.035, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.07);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + 0.075);
+      oscillator.onended = () => {
+        void context.close().catch(() => undefined);
+      };
+    } catch {
+      // Audio is optional and must never interrupt play.
+    }
+  }, [fen, interactive, resolvedSoundEnabled]);
 
   useEffect(() => {
     if (!pendingPromotion) return;
@@ -184,6 +265,9 @@ export function ChessBoardView({
       );
       if (candidates.length === 0) return false;
       if (candidates.some((move) => move.isPromotion)) {
+        if (resolvedAutoQueen) {
+          return attemptMove({ from, to, promotion: "queen" });
+        }
         setPendingPromotion({
           from,
           to,
@@ -195,7 +279,7 @@ export function ChessBoardView({
       }
       return attemptMove({ from, to });
     },
-    [attemptMove, canInteract, movesByFrom, sideToMove],
+    [attemptMove, canInteract, movesByFrom, resolvedAutoQueen, sideToMove],
   );
 
   const handleSquareClick = useCallback(
@@ -219,6 +303,14 @@ export function ChessBoardView({
         );
         if (candidates.length > 0) {
           if (candidates.some((move) => move.isPromotion)) {
+            if (resolvedAutoQueen) {
+              attemptMove({
+                from: selectedSquare,
+                to: clicked,
+                promotion: "queen",
+              });
+              return;
+            }
             setPendingPromotion({
               from: selectedSquare,
               to: clicked,
@@ -255,6 +347,7 @@ export function ChessBoardView({
       canInteract,
       movesByFrom,
       pendingPromotion,
+      resolvedAutoQueen,
       selectedSquare,
       sideToMove,
     ],
@@ -295,26 +388,37 @@ export function ChessBoardView({
       return styles[square];
     };
 
-    if (lastMove) {
+    if (lastMove && resolvedHighlightLastMove) {
       ensure(lastMove.from).backgroundColor = theme.lastMove;
       ensure(lastMove.to).backgroundColor = theme.lastMove;
     }
     if (activeSource) {
       ensure(activeSource).backgroundColor = theme.selected;
     }
-    if (effectiveCheckSquare) {
+    if (effectiveCheckSquare && resolvedHighlightCheck) {
       ensure(effectiveCheckSquare).backgroundImage = theme.check;
     }
-    for (const move of activeMoves) {
-      const squareStyle = ensure(move.to);
-      if (move.isCapture) {
-        squareStyle.backgroundImage = `radial-gradient(circle, transparent 0 60%, ${theme.legalCapture} 61% 70%, transparent 71%)`;
-      } else {
-        squareStyle.backgroundImage = `radial-gradient(circle, ${theme.legalMove} 0 21%, transparent 22%)`;
+    if (resolvedShowLegalMoves) {
+      for (const move of activeMoves) {
+        const squareStyle = ensure(move.to);
+        if (move.isCapture) {
+          squareStyle.backgroundImage = `radial-gradient(circle, transparent 0 60%, ${theme.legalCapture} 61% 70%, transparent 71%)`;
+        } else {
+          squareStyle.backgroundImage = `radial-gradient(circle, ${theme.legalMove} 0 21%, transparent 22%)`;
+        }
       }
     }
     return styles;
-  }, [activeMoves, activeSource, effectiveCheckSquare, lastMove, theme]);
+  }, [
+    activeMoves,
+    activeSource,
+    effectiveCheckSquare,
+    lastMove,
+    resolvedHighlightCheck,
+    resolvedHighlightLastMove,
+    resolvedShowLegalMoves,
+    theme,
+  ]);
 
   return (
     <div className={cn("relative aspect-square w-full select-none", className)}>
@@ -322,9 +426,10 @@ export function ChessBoardView({
         options={{
           position: fen,
           boardOrientation: orientation,
-          showNotation: showCoordinates,
-          showAnimations,
-          animationDurationInMs: showAnimations ? 180 : 0,
+          pieces,
+          showNotation: resolvedShowCoordinates,
+          showAnimations: resolvedAnimations,
+          animationDurationInMs: animationDuration,
           allowDragging: canInteract,
           allowDrawingArrows,
           allowDragOffBoard: false,

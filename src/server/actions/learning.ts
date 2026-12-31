@@ -6,8 +6,13 @@ import type {
   LearningPersistenceSnapshot,
   StoredLearningProgress,
 } from "@/modules/learning/types";
+import { ActivityResult, ActivityType } from "@/generated/prisma/client";
 import { getSessionUser } from "@/server/auth/session";
 import { prisma } from "@/server/db/client";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 
 type ActionResult<T = undefined> =
   | { ok: true; data?: T }
@@ -99,73 +104,107 @@ export async function saveLearningProgressAction(
   }
   const data = parsed.data;
   try {
-    const existing = await prisma.learningProgress.findUnique({
-      where: {
-        userId_lessonKey_mode: {
+    const saved = await prisma.$transaction(async (tx) => {
+      const existing = await tx.learningProgress.findUnique({
+        where: {
+          userId_lessonKey_mode: {
+            userId: user.id,
+            lessonKey: data.lessonKey,
+            mode: data.mode,
+          },
+        },
+      });
+      const preserveBest = Boolean(existing?.completed);
+      const completed = Boolean(existing?.completed || data.completed);
+      const nextStepIndex =
+        preserveBest && !data.completed ? existing!.stepIndex : data.stepIndex;
+      const nextScore = preserveBest
+        ? Math.max(existing!.score, data.score)
+        : data.score;
+      const nextHints = preserveBest
+        ? Math.min(existing!.hintsUsed, data.hintsUsed)
+        : data.hintsUsed;
+      const nextMistakes = preserveBest
+        ? Math.min(existing!.mistakes, data.mistakes)
+        : data.mistakes;
+      const nextTime =
+        preserveBest && existing!.timeSeconds > 0 && data.timeSeconds > 0
+          ? Math.min(existing!.timeSeconds, data.timeSeconds)
+          : data.timeSeconds;
+      const nextStepsCompleted = preserveBest
+        ? Math.max(existing!.stepsCompleted, data.stepsCompleted)
+        : data.stepsCompleted;
+      const savedRow = await tx.learningProgress.upsert({
+        where: {
+          userId_lessonKey_mode: {
+            userId: user.id,
+            lessonKey: data.lessonKey,
+            mode: data.mode,
+          },
+        },
+        create: {
           userId: user.id,
           lessonKey: data.lessonKey,
+          module: data.module,
           mode: data.mode,
+          stepIndex: data.stepIndex,
+          completed: data.completed,
+          score: data.score,
+          hintsUsed: data.hintsUsed,
+          mistakes: data.mistakes,
+          timeSeconds: data.timeSeconds,
+          stepsCompleted: data.stepsCompleted,
+          stepsTotal: data.stepsTotal,
+          attempts: data.attempts,
         },
-      },
-    });
-    const preserveBest = Boolean(existing?.completed);
-    const completed = Boolean(existing?.completed || data.completed);
-    const nextStepIndex =
-      preserveBest && !data.completed ? existing!.stepIndex : data.stepIndex;
-    const nextScore = preserveBest
-      ? Math.max(existing!.score, data.score)
-      : data.score;
-    const nextHints = preserveBest
-      ? Math.min(existing!.hintsUsed, data.hintsUsed)
-      : data.hintsUsed;
-    const nextMistakes = preserveBest
-      ? Math.min(existing!.mistakes, data.mistakes)
-      : data.mistakes;
-    const nextTime =
-      preserveBest && existing!.timeSeconds > 0 && data.timeSeconds > 0
-        ? Math.min(existing!.timeSeconds, data.timeSeconds)
-        : data.timeSeconds;
-    const nextStepsCompleted = preserveBest
-      ? Math.max(existing!.stepsCompleted, data.stepsCompleted)
-      : data.stepsCompleted;
-    const saved = await prisma.learningProgress.upsert({
-      where: {
-        userId_lessonKey_mode: {
+        update: {
+          module: data.module,
+          stepIndex: nextStepIndex,
+          completed,
+          score: nextScore,
+          hintsUsed: nextHints,
+          mistakes: nextMistakes,
+          timeSeconds: nextTime,
+          stepsCompleted: nextStepsCompleted,
+          stepsTotal: data.stepsTotal,
+          attempts: Math.max(existing?.attempts ?? 1, data.attempts),
+        },
+      });
+      const newlyCompleted = data.completed && !existing?.completed;
+      const normalizedModule = data.module.toLowerCase();
+      if (
+        newlyCompleted &&
+        (normalizedModule === "openings" ||
+          normalizedModule === "checkmate-patterns")
+      ) {
+        const isOpening = normalizedModule === "openings";
+        await recordActivityInTx(tx, {
           userId: user.id,
-          lessonKey: data.lessonKey,
-          mode: data.mode,
-        },
-      },
-      create: {
-        userId: user.id,
-        lessonKey: data.lessonKey,
-        module: data.module,
-        mode: data.mode,
-        stepIndex: data.stepIndex,
-        completed: data.completed,
-        score: data.score,
-        hintsUsed: data.hintsUsed,
-        mistakes: data.mistakes,
-        timeSeconds: data.timeSeconds,
-        stepsCompleted: data.stepsCompleted,
-        stepsTotal: data.stepsTotal,
-        attempts: data.attempts,
-      },
-      update: {
-        module: data.module,
-        stepIndex: nextStepIndex,
-        completed,
-        score: nextScore,
-        hintsUsed: nextHints,
-        mistakes: nextMistakes,
-        timeSeconds: nextTime,
-        stepsCompleted: nextStepsCompleted,
-        stepsTotal: data.stepsTotal,
-        attempts: Math.max(existing?.attempts ?? 1, data.attempts),
-      },
-    });
+          type: isOpening
+            ? ActivityType.OPENING_PRACTICE
+            : ActivityType.CHECKMATE_EXERCISE,
+          module: isOpening ? "OPENINGS" : "CHECKMATE_PATTERNS",
+          result: ActivityResult.SUCCESS,
+          durationSeconds: data.timeSeconds,
+          sourceId: data.lessonKey.slice(0, 80),
+          sourceLabel: data.lessonKey.slice(0, 160),
+          eventKey: `learning:${data.lessonKey}:${data.mode}`,
+          xpKey: `learning:${data.lessonKey}:${data.mode}`,
+          metadata: {
+            lessonKey: data.lessonKey,
+            mode: data.mode,
+            score: data.score,
+            stepsCompleted: data.stepsCompleted,
+            stepsTotal: data.stepsTotal,
+          },
+        });
+      }
+      return savedRow;
+    }, PROGRESS_TX_OPTIONS);
     revalidatePath("/learn/progress");
     revalidatePath("/dashboard");
+    revalidatePath("/profile");
+    revalidatePath("/leaderboard");
     return { ok: true, data: { record: serializeRow(saved) } };
   } catch (error) {
     console.error("Failed to save learning progress:", error);

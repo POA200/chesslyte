@@ -37,6 +37,16 @@ repository contains:
   tutor with a floating assistant, task-scoped context, persisted conversations,
   Stockfish-grounded game review, personalised coach recommendations, usage
   tracking, rate limits, and per-user AI controls.
+- **Milestone 09 — Progress, Daily Streaks & Leaderboards**: a centralized
+  activity-tracking service across every training module, timezone-aware daily
+  streaks, configurable training XP, achievements with notifications, global
+  leaderboards, public/private profiles, a database-backed dashboard, and
+  responsive statistics charts.
+- **Milestone 10 — Settings, UI Polish & Production Readiness**: account-level
+  appearance and board/piece customization, gameplay/training/privacy/notification
+  settings, in-app notification center, AI history privacy, data export and
+  account deletion, deployment documentation, security review, and expanded
+  automated tests.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
@@ -262,6 +272,54 @@ repository contains:
   endgame drill position is active and its expected objective conditions match
   the engine evaluation for the learner's side.
 
+## Milestone 09 scope
+
+- **Centralized activity tracking** — `src/server/progress/activity.ts` records
+  activity events from puzzles, Puzzle Rush/Survival, opening practice, opening
+  traps, middlegame/endgame/checkmate/style exercises, multiplayer games, and
+  game analysis inside the same transaction as the originating action. Each
+  event stores the module, type, result, timestamp, local date, duration, XP,
+  qualification, and source identifiers.
+- **Streaks and XP** — streaks are computed from qualified activity days using
+  the user's IANA timezone, persisted in `StreakHistory` and `UserStatistics`,
+  and resistant to duplicate/back-dated client submissions. XP is awarded from
+  configurable rules with per-activity deduplication keys and kept separate
+  from chess ratings.
+- **Achievements and notifications** — the active achievement catalog includes
+  first puzzle, 10/100 puzzles, tactical thinker, 7/30-day streaks, opening
+  explorer, endgame specialist, checkmate hunter, consistent learner, and first
+  multiplayer win. Unlocks award bonus XP and create notifications.
+- **Leaderboards** — global boards for daily/weekly/monthly/total XP, current
+  streak, puzzles solved, puzzle rating, training time, and multiplayer wins,
+  with username search, pagination, and current-user ranking. Puzzle rating is
+  isolated from other ratings.
+- **Profiles, dashboard and charts** — public/private profiles respect visibility
+  settings and show real progress, achievements, and activity; the dashboard and
+  `/progress` page include real weekly activity, training distribution, module
+  completion, and puzzle accuracy charts.
+
+## Milestone 10 scope
+
+- **Appearance and board customization** — account-persisted light/dark/system
+  theme, eight board themes (Classic green, Brown, Blue, Purple, Gray, Wood,
+  Tournament, Minimal), four piece sets (Classic, Modern, Minimal, Wood), and a
+  live preview before saving.
+- **Gameplay and training preferences** — legal move indicators, last-move and
+  check highlighting, coordinates, move sounds, animation speed, auto-queen,
+  resign/draw confirmations, board orientation, default time control, default
+  engine strength, default puzzle/lesson difficulty, preferred training
+  categories, timezone, AI enablement, and explanation level. Settings are
+  applied through the preferences provider and server queries.
+- **Account, privacy and notifications** — username change, password change,
+  avatar URL, profile/game visibility, friend-request and online-status privacy,
+  AI history privacy, JSON data export, confirmed account deletion, and an
+  in-app notification center with per-category preferences for friend requests,
+  game invitations, rematches, achievements, training milestones, and daily
+  reminders.
+- **Production readiness** — environment variable documentation, deployment and
+  backup notes, security headers, server-side validation on every settings and
+  account action, rate-limited AI calls, and expanded unit/integration tests.
+
 ## Tech stack
 
 | Area | Choice |
@@ -451,6 +509,20 @@ Deployment notes:
   or the `x-forwarded-proto` header added by Vercel).
 - `GET /api/health` checks database connectivity and is suitable for uptime
   monitoring after deployment.
+- **Backups:** enable point-in-time recovery / automated backups on the hosted
+  PostgreSQL provider (Neon branches or snapshots are suitable). Before applying
+  migrations to production, take a snapshot or verify recent backups; never rely
+  on the development database as a backup.
+- **Migrations:** run `npm run db:deploy` as a deliberate release step before
+  deploying the new build. The Milestone 09/10 migrations add activity events,
+  streaks, notifications, achievement catalog updates, and the expanded settings
+  fields/board themes/piece sets.
+- **Logging and monitoring:** server actions and AI/multiplayer services log
+  failures to the server console (Vercel Functions logs or your log drain).
+  `GET /api/health` is a lightweight uptime probe; add your preferred error
+  monitoring integration point (for example Sentry) to the server logger/error
+  boundary if required. AI credentials remain server-side and are never sent to
+  the browser.
 
 ## Project structure
 
@@ -656,16 +728,21 @@ quick theme toggle.
 | `/play/friend/join/[code]` | Available | Join a private room from an invite link or room code |
 | `/play/friend/history` | Available | Completed game history with replay and PGN export |
 | `/play/friend/history/[id]` | Available | Move-by-move replay and PGN export for a completed game |
-| `/leaderboard` | Planned | Marked development page |
+| `/leaderboard` | Available | Global leaderboards with search, pagination, and current-user rank |
 | `/assistant` | Available | AI Assistant: contextual tutor chat, quick actions, saved conversation history |
 | `/assistant/review` | Available | AI game review: server Stockfish analysis first, then grounded AI explanations |
 | `/coach` | Available | Personalized coach: deterministic recommendations from recorded progress |
 | `/profile` | Available | Profile overview from the database |
 | `/settings` → `/settings/profile` | Available | Profile editing |
-| `/settings/account` | Available | Account details and password change |
-| `/settings/preferences` | Available | Board/piece defaults, daily goal, sound/animation toggles |
-| `/settings/appearance` | Available | Theme selection |
+| `/settings/account` | Available | Account details, username/password change, data export, account deletion |
+| `/settings/preferences` | Available | Board/piece customization, gameplay/training defaults, timezone, AI preferences |
+| `/settings/appearance` | Available | Account-persisted light, dark, and system theme |
 | `/settings/ai` | Available | AI enable/disable, floating assistant visibility, explanation style, and usage summary |
+| `/settings/privacy` | Available | Profile/game visibility, friend-request and online-status privacy, AI history privacy |
+| `/settings/notifications` | Available | Notification preferences for requests, invitations, rematches, achievements, milestones, and reminders |
+| `/progress` | Available | Training statistics: 30-day activity, puzzle rating, accuracy, distribution, and completion charts |
+| `/profile/[username]` | Available | Public profile respecting profile visibility settings |
+| `/api/account/export` | Available | Authenticated JSON data export |
 | `/api/health` | Available | Database connectivity check |
 | `/api/openings/variations/[id]` | Available | Authenticated move-annotation lookup for Lichess reference variations |
 
@@ -752,6 +829,10 @@ Milestone 06–08 coverage:
   alternative move comparisons, assessment scoring, and tendency profiles
 - `tests/multiplayer-logic.test.ts` — room codes, time controls, clock
   calculations, and multiplayer state rules
+- `tests/progress.test.ts` — timezone/streak boundaries, XP rules, activity
+  deduplication, achievement conditions, and leaderboard query helpers
+- `tests/settings.test.ts` — settings validation/coercion, board theme and
+  piece set mappings, privacy/notification schemas, and theme persistence input
 - `tests/ai-assistant.test.ts` — AI context sanitisation and task trimming,
   invalid FEN/Stockfish-claim response guards, OpenCode chat-completions request
   formatting, typed error/timeout/empty-response handling without secret
@@ -970,8 +1051,11 @@ exercises, play-vs-Stockfish drills, learning paths, and mastery/progress,
 Milestone 06 delivered the Checkmate Academy, Chess Style Academy, pattern and
 style practice, and optional style assessment, Milestone 07 delivered private
 real-time multiplayer with friends, invitations, spectators, and game history,
-and Milestone 08 delivered the contextual AI chess tutor, game review,
-personalised coach, and AI settings. Remaining planned modules in
-`src/modules/registry.ts` — leaderboards and the focused practice hub — build on
-this schema, design system, authentication layer, chess/engine infrastructure,
-and content pipeline.
+Milestone 08 delivered the contextual AI chess tutor, game review,
+personalised coach, and AI settings, Milestone 09 delivered centralized progress
+tracking, streaks, XP, achievements, leaderboards, profiles, and statistics
+charts, and Milestone 10 delivered account-persisted appearance and board
+customization, gameplay/training/privacy/notification settings, account export
+and deletion, notifications, and production-readiness hardening. The focused
+practice hub (`/learn/practice`) remains explicitly marked as planned in
+`src/modules/registry.ts`; everything else is available and database-backed.

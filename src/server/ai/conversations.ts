@@ -17,10 +17,19 @@ function mapStyle(style: string): AiExplanationStyle {
   return style === "ADVANCED" ? "ADVANCED" : "BEGINNER";
 }
 
+async function isAiHistoryEnabled(userId: string): Promise<boolean> {
+  const settings = await prisma.userSettings.findUnique({
+    where: { userId },
+    select: { aiHistoryEnabled: true },
+  });
+  return settings?.aiHistoryEnabled !== false;
+}
+
 export async function listAiConversations(
   userId: string,
   take = 30,
 ): Promise<AiConversationSummary[]> {
+  if (!(await isAiHistoryEnabled(userId))) return [];
   const rows = await prisma.aiConversation.findMany({
     where: { userId },
     orderBy: { updatedAt: "desc" },
@@ -48,6 +57,7 @@ export async function getAiConversationDetail(
   userId: string,
   conversationId: string,
 ): Promise<AiConversationDetail | null> {
+  if (!(await isAiHistoryEnabled(userId))) return null;
   const row = await prisma.aiConversation.findFirst({
     where: { id: conversationId, userId },
     select: {

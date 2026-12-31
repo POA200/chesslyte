@@ -5,6 +5,10 @@ import type { AiSettingsData } from "@/modules/ai-assistant/types";
 import { getAiConfig } from "@/server/ai/config";
 import { getAiSettingsForUser } from "@/server/ai/settings";
 import { requireUser } from "@/server/auth/session";
+import { getPreferences } from "@/server/db/queries/settings";
+import { getNotificationCenter } from "@/server/notifications/queries";
+import { UserPreferencesProvider } from "@/components/providers/user-preferences-provider";
+import { ThemeAccountSync } from "@/components/providers/theme-account-sync";
 
 export default async function AppLayout({
   children,
@@ -26,27 +30,51 @@ export default async function AppLayout({
   if (!aiConfig.globallyEnabled) {
     aiConfig = { ...aiConfig, configured: false, config: null };
   }
+  const [preferences, notificationCenter] = await Promise.all([
+    getPreferences(user.id),
+    getNotificationCenter(user.id),
+  ]);
 
   return (
-    <div className="min-h-dvh bg-background">
-      <AppSidebar />
-      <div className="flex min-h-dvh flex-col lg:pl-[17rem]">
-        <AppHeader user={user} />
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex-1 focus:outline-none"
-        >
-          <div className="app-main-inner mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-            {children}
-          </div>
-        </main>
+    <UserPreferencesProvider
+      preferences={{
+        boardTheme: preferences.boardTheme,
+        pieceSet: preferences.pieceSet,
+        soundEnabled: preferences.soundEnabled,
+        showCoordinates: preferences.showCoordinates,
+        legalMoveIndicators: preferences.legalMoveIndicators,
+        highlightLastMove: preferences.highlightLastMove,
+        highlightCheck: preferences.highlightCheck,
+        animationSpeed: preferences.animationSpeed,
+        autoQueen: preferences.autoQueen,
+        confirmResignation: preferences.confirmResignation,
+        confirmDrawOffers: preferences.confirmDrawOffers,
+        boardOrientation: preferences.boardOrientation,
+        defaultTimeControl: preferences.defaultTimeControl,
+        defaultEngineStrength: preferences.defaultEngineStrength,
+      }}
+    >
+      <ThemeAccountSync theme={preferences.theme} />
+      <div className="min-h-dvh bg-background">
+        <AppSidebar />
+        <div className="flex min-h-dvh flex-col lg:pl-[17rem]">
+          <AppHeader user={user} notifications={notificationCenter} />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 focus:outline-none"
+          >
+            <div className="app-main-inner mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+              {children}
+            </div>
+          </main>
+        </div>
+        <FloatingAiAssistant
+          configured={aiConfig.configured}
+          model={aiConfig.configured ? aiConfig.model : null}
+          settings={aiSettings}
+        />
       </div>
-      <FloatingAiAssistant
-        configured={aiConfig.configured}
-        model={aiConfig.configured ? aiConfig.model : null}
-        settings={aiSettings}
-      />
-    </div>
+    </UserPreferencesProvider>
   );
 }

@@ -111,7 +111,6 @@ export function AnnotatedExampleBoard({
                 : null
             }
             arrows={arrows}
-            boardTheme="forest"
             showAnimations
           />
           <BoardControls

@@ -20,6 +20,7 @@ import { Switch } from "@/components/ui/switch";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { PositionIo, type LoadResult } from "@/components/chess/position-io";
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useMovePlayback } from "@/hooks/use-move-playback";
 import { usePositionAnalysis } from "@/hooks/use-position-analysis";
@@ -79,6 +80,7 @@ import { parsePgnGame, type ParsedPgnGame } from "@/modules/analysis/pgn";
 import { toWhitePerspective } from "@/modules/engine/evaluation";
 import type { EngineScore } from "@/modules/engine/types";
 import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
+import { recordGameAnalysisAction } from "@/server/actions/progress";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_ANALYSIS_SETTINGS: AnalysisSettings = {
@@ -115,12 +117,14 @@ interface GameMeta {
 }
 
 export function AnalysisWorkspace() {
+  const preferences = useUserPreferences();
   const [tree, setTree] = useState<AnalysisTree>(() => createAnalysisTree());
   const [treeGeneration, setTreeGeneration] = useState(0);
   const [autoAnalyze, setAutoAnalyze] = useState(true);
-  const [settings, setSettings] = useState<AnalysisSettings>(
-    DESKTOP_ANALYSIS_SETTINGS,
-  );
+  const [settings, setSettings] = useState<AnalysisSettings>(() => ({
+    ...DESKTOP_ANALYSIS_SETTINGS,
+    skillLevel: preferences.defaultEngineStrength,
+  }));
   const [reviewSettings, setReviewSettings] = useState<ReviewSettings>({
     ...DEFAULT_REVIEW_SETTINGS,
   });
@@ -141,7 +145,9 @@ export function AnalysisWorkspace() {
   const [importOpen, setImportOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
 
-  const orientationState = useBoardOrientation("white");
+  const orientationState = useBoardOrientation(
+    preferences.boardOrientation === "BLACK" ? "black" : "white",
+  );
   const stockfish = useStockfish({ autoInit: true });
 
   const path = useMemo(() => pathToNode(tree, tree.currentId), [tree]);
@@ -491,7 +497,7 @@ export function AnalysisWorkspace() {
               depth: optionsArg.depth,
               movetimeMs: optionsArg.movetimeMs,
               multiPV: 1,
-              skillLevel: 20,
+              skillLevel: preferences.defaultEngineStrength,
               signal,
             }),
           signal: controller.signal,
@@ -529,7 +535,7 @@ export function AnalysisWorkspace() {
         setReviewProgress(null);
       }
     },
-    [positionAnalysis, reviewSettings, stockfish],
+    [positionAnalysis, preferences.defaultEngineStrength, reviewSettings, stockfish],
   );
 
   const handleImportPgn = useCallback(
@@ -570,6 +576,7 @@ export function AnalysisWorkspace() {
         },
         { force: false },
       );
+      void recordGameAnalysisAction().catch(() => undefined);
       return { ok: true };
     },
     [pausePlayback, startReview],

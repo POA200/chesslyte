@@ -65,7 +65,7 @@ async function computeWeakThemes(userId: string): Promise<CoachThemeStat[]> {
 }
 
 export async function getCoachPlan(userId: string): Promise<CoachPlan> {
-  const [statsRow, weakThemes, styleProfileData, lessons, openings] =
+  const [statsRow, weakThemes, styleProfileData, lessons, openings, userSettings] =
     await Promise.all([
       prisma.userStatistics.findUnique({ where: { userId } }),
       computeWeakThemes(userId),
@@ -106,6 +106,13 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
         orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
         take: 120,
       }),
+      prisma.userSettings.findUnique({
+        where: { userId },
+        select: {
+          preferredTrainingCategories: true,
+          defaultLessonDifficulty: true,
+        },
+      }),
     ]);
 
   const puzzleRating = statsRow?.puzzleRating ?? 1200;
@@ -114,6 +121,7 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
   const lessonsCompleted = statsRow?.lessonsCompleted ?? 0;
   const gamesPlayed = statsRow?.gamesPlayed ?? 0;
   const level = difficultyFromRating(puzzleRating);
+  const lessonDifficulty = userSettings?.defaultLessonDifficulty ?? level;
   const levelReason =
     puzzlesAttempted < 5
       ? `Based on a starting puzzle level (${puzzleRating}) with limited puzzle history`
@@ -165,8 +173,8 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
       .filter((lesson) => lesson.module === module)
       .filter((lesson) => {
         if (levelFilter !== "same") return true;
-        if (level === "BEGINNER") return lesson.difficulty === "BEGINNER" || lesson.level === "BEGINNER";
-        if (level === "INTERMEDIATE") {
+        if (lessonDifficulty === "BEGINNER") return lesson.difficulty === "BEGINNER" || lesson.level === "BEGINNER";
+        if (lessonDifficulty === "INTERMEDIATE") {
           return lesson.difficulty !== "ADVANCED" && lesson.level !== "ADVANCED" && lesson.level !== "EXPERT" && lesson.level !== "MASTER";
         }
         return true;
@@ -302,7 +310,26 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
     ? `${summaryParts.join(", ")}. The clearest recorded weakness is ${weakest.label} at ${weakest.accuracy}% accuracy.`
     : `${summaryParts.join(", ")}. There is not yet enough puzzle history to identify a single weak tactical theme.`;
 
-  return {
+    const preferredCategoryMap: Record<string, string> = {
+    tactics: "tactics",
+    openings: "opening",
+    middlegame: "middlegame",
+    endgames: "endgame",
+    checkmate: "checkmate",
+    styles: "styles",
+  };
+  const preferredOrder = (userSettings?.preferredTrainingCategories ?? [])
+    .map((category) => preferredCategoryMap[category])
+    .filter(Boolean);
+  if (preferredOrder.length > 0) {
+    const priority = (category: string) => {
+      const index = preferredOrder.indexOf(category);
+      return index === -1 ? preferredOrder.length : index;
+    };
+    recommendations.sort((a, b) => priority(a.category) - priority(b.category));
+  }
+
+return {
     generatedAt: new Date().toISOString(),
     level,
     levelReason,

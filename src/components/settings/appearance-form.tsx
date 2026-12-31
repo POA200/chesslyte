@@ -1,9 +1,11 @@
 "use client";
 
+import { useState, useTransition } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useIsMounted } from "@/hooks/use-is-mounted";
+import { updateThemePreferenceAction } from "@/server/actions/settings";
 import { cn } from "@/lib/utils";
 
 const themeOptions = [
@@ -27,17 +29,40 @@ const themeOptions = [
   },
 ] as const;
 
-export function AppearanceForm() {
+export function AppearanceForm({
+  initialTheme,
+}: {
+  initialTheme: "LIGHT" | "DARK" | "SYSTEM";
+}) {
   const { theme, setTheme } = useTheme();
   const mounted = useIsMounted();
+  const [isPending, startTransition] = useTransition();
+  const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const initial = initialTheme.toLowerCase();
   const activeValue =
-    mounted && (theme === "light" || theme === "dark") ? theme : "system";
+    mounted && (theme === "light" || theme === "dark" || theme === "system")
+      ? theme
+      : initial;
+
+  function handleThemeChange(value: string) {
+    if (value !== "light" && value !== "dark" && value !== "system") return;
+    setTheme(value);
+    setMessage(null);
+    startTransition(async () => {
+      const result = await updateThemePreferenceAction(value);
+      if (result.status === "error") {
+        setMessage({ tone: "error", text: result.message ?? "Could not save theme." });
+      } else {
+        setMessage({ tone: "success", text: result.message ?? "Theme preference saved." });
+      }
+    });
+  }
 
   return (
     <div className="space-y-4">
       <RadioGroup
         value={activeValue}
-        onValueChange={(value) => setTheme(value)}
+        onValueChange={handleThemeChange}
         aria-label="Color theme"
         className="grid gap-3 sm:grid-cols-3"
       >
@@ -83,9 +108,12 @@ export function AppearanceForm() {
           );
         })}
       </RadioGroup>
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        Your theme is saved on this device. Light and dark use the same design
-        tokens, so both stay consistent across Chesslyte.
+      <p className="text-sm leading-relaxed text-muted-foreground" aria-live="polite">
+        {message
+          ? message.text
+          : isPending
+            ? "Saving theme to your account…"
+            : "Your theme preference is saved to your account and follows you across devices."}
       </p>
     </div>
   );

@@ -29,12 +29,27 @@ enum BoardTheme {
   SLATE
   WALNUT
   OCEAN
+  BROWN
+  BLUE
+  PURPLE
+  GRAY
+  WOOD
+  TOURNAMENT
+  MINIMAL
 }
 
 enum PieceSet {
   CLASSIC
   MODERN
   WOOD
+  MINIMAL
+}
+
+enum AnimationSpeed {
+  OFF
+  FAST
+  NORMAL
+  SLOW
 }
 
 enum Color {
@@ -162,6 +177,61 @@ enum AchievementCategory {
   MILESTONE
 }
 
+enum ActivityType {
+  PUZZLE
+  PUZZLE_RUSH
+  PUZZLE_SURVIVAL
+  OPENING_PRACTICE
+  OPENING_TRAP
+  MIDDLEGAME_LESSON
+  ENDGAME_LESSON
+  CHECKMATE_EXERCISE
+  STYLE_EXERCISE
+  STYLE_ASSESSMENT
+  MULTIPLAYER_GAME
+  GAME_ANALYSIS
+}
+
+enum ActivityModule {
+  PUZZLES
+  OPENINGS
+  OPENING_TRAPS
+  MIDDLEGAME
+  ENDGAME
+  CHECKMATE_PATTERNS
+  CHESS_STYLES
+  MULTIPLAYER
+  ANALYSIS
+}
+
+enum ActivityResult {
+  SUCCESS
+  FAILURE
+  DRAW
+}
+
+enum ProfileVisibility {
+  PUBLIC
+  FRIENDS
+  PRIVATE
+}
+
+enum GameVisibility {
+  PUBLIC
+  FRIENDS
+  PRIVATE
+}
+
+enum NotificationType {
+  FRIEND_REQUEST
+  FRIEND_ACCEPTED
+  GAME_INVITATION
+  REMATCH_REQUEST
+  ACHIEVEMENT
+  TRAINING_MILESTONE
+  DAILY_REMINDER
+}
+
 // ─── Identity & access ──────────────────────────────────────────────────────
 
 model User {
@@ -204,6 +274,8 @@ model User {
   aiSettings          AiSettings?
   aiConversations     AiConversation[]
   aiUsageEvents       AiUsageEvent[]
+  activityEvents      ActivityEvent[]
+  notifications       Notification[]
 
   @@index([createdAt])
 }
@@ -239,20 +311,41 @@ model UserProfile {
 }
 
 model UserSettings {
-  userId            String          @id @db.Uuid
-  theme             ThemePreference @default(SYSTEM)
-  boardTheme        BoardTheme      @default(FOREST)
-  pieceSet          PieceSet        @default(CLASSIC)
-  soundEnabled      Boolean         @default(true)
-  showCoordinates   Boolean         @default(true)
-  animationsEnabled Boolean         @default(true)
-  dailyGoalMinutes  Int             @default(15)
-  puzzleDifficulty  Difficulty      @default(INTERMEDIATE)
-  timezone          String?         @db.VarChar(64)
-  allowFriendRequests Boolean       @default(true)
-  showOnlineStatus    Boolean       @default(true)
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  userId                      String            @id @db.Uuid
+  theme                       ThemePreference   @default(SYSTEM)
+  boardTheme                  BoardTheme        @default(FOREST)
+  pieceSet                    PieceSet          @default(CLASSIC)
+  soundEnabled                Boolean           @default(true)
+  showCoordinates             Boolean           @default(true)
+  animationsEnabled           Boolean           @default(true)
+  dailyGoalMinutes            Int               @default(15)
+  puzzleDifficulty            Difficulty        @default(INTERMEDIATE)
+  timezone                    String?           @db.VarChar(64)
+  allowFriendRequests         Boolean           @default(true)
+  showOnlineStatus            Boolean           @default(true)
+  profileVisibility           ProfileVisibility @default(PUBLIC)
+  gameVisibility              GameVisibility    @default(PUBLIC)
+  aiHistoryEnabled            Boolean           @default(true)
+  legalMoveIndicators         Boolean           @default(true)
+  highlightLastMove           Boolean           @default(true)
+  highlightCheck              Boolean           @default(true)
+  animationSpeed              AnimationSpeed    @default(NORMAL)
+  autoQueen                   Boolean           @default(false)
+  confirmResignation          Boolean           @default(true)
+  confirmDrawOffers           Boolean           @default(true)
+  boardOrientation            Color             @default(WHITE)
+  defaultTimeControl          String            @default("10+0") @db.VarChar(12)
+  defaultEngineStrength       Int               @default(20)
+  preferredTrainingCategories String[]          @default([])
+  defaultLessonDifficulty     Difficulty        @default(INTERMEDIATE)
+  notifyFriendRequests        Boolean           @default(true)
+  notifyGameInvitations       Boolean           @default(true)
+  notifyRematches             Boolean           @default(true)
+  notifyAchievements          Boolean           @default(true)
+  notifyTrainingMilestones    Boolean           @default(true)
+  notifyDailyReminders        Boolean           @default(true)
+  createdAt                   DateTime          @default(now())
+  updatedAt                   DateTime          @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -270,6 +363,8 @@ model DailyActivity {
   puzzlesSolved    Int      @default(0)
   gamesPlayed      Int      @default(0)
   xpEarned         Int      @default(0)
+  qualified        Boolean  @default(false)
+  activityCount    Int      @default(0)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -279,13 +374,15 @@ model DailyActivity {
   @@index([date])
 }
 
-/// A streak is a continuous range of active days. The current streak is the
-/// row with a null endDate; length is derived from the date range.
+/// A streak is a continuous range of active days. The current range keeps a
+/// null endDate; closed ranges keep the last active day. Length is derived
+/// from the stored calendar dates and also persisted for fast history reads.
 model StreakHistory {
   id        String    @id @default(uuid()) @db.Uuid
   userId    String    @db.Uuid
   startDate DateTime  @db.Date
   endDate   DateTime? @db.Date
+  length    Int       @default(1)
   createdAt DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -294,27 +391,62 @@ model StreakHistory {
   @@index([userId, endDate])
 }
 
+/// Unified append-only training activity log. Every module records meaningful
+/// completed (or failed) attempts here; DailyActivity and UserStatistics are
+/// updated from this centralized service inside the same transaction.
+model ActivityEvent {
+  id              String         @id @default(uuid()) @db.Uuid
+  userId          String         @db.Uuid
+  type            ActivityType
+  module          ActivityModule
+  result          ActivityResult
+  occurredAt      DateTime       @default(now())
+  /// Calendar date in the user's configured timezone at the time of recording.
+  localDate       DateTime       @db.Date
+  durationSeconds Int?
+  sourceId        String?        @db.VarChar(80)
+  sourceLabel     String?        @db.VarChar(160)
+  xpAwarded       Int            @default(0)
+  qualified       Boolean        @default(false)
+  eventKey        String?        @db.VarChar(160)
+  xpKey           String?        @db.VarChar(160)
+  metadata        Json?
+  createdAt       DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventKey])
+  @@unique([userId, xpKey])
+  @@index([userId, occurredAt])
+  @@index([userId, localDate])
+  @@index([userId, type])
+  @@index([module, occurredAt])
+}
+
 /// Materialised aggregate counters for fast dashboard reads. Event tables
 /// (LessonProgress, PuzzleAttempt, Game, DailyActivity) remain the source of truth.
 model UserStatistics {
-  userId           String   @id @db.Uuid
-  totalXp          Int      @default(0)
-  minutesStudied   Int      @default(0)
-  puzzlesAttempted Int      @default(0)
-  puzzlesSolved    Int      @default(0)
-  lessonsCompleted Int      @default(0)
-  gamesPlayed      Int      @default(0)
-  gamesWon         Int      @default(0)
-  gamesDrawn       Int      @default(0)
-  gamesLost        Int      @default(0)
+  userId              String    @id @db.Uuid
+  totalXp             Int       @default(0)
+  minutesStudied      Int       @default(0)
+  puzzlesAttempted    Int       @default(0)
+  puzzlesSolved       Int       @default(0)
+  lessonsCompleted    Int       @default(0)
+  gamesPlayed         Int       @default(0)
+  gamesWon            Int       @default(0)
+  gamesDrawn          Int       @default(0)
+  gamesLost           Int       @default(0)
   /// Elo-style practice rating derived only from Chesslyte puzzle attempts.
   /// This is not an over-the-board or online chess rating.
-  puzzleRating      Int      @default(1200)
-  puzzlePeakRating  Int      @default(1200)
-  puzzleRatedAttempts Int    @default(0)
-  puzzleRatedSolved Int      @default(0)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  puzzleRating        Int       @default(1200)
+  puzzlePeakRating    Int       @default(1200)
+  puzzleRatedAttempts Int       @default(0)
+  puzzleRatedSolved   Int       @default(0)
+  currentStreak       Int       @default(0)
+  longestStreak       Int       @default(0)
+  lastActivityDate    DateTime? @db.Date
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -586,39 +718,39 @@ model TrapProgress {
 // ─── Puzzles ────────────────────────────────────────────────────────────────
 
 model Puzzle {
-  id               String      @id @default(uuid()) @db.Uuid
-  externalId       String?     @unique @db.VarChar(80)
-  fen              String      @db.VarChar(120)
+  id                String     @id @default(uuid()) @db.Uuid
+  externalId        String?    @unique @db.VarChar(80)
+  fen               String     @db.VarChar(120)
   /// Full solution sequence in SAN, starting from `fen` (opponent replies included).
-  solution         String[]
+  solution          String[]
   /// Full solution sequence in UCI, starting from `fen` (opponent replies included).
-  movesUci         String[]    @default([])
+  movesUci          String[]   @default([])
   /// Optional additional accepted solution lines (array of UCI move arrays).
-  acceptedLines    Json?
+  acceptedLines     Json?
   /// Raw Lichess theme tags, e.g. mateIn2, fork, pin.
-  themes           String[]    @default([])
+  themes            String[]   @default([])
   /// Derived Chesslyte category ids from the theme map.
-  categories       String[]    @default([])
-  primaryCategory  String?     @db.VarChar(40)
-  objective        String?     @db.VarChar(160)
-  rating           Int
-  ratingDeviation  Int         @default(0)
-  popularity       Int         @default(0)
-  nbPlays          Int         @default(0)
-  difficulty       Difficulty  @default(INTERMEDIATE)
-  sideToMove       Color?
-  gameUrl          String?     @db.VarChar(500)
-  openingTags      String[]    @default([])
-  dailyDate        DateTime?   @db.Date
-  source           String?     @db.VarChar(80)
-  sourceName       String?     @db.VarChar(160)
-  sourceUrl        String?     @db.VarChar(500)
-  sourceLicense    String?     @db.VarChar(120)
-  sourceNotes      String?     @db.Text
+  categories        String[]   @default([])
+  primaryCategory   String?    @db.VarChar(40)
+  objective         String?    @db.VarChar(160)
+  rating            Int
+  ratingDeviation   Int        @default(0)
+  popularity        Int        @default(0)
+  nbPlays           Int        @default(0)
+  difficulty        Difficulty @default(INTERMEDIATE)
+  sideToMove        Color?
+  gameUrl           String?    @db.VarChar(500)
+  openingTags       String[]   @default([])
+  dailyDate         DateTime?  @db.Date
+  source            String?    @db.VarChar(80)
+  sourceName        String?    @db.VarChar(160)
+  sourceUrl         String?    @db.VarChar(500)
+  sourceLicense     String?    @db.VarChar(120)
+  sourceNotes       String?    @db.Text
   sourceRetrievedAt DateTime?
-  isPublished      Boolean     @default(false)
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
+  isPublished       Boolean    @default(false)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
 
   attempts      PuzzleAttempt[]
   progress      PuzzleProgress[]
@@ -653,9 +785,9 @@ model PuzzleAttempt {
   sessionId        String?    @db.Uuid
   attemptedAt      DateTime   @default(now())
 
-  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  puzzle       Puzzle               @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
-  session      PuzzleSession?       @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzle        Puzzle               @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  session       PuzzleSession?       @relation(fields: [sessionId], references: [id], onDelete: SetNull)
   ratingHistory PuzzleRatingHistory?
 
   @@index([userId, attemptedAt])
@@ -668,22 +800,22 @@ model PuzzleAttempt {
 /// Per-user state for each puzzle. Supports mistake review, previously solved
 /// review, theme accuracy, and prevents duplicate solves from inflating stats.
 model PuzzleProgress {
-  id                String    @id @default(uuid()) @db.Uuid
-  userId            String    @db.Uuid
-  puzzleId          String    @db.Uuid
-  attempts          Int       @default(0)
-  solvedAttempts    Int       @default(0)
-  solved            Boolean   @default(false)
-  solvedAt          DateTime?
-  lastAttemptedAt   DateTime?
-  lastSolved        Boolean?
-  bestTimeSeconds   Int?
-  totalTimeSeconds  Int       @default(0)
-  hintsUsed         Int       @default(0)
-  ratedAttempted    Boolean   @default(false)
-  ratedSolved       Boolean   @default(false)
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  puzzleId         String    @db.Uuid
+  attempts         Int       @default(0)
+  solvedAttempts   Int       @default(0)
+  solved           Boolean   @default(false)
+  solvedAt         DateTime?
+  lastAttemptedAt  DateTime?
+  lastSolved       Boolean?
+  bestTimeSeconds  Int?
+  totalTimeSeconds Int       @default(0)
+  hintsUsed        Int       @default(0)
+  ratedAttempted   Boolean   @default(false)
+  ratedSolved      Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   puzzle Puzzle @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
@@ -695,15 +827,15 @@ model PuzzleProgress {
 
 /// Elo-style puzzle rating history. One row per rated attempt.
 model PuzzleRatingHistory {
-  id            String     @id @default(uuid()) @db.Uuid
-  userId        String     @db.Uuid
-  puzzleId      String?    @db.Uuid
-  attemptId     String?    @unique @db.Uuid
-  rating        Int
-  ratingBefore  Int
-  ratingChange  Int
-  mode          PuzzleMode @default(RATED)
-  recordedAt    DateTime   @default(now())
+  id           String     @id @default(uuid()) @db.Uuid
+  userId       String     @db.Uuid
+  puzzleId     String?    @db.Uuid
+  attemptId    String?    @unique @db.Uuid
+  rating       Int
+  ratingBefore Int
+  ratingChange Int
+  mode         PuzzleMode @default(RATED)
+  recordedAt   DateTime   @default(now())
 
   user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   puzzle  Puzzle?        @relation(fields: [puzzleId], references: [id], onDelete: SetNull)
@@ -740,28 +872,28 @@ model PuzzleSession {
 // ─── Training lessons ───────────────────────────────────────────────────────
 
 model TrainingLesson {
-  id               String          @id @default(uuid()) @db.Uuid
-  slug             String          @unique @db.VarChar(160)
-  module           TrainingModule
-  title            String          @db.VarChar(160)
-  summary          String?         @db.VarChar(300)
+  id                String          @id @default(uuid()) @db.Uuid
+  slug              String          @unique @db.VarChar(160)
+  module            TrainingModule
+  title             String          @db.VarChar(160)
+  summary           String?         @db.VarChar(300)
   /// Structured lesson content: explanation, annotated examples, common
   /// mistakes, practical exercise, and engine/objective settings.
-  content          Json?
-  difficulty       Difficulty      @default(BEGINNER)
-  level            CurriculumLevel @default(BEGINNER)
-  category         String?         @db.VarChar(80)
-  objective        String?         @db.Text
-  estimatedMinutes Int             @default(5)
-  sortOrder        Int             @default(0)
-  isPublished      Boolean         @default(false)
-  sourceName       String?         @db.VarChar(160)
-  sourceUrl        String?         @db.VarChar(500)
-  sourceLicense    String?         @db.VarChar(120)
-  sourceNotes      String?         @db.Text
+  content           Json?
+  difficulty        Difficulty      @default(BEGINNER)
+  level             CurriculumLevel @default(BEGINNER)
+  category          String?         @db.VarChar(80)
+  objective         String?         @db.Text
+  estimatedMinutes  Int             @default(5)
+  sortOrder         Int             @default(0)
+  isPublished       Boolean         @default(false)
+  sourceName        String?         @db.VarChar(160)
+  sourceUrl         String?         @db.VarChar(500)
+  sourceLicense     String?         @db.VarChar(120)
+  sourceNotes       String?         @db.Text
   sourceRetrievedAt DateTime?
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
 
   progress LessonProgress[]
   attempts AcademyPracticeAttempt[]
@@ -1054,18 +1186,34 @@ model LeaderboardStatistic {
   @@index([category, score(sort: Desc)])
 }
 
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @db.Uuid
+  type      NotificationType
+  title     String           @db.VarChar(140)
+  body      String           @db.VarChar(500)
+  href      String?          @db.VarChar(300)
+  metadata  Json?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@index([userId, createdAt])
+}
 
 // ─── AI assistant ───────────────────────────────────────────────────────────
 
 /// Per-user AI assistant preferences. Disabling AI hides the floating assistant
 /// and rejects AI requests while leaving all chess features untouched.
 model AiSettings {
-  userId                String              @id @db.Uuid
-  enabled               Boolean             @default(true)
-  explanationStyle      AiExplanationStyle  @default(BEGINNER)
-  showFloatingAssistant Boolean             @default(true)
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
+  userId                String             @id @db.Uuid
+  enabled               Boolean            @default(true)
+  explanationStyle      AiExplanationStyle @default(BEGINNER)
+  showFloatingAssistant Boolean            @default(true)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -1073,14 +1221,14 @@ model AiSettings {
 /// Persistent assistant conversation. providerSessionId is sent as the stable
 /// OpenCode session header so upstream prompt caching can be reused.
 model AiConversation {
-  id                String              @id @default(uuid()) @db.Uuid
-  userId            String              @db.Uuid
-  title             String              @db.VarChar(120)
-  kind              AiConversationKind  @default(GENERAL)
-  explanationStyle  AiExplanationStyle  @default(BEGINNER)
-  providerSessionId String              @db.VarChar(80)
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
+  id                String             @id @default(uuid()) @db.Uuid
+  userId            String             @db.Uuid
+  title             String             @db.VarChar(120)
+  kind              AiConversationKind @default(GENERAL)
+  explanationStyle  AiExplanationStyle @default(BEGINNER)
+  providerSessionId String             @db.VarChar(80)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
 
   user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages AiMessage[]
@@ -1106,16 +1254,16 @@ model AiMessage {
 
 /// Lightweight audit/cost tracking for every provider call attempt.
 model AiUsageEvent {
-  id           String       @id @default(uuid()) @db.Uuid
-  userId       String       @db.Uuid
+  id           String      @id @default(uuid()) @db.Uuid
+  userId       String      @db.Uuid
   kind         AiUsageKind
-  model        String       @db.VarChar(80)
+  model        String      @db.VarChar(80)
   success      Boolean
-  inputTokens  Int          @default(0)
-  outputTokens Int          @default(0)
-  latencyMs    Int          @default(0)
-  errorCode    String?      @db.VarChar(60)
-  createdAt    DateTime     @default(now())
+  inputTokens  Int         @default(0)
+  outputTokens Int         @default(0)
+  latencyMs    Int         @default(0)
+  errorCode    String?     @db.VarChar(60)
+  createdAt    DateTime    @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

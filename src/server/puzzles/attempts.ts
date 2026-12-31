@@ -1,12 +1,17 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import type { PuzzleMode } from "@/generated/prisma/enums";
+import { ActivityResult, ActivityType } from "@/generated/prisma/client";
 import { applyPuzzleRating } from "@/modules/puzzles/rating";
 import type {
   PuzzleProgressSummary,
   PuzzleRatingSnapshot,
 } from "@/modules/puzzles/types";
 import { prisma } from "@/server/db/client";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 
 export interface RecordPuzzleAttemptInput {
   userId: string;
@@ -282,6 +287,32 @@ export async function recordPuzzleAttempt(
       },
     });
 
+    const activityType =
+      input.mode === "RUSH"
+        ? ActivityType.PUZZLE_RUSH
+        : input.mode === "SURVIVAL"
+          ? ActivityType.PUZZLE_SURVIVAL
+          : ActivityType.PUZZLE;
+    await recordActivityInTx(tx, {
+      userId: input.userId,
+      type: activityType,
+      module: "PUZZLES",
+      result: input.solved ? ActivityResult.SUCCESS : ActivityResult.FAILURE,
+      occurredAt: now,
+      durationSeconds: timeSpent,
+      sourceId: puzzle.id,
+      sourceLabel: input.mode,
+      eventKey: input.attemptToken,
+      ...(input.solved ? { xpKey: `puzzle-solved:${puzzle.id}` } : {}),
+      metadata: {
+        mode: input.mode,
+        firstSolve,
+        rated: firstRated,
+        ratingDelta: rating.delta,
+        ...(input.sessionId ? { sessionId: input.sessionId } : {}),
+      },
+    });
+
     return {
       attemptId: attempt.id,
       duplicate: false,
@@ -290,5 +321,5 @@ export async function recordPuzzleAttempt(
       rating,
       progress: progressSummary(updatedProgress),
     };
-  });
+  }, PROGRESS_TX_OPTIONS);
 }

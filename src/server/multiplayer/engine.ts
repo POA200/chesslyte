@@ -1,5 +1,12 @@
 import "server-only";
-import type { GameResult, GameStatus, Prisma } from "@/generated/prisma/client";
+import {
+  ActivityResult,
+  ActivityType,
+  NotificationType,
+  type GameResult,
+  type GameStatus,
+  type Prisma,
+} from "@/generated/prisma/client";
 import {
   STARTING_FEN,
   moveInputToUci,
@@ -29,6 +36,8 @@ import {
 } from "@/server/multiplayer/codes";
 import { notifyGame } from "@/server/multiplayer/events";
 import { prisma } from "@/server/db/client";
+import { recordActivityInTx } from "@/server/progress/activity";
+import { createNotificationInTx } from "@/server/notifications/service";
 
 type Tx = Prisma.TransactionClient;
 export type OperationResult<T = undefined> =
@@ -121,6 +130,7 @@ async function applyStatistics(
   tx: Tx,
   game: GameWithPlayers,
   result: GameResult,
+  endedAt: Date,
 ): Promise<void> {
   const entries: Array<{ userId: string | null; outcome: "win" | "loss" | "draw" }> = [];
   if (game.whitePlayerId) {
@@ -153,6 +163,35 @@ async function applyStatistics(
         gamesLost: entry.outcome === "loss" ? 1 : 0,
       },
       update,
+    });
+    const startedAt = game.startedAt ?? game.createdAt;
+    const durationSeconds = Math.max(
+      0,
+      Math.round((endedAt.getTime() - startedAt.getTime()) / 1000),
+    );
+    await recordActivityInTx(tx, {
+      userId: entry.userId,
+      type: ActivityType.MULTIPLAYER_GAME,
+      module: "MULTIPLAYER",
+      result:
+        entry.outcome === "win"
+          ? ActivityResult.SUCCESS
+          : entry.outcome === "draw"
+            ? ActivityResult.DRAW
+            : ActivityResult.FAILURE,
+      occurredAt: endedAt,
+      durationSeconds,
+      sourceId: game.id,
+      sourceLabel: "Multiplayer game",
+      eventKey: `multiplayer-game:${game.id}:${entry.userId}`,
+      xpKey: `multiplayer-game:${game.id}:${entry.userId}`,
+      qualified: true,
+      metadata: {
+        outcome: entry.outcome,
+        result,
+        timeControlBaseSeconds: game.timeControlBaseSeconds,
+        timeControlIncrementSeconds: game.timeControlIncrementSeconds,
+      },
     });
   }
 }
@@ -192,7 +231,7 @@ async function finishGameInTx(
     data: { status: "EXPIRED" },
   });
   if (options.status === "COMPLETED" && options.result) {
-    await applyStatistics(tx, game, options.result);
+    await applyStatistics(tx, game, options.result, options.endedAt);
   }
   const updated = await fetchGameTx(tx, game.id);
   if (!updated) throw new Error("Game disappeared while finishing.");
@@ -899,6 +938,18 @@ export async function requestRematch(
         where: { id: gameId },
         data: { rematchRequestedBy: userId },
       });
+      const opponentId =
+        game.whitePlayerId === userId ? game.blackPlayerId : game.whitePlayerId;
+      if (opponentId) {
+        await createNotificationInTx(tx, {
+          userId: opponentId,
+          type: NotificationType.REMATCH_REQUEST,
+          title: "Rematch requested",
+          body: "Your opponent would like to play a rematch.",
+          href: `/play/friend/game/${gameId}`,
+          metadata: { gameId },
+        });
+      }
       changedGameId = gameId;
       return { ok: true as const, data: { gameId, newGameId: null, waiting: true } };
     }

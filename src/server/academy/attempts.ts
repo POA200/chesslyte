@@ -1,8 +1,17 @@
 import "server-only";
-import type { Prisma } from "@/generated/prisma/client";
+import {
+  ActivityResult,
+  ActivityType,
+  TrainingModule,
+  type Prisma,
+} from "@/generated/prisma/client";
 import { applyAcademyAttempt } from "@/modules/academy/progress";
 import type { AcademyProgressSummary } from "@/modules/academy/types";
 import { prisma } from "@/server/db/client";
+import {
+  PROGRESS_TX_OPTIONS,
+  recordActivityInTx,
+} from "@/server/progress/activity";
 import {
   serializeAcademyProgress,
   type AcademyProgressRow,
@@ -36,6 +45,38 @@ function timeValue(value: number | null | undefined): number | null {
     return null;
   }
   return Math.max(0, Math.min(24 * 60 * 60, Math.round(value)));
+}
+
+function activityForLesson(module: TrainingModule): {
+  type: ActivityType;
+  module: "MIDDLEGAME" | "ENDGAME" | "CHECKMATE_PATTERNS" | "CHESS_STYLES" | "OPENINGS" | "OPENING_TRAPS";
+} {
+  switch (module) {
+    case TrainingModule.ENDGAME:
+      return { type: ActivityType.ENDGAME_LESSON, module: "ENDGAME" };
+    case TrainingModule.CHECKMATE_PATTERNS:
+      return { type: ActivityType.CHECKMATE_EXERCISE, module: "CHECKMATE_PATTERNS" };
+    case TrainingModule.CHESS_STYLES:
+      return { type: ActivityType.STYLE_EXERCISE, module: "CHESS_STYLES" };
+    case TrainingModule.OPENINGS:
+      return { type: ActivityType.OPENING_PRACTICE, module: "OPENINGS" };
+    case TrainingModule.OPENING_TRAPS:
+      return { type: ActivityType.OPENING_TRAP, module: "OPENING_TRAPS" };
+    case TrainingModule.MIDDLEGAME:
+    default:
+      return { type: ActivityType.MIDDLEGAME_LESSON, module: "MIDDLEGAME" };
+  }
+}
+
+function exerciseIdFromMoves(moves: Prisma.InputJsonValue | null | undefined): string | null {
+  if (!moves || typeof moves !== "object" || Array.isArray(moves)) return null;
+  const record = moves as Record<string, unknown>;
+  for (const key of ["exerciseId", "styleExerciseId"]) {
+    if (typeof record[key] === "string" && record[key].length > 0) {
+      return record[key] as string;
+    }
+  }
+  return null;
 }
 
 async function applyCompletionStats(
@@ -89,7 +130,7 @@ export async function recordAcademyAttempt(
 
     const lesson = await tx.trainingLesson.findFirst({
       where: { id: input.lessonId, isPublished: true },
-      select: { id: true },
+      select: { id: true, module: true, slug: true, title: true },
     });
     if (!lesson) throw new Error("Lesson not found.");
 
@@ -150,13 +191,47 @@ export async function recordAcademyAttempt(
     const firstCompletion = next.completed && !current.completed;
     await applyCompletionStats(tx, input.userId, now, firstCompletion);
 
+    const mapped = activityForLesson(lesson.module);
+    const exerciseId = exerciseIdFromMoves(input.moves);
+    const sourceId =
+      mapped.module === "CHECKMATE_PATTERNS" || mapped.module === "CHESS_STYLES"
+        ? (exerciseId ?? lesson.id)
+        : lesson.id;
+    const xpKey = input.success
+      ? firstCompletion
+        ? `lesson-completed:${lesson.id}`
+        : mapped.module === "CHECKMATE_PATTERNS"
+          ? `checkmate-exercise:${sourceId}`
+          : mapped.module === "CHESS_STYLES"
+            ? `style-exercise:${sourceId}`
+            : `academy-success:${lesson.id}`
+      : null;
+    await recordActivityInTx(tx, {
+      userId: input.userId,
+      type: mapped.type,
+      module: mapped.module,
+      result: input.success ? ActivityResult.SUCCESS : ActivityResult.FAILURE,
+      occurredAt: now,
+      durationSeconds: timeSeconds,
+      sourceId,
+      sourceLabel: exerciseId ? `${lesson.title} · ${exerciseId}` : lesson.title,
+      eventKey: input.attemptToken,
+      xpKey,
+      metadata: {
+        lessonId: lesson.id,
+        lessonModule: lesson.module,
+        kind: input.kind,
+        firstCompletion,
+      },
+    });
+
     return {
       attemptId: attempt.id,
       duplicate: false,
       success: input.success,
       progress: serializeAcademyProgress(saved as AcademyProgressRow),
     };
-  });
+  }, PROGRESS_TX_OPTIONS);
 }
 
 export async function setAcademyLessonCompletion(
@@ -167,7 +242,7 @@ export async function setAcademyLessonCompletion(
   return prisma.$transaction(async (tx) => {
     const lesson = await tx.trainingLesson.findFirst({
       where: { id: lessonId, isPublished: true },
-      select: { id: true },
+      select: { id: true, module: true, slug: true, title: true },
     });
     if (!lesson) throw new Error("Lesson not found.");
 
@@ -194,6 +269,19 @@ export async function setAcademyLessonCompletion(
 
     if (completed && !wasCompleted) {
       await applyCompletionStats(tx, userId, now, true);
+      const mapped = activityForLesson(lesson.module);
+      await recordActivityInTx(tx, {
+        userId,
+        type: mapped.type,
+        module: mapped.module,
+        result: ActivityResult.SUCCESS,
+        occurredAt: now,
+        sourceId: lesson.id,
+        sourceLabel: lesson.title,
+        eventKey: `lesson-manual:${lesson.id}:${existing?.completedAt?.getTime() ?? now.getTime()}`,
+        xpKey: `lesson-completed:${lesson.id}`,
+        metadata: { lessonId: lesson.id, manual: true },
+      });
     } else if (!completed && wasCompleted && nextCompleted) {
       // Exercise completion keeps the lesson completed; stats stay intact.
     } else if (!completed && wasCompleted && !nextCompleted) {
@@ -211,5 +299,5 @@ export async function setAcademyLessonCompletion(
     }
 
     return serializeAcademyProgress(saved as AcademyProgressRow);
-  });
+  }, PROGRESS_TX_OPTIONS);
 }
