@@ -235,6 +235,7 @@ export const routeLabels: Record<string, string> = {
   "/puzzles/mistakes": "Mistake Review",
   "/puzzles/history": "Puzzle History",
   "/puzzles/rating": "Puzzle Rating",
+  "/play": "Play",
   "/play/friend": "Play a Friend",
   "/analysis": "Analysis",
   "/leaderboard": "Leaderboard",

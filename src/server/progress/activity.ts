@@ -115,6 +115,29 @@ async function lockUser(tx: Prisma.TransactionClient, userId: string): Promise<v
   await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId}::uuid FOR UPDATE`;
 }
 
+/**
+ * Returns the UTC-midnight date row that represents `date` in the user's
+ * configured timezone. Falls back to UTC when settings cannot be read (for
+ * example in lightweight unit-test transactions).
+ */
+export async function resolveActivityDate(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  date: Date,
+): Promise<Date> {
+  const findSettings = tx.userSettings?.findUnique;
+  if (typeof findSettings !== "function") {
+    return dateKeyToDateOnly(toLocalDateKey(date, "UTC"));
+  }
+  const settings = await findSettings({
+    where: { userId },
+    select: { timezone: true },
+  });
+  return dateKeyToDateOnly(
+    toLocalDateKey(date, normalizeTimeZone(settings?.timezone)),
+  );
+}
+
 async function syncStreakHistory(
   tx: Prisma.TransactionClient,
   userId: string,
@@ -159,7 +182,7 @@ export async function recordActivityInTx(
   if (!tx.userSettings || !tx.activityEvent || !tx.userStatistics) {
     return {
       duplicate: false,
-      eventId: "mock-noop",
+      eventId: null,
       xpAwarded: 0,
       qualified: false,
       streak: { current: 0, longest: 0, ranges: [] },

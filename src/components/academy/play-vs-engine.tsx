@@ -21,7 +21,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EnginePanel } from "@/components/analysis/engine-panel";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
-import { BOARD_THEMES } from "@/components/chess/board-theme";
+import {
+  BOARD_THEMES,
+  boardThemeNameFromSetting,
+} from "@/components/chess/board-theme";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { MasteryDots } from "@/components/academy/mastery-dots";
@@ -127,6 +130,9 @@ export function PlayVsEngine({
 }: PlayVsEngineProps) {
   const router = useRouter();
   const preferences = useUserPreferences();
+  const arrowColor =
+    BOARD_THEMES[boardThemeNameFromSetting(preferences.boardTheme)]?.arrow ??
+    BOARD_THEMES.forest.arrow;
   const exerciseRef = useRef(exercise);
   exerciseRef.current = exercise;
   const initialFenRef = useRef(exercise.fen);
@@ -263,10 +269,10 @@ export function PlayVsEngine({
       {
         startSquare: parsed.from,
         endSquare: parsed.to,
-        color: BOARD_THEMES.forest.arrow,
+        color: arrowColor,
       },
     ];
-  }, [activeSnapshot, isUserTurn, phase, selectedLine]);
+  }, [activeSnapshot, arrowColor, isUserTurn, phase, selectedLine]);
 
   const historyEntries = useMemo<MoveHistoryEntry[]>(() => {
     try {

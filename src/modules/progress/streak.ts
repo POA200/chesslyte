@@ -32,7 +32,9 @@ export function calculateStreakStats(
   dateKeys: readonly string[],
   todayKey: string,
 ): StreakStats {
-  const sorted = [...new Set(dateKeys.filter(Boolean))].sort();
+  // Future day keys can appear transiently after a timezone change. They are
+  // kept out of streak totals until their local day actually arrives.
+  const sorted = [...new Set(dateKeys.filter((key) => key && key <= todayKey))].sort();
   if (sorted.length === 0) {
     return { current: 0, longest: 0, ranges: [] };
   }

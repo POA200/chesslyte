@@ -11,6 +11,7 @@ import { prisma } from "@/server/db/client";
 import {
   PROGRESS_TX_OPTIONS,
   recordActivityInTx,
+  resolveActivityDate,
 } from "@/server/progress/activity";
 import {
   serializeAcademyProgress,
@@ -32,12 +33,6 @@ export interface RecordAcademyAttemptResult {
   duplicate: boolean;
   success: boolean;
   progress: AcademyProgressSummary;
-}
-
-function utcDateOnly(date: Date): Date {
-  return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
-  );
 }
 
 function timeValue(value: number | null | undefined): number | null {
@@ -91,7 +86,7 @@ async function applyCompletionStats(
     create: { userId, lessonsCompleted: 1 },
     update: { lessonsCompleted: { increment: 1 } },
   });
-  const date = utcDateOnly(now);
+  const date = await resolveActivityDate(tx, userId, now);
   await tx.dailyActivity.upsert({
     where: { userId_date: { userId, date } },
     create: { userId, date, lessonsCompleted: 1 },
@@ -276,7 +271,10 @@ export async function setAcademyLessonCompletion(
         module: mapped.module,
         result: ActivityResult.SUCCESS,
         occurredAt: now,
-        sourceId: lesson.id,
+        sourceId:
+          mapped.module === "CHECKMATE_PATTERNS"
+            ? `manual:${lesson.id}`
+            : lesson.id,
         sourceLabel: lesson.title,
         eventKey: `lesson-manual:${lesson.id}:${existing?.completedAt?.getTime() ?? now.getTime()}`,
         xpKey: `lesson-completed:${lesson.id}`,
@@ -290,7 +288,11 @@ export async function setAcademyLessonCompletion(
         data: { lessonsCompleted: { decrement: 1 } },
       });
       if (updated.count > 0) {
-        const date = utcDateOnly(existing?.completedAt ?? now);
+        const date = await resolveActivityDate(
+          tx,
+          userId,
+          existing?.completedAt ?? now,
+        );
         await tx.dailyActivity.updateMany({
           where: { userId, date, lessonsCompleted: { gt: 0 } },
           data: { lessonsCompleted: { decrement: 1 } },

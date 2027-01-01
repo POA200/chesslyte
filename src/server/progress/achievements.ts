@@ -7,6 +7,7 @@ import {
   type Prisma,
 } from "@/generated/prisma/client";
 import { achievements as ACHIEVEMENT_CATALOG } from "@/data/achievements";
+import { isManualLessonEvent } from "@/modules/progress/types";
 import { createNotificationInTx } from "@/server/notifications/service";
 import { prisma } from "@/server/db/client";
 
@@ -33,6 +34,45 @@ async function ensureAchievementDefinitions(tx: DbClient): Promise<void> {
     })),
     skipDuplicates: true,
   });
+  const existing = await tx.achievement.findMany({
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      description: true,
+      category: true,
+      icon: true,
+      xpReward: true,
+      sortOrder: true,
+      isActive: true,
+    },
+  });
+  const bySlug = new Map(existing.map((row) => [row.slug, row]));
+  for (const item of ACHIEVEMENT_CATALOG) {
+    const row = bySlug.get(item.slug);
+    if (!row) continue;
+    const changed =
+      row.name !== item.name ||
+      row.description !== item.description ||
+      row.category !== item.category ||
+      row.icon !== item.icon ||
+      row.xpReward !== item.xpReward ||
+      row.sortOrder !== item.sortOrder ||
+      !row.isActive;
+    if (!changed) continue;
+    await tx.achievement.update({
+      where: { id: row.id },
+      data: {
+        name: item.name,
+        description: item.description,
+        category: item.category,
+        icon: item.icon,
+        xpReward: item.xpReward,
+        sortOrder: item.sortOrder,
+        isActive: true,
+      },
+    });
+  }
   await tx.achievement.updateMany({
     where: {
       isActive: true,
@@ -117,7 +157,12 @@ export async function evaluateAndUnlockAchievements(
   userId: string,
   dayKey: string,
 ): Promise<UnlockedAchievement[]> {
-  await ensureAchievementDefinitions(tx);
+  const catalogFresh =
+    catalogSyncedAt > 0 && Date.now() - catalogSyncedAt < CATALOG_SYNC_TTL_MS;
+  if (!catalogFresh) {
+    await ensureAchievementDefinitions(tx);
+    catalogSyncedAt = Date.now();
+  }
 
   const [
     stats,
@@ -172,7 +217,7 @@ export async function evaluateAndUnlockAchievements(
         qualified: true,
       },
       distinct: ["sourceId"],
-      select: { sourceId: true },
+      select: { sourceId: true, eventKey: true },
     }),
   ]);
 
@@ -185,7 +230,9 @@ export async function evaluateAndUnlockAchievements(
     gamesWon: stats.gamesWon,
     endgameLessonsCompleted,
     learnedOpenings: completedOpenings + practicedOpenings,
-    checkmateExercisesSolved: checkmateSolvedRows.filter((row) => row.sourceId).length,
+    checkmateExercisesSolved: checkmateSolvedRows.filter(
+      (row) => row.sourceId && !isManualLessonEvent(row),
+    ).length,
   };
 
   const unlocked: UnlockedAchievement[] = [];

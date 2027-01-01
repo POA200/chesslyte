@@ -11,6 +11,7 @@ import { prisma } from "@/server/db/client";
 import {
   PROGRESS_TX_OPTIONS,
   recordActivityInTx,
+  resolveActivityDate,
 } from "@/server/progress/activity";
 
 export interface RecordPuzzleAttemptInput {
@@ -50,12 +51,6 @@ function progressSummary(progress: {
     bestTimeSeconds: progress?.bestTimeSeconds ?? null,
     ratedAttempted: progress?.ratedAttempted ?? false,
   };
-}
-
-function utcDateOnly(date: Date): Date {
-  return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
-  );
 }
 
 export async function recordPuzzleAttempt(
@@ -272,7 +267,7 @@ export async function recordPuzzleAttempt(
       });
     }
 
-    const date = utcDateOnly(now);
+    const date = await resolveActivityDate(tx, input.userId, now);
     await tx.dailyActivity.upsert({
       where: { userId_date: { userId: input.userId, date } },
       create: {
@@ -293,6 +288,9 @@ export async function recordPuzzleAttempt(
         : input.mode === "SURVIVAL"
           ? ActivityType.PUZZLE_SURVIVAL
           : ActivityType.PUZZLE;
+    const isTimedSession =
+      activityType === ActivityType.PUZZLE_RUSH ||
+      activityType === ActivityType.PUZZLE_SURVIVAL;
     await recordActivityInTx(tx, {
       userId: input.userId,
       type: activityType,
@@ -303,7 +301,13 @@ export async function recordPuzzleAttempt(
       sourceId: puzzle.id,
       sourceLabel: input.mode,
       eventKey: input.attemptToken,
-      ...(input.solved ? { xpKey: `puzzle-solved:${puzzle.id}` } : {}),
+      // Rush/Survival attempts are qualification-tracked by the completed
+      // session row, so individual attempts must not double-count minutes or
+      // award the session-completion XP amount.
+      ...(isTimedSession ? { qualified: false, xpEligible: false } : {}),
+      ...(input.solved && !isTimedSession
+        ? { xpKey: `puzzle-solved:${puzzle.id}` }
+        : {}),
       metadata: {
         mode: input.mode,
         firstSolve,

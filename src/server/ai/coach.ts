@@ -310,7 +310,7 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
     ? `${summaryParts.join(", ")}. The clearest recorded weakness is ${weakest.label} at ${weakest.accuracy}% accuracy.`
     : `${summaryParts.join(", ")}. There is not yet enough puzzle history to identify a single weak tactical theme.`;
 
-    const preferredCategoryMap: Record<string, string> = {
+  const preferredCategoryMap: Record<string, string> = {
     tactics: "tactics",
     openings: "opening",
     middlegame: "middlegame",
@@ -329,7 +329,7 @@ export async function getCoachPlan(userId: string): Promise<CoachPlan> {
     recommendations.sort((a, b) => priority(a.category) - priority(b.category));
   }
 
-return {
+  return {
     generatedAt: new Date().toISOString(),
     level,
     levelReason,

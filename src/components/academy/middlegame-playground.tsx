@@ -19,7 +19,10 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { EnginePanel } from "@/components/analysis/engine-panel";
-import { BOARD_THEMES } from "@/components/chess/board-theme";
+import {
+  BOARD_THEMES,
+  boardThemeNameFromSetting,
+} from "@/components/chess/board-theme";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
@@ -76,6 +79,9 @@ export function MiddlegamePlayground({
   queueContent?: ReactNode;
 }) {
   const preferences = useUserPreferences();
+  const arrowColor =
+    BOARD_THEMES[boardThemeNameFromSetting(preferences.boardTheme)]?.arrow ??
+    BOARD_THEMES.forest.arrow;
   const initial = positions[0];
   const [selectedSlug, setSelectedSlug] = useState(initial?.slug ?? "");
   const selected = positions.find((item) => item.slug === selectedSlug) ?? initial;
@@ -179,10 +185,10 @@ export function MiddlegamePlayground({
       {
         startSquare: parsed.from,
         endSquare: parsed.to,
-        color: BOARD_THEMES.forest.arrow,
+        color: arrowColor,
       },
     ];
-  }, [activeSnapshot, engineBusy, isUserTurn, selectedLine]);
+  }, [activeSnapshot, arrowColor, engineBusy, isUserTurn, selectedLine]);
 
   const historyEntries = useMemo<MoveHistoryEntry[]>(() => {
     if (!startFen) return [];

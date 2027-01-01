@@ -23,7 +23,7 @@ export function ChangeUsernameForm({ currentUsername }: { currentUsername: strin
         id="username"
         label="New username"
         error={usernameError}
-        hint="3–30 characters: letters, numbers, underscores, or hyphens. This also changes your login username and profile URL."
+        hint="3–20 characters: letters, numbers, and underscores. This also changes your login username and profile URL."
       >
         <Input
           id="username"
@@ -32,10 +32,10 @@ export function ChangeUsernameForm({ currentUsername }: { currentUsername: strin
           autoComplete="username"
           required
           minLength={3}
-          maxLength={30}
+          maxLength={20}
           defaultValue={currentUsername}
           aria-invalid={usernameError ? true : undefined}
-          aria-describedby={fieldDescribedBy("username", usernameError, "3–30 characters: letters, numbers, underscores, or hyphens.")}
+          aria-describedby={fieldDescribedBy("username", usernameError, "3–20 characters: letters, numbers, and underscores.")}
           className="h-10"
         />
       </Field>

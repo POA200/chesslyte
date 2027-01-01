@@ -67,7 +67,6 @@ export async function getProgressOverview(
       where: {
         userId,
         qualified: true,
-        occurredAt: { gte: new Date(now.getTime() - 370 * 86_400_000) },
       },
       distinct: ["localDate"],
       orderBy: { localDate: "asc" },
@@ -97,7 +96,6 @@ export async function getProgressOverview(
     const legacyRows = await prisma.dailyActivity.findMany({
       where: {
         userId,
-        date: { gte: new Date(now.getTime() - 370 * 86_400_000) },
         OR: [
           { minutesStudied: { gt: 0 } },
           { lessonsCompleted: { gt: 0 } },

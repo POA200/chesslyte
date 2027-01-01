@@ -97,7 +97,7 @@ interface PendingPromotion {
 
 export function ChessBoardView({
   fen,
-  orientation = "white",
+  orientation,
   onMove,
   interactive = true,
   lastMove = null,
@@ -120,6 +120,9 @@ export function ChessBoardView({
   onMoveError,
 }: ChessBoardViewProps) {
   const preferences = useUserPreferences();
+  const resolvedOrientation =
+    orientation ??
+    (preferences.boardOrientation === "BLACK" ? "black" : "white");
   const resolvedThemeName =
     boardTheme ?? boardThemeNameFromSetting(preferences.boardTheme);
   const resolvedPieceSet =
@@ -425,7 +428,7 @@ export function ChessBoardView({
       <Chessboard
         options={{
           position: fen,
-          boardOrientation: orientation,
+          boardOrientation: resolvedOrientation,
           pieces,
           showNotation: resolvedShowCoordinates,
           showAnimations: resolvedAnimations,
@@ -471,7 +474,7 @@ export function ChessBoardView({
       />
       <BoardAnnotationLayer
         annotations={resolvedAnnotations}
-        orientation={orientation}
+        orientation={resolvedOrientation}
       />
 
       {pendingPromotion ? (

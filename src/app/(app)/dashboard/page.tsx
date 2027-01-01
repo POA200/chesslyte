@@ -173,7 +173,9 @@ export default async function DashboardPage() {
             />
             <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
               {overview.minutesToday > 0
-                ? "Nice work today. Finish another qualifying activity to lock in daily streak credit."
+                ? overview.minutesToday >= overview.dailyGoalMinutes
+                  ? "Daily goal reached. Every further qualifying activity adds to your training record."
+                  : "Nice work today — your daily streak credit is locked in. Keep going to reach your daily goal."
                 : "No qualifying training recorded yet today. A solved puzzle, completed lesson, or finished game counts."}
             </p>
           </CardContent>

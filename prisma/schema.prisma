@@ -421,6 +421,7 @@ model ActivityEvent {
   @@index([userId, localDate])
   @@index([userId, type])
   @@index([module, occurredAt])
+  @@index([occurredAt])
 }
 
 /// Materialised aggregate counters for fast dashboard reads. Event tables

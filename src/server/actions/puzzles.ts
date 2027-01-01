@@ -465,32 +465,67 @@ export async function finishPuzzleSessionAction(input: {
   const parsed = finishSessionSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Invalid session summary." };
   try {
-    const session = await prisma.puzzleSession.findFirst({
-      where: { id: parsed.data.sessionId, userId: user.id },
-      select: { id: true, mode: true, endedAt: true },
-    });
-    if (!session) return { ok: false, error: "Session not found." };
-    if (session.endedAt) {
-      return { ok: true };
-    }
-    await prisma.$transaction(async (tx) => {
+    // Session totals are derived from the server-recorded attempts and the
+    // session's start time so a client cannot inflate scores, counts, or
+    // training minutes.
+    const result = await prisma.$transaction(async (tx) => {
+      const session = await tx.puzzleSession.findFirst({
+        where: { id: parsed.data.sessionId, userId: user.id },
+        select: { id: true, mode: true, startedAt: true, endedAt: true },
+      });
+      if (!session) {
+        return { ok: false as const, error: "Session not found." };
+      }
+      if (session.endedAt) {
+        return { ok: true as const, mode: session.mode };
+      }
+      const attempts = await tx.puzzleAttempt.findMany({
+        where: { sessionId: session.id, userId: user.id },
+        orderBy: { attemptedAt: "asc" },
+        select: { solved: true },
+      });
+      const attempted = attempts.length;
+      let solved = 0;
+      let bestStreak = 0;
+      let streak = 0;
+      for (const attempt of attempts) {
+        if (attempt.solved) {
+          solved += 1;
+          streak += 1;
+          if (streak > bestStreak) bestStreak = streak;
+        } else {
+          streak = 0;
+        }
+      }
+      const now = new Date();
+      const elapsedSeconds = Math.max(
+        0,
+        Math.round((now.getTime() - session.startedAt.getTime()) / 1000),
+      );
+      const durationSeconds =
+        session.mode === "RUSH"
+          ? Math.min(elapsedSeconds, 180)
+          : Math.min(elapsedSeconds, 86_400);
       const stats = await tx.userStatistics.findUnique({
         where: { userId: user.id },
         select: { puzzleRating: true },
       });
-      await tx.puzzleSession.update({
-        where: { id: session.id },
+      const updated = await tx.puzzleSession.updateMany({
+        where: { id: session.id, userId: user.id, endedAt: null },
         data: {
-          endedAt: new Date(),
-          durationSeconds: parsed.data.durationSeconds,
-          score: parsed.data.score,
-          attempted: parsed.data.attempted,
-          solved: parsed.data.solved,
-          bestStreak: parsed.data.bestStreak,
+          endedAt: now,
+          durationSeconds,
+          score: solved,
+          attempted,
+          solved,
+          bestStreak,
           ratingAfter: stats?.puzzleRating ?? null,
         },
       });
-      const qualifiedSession = parsed.data.attempted > 0;
+      if (updated.count === 0) {
+        return { ok: true as const, mode: session.mode };
+      }
+      const qualifiedSession = attempted > 0;
       await recordActivityInTx(tx, {
         userId: user.id,
         type:
@@ -501,7 +536,7 @@ export async function finishPuzzleSessionAction(input: {
         result: qualifiedSession
           ? ActivityResult.SUCCESS
           : ActivityResult.FAILURE,
-        durationSeconds: parsed.data.durationSeconds,
+        durationSeconds,
         sourceId: session.id,
         sourceLabel: session.mode,
         eventKey: `puzzle-session:${session.id}`,
@@ -510,15 +545,17 @@ export async function finishPuzzleSessionAction(input: {
           : {}),
         metadata: {
           mode: session.mode,
-          score: parsed.data.score,
-          attempted: parsed.data.attempted,
-          solved: parsed.data.solved,
-          bestStreak: parsed.data.bestStreak,
+          score: solved,
+          attempted,
+          solved,
+          bestStreak,
         },
       });
+      return { ok: true as const, mode: session.mode };
     }, PROGRESS_TX_OPTIONS);
+    if (!result.ok) return { ok: false, error: result.error };
     revalidatePath("/puzzles/history");
-    revalidatePath(session.mode === "RUSH" ? "/puzzles/rush" : "/puzzles/survival");
+    revalidatePath(result.mode === "RUSH" ? "/puzzles/rush" : "/puzzles/survival");
     revalidatePath("/dashboard");
     revalidatePath("/profile");
     revalidatePath("/leaderboard");

@@ -460,14 +460,12 @@ export async function joinRoomByCode(
   if (!existing) return { ok: false, error: "No room matches that code." };
 
   const now = new Date();
-  let changed = false;
   const result = await prisma.$transaction(async (tx) => {
     await lockGame(tx, existing.id);
     let game = await fetchGameTx(tx, existing.id);
     if (!game) return { ok: false as const, error: "No room matches that code." };
     if (needsSettlement(game, now)) {
       game = await settleGameInTx(tx, game, now);
-      changed = true;
     }
 
     if (game.whitePlayerId === userId || game.blackPlayerId === userId) {
@@ -553,7 +551,6 @@ export async function joinRoomByCode(
     return { ok: true as const, data: { gameId: game.id } };
   }, TX_OPTIONS);
 
-  if (result.ok && changed) notifyGame(existing.id);
   if (result.ok) notifyGame(existing.id);
   return result;
 }

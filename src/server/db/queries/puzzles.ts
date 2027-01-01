@@ -28,6 +28,13 @@ import {
   type PuzzleThemePerformance,
   type PuzzleTrainingMode,
 } from "@/modules/puzzles/types";
+import {
+  addDaysToKey,
+  dateKeyToDateOnly,
+  dateOnlyToKey,
+  normalizeTimeZone,
+  toLocalDateKey,
+} from "@/modules/progress/timezone";
 import { prisma } from "@/server/db/client";
 
 export const PUZZLE_CLIENT_SELECT = {
@@ -712,9 +719,14 @@ export async function getPuzzleDashboardData(
   userId: string,
 ): Promise<PuzzleDashboardData> {
   const now = new Date();
-  const today = utcDateOnly(now);
-  const activityStart = new Date(today);
-  activityStart.setUTCDate(activityStart.getUTCDate() - 13);
+  const settings = await prisma.userSettings.findUnique({
+    where: { userId },
+    select: { timezone: true },
+  });
+  const timeZone = normalizeTimeZone(settings?.timezone);
+  const todayKey = toLocalDateKey(now, timeZone);
+  const today = dateKeyToDateOnly(todayKey);
+  const activityStart = dateKeyToDateOnly(addDaysToKey(todayKey, -13));
 
   const [
     stats,
@@ -794,15 +806,13 @@ export async function getPuzzleDashboardData(
 
   const activityMap = new Map(
     activityRows.map((row) => [
-      row.date.toISOString().slice(0, 10),
+      dateOnlyToKey(row.date),
       { attempts: row.puzzlesAttempted, solved: row.puzzlesSolved },
     ]),
   );
   const dailyActivity: DailyActivityPoint[] = [];
-  for (let index = 13; index >= 0; index -= 1) {
-    const date = new Date(today);
-    date.setUTCDate(date.getUTCDate() - index);
-    const key = date.toISOString().slice(0, 10);
+  for (let offset = 13; offset >= 0; offset -= 1) {
+    const key = addDaysToKey(todayKey, -offset);
     const activity = activityMap.get(key);
     dailyActivity.push({
       date: key,

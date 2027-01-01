@@ -523,6 +523,27 @@ Deployment notes:
   monitoring integration point (for example Sentry) to the server logger/error
   boundary if required. AI credentials remain server-side and are never sent to
   the browser.
+- **Milestone 09/10 schema:** `npm run db:deploy` applies the progress,
+  leaderboard, notification, settings, and activity-index migrations. The seed
+  script synchronizes the active achievement catalog (including updated
+  descriptions and deactivation of retired achievements); existing deployments
+  can also re-run `npm run db:seed` or `npm run content:import` safely.
+- **Production build check:** run `npm run typecheck`, `npm run lint`, `npm test`
+  and `npm run build` before deploying. `npm run start` serves the production
+  build locally for smoke testing.
+
+### External services and credentials
+
+| Service | Required for | Credentials / configuration |
+| --- | --- | --- |
+| PostgreSQL database (local or hosted Neon) | Every authenticated feature and all progress, leaderboards, games, notifications, and settings persistence | `DATABASE_URL`. Hosted Neon is optional; any PostgreSQL 15+ instance works. Back up the database independently of the app. |
+| OpenCode Console API | AI assistant chat, grounded game-review explanations, and coach question answering | `OPENCODE_API_KEY` (server-only), optional `OPENCODE_BASE_URL` and `OPENCODE_MODEL`. If credentials are absent or the API is down, every non-AI feature remains available and AI screens explain that the assistant is not configured. |
+| Deployment platform (e.g. Vercel) | HTTPS hosting and public URL metadata | `NEXT_PUBLIC_APP_URL` recommended for production. No other external service accounts are required. |
+
+Multiplayer networking runs through the application's own authenticated HTTP/SSE
+routes, so no third-party realtime service or additional credentials are
+required beyond the deployed app URL and database. Stockfish 19 Lite is vendored
+client-side in `public/engine/` and does not require an external engine service.
 
 ## Project structure
 
@@ -723,6 +744,7 @@ quick theme toggle.
 | `/puzzles/mistakes` | Available | Unsolved mistake review queue from failed attempts |
 | `/puzzles/history` | Available | Filterable attempt history and Puzzle Rush / Survival session scores |
 | `/puzzles/rating` | Available | Practice rating graph, rating history table, and documented calculation method |
+| `/play` | Available | Redirects to Play a Friend |
 | `/play/friend` | Available | Play a Friend: private rooms, room codes, invite links, time controls, friends and invitations |
 | `/play/friend/game/[id]` | Available | Live multiplayer game: server-authoritative clocks, moves, draw/resign, rematch, spectator mode |
 | `/play/friend/join/[code]` | Available | Join a private room from an invite link or room code |
@@ -799,8 +821,9 @@ Milestone 04 coverage:
   accepted-line/daily-date parsing, and incremental import deduplication with
   source metadata
 - `tests/puzzle-attempts.test.ts` — idempotent duplicate attempt-token handling
-  without statistics/rating mutation, token-mismatch rejection, and
-  first-rated-attempt-only rating behavior with replay handling
+  without statistics/rating mutation, token-mismatch rejection,
+  first-rated-attempt-only rating behavior with replay handling, and
+  timezone-aware daily activity plus unqualified Rush/Survival attempts
 
 Milestone 05 coverage:
 
@@ -821,7 +844,7 @@ Milestone 05 coverage:
   objective (promotion/checkmate winning for the user, draw drills not losing)
   matches the expected side-to-move perspective
 
-Milestone 06–08 coverage:
+Milestone 06–10 coverage:
 
 - `tests/checkmate-academy.test.ts` — checkmate pattern coverage, legal
   positions, verified move sequences, and practice exercise validation
@@ -829,8 +852,13 @@ Milestone 06–08 coverage:
   alternative move comparisons, assessment scoring, and tendency profiles
 - `tests/multiplayer-logic.test.ts` — room codes, time controls, clock
   calculations, and multiplayer state rules
-- `tests/progress.test.ts` — timezone/streak boundaries, XP rules, activity
-  deduplication, achievement conditions, and leaderboard query helpers
+- `tests/progress.test.ts` — timezone/streak boundaries (including future day
+  keys after a timezone change and per-user activity dates), XP rules, activity
+  deduplication, manual lesson-event detection, achievement evaluation and
+  catalog sync, notification preference filtering
+- `tests/leaderboard.test.ts` — metric definitions and formatting, paginated
+  ranking and username search parameterization, current-user placement, rated
+  puzzle-attempt requirement for the puzzle rating board, and empty results
 - `tests/settings.test.ts` — settings validation/coercion, board theme and
   piece set mappings, privacy/notification schemas, and theme persistence input
 - `tests/ai-assistant.test.ts` — AI context sanitisation and task trimming,

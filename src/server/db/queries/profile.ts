@@ -13,6 +13,7 @@ import {
   ACTIVITY_MODULE_LABELS,
   ACTIVITY_RESULT_LABELS,
   ACTIVITY_TYPE_LABELS,
+  isManualLessonEvent,
   type ActivityModuleName,
   type ActivityResultName,
   type ActivityTypeName,
@@ -398,7 +399,7 @@ export async function getProfilePageData(args: {
         qualified: true,
       },
       distinct: ["sourceId"],
-      select: { sourceId: true },
+      select: { sourceId: true, eventKey: true },
     }),
     prisma.styleAssessmentSession.count({
       where: { userId: target.id, completedAt: { not: null } },
@@ -508,7 +509,7 @@ export async function getProfilePageData(args: {
       },
       openingPracticeLines,
       checkmateExercisesSolved: checkmateExercisesSolved.filter(
-        (row) => row.sourceId,
+        (row) => row.sourceId && !isManualLessonEvent(row),
       ).length,
       styleAssessmentCompleted: styleAssessments > 0,
     },

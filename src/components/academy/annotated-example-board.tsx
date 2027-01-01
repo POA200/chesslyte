@@ -6,7 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BoardControls } from "@/components/chess/board-controls";
-import { BOARD_THEMES } from "@/components/chess/board-theme";
+import {
+  BOARD_THEMES,
+  boardThemeNameFromSetting,
+} from "@/components/chess/board-theme";
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { ChessBoardView } from "@/components/chess/chess-board-view";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { replayAcademyMoves } from "@/modules/academy/chess";
@@ -22,12 +26,18 @@ export function AnnotatedExampleBoard({
   example,
   index = 0,
 }: AnnotatedExampleBoardProps) {
+  const preferences = useUserPreferences();
+  const arrowColor =
+    BOARD_THEMES[boardThemeNameFromSetting(preferences.boardTheme)]?.arrow ??
+    BOARD_THEMES.forest.arrow;
   const replay = useMemo(
     () => replayAcademyMoves(example.startFen, example.moves),
     [example.startFen, example.moves],
   );
   const [ply, setPly] = useState(0);
-  const [orientation, setOrientation] = useState<"white" | "black">("white");
+  const [orientation, setOrientation] = useState<"white" | "black">(
+    preferences.boardOrientation === "BLACK" ? "black" : "white",
+  );
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -56,10 +66,10 @@ export function AnnotatedExampleBoard({
       {
         startSquare: currentMove.from as Square,
         endSquare: currentMove.to as Square,
-        color: BOARD_THEMES.forest.arrow,
+        color: arrowColor,
       },
     ];
-  }, [currentMove]);
+  }, [arrowColor, currentMove]);
 
   const entries = useMemo<MoveHistoryEntry[]>(
     () =>

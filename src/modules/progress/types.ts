@@ -57,3 +57,14 @@ export const ACTIVITY_RESULT_LABELS: Record<ActivityResultName, string> = {
   FAILURE: "Not completed",
   DRAW: "Draw",
 };
+
+/** Manual lesson-completion toggles are not counted as solved exercises. */
+export function isManualLessonEvent(row: {
+  sourceId: string | null;
+  eventKey?: string | null;
+}): boolean {
+  return Boolean(
+    row.sourceId?.startsWith("manual:") ||
+      row.eventKey?.startsWith("lesson-manual:"),
+  );
+}

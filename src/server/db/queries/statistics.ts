@@ -6,7 +6,11 @@ import {
   TrainingModule,
   type ActivityModule,
 } from "@/generated/prisma/client";
-import { ACTIVITY_MODULE_LABELS, type ActivityModuleName } from "@/modules/progress/types";
+import {
+  ACTIVITY_MODULE_LABELS,
+  isManualLessonEvent,
+  type ActivityModuleName,
+} from "@/modules/progress/types";
 import {
   addDaysToKey,
   dateKeyToDateOnly,
@@ -157,7 +161,7 @@ export async function getTrainingStatisticsData(
         qualified: true,
       },
       distinct: ["sourceId"],
-      select: { sourceId: true },
+      select: { sourceId: true, eventKey: true },
     }),
     prisma.styleAssessmentSession.count({
       where: { userId, completedAt: { not: null } },
@@ -253,7 +257,9 @@ export async function getTrainingStatisticsData(
       },
       {
         label: "Checkmate exercises solved",
-        value: checkmateSolvedRows.filter((row) => row.sourceId).length.toLocaleString(),
+        value: checkmateSolvedRows
+          .filter((row) => row.sourceId && !isManualLessonEvent(row))
+          .length.toLocaleString(),
         href: "/learn/checkmate-patterns/practice",
       },
       {

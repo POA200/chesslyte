@@ -21,7 +21,9 @@ import {
   defaultDurationSecondsForActivity,
   xpAmountForActivity,
 } from "@/modules/progress/xp";
+import { isManualLessonEvent } from "@/modules/progress/types";
 import { recordActivityInTx } from "@/server/progress/activity";
+import { evaluateAndUnlockAchievements } from "@/server/progress/achievements";
 import { createNotificationInTx } from "@/server/notifications/service";
 
 describe("timezone helpers", () => {
@@ -55,6 +57,21 @@ describe("timezone helpers", () => {
     expect(addDaysToKey("2026-02-28", 1)).toBe("2026-03-01");
     expect(addDaysToKey("2026-03-01", -1)).toBe("2026-02-28");
     expect(diffDateKeys("2026-03-03", "2026-03-01")).toBe(2);
+  });
+});
+
+describe("activity type helpers", () => {
+  it("identifies manual lesson-completion events so they are not counted as solves", () => {
+    expect(
+      isManualLessonEvent({ sourceId: "manual:lesson-1", eventKey: "lesson-manual:lesson-1:1" }),
+    ).toBe(true);
+    expect(
+      isManualLessonEvent({ sourceId: "lesson-1", eventKey: "lesson-manual:lesson-1:1" }),
+    ).toBe(true);
+    expect(
+      isManualLessonEvent({ sourceId: "lesson-1", eventKey: "attempt-1" }),
+    ).toBe(false);
+    expect(isManualLessonEvent({ sourceId: null, eventKey: null })).toBe(false);
   });
 });
 
@@ -100,6 +117,20 @@ describe("streak calculations", () => {
       current: 0,
       longest: 0,
       ranges: [],
+    });
+  });
+
+  it("ignores day keys after today that appear after a timezone change", () => {
+    const stats = calculateStreakStats(
+      ["2026-01-01", "2026-01-02", "2026-01-03"],
+      "2026-01-02",
+    );
+    expect(stats.current).toBe(2);
+    expect(stats.longest).toBe(2);
+    expect(stats.ranges).toHaveLength(1);
+    expect(stats.ranges[0]).toMatchObject({
+      startDate: "2026-01-01",
+      endDate: "2026-01-02",
     });
   });
 
@@ -492,6 +523,51 @@ describe("centralized activity tracking", () => {
     expect(state.streakRows.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("uses the user's configured timezone for new day boundaries after a change", async () => {
+    const { tx, state, settings } = createActivityHarness({
+      timezone: "UTC",
+    });
+    const first = await recordActivityInTx(tx, {
+      ...BASE,
+      eventKey: "puzzle:tz-1",
+      xpKey: null,
+      occurredAt: new Date("2026-01-02T04:30:00.000Z"), // Jan 2 UTC
+      referenceNow: new Date("2026-01-02T04:30:00.000Z"),
+    });
+    expect(first.qualified).toBe(true);
+    expect(dateOnlyToKey(state.events[0]!.localDate)).toBe("2026-01-02");
+
+    settings.timezone = "America/New_York"; // 2026-01-01 23:30 local
+    const second = await recordActivityInTx(tx, {
+      ...BASE,
+      eventKey: "puzzle:tz-2",
+      xpKey: null,
+      occurredAt: new Date("2026-01-02T04:31:00.000Z"),
+      referenceNow: new Date("2026-01-02T04:31:00.000Z"),
+    });
+    expect(second.qualified).toBe(true);
+    expect(dateOnlyToKey(state.events[1]!.localDate)).toBe("2026-01-01");
+    // The newly stored Jan 2 UTC event is still "tomorrow" in New York, so it
+    // cannot count toward the streak until that local day arrives.
+    expect(second.streak.current).toBe(1);
+    expect(second.streak.longest).toBe(1);
+
+    settings.timezone = "Invalid/Zone";
+    const third = await recordActivityInTx(tx, {
+      ...BASE,
+      eventKey: "puzzle:tz-3",
+      xpKey: null,
+      occurredAt: new Date("2026-01-02T04:32:00.000Z"),
+      referenceNow: new Date("2026-01-02T18:32:00.000Z"),
+    });
+    // Invalid stored timezone safely falls back to UTC; Jan 1 and Jan 2 now
+    // form a two-day streak.
+    expect(dateOnlyToKey(state.events[2]!.localDate)).toBe("2026-01-02");
+    expect(third.duplicate).toBe(false);
+    expect(third.streak.current).toBe(2);
+    expect(third.streak.longest).toBe(2);
+  });
+
   it("does not qualify failed attempts but still records the event", async () => {
     const { tx, state } = createActivityHarness();
     const failed = await recordActivityInTx(tx, {
@@ -572,5 +648,94 @@ describe("notification preference filtering", () => {
     });
     expect(allowed).toEqual({ id: "n1" });
     expect(create).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("achievement evaluation", () => {
+  it("unlocks a matching achievement once, awards bonus XP, and notifies", async () => {
+    const notifications: Array<{ type: string; title: string }> = [];
+    let unlocked = false;
+    const achievement = {
+      id: "ach-1",
+      slug: "first-puzzle",
+      name: "First Puzzle",
+      description: "Solve your first puzzle.",
+      xpReward: 20,
+      sortOrder: 20,
+    };
+    const tx = {
+      userSettings: {
+        findUnique: async () => ({
+          notifyFriendRequests: true,
+          notifyGameInvitations: true,
+          notifyRematches: true,
+          notifyAchievements: true,
+          notifyTrainingMilestones: true,
+          notifyDailyReminders: true,
+        }),
+      },
+      userStatistics: {
+        findUnique: async () => ({
+          puzzlesSolved: 1,
+          lessonsCompleted: 0,
+          longestStreak: 0,
+          gamesWon: 0,
+        }),
+        upsert: vi.fn(async () => ({})),
+      },
+      userAchievement: {
+        findMany: async () => (unlocked ? [{ achievementId: "ach-1" }] : []),
+        findUnique: async () => (unlocked ? { userId: "user-1" } : null),
+        create: vi.fn(async () => {
+          unlocked = true;
+          return {};
+        }),
+      },
+      achievement: {
+        createMany: vi.fn(async () => ({ count: 0 })),
+        updateMany: vi.fn(async () => ({ count: 0 })),
+        update: vi.fn(async () => ({})),
+        findMany: async () => [achievement],
+      },
+      lessonProgress: { count: async () => 0 },
+      openingProgress: { count: async () => 0 },
+      openingPracticeProgress: { count: async () => 0 },
+      activityEvent: { findMany: async () => [] },
+      dailyActivity: { updateMany: vi.fn(async () => ({ count: 1 })) },
+      notification: {
+        create: vi.fn(async ({ data }: { data: { type: string; title: string } }) => {
+          notifications.push(data);
+          return { id: "n1" };
+        }),
+      },
+    };
+
+    const first = await evaluateAndUnlockAchievements(
+      tx as unknown as Parameters<typeof evaluateAndUnlockAchievements>[0],
+      "user-1",
+      "2026-01-02",
+    );
+    expect(first).toEqual([
+      {
+        slug: "first-puzzle",
+        name: "First Puzzle",
+        description: "Solve your first puzzle.",
+        xpReward: 20,
+      },
+    ]);
+    expect(tx.userAchievement.create).toHaveBeenCalledTimes(1);
+    expect(tx.userStatistics.upsert).toHaveBeenCalled();
+    expect(tx.dailyActivity.updateMany).toHaveBeenCalled();
+    expect(notifications).toHaveLength(1);
+    expect(notifications[0]?.type).toBe("ACHIEVEMENT");
+
+    const second = await evaluateAndUnlockAchievements(
+      tx as unknown as Parameters<typeof evaluateAndUnlockAchievements>[0],
+      "user-1",
+      "2026-01-02",
+    );
+    expect(second).toEqual([]);
+    expect(tx.userAchievement.create).toHaveBeenCalledTimes(1);
+    expect(notifications).toHaveLength(1);
   });
 });

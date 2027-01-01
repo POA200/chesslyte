@@ -5,7 +5,7 @@ import type { AiSettingsData } from "@/modules/ai-assistant/types";
 import { getAiConfig } from "@/server/ai/config";
 import { getAiSettingsForUser } from "@/server/ai/settings";
 import { requireUser } from "@/server/auth/session";
-import { getPreferences } from "@/server/db/queries/settings";
+import { DEFAULT_PREFERENCES, getPreferences } from "@/server/db/queries/settings";
 import { getNotificationCenter } from "@/server/notifications/queries";
 import { UserPreferencesProvider } from "@/components/providers/user-preferences-provider";
 import { ThemeAccountSync } from "@/components/providers/theme-account-sync";
@@ -30,10 +30,18 @@ export default async function AppLayout({
   if (!aiConfig.globallyEnabled) {
     aiConfig = { ...aiConfig, configured: false, config: null };
   }
-  const [preferences, notificationCenter] = await Promise.all([
+  const [preferencesResult, notificationResult] = await Promise.allSettled([
     getPreferences(user.id),
     getNotificationCenter(user.id),
   ]);
+  const preferences =
+    preferencesResult.status === "fulfilled"
+      ? preferencesResult.value
+      : DEFAULT_PREFERENCES;
+  const notificationCenter =
+    notificationResult.status === "fulfilled"
+      ? notificationResult.value
+      : { unreadCount: 0, items: [] };
 
   return (
     <UserPreferencesProvider

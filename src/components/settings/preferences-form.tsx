@@ -393,7 +393,11 @@ export function PreferencesForm({
             </Select>
           </Field>
 
-          <Field id="defaultLessonDifficulty" label="Default lesson difficulty">
+          <Field
+            id="defaultLessonDifficulty"
+            label="Default lesson difficulty"
+            hint="Used by your personalized coach when choosing lessons to recommend."
+          >
             <Select name="defaultLessonDifficulty" defaultValue={initialPreferences.defaultLessonDifficulty}>
               <SelectTrigger id="defaultLessonDifficulty" className="h-10 w-full">
                 <SelectValue placeholder="Choose difficulty" />

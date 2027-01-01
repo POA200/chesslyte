@@ -29,7 +29,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MasteryDots } from "@/components/academy/mastery-dots";
-import { BOARD_THEMES } from "@/components/chess/board-theme";
+import {
+  BOARD_THEMES,
+  boardThemeNameFromSetting,
+} from "@/components/chess/board-theme";
+import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
 import type { ChessWorkspacePanel } from "@/components/chess/chess-context-menu";
@@ -398,6 +402,10 @@ function StyleLearnView({
   style: ChessStyleDetailView;
   onModeChange: (mode: StyleWorkspaceMode) => void;
 }) {
+  const preferences = useUserPreferences();
+  const arrowColor =
+    BOARD_THEMES[boardThemeNameFromSetting(preferences.boardTheme)]?.arrow ??
+    BOARD_THEMES.forest.arrow;
   const [exampleIndex, setExampleIndex] = useState(0);
   const example = style.examples[exampleIndex] ?? style.examples[0];
   const replay = useMemo(
@@ -484,11 +492,11 @@ function StyleLearnView({
         {
           from: currentMove.from as Square,
           to: currentMove.to as Square,
-          color: BOARD_THEMES.forest.arrow,
+          color: arrowColor,
         },
       ],
     };
-  }, [currentMove]);
+  }, [arrowColor, currentMove]);
 
   useAiContextPublisher(`style-example:${style.id}:${example.id}`, {
     lesson: {

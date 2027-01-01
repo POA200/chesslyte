@@ -78,6 +78,7 @@ function rankedCte(metric: LeaderboardMetric): Prisma.Sql {
         COALESCE(us."currentStreak", 0)::int AS "dailyStreak",
         COALESCE(us."puzzlesSolved", 0)::int AS "puzzlesSolved",
         COALESCE(us."puzzleRating", 1200)::int AS "puzzleRating",
+        COALESCE(us."puzzleRatedAttempts", 0)::int AS "puzzleRatedAttempts",
         (COALESCE(us."minutesStudied", 0) * 60)::int AS "trainingTime",
         COALESCE(us."gamesWon", 0)::int AS "multiplayerWins",
         (us."userId" IS NOT NULL) AS "hasStats"
@@ -95,7 +96,11 @@ function rankedCte(metric: LeaderboardMetric): Prisma.Sql {
         "avatarUrl",
         ${column}::int AS "score"
       FROM stats
-      WHERE ${metric === "puzzleRating" ? Prisma.sql`"hasStats"` : Prisma.sql`${column} > 0`}
+      WHERE ${
+        metric === "puzzleRating"
+          ? Prisma.sql`"puzzleRatedAttempts" > 0`
+          : Prisma.sql`${column} > 0`
+      }
     )
   `;
 }

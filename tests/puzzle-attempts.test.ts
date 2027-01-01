@@ -1,15 +1,28 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const activity = vi.hoisted(() => ({
+  recordActivityInTx: vi.fn(async (..._args: unknown[]) => ({
+    duplicate: false,
+    eventId: "event-1",
+    xpAwarded: 0,
+    qualified: false,
+    streak: { current: 0, longest: 0, ranges: [] },
+    unlockedAchievements: [],
+  })),
+}));
+
 const mocks = vi.hoisted(() => {
   interface State {
     existingAttempt: Record<string, unknown> | null;
     stats: Record<string, unknown> | null;
     progress: Record<string, unknown> | null;
+    settings: Record<string, unknown> | null;
   }
   const state: State = {
     existingAttempt: null,
     stats: null,
     progress: null,
+    settings: null,
   };
   const tx = {
     puzzleAttempt: {
@@ -24,6 +37,9 @@ const mocks = vi.hoisted(() => {
       findUnique: vi.fn(async () => state.stats),
       create: vi.fn(async () => ({})),
       update: vi.fn(async () => ({})),
+    },
+    userSettings: {
+      findUnique: vi.fn(async () => state.settings),
     },
     puzzle: {
       findFirst: vi.fn(async () => ({ id: "puzzle-1", rating: 1200 })),
@@ -48,6 +64,13 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/server/db/client", () => ({
   prisma: { $transaction: mocks.$transaction },
 }));
+vi.mock("@/server/progress/activity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/server/progress/activity")>();
+  return {
+    ...actual,
+    recordActivityInTx: activity.recordActivityInTx,
+  };
+});
 
 import { recordPuzzleAttempt } from "@/server/puzzles/attempts";
 
@@ -66,6 +89,7 @@ describe("recordPuzzleAttempt idempotency", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.state.existingAttempt = null;
+    mocks.state.settings = null;
     mocks.state.stats = {
       puzzleRating: 1232,
       puzzlePeakRating: 1232,
@@ -195,6 +219,52 @@ describe("recordPuzzleAttempt idempotency", () => {
     expect(mocks.tx.userStatistics.update).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.not.objectContaining({ puzzleRating: expect.anything() }),
+      }),
+    );
+    const ratedActivity = activity.recordActivityInTx.mock.calls.at(-1)?.[1] as
+      | Record<string, unknown>
+      | undefined;
+    expect(ratedActivity).not.toHaveProperty("qualified");
+    expect(ratedActivity).not.toHaveProperty("xpEligible");
+  });
+
+  it("records rush attempts as unqualified without XP and uses the local activity date", async () => {
+    mocks.state.stats = {
+      puzzleRating: 1200,
+      puzzlePeakRating: 1200,
+      puzzleRatedAttempts: 0,
+    };
+    mocks.state.progress = null;
+    mocks.state.settings = { timezone: "America/New_York" };
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-01-02T04:30:00.000Z"));
+    try {
+      await recordPuzzleAttempt({
+        ...BASE_INPUT,
+        mode: "RUSH",
+        attemptToken: "44444444-4444-4444-8444-444444444444",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+
+    const rushActivity = activity.recordActivityInTx.mock.calls.at(-1)?.[1] as
+      | Record<string, unknown>
+      | undefined;
+    expect(rushActivity).toMatchObject({
+      type: "PUZZLE_RUSH",
+      qualified: false,
+      xpEligible: false,
+    });
+    expect(rushActivity).not.toHaveProperty("xpKey");
+    expect(mocks.tx.dailyActivity.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          userId_date: {
+            userId: BASE_INPUT.userId,
+            date: new Date("2026-01-01T00:00:00.000Z"),
+          },
+        },
       }),
     );
   });
