@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
@@ -19,6 +19,7 @@ import {
   buildSystemPrompt,
   buildTrainingRecommendationPrompt,
 } from "@/modules/ai-assistant/prompts";
+import { getAiConfig } from "@/server/ai/config";
 import { createOpenCodeProvider, AiProviderError } from "@/server/ai/opencode-provider";
 import {
   analyzePositionOnServer,
@@ -31,6 +32,42 @@ const INVALID_FEN = "8/8/8/8/8/8/8/8 w - - 0 1";
 
 afterAll(() => {
   resetServerEngine();
+});
+
+describe("AI configuration defaults", () => {
+  const originalKey = process.env.OPENCODE_API_KEY;
+  const originalEnabled = process.env.AI_ASSISTANT_ENABLED;
+
+  afterEach(() => {
+    if (originalKey === undefined) delete process.env.OPENCODE_API_KEY;
+    else process.env.OPENCODE_API_KEY = originalKey;
+    if (originalEnabled === undefined) delete process.env.AI_ASSISTANT_ENABLED;
+    else process.env.AI_ASSISTANT_ENABLED = originalEnabled;
+  });
+
+  it("keeps AI off by default even when an API key is present", () => {
+    process.env.OPENCODE_API_KEY = "oc_sk_test_key";
+    delete process.env.AI_ASSISTANT_ENABLED;
+    const config = getAiConfig();
+    expect(config.globallyEnabled).toBe(false);
+    expect(config.configured).toBe(false);
+    expect(config.config).toBeNull();
+
+    process.env.AI_ASSISTANT_ENABLED = "false";
+    expect(getAiConfig().configured).toBe(false);
+  });
+
+  it("only enables AI when AI_ASSISTANT_ENABLED is explicitly true", () => {
+    process.env.OPENCODE_API_KEY = "oc_sk_test_key";
+    process.env.AI_ASSISTANT_ENABLED = "true";
+    const config = getAiConfig();
+    expect(config.globallyEnabled).toBe(true);
+    expect(config.configured).toBe(true);
+    expect(config.config?.apiKey).toBe("oc_sk_test_key");
+
+    process.env.OPENCODE_API_KEY = "";
+    expect(getAiConfig().configured).toBe(false);
+  });
 });
 
 describe("AI context validation", () => {

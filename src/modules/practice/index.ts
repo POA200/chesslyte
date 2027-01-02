@@ -1,18 +1,21 @@
-import { Target } from "lucide-react";
+import { Bot } from "lucide-react";
 import type { ModuleDefinition } from "@/modules/types";
 
 export const practiceModule: ModuleDefinition = {
   id: "practice",
   name: "Practice",
   summary:
-    "Focused training sessions that mix review, drills, and puzzles around what you need most.",
-  status: "planned",
-  icon: Target,
+    "Play Stockfish-powered bots rated from 400 to 2800 Elo, then jump into focused drills for tactics, openings, endgames, checkmate patterns, and traps.",
+  status: "available",
+  icon: Bot,
   route: "/learn/practice",
   plannedFeatures: [
-    "Custom mixed practice sessions",
-    "Spaced review of missed concepts",
-    "Daily recommended training",
-    "Session summaries and accuracy stats",
+    "Play bots across eight Elo ratings from 400 to 2800",
+    "Choose your side and take back moves while you learn",
+    "Move history, captured material, PGN export, and resign or rematch",
+    "Links to puzzles, opening practice, endgame drills, and game analysis",
   ],
 };
+
+export * from "./bots";
+export * from "./game";

@@ -10,9 +10,9 @@ import { prisma } from "@/server/db/client";
 import { getAiConfig } from "./config";
 
 export const DEFAULT_AI_SETTINGS: AiSettingsData = {
-  enabled: true,
+  enabled: false,
   explanationStyle: "BEGINNER",
-  showFloatingAssistant: true,
+  showFloatingAssistant: false,
 };
 
 function mapStyle(style: PrismaAiStyle | undefined): AiExplanationStyle {

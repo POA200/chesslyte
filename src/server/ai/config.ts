@@ -48,14 +48,16 @@ function normalizeBaseUrl(value: string | undefined): string {
 
 /**
  * Reads the OpenCode API configuration from server-only environment variables.
- * Credentials are never returned to client code.
+ * Credentials are never returned to client code. AI features are opt-in: they
+ * stay disabled unless `AI_ASSISTANT_ENABLED` is explicitly set to "true".
  */
 export function getAiConfig(): AiConfigResult {
   const apiKey = (process.env.OPENCODE_API_KEY ?? "").trim();
   const model = (process.env.OPENCODE_MODEL ?? "").trim() || DEFAULT_OPENCODE_MODEL;
   const baseUrl = normalizeBaseUrl(process.env.OPENCODE_BASE_URL);
   const timeoutMs = boundedInt(process.env.OPENCODE_TIMEOUT_MS, 30_000, 3_000, 120_000);
-  const globallyEnabled = process.env.AI_ASSISTANT_ENABLED !== "false";
+  const globallyEnabled =
+    (process.env.AI_ASSISTANT_ENABLED ?? "").trim().toLowerCase() === "true";
   const configured = globallyEnabled && apiKey.length > 0;
   return {
     configured,

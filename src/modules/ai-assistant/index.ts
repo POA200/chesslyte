@@ -5,7 +5,7 @@ export const aiAssistantModule: ModuleDefinition = {
   id: "ai-assistant",
   name: "AI Assistant",
   summary:
-    "A contextual study companion that explains positions, reviews games, and builds personalised training plans.",
+    "An optional, off-by-default study companion that explains positions, reviews games, and builds personalised training plans.",
   status: "available",
   icon: Sparkles,
   route: "/assistant",

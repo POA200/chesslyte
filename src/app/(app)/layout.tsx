@@ -3,7 +3,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar";
 import { FloatingAiAssistant } from "@/components/ai/floating-ai-assistant";
 import type { AiSettingsData } from "@/modules/ai-assistant/types";
 import { getAiConfig } from "@/server/ai/config";
-import { getAiSettingsForUser } from "@/server/ai/settings";
+import { DEFAULT_AI_SETTINGS, getAiSettingsForUser } from "@/server/ai/settings";
 import { requireUser } from "@/server/auth/session";
 import { DEFAULT_PREFERENCES, getPreferences } from "@/server/db/queries/settings";
 import { getNotificationCenter } from "@/server/notifications/queries";
@@ -17,11 +17,7 @@ export default async function AppLayout({
 }) {
   const user = await requireUser();
   let aiConfig = getAiConfig();
-  let aiSettings: AiSettingsData = {
-    enabled: true,
-    explanationStyle: "BEGINNER",
-    showFloatingAssistant: true,
-  };
+  let aiSettings: AiSettingsData = DEFAULT_AI_SETTINGS;
   try {
     aiSettings = await getAiSettingsForUser(user.id);
   } catch {

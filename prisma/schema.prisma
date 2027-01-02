@@ -1210,9 +1210,9 @@ model Notification {
 /// and rejects AI requests while leaving all chess features untouched.
 model AiSettings {
   userId                String             @id @db.Uuid
-  enabled               Boolean            @default(true)
+  enabled               Boolean            @default(false)
   explanationStyle      AiExplanationStyle @default(BEGINNER)
-  showFloatingAssistant Boolean            @default(true)
+  showFloatingAssistant Boolean            @default(false)
   createdAt             DateTime           @default(now())
   updatedAt             DateTime           @updatedAt
 

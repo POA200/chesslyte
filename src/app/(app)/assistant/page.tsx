@@ -56,8 +56,10 @@ export default async function AssistantPage() {
           <CardHeader>
             <CardTitle>AI assistance is turned off</CardTitle>
             <CardDescription>
-              The floating assistant is hidden and AI requests are disabled for your
-              account. Every chess feature continues to work normally.
+              AI features are off by default, so the floating assistant is hidden
+              and AI requests are disabled for your account. Turn AI on in
+              settings whenever you want to use the assistant. Every chess
+              feature continues to work normally.
             </CardDescription>
           </CardHeader>
           <CardContent>

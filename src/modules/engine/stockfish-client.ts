@@ -420,6 +420,10 @@ export class StockfishEngine {
       0,
       20,
     );
+    const limitStrength =
+      request.options.limitStrength === true ||
+      (request.options.limitStrength !== false &&
+        request.options.elo !== undefined);
 
     const active: ActiveSearch = {
       id: ++this.searchCounter,
@@ -445,6 +449,17 @@ export class StockfishEngine {
     if (this.activeSearch !== active) return;
     this.applyOption("Skill Level", String(skillLevel));
     if (this.activeSearch !== active) return;
+    this.applyOption("UCI_LimitStrength", limitStrength ? "true" : "false");
+    if (this.activeSearch !== active) return;
+    if (limitStrength) {
+      const elo = clamp(
+        Math.floor(request.options.elo ?? 1320),
+        this.getOptionMin("UCI_Elo", 1320),
+        this.getOptionMax("UCI_Elo", 3190),
+      );
+      this.applyOption("UCI_Elo", String(elo));
+      if (this.activeSearch !== active) return;
+    }
 
     if (!this.send(`position fen ${request.fen}`)) return;
     const goParts = ["go"];
@@ -478,6 +493,11 @@ export class StockfishEngine {
   private getOptionMax(name: string, fallback: number): number {
     const option = this.info?.options.find((item) => item.name === name);
     return option?.max ?? fallback;
+  }
+
+  private getOptionMin(name: string, fallback: number): number {
+    const option = this.info?.options.find((item) => item.name === name);
+    return option?.min ?? fallback;
   }
 
   private send(command: string): boolean {

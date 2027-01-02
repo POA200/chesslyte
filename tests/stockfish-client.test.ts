@@ -55,6 +55,8 @@ async function completeHandshake(worker: FakeWorker, name = "Stockfish 19 Lite W
   worker.emitLine("id author the Stockfish developers");
   worker.emitLine("option name MultiPV type spin default 1 min 1 max 256");
   worker.emitLine("option name Skill Level type spin default 20 min 0 max 20");
+  worker.emitLine("option name UCI_LimitStrength type check default false");
+  worker.emitLine("option name UCI_Elo type spin default 1320 min 1320 max 3190");
   worker.emitLine("uciok");
   worker.emitLine("readyok");
 }
@@ -264,6 +266,46 @@ describe("StockfishEngine analysis", () => {
         command.startsWith("setoption name Skill Level"),
       ),
     ).toHaveLength(1);
+    engine.dispose();
+  });
+
+  it("applies and resets Stockfish strength limiting for bot searches", async () => {
+    const { engine, worker } = await createReadyEngine();
+
+    const limited = engine.analyze(START_FEN, { depth: 4, elo: 1600 });
+    await flush();
+    expect(worker.sent).toContain("setoption name UCI_LimitStrength value true");
+    expect(worker.sent).toContain("setoption name UCI_Elo value 1600");
+    worker.emitLine("bestmove e2e4");
+    await limited;
+
+    const high = engine.analyze(START_FEN, {
+      depth: 4,
+      limitStrength: true,
+      elo: 9999,
+    });
+    await flush();
+    expect(worker.sent).toContain("setoption name UCI_Elo value 3190");
+    worker.emitLine("bestmove d2d4");
+    await high;
+
+    const low = engine.analyze(START_FEN, {
+      depth: 2,
+      limitStrength: true,
+      elo: 500,
+    });
+    await flush();
+    expect(worker.sent).toContain("setoption name UCI_Elo value 1320");
+    worker.emitLine("bestmove g1f3");
+    await low;
+
+    const normal = engine.analyze(START_FEN, { depth: 6 });
+    await flush();
+    expect(worker.lastSent("setoption name UCI_LimitStrength")).toBe(
+      "setoption name UCI_LimitStrength value false",
+    );
+    worker.emitLine("bestmove c2c4");
+    await normal;
     engine.dispose();
   });
 

@@ -76,6 +76,17 @@ export interface EngineAnalyzeOptions {
   multiPV?: number;
   /** Stockfish Skill Level (0-20). */
   skillLevel?: number;
+  /**
+   * Enables Stockfish's strength limiter (`UCI_LimitStrength`). When `false`
+   * it forces limiting off even if `elo` is supplied; when omitted, limiting
+   * is enabled automatically if `elo` is provided.
+   */
+  limitStrength?: boolean;
+  /**
+   * Target rating for Stockfish's strength limiter (clamped to the engine's
+   * advertised `UCI_Elo` range, typically 1320-3190).
+   */
+  elo?: number;
   /** Restrict the search to these root moves (UCI notation). */
   searchMoves?: string[];
   signal?: AbortSignal;

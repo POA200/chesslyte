@@ -36,7 +36,8 @@ repository contains:
 - **Milestone 08 — Chessly AI Assistant**: a contextual OpenCode-backed chess
   tutor with a floating assistant, task-scoped context, persisted conversations,
   Stockfish-grounded game review, personalised coach recommendations, usage
-  tracking, rate limits, and per-user AI controls.
+  tracking, rate limits, and per-user AI controls. AI features are opt-in and
+  off by default for new accounts and deployments.
 - **Milestone 09 — Progress, Daily Streaks & Leaderboards**: a centralized
   activity-tracking service across every training module, timezone-aware daily
   streaks, configurable training XP, achievements with notifications, global
@@ -47,10 +48,14 @@ repository contains:
   settings, in-app notification center, AI history privacy, data export and
   account deletion, deployment documentation, security review, and expanded
   automated tests.
+- **Practice & Bot Play**: a central practice hub with eight Stockfish-powered
+  bots from 400 to 2800 Elo, side selection, takebacks, resign/rematch, move
+  history, captured material, PGN copy, and links to every focused drill.
 
 > Modules that are not implemented yet are labelled **Planned** or
 > **In development** in the navigation and on their pages. Nothing in the app
-> pretends to be finished before it is.
+> pretends to be finished before it is. All current product modules are
+> available; AI assistant features are opt-in and off by default.
 
 ## Milestone 01 scope
 
@@ -320,6 +325,36 @@ repository contains:
   backup notes, security headers, server-side validation on every settings and
   account action, rate-limited AI calls, and expanded unit/integration tests.
 
+## Practice & bot play
+
+- **Practice hub** (`/learn/practice`) — a bot roster rated from 400 to 2800
+  Elo, a White/Black/Random side selector, and a "Train a specific skill" grid
+  that links to puzzle training, Puzzle Rush, opening practice, middlegame
+  drills, endgame drills, checkmate practice, opening traps, and game analysis.
+- **Bot strength** — every bot maps an estimated Elo to Stockfish settings:
+  `Pawn Pip` (400), `Knight Nibbles` (700), and `Bishop Bea` (1000) search
+  shallowly and sometimes pick a random legal move; `Club Carl` (1300) through
+  `Engine Titan` (2800) use Stockfish's `UCI_LimitStrength`/`UCI_Elo` cap with
+  increasing depth and thinking time. Compact devices cap depth and search time
+  so bots stay responsive on phones. Estimated ratings are approximate.
+- **Bot game workspace** — full-bleed board using the user's board theme, piece
+  set, orientation, legal-move, highlight, sound, animation, and auto-queen
+  preferences; turn/status strip with a game clock; move history, captured
+  material and material count; take back the player's move and the bot's reply;
+  resign with the account's confirmation preference; rematch (sides swap),
+  restart, new opponent, and copy-PGN; an accessible result overlay on the
+  board. Bot games run entirely in the browser through the bundled Stockfish
+  worker and are casual: they do not change ratings, XP, or leaderboards.
+- **Engine support** — `EngineAnalyzeOptions` now accepts `limitStrength` and
+  `elo`; the UCI client applies `UCI_LimitStrength` and clamps `UCI_Elo` to the
+  engine's advertised range before each bot search and resets limiting for
+  regular analysis searches.
+- **AI defaults** — the AI assistant, floating assistant, and AI game-review
+  explanations are off by default: `AI_ASSISTANT_ENABLED` must be explicitly
+  `"true"`, `AiSettings.enabled` and `showFloatingAssistant` default to `false`
+  in the database and in `DEFAULT_AI_SETTINGS`, and every AI screen explains how
+  to opt in. Chess features never depend on AI.
+
 ## Tech stack
 
 | Area | Choice |
@@ -443,16 +478,18 @@ Open [http://localhost:3000](http://localhost:3000).
 | `DATABASE_URL` | Yes | PostgreSQL connection string. Validated at startup in `src/lib/env.ts`. |
 | `NEXT_PUBLIC_APP_URL` | No | Public base URL, used for metadata and secure-cookie detection. Falls back to the Vercel deployment URL on Vercel, otherwise `http://localhost:3000`. |
 | `SEED_DEMO_USER` | No | Development only. `"true"` makes `db:seed` create the demo account. |
-| `OPENCODE_API_KEY` | No | Server-only OpenCode Console API key (Bearer `oc_sk_…`). Leave empty to disable AI requests; chess features continue to work. |
+| `OPENCODE_API_KEY` | No | Server-only OpenCode Console API key (Bearer `oc_sk_…`). AI stays off unless `AI_ASSISTANT_ENABLED="true"` is also set; chess features continue to work. |
 | `OPENCODE_BASE_URL` | No | Server-only OpenCode inference base URL. Defaults to `https://opencode.ai/inference`; requests use `/openai/v1/chat/completions`. |
 | `OPENCODE_MODEL` | No | Model identifier. Defaults to `gpt-5.4-mini`. |
 | `OPENCODE_TIMEOUT_MS` | No | Server-side AI request timeout in milliseconds (default 30000, clamped 3000–120000). |
-| `AI_ASSISTANT_ENABLED` | No | Set to `"false"` to disable AI globally; the rest of Chesslyte stays available. |
+| `AI_ASSISTANT_ENABLED` | No | AI features are **off by default**. Set to `"true"` to enable the assistant, AI game review, and floating assistant globally (requires `OPENCODE_API_KEY`). |
 | `AI_RATE_LIMIT_PER_MINUTE` | No | Per-user AI request limit per minute (default 12). |
 | `AI_RATE_LIMIT_PER_DAY` | No | Per-user AI request limit per 24 hours (default 120). |
 
 Missing or malformed variables fail fast with a clear error message. AI
-credentials are read on the server only and are never sent to the browser.
+credentials are read on the server only and are never sent to the browser. AI
+assistant features are opt-in: they stay off for new accounts and globally until
+`AI_ASSISTANT_ENABLED="true"` is set and a user turns AI on in settings.
 
 ## Deploying to Vercel
 
@@ -537,7 +574,7 @@ Deployment notes:
 | Service | Required for | Credentials / configuration |
 | --- | --- | --- |
 | PostgreSQL database (local or hosted Neon) | Every authenticated feature and all progress, leaderboards, games, notifications, and settings persistence | `DATABASE_URL`. Hosted Neon is optional; any PostgreSQL 15+ instance works. Back up the database independently of the app. |
-| OpenCode Console API | AI assistant chat, grounded game-review explanations, and coach question answering | `OPENCODE_API_KEY` (server-only), optional `OPENCODE_BASE_URL` and `OPENCODE_MODEL`. If credentials are absent or the API is down, every non-AI feature remains available and AI screens explain that the assistant is not configured. |
+| OpenCode Console API | AI assistant chat, grounded game-review explanations, and coach question answering. AI is off by default and only enabled when `AI_ASSISTANT_ENABLED="true"` and a user turns AI on in settings. | `OPENCODE_API_KEY` (server-only), optional `OPENCODE_BASE_URL` and `OPENCODE_MODEL`. If credentials are absent, AI is disabled, or the API is down, every non-AI feature remains available and AI screens explain that the assistant is not configured. |
 | Deployment platform (e.g. Vercel) | HTTPS hosting and public URL metadata | `NEXT_PUBLIC_APP_URL` recommended for production. No other external service accounts are required. |
 
 Multiplayer networking runs through the application's own authenticated HTTP/SSE
@@ -611,11 +648,11 @@ its domain logic in later milestones:
 `leaderboards`, `settings`.
 
 `src/modules/registry.ts` is the single source of truth for module status and
-is consumed by navigation, the learning hub, and placeholder pages. The
-`chess`, `engine`, `analysis`, `openings`, `traps`, and `puzzles` modules
-contain working implementations and are marked **Available**; remaining
-product modules stay honestly marked **Planned**. The shared chess domain types (`Square`, `Piece`, `Move`,
-`BoardPosition`) remain the common vocabulary for future modules.
+is consumed by navigation and the learning hub. Every product module now has a
+working implementation and is marked **Available**; the practice module holds
+the bot roster, bot move selection, and bot game replay helpers. The shared
+chess domain types (`Square`, `Piece`, `Move`, `BoardPosition`) remain the
+common vocabulary across modules.
 
 Separation of concerns:
 
@@ -734,7 +771,7 @@ quick theme toggle.
 | `/learn/chess-styles/[slug]` | Available | Style detail: philosophy, plans, strengths/weaknesses, annotated examples, exercises, Stockfish comparisons |
 | `/learn/chess-styles/assessment` | Available | Optional style assessment using practical positions, saved as playing tendencies |
 | `/learn/chess-styles/profile` | Available | Personal style profile with tendency breakdown and weaker-area training links |
-| `/learn/practice` | Planned | Marked development page |
+| `/learn/practice` | Available | Practice hub: play Stockfish bots rated 400–2800 Elo, choose your side, take back moves, copy PGN, and jump to focused skill drills |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
 | `/puzzles` | Available | Puzzle dashboard: practice rating, progress, daily challenge, modes, custom session form, activity and rating charts |
 | `/puzzles/train` | Available | Puzzle trainer with rated/casual/daily/theme/custom/mistake/solved/recommended modes, forced replies, hints, solutions, and navigation |
@@ -864,8 +901,14 @@ Milestone 06–10 coverage:
 - `tests/ai-assistant.test.ts` — AI context sanitisation and task trimming,
   invalid FEN/Stockfish-claim response guards, OpenCode chat-completions request
   formatting, typed error/timeout/empty-response handling without secret
-  leakage, and genuine server-side Stockfish analysis (including native `fetch`
-  preservation)
+  leakage, AI-off-by-default configuration gating, and genuine server-side
+  Stockfish analysis (including native `fetch` preservation)
+- `tests/practice.test.ts` — bot roster coverage from 400 to 2800 Elo, engine
+  profile bounds, Elo-limited and compact search options, random/engine/fallback
+  bot move selection, SAN replay into position/status/material/check square, and
+  PGN generation with players and result
+- `tests/stockfish-client.test.ts` — strength-limiting options (`UCI_LimitStrength`
+  and clamped `UCI_Elo`) for bot searches and resetting them for normal analysis
 
 ## Chess engine
 
@@ -1085,5 +1128,6 @@ tracking, streaks, XP, achievements, leaderboards, profiles, and statistics
 charts, and Milestone 10 delivered account-persisted appearance and board
 customization, gameplay/training/privacy/notification settings, account export
 and deletion, notifications, and production-readiness hardening. The focused
-practice hub (`/learn/practice`) remains explicitly marked as planned in
-`src/modules/registry.ts`; everything else is available and database-backed.
+practice hub (`/learn/practice`) adds casual bot play from 400 to 2800 Elo plus
+links to every skill drill. All product modules are now available in
+`src/modules/registry.ts`, and the AI assistant is opt-in and off by default.

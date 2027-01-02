@@ -466,7 +466,7 @@ export function PreferencesForm({
         <ToggleRow
           name="aiEnabled"
           label="Enable AI assistant"
-          description="Turn off to hide the floating assistant and reject AI requests. Every chess feature keeps working."
+          description="AI features are off by default. Turn on to allow the assistant and game review explanations; every chess feature keeps working either way."
           defaultChecked={initialAi.enabled}
         />
         <Field id="explanationStyle" label="Preferred explanation level">

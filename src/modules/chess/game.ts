@@ -237,7 +237,7 @@ export function getCapturedMaterial(
   };
 }
 
-function recordFromChessJsMove(
+export function recordFromChessJsMove(
   move: ChessJsMove,
   index: number,
 ): GameMoveRecord {

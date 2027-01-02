@@ -84,7 +84,7 @@ export function AiSettingsForm({
           >
             {status.configured
               ? "AI requests are configured on the server. Chat, game review and coach explanations can call the provider."
-              : "The server has no OpenCode API credentials configured, or AI is disabled globally. The assistant and game review will explain this clearly while every chess feature continues to work. Set OPENCODE_API_KEY, OPENCODE_BASE_URL and OPENCODE_MODEL on the server."}
+              : "AI is off by default. To enable AI requests, set AI_ASSISTANT_ENABLED=\"true\" and provide OPENCODE_API_KEY on the server, then turn on AI assistance for your account below. The assistant and game review explain this while every chess feature continues to work."}
           </p>
         </CardContent>
       </Card>
@@ -93,8 +93,9 @@ export function AiSettingsForm({
         <CardHeader>
           <CardTitle className="text-base">Assistant preferences</CardTitle>
           <CardDescription>
-            You can turn AI off at any time. Chess lessons, puzzles, analysis and
-            multiplayer are unaffected.
+            AI features are off by default. Turn them on here when you want the
+            assistant, game review explanations, and floating button. Chess
+            lessons, puzzles, analysis and multiplayer are unaffected either way.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
