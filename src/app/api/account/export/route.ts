@@ -362,6 +362,18 @@ export async function GET() {
       createdAt: true,
     },
   });
+  const voiceUsageEvents = await prisma.voiceUsageEvent.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 5_000,
+    select: {
+      characterCount: true,
+      success: true,
+      cached: true,
+      errorCode: true,
+      createdAt: true,
+    },
+  });
 
   if (!account) {
     return NextResponse.json({ error: "Account not found" }, { status: 404 });
@@ -392,6 +404,7 @@ export async function GET() {
     streakHistory,
     aiConversations: conversations,
     aiUsageEvents,
+    voiceUsageEvents,
     notifications,
   };
 

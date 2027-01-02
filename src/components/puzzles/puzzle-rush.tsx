@@ -22,6 +22,8 @@ import {
 import { EmptyState } from "@/components/shared/empty-state";
 import { PuzzlePlay } from "@/components/puzzles/puzzle-play";
 import type { PuzzleOutcome } from "@/components/puzzles/use-puzzle-attempt";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceCoach } from "@/components/voice/voice-coach-provider";
 import {
   finishPuzzleSessionAction,
   getNextPuzzleAction,
@@ -79,6 +81,9 @@ export function PuzzleRush({
 }: PuzzleRushProps) {
   const isRush = variant === "rush";
   const maxLives = isRush ? RUSH_LIVES : SURVIVAL_LIVES;
+  const voice = useVoiceCoach();
+  const stopVoice = voice.stop;
+  useEffect(() => () => stopVoice(), [stopVoice]);
   const [phase, setPhase] = useState<"idle" | "starting" | "running" | "finished">(
     "idle",
   );
@@ -409,10 +414,13 @@ export function PuzzleRush({
     return (
       <FullBleedStatus scroll>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Trophy className="size-5 text-highlight" aria-hidden="true" />
-            {isRush ? "Puzzle Rush complete" : "Survival complete"}
-          </CardTitle>
+          <div className="flex items-start justify-between gap-3">
+            <CardTitle className="flex items-center gap-2">
+              <Trophy className="size-5 text-highlight" aria-hidden="true" />
+              {isRush ? "Puzzle Rush complete" : "Survival complete"}
+            </CardTitle>
+            <VoiceCoachControl context="solving" />
+          </div>
           <CardDescription>{finishReason || "Run complete."}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">

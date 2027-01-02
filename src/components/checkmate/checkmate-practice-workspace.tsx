@@ -30,8 +30,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
+import {
+  buildCheckmateExerciseIntroNarration,
+  buildCheckmateFeedbackNarration,
+} from "@/modules/voice-coach/narration";
 import {
   promotionToSymbol,
   type MoveInput,
@@ -302,6 +308,45 @@ function CheckmatePracticeRunner({
   const [hintsShown, setHintsShown] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const startedAtRef = useRef<number | null>(null);
+  const lastFeedbackRef = useRef<CheckmateAttemptFeedback | null>(null);
+  const previousHintsRef = useRef(0);
+
+  const exerciseIntro = useMemo(
+    () =>
+      buildCheckmateExerciseIntroNarration({
+        patternName: exercise.patternName,
+        type: exercise.type,
+        prompt: exercise.prompt,
+      }),
+    [exercise.patternName, exercise.prompt, exercise.type],
+  );
+  const voice = useVoiceNarration(exerciseIntro.text, {
+    key: `checkmate-exercise:${exercise.id}`,
+    context: exerciseIntro.context,
+  });
+  const speak = voice.speak;
+  const stopVoice = voice.stop;
+
+  useEffect(() => {
+    if (!feedback) {
+      lastFeedbackRef.current = null;
+      return;
+    }
+    if (lastFeedbackRef.current === feedback) return;
+    lastFeedbackRef.current = feedback;
+    const cue = buildCheckmateFeedbackNarration(feedback);
+    speak(cue.text, { context: cue.context });
+  }, [feedback, speak]);
+
+  useEffect(() => {
+    if (hintsShown > previousHintsRef.current) {
+      const hint = exercise.hints[hintsShown - 1];
+      if (hint) {
+        speak(`Hint: ${hint}`, { context: "solving" });
+      }
+    }
+    previousHintsRef.current = hintsShown;
+  }, [exercise.hints, hintsShown, speak]);
 
   useAiContextPublisher(`checkmate-exercise:${exercise.id}`, {
     lesson: {
@@ -334,6 +379,7 @@ function CheckmatePracticeRunner({
 
   const handleReset = useCallback(() => {
     if (submitting) return;
+    stopVoice();
     setFen(exercise.fen);
     setLastMove(null);
     setPriorMoves([]);
@@ -342,7 +388,7 @@ function CheckmatePracticeRunner({
     setSolved(false);
     setHintsShown(0);
     resetTimer();
-  }, [exercise.fen, resetTimer, submitting]);
+  }, [exercise.fen, resetTimer, stopVoice, submitting]);
 
   const handleMove = useCallback(
     (input: MoveInput): boolean => {
@@ -860,30 +906,36 @@ function CheckmatePracticeRunner({
         </div>
       }
       topBarActions={
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="h-8 rounded-xl px-2"
-          title={
-            isIdentify && !solved
-              ? "Back to Checkmate Academy"
-              : "Open pattern lesson"
-          }
-        >
-          <Link
-            href={
+        <>
+          <VoiceCoachControl
+            narrationText={exerciseIntro.text}
+            context={exerciseIntro.context}
+          />
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="h-8 rounded-xl px-2"
+            title={
               isIdentify && !solved
-                ? "/learn/checkmate-patterns"
-                : `/learn/checkmate-patterns/${exercise.patternSlug}`
+                ? "Back to Checkmate Academy"
+                : "Open pattern lesson"
             }
           >
-            <BookOpen className="size-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">
-              {isIdentify && !solved ? "Academy" : "Lesson"}
-            </span>
-          </Link>
-        </Button>
+            <Link
+              href={
+                isIdentify && !solved
+                  ? "/learn/checkmate-patterns"
+                  : `/learn/checkmate-patterns/${exercise.patternSlug}`
+              }
+            >
+              <BookOpen className="size-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">
+                {isIdentify && !solved ? "Academy" : "Lesson"}
+              </span>
+            </Link>
+          </Button>
+        </>
       }
       controls={{
         onReset: handleReset,

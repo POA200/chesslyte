@@ -45,12 +45,25 @@ export interface PuzzleOutcome {
   wrongAttempts?: number;
 }
 
+export type PuzzleNarrationEvent =
+  | { type: "correct-step" }
+  | { type: "solved"; explanation: string | null; solutionSan: string[] | null }
+  | { type: "incorrect-retry" }
+  | {
+      type: "incorrect-final";
+      explanation: string | null;
+      solutionSan: string[] | null;
+    }
+  | { type: "revealed"; explanation: string | null; solutionSan: string[] | null }
+  | { type: "hint"; san: string };
+
 export interface UsePuzzleAttemptOptions {
   puzzle: PuzzleClientPayload;
   mode: PuzzleAttemptMode;
   sessionId?: string | null;
   onFinished?: (outcome: PuzzleOutcome) => void;
   onCorrectStep?: () => void;
+  onNarrationEvent?: (event: PuzzleNarrationEvent) => void;
   /**
    * When true (default) incorrect moves snap back and the solver can try
    * again. Rush/Survival pass false so a wrong move ends that puzzle.
@@ -88,6 +101,7 @@ export function usePuzzleAttempt({
   sessionId = null,
   onFinished,
   onCorrectStep,
+  onNarrationEvent,
   allowRetry = true,
 }: UsePuzzleAttemptOptions) {
   const [initialHistory] = useState<MoveHistoryEntry[]>(() =>
@@ -130,11 +144,13 @@ export function usePuzzleAttempt({
   const startedAtRef = useRef<number>(0);
   const onFinishedRef = useRef(onFinished);
   const onCorrectStepRef = useRef(onCorrectStep);
+  const onNarrationEventRef = useRef(onNarrationEvent);
 
   useEffect(() => {
     onFinishedRef.current = onFinished;
     onCorrectStepRef.current = onCorrectStep;
-  }, [onCorrectStep, onFinished]);
+    onNarrationEventRef.current = onNarrationEvent;
+  }, [onCorrectStep, onFinished, onNarrationEvent]);
 
   useEffect(() => {
     attemptTokenRef.current = createToken();
@@ -223,6 +239,7 @@ export function usePuzzleAttempt({
                 kind: "error",
                 text: `Not the solution — ${data.userMove.san} is not the best move. Try again.`,
               });
+              onNarrationEventRef.current?.({ type: "incorrect-retry" });
               return;
             }
             busyRef.current = false;
@@ -242,6 +259,11 @@ export function usePuzzleAttempt({
             setFeedback({
               kind: "error",
               text: `Not the solution — ${data.userMove.san} does not solve the puzzle. Review the main line below.`,
+            });
+            onNarrationEventRef.current?.({
+              type: "incorrect-final",
+              explanation: nextSolution?.explanation ?? null,
+              solutionSan: nextSolution?.mainLineSan ?? null,
             });
             const nextOutcome: PuzzleOutcome = {
               status: "incorrect",
@@ -296,6 +318,11 @@ export function usePuzzleAttempt({
               kind: "success",
               text: "Puzzle solved! Review the solution and try the next one.",
             });
+            onNarrationEventRef.current?.({
+              type: "solved",
+              explanation: nextSolution?.explanation ?? null,
+              solutionSan: nextSolution?.mainLineSan ?? null,
+            });
             const nextOutcome: PuzzleOutcome = {
               status: "solved",
               puzzle,
@@ -342,6 +369,7 @@ export function usePuzzleAttempt({
                 setStatus("ready");
                 setFeedback({ kind: "success", text: "Correct move. Keep going." });
                 onCorrectStepRef.current?.();
+                onNarrationEventRef.current?.({ type: "correct-step" });
               }
             }, 420);
             return;
@@ -363,6 +391,7 @@ export function usePuzzleAttempt({
           setStatus("ready");
           setFeedback({ kind: "success", text: "Correct move. Keep going." });
           onCorrectStepRef.current?.();
+          onNarrationEventRef.current?.({ type: "correct-step" });
         })
         .catch((error) => {
           if (!mountedRef.current) return;
@@ -418,6 +447,7 @@ export function usePuzzleAttempt({
       kind: "info",
       text: `Hint: ${result.data.san} (${result.data.from} → ${result.data.to}). Hint use is recorded with the attempt.`,
     });
+    onNarrationEventRef.current?.({ type: "hint", san: result.data.san });
   }, [hint, puzzle.id, status]);
 
   const giveUp = useCallback(async () => {
@@ -463,6 +493,11 @@ export function usePuzzleAttempt({
     setFeedback({
       kind: "info",
       text: "Solution revealed. This attempt was recorded as not solved.",
+    });
+    onNarrationEventRef.current?.({
+      type: "revealed",
+      explanation: data.solution?.explanation ?? null,
+      solutionSan: data.solution?.mainLineSan ?? null,
     });
     const nextOutcome: PuzzleOutcome = {
       status: "revealed",

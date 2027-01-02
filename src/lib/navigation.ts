@@ -249,6 +249,7 @@ export const routeLabels: Record<string, string> = {
   "/settings/privacy": "Privacy",
   "/settings/notifications": "Notifications",
   "/settings/ai": "AI Settings",
+  "/settings/voice": "Voice Settings",
   "/progress": "Training Stats",
   "/play/friend/history": "Game History",
   "/play/friend/history/[id]": "Game Replay",

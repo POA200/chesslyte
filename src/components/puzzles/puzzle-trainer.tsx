@@ -23,6 +23,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PuzzlePlay } from "@/components/puzzles/puzzle-play";
 import { PuzzleCompletedView } from "@/components/puzzles/puzzle-completed-view";
 import type { PuzzleOutcome } from "@/components/puzzles/use-puzzle-attempt";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceCoach } from "@/components/voice/voice-coach-provider";
 import { getPuzzleCategory } from "@/modules/puzzles/categories";
 import {
   PUZZLE_DIFFICULTY_LABELS,
@@ -79,6 +81,9 @@ export function PuzzleTrainer({
   modeLinks = [],
 }: PuzzleTrainerProps) {
   const roundRef = useRef(0);
+  const voice = useVoiceCoach();
+  const stopVoice = voice.stop;
+  useEffect(() => () => stopVoice(), [stopVoice]);
   const [active, setActive] = useState<{
     puzzle: PuzzleClientPayload;
     round: number;
@@ -395,6 +400,7 @@ export function PuzzleTrainer({
             {notice}
           </span>
         ) : null}
+        <VoiceCoachControl context="solving" />
       </div>
     );
     return (

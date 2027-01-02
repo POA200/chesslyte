@@ -9,6 +9,10 @@ import { DEFAULT_PREFERENCES, getPreferences } from "@/server/db/queries/setting
 import { getNotificationCenter } from "@/server/notifications/queries";
 import { UserPreferencesProvider } from "@/components/providers/user-preferences-provider";
 import { ThemeAccountSync } from "@/components/providers/theme-account-sync";
+import { VoiceCoachProvider } from "@/components/voice/voice-coach-provider";
+import { DEFAULT_VOICE_SETTINGS } from "@/modules/voice-coach/types";
+import { getPublicVoiceConfig, getVoiceConfig } from "@/server/voice/config";
+import { getVoiceSettingsForUser } from "@/server/voice/settings";
 
 export default async function AppLayout({
   children,
@@ -26,10 +30,12 @@ export default async function AppLayout({
   if (!aiConfig.globallyEnabled) {
     aiConfig = { ...aiConfig, configured: false, config: null };
   }
-  const [preferencesResult, notificationResult] = await Promise.allSettled([
-    getPreferences(user.id),
-    getNotificationCenter(user.id),
-  ]);
+  const [preferencesResult, notificationResult, voiceSettingsResult] =
+    await Promise.allSettled([
+      getPreferences(user.id),
+      getNotificationCenter(user.id),
+      getVoiceSettingsForUser(user.id),
+    ]);
   const preferences =
     preferencesResult.status === "fulfilled"
       ? preferencesResult.value
@@ -38,6 +44,11 @@ export default async function AppLayout({
     notificationResult.status === "fulfilled"
       ? notificationResult.value
       : { unreadCount: 0, items: [] };
+  const voiceSettings =
+    voiceSettingsResult.status === "fulfilled"
+      ? voiceSettingsResult.value
+      : DEFAULT_VOICE_SETTINGS;
+  const voiceConfig = getPublicVoiceConfig(getVoiceConfig());
 
   return (
     <UserPreferencesProvider
@@ -59,27 +70,29 @@ export default async function AppLayout({
         defaultEngineStrength: preferences.defaultEngineStrength,
       }}
     >
-      <ThemeAccountSync theme={preferences.theme} />
-      <div className="min-h-dvh bg-background">
-        <AppSidebar />
-        <div className="flex min-h-dvh flex-col lg:pl-[17rem]">
-          <AppHeader user={user} notifications={notificationCenter} />
-          <main
-            id="main-content"
-            tabIndex={-1}
-            className="flex-1 focus:outline-none"
-          >
-            <div className="app-main-inner mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-              {children}
-            </div>
-          </main>
+      <VoiceCoachProvider initialSettings={voiceSettings} config={voiceConfig}>
+        <ThemeAccountSync theme={preferences.theme} />
+        <div className="min-h-dvh bg-background">
+          <AppSidebar />
+          <div className="flex min-h-dvh flex-col lg:pl-[17rem]">
+            <AppHeader user={user} notifications={notificationCenter} />
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 focus:outline-none"
+            >
+              <div className="app-main-inner mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                {children}
+              </div>
+            </main>
+          </div>
+          <FloatingAiAssistant
+            configured={aiConfig.configured}
+            model={aiConfig.configured ? aiConfig.model : null}
+            settings={aiSettings}
+          />
         </div>
-        <FloatingAiAssistant
-          configured={aiConfig.configured}
-          model={aiConfig.configured ? aiConfig.model : null}
-          settings={aiSettings}
-        />
-      </div>
+      </VoiceCoachProvider>
     </UserPreferencesProvider>
   );
 }

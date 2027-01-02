@@ -21,6 +21,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EnginePanel } from "@/components/analysis/engine-panel";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
 import {
   BOARD_THEMES,
   boardThemeNameFromSetting,
@@ -58,6 +60,10 @@ import {
   completeAcademyEngineDrillAction,
   recordAcademyFailureAction,
 } from "@/server/actions/academy";
+import {
+  buildAcademyExerciseIntroNarration,
+  buildEngineDrillFeedbackNarration,
+} from "@/modules/voice-coach/narration";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_LIVE_ANALYSIS = {
@@ -178,6 +184,43 @@ export function PlayVsEngine({
     token: string;
     timeSeconds: number;
   } | null>(null);
+  const lastResultKeyRef = useRef<string | null>(null);
+  const previousHintsRef = useRef(0);
+
+  const exerciseIntro = useMemo(
+    () => buildAcademyExerciseIntroNarration(exercise),
+    [exercise],
+  );
+  const voice = useVoiceNarration(exerciseIntro.text, {
+    key: `academy-drill:${lessonId}:${exercise.fen}:${attemptKey}`,
+    context: exerciseIntro.context,
+  });
+  const speak = voice.speak;
+  const stopVoice = voice.stop;
+
+  useEffect(() => {
+    if (!result) {
+      lastResultKeyRef.current = null;
+      return;
+    }
+    const key = `${result.kind}:${result.reason}`;
+    if (lastResultKeyRef.current === key) return;
+    lastResultKeyRef.current = key;
+    const cue = buildEngineDrillFeedbackNarration({
+      kind: result.kind,
+      reason: result.reason,
+      explanation: exercise.explanation,
+    });
+    speak(cue.text, { context: cue.context });
+  }, [exercise.explanation, result, speak]);
+
+  useEffect(() => {
+    if (hintsShown > previousHintsRef.current) {
+      const hint = exercise.hints[hintsShown - 1];
+      if (hint) speak(`Hint: ${hint}`, { context: "solving" });
+    }
+    previousHintsRef.current = hintsShown;
+  }, [exercise.hints, hintsShown, speak]);
 
   const stockfish = useStockfish({ autoInit: true });
   const analyze = stockfish.analyze;
@@ -614,6 +657,7 @@ export function PlayVsEngine({
 
   const handleReset = () => {
     const current = exerciseRef.current;
+    stopVoice();
     startedAtRef.current = Date.now();
     setElapsed(0);
     setFen(current.fen);
@@ -976,12 +1020,18 @@ export function PlayVsEngine({
         </div>
       }
       topBarActions={
-        <Button asChild size="sm" variant="outline" className="h-9 rounded-xl">
-          <Link href={`/learn/endgames/${lessonSlug}`}>
-            <span className="hidden sm:inline">Lesson</span>
-            <ArrowRight className="size-3.5 sm:hidden" aria-hidden="true" />
-          </Link>
-        </Button>
+        <>
+          <VoiceCoachControl
+            narrationText={exerciseIntro.text}
+            context={exerciseIntro.context}
+          />
+          <Button asChild size="sm" variant="outline" className="h-9 rounded-xl">
+            <Link href={`/learn/endgames/${lessonSlug}`}>
+              <span className="hidden sm:inline">Lesson</span>
+              <ArrowRight className="size-3.5 sm:hidden" aria-hidden="true" />
+            </Link>
+          </Button>
+        </>
       }
       controls={{
         onReset: handleReset,

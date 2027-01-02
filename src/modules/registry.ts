@@ -16,6 +16,7 @@ import { progressModule } from "./progress";
 import { puzzlesModule } from "./puzzles";
 import { settingsModule } from "./settings";
 import { trapsModule } from "./traps";
+import { voiceCoachModule } from "./voice-coach/module";
 
 /**
  * Single source of truth for the Chesslyte product modules and their honest
@@ -41,6 +42,7 @@ export const moduleRegistry = {
   progress: progressModule,
   leaderboards: leaderboardsModule,
   settings: settingsModule,
+  voiceCoach: voiceCoachModule,
 } as const;
 
 export type ModuleKey = keyof typeof moduleRegistry;

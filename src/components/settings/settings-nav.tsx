@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ const sections = [
   { href: "/settings/privacy", label: "Privacy", icon: ShieldCheck },
   { href: "/settings/notifications", label: "Notifications", icon: Bell },
   { href: "/settings/ai", label: "AI", icon: Sparkles },
+  { href: "/settings/voice", label: "Voice", icon: Volume2 },
 ];
 
 export function SettingsNav() {

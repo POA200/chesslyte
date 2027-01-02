@@ -19,6 +19,9 @@ import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
 import { useMovePlayback } from "@/hooks/use-move-playback";
 import { useWorkspaceEvaluation } from "@/hooks/use-workspace-evaluation";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
+import { buildLearningNarration } from "@/modules/voice-coach/narration";
 import {
   advanceAutomaticStep,
   canInteractWithBoard,
@@ -150,6 +153,7 @@ export function LearningSessionEngine({
       ? createInitialLearningState(definition, startingMode, initialOptions)
       : null,
   );
+  const [narrationNonce, setNarrationNonce] = useState(0);
   const interactedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
   const onProgressSavedRef = useRef(onProgressSaved);
@@ -224,9 +228,38 @@ export function LearningSessionEngine({
     enabled: enableEvaluation,
   });
 
+  const currentStep = state ? currentLearningStep(state) : null;
+  const learningNarration = useMemo(
+    () =>
+      state
+        ? buildLearningNarration({ definition, state, step: currentStep })
+        : null,
+    [currentStep, definition, state],
+  );
+  const narrationKey = learningNarration && state
+    ? [
+        definition.lessonKey,
+        state.mode,
+        state.stepIndex,
+        state.completed ? "complete" : "active",
+        state.feedback?.kind ?? "",
+        state.feedback?.text ?? "",
+        state.hintVisible ? "hint" : "",
+        narrationNonce,
+      ].join(":")
+    : undefined;
+  const voiceNarration = useVoiceNarration(learningNarration?.text ?? null, {
+    key: narrationKey,
+    context: learningNarration?.context ?? "study",
+  });
+  const holdAutoAdvance = voiceNarration.isSpeaking;
+  const stopVoice = voiceNarration.stop;
+
   // Advance opponent moves / read steps automatically in practice & mastery.
+  // Narration holds the step briefly so explanations are never cut off.
   useEffect(() => {
     if (!state || state.mode === "training" || state.completed) return;
+    if (holdAutoAdvance) return;
     const step = currentLearningStep(state);
     if (!step || !isAutomaticStep(step, state.definition)) return;
     const timer = setTimeout(() => {
@@ -237,7 +270,7 @@ export function LearningSessionEngine({
       });
     }, 420);
     return () => clearTimeout(timer);
-  }, [state]);
+  }, [holdAutoAdvance, state]);
 
   const progressHydrated = !persist || initialProgress !== undefined || !loadingProgress;
 
@@ -293,13 +326,20 @@ export function LearningSessionEngine({
       [],
     ),
     disabled: !trainingMode || !state,
+    hold: holdAutoAdvance,
     resetKey: `${definition.lessonKey}:${state?.mode ?? "none"}`,
   });
+
+  const bumpNarration = useCallback(() => {
+    setNarrationNonce((value) => value + 1);
+  }, []);
 
   const handleModeChange = useCallback(
     (nextMode: LearningMode) => {
       interactedRef.current = true;
+      stopVoice();
       setMode(nextMode);
+      bumpNarration();
       setState((previous) => {
         if (previous) return switchLearningMode(previous, nextMode);
         return createInitialLearningState(
@@ -309,7 +349,7 @@ export function LearningSessionEngine({
         );
       });
     },
-    [definition, rows],
+    [bumpNarration, definition, rows, stopVoice],
   );
 
   const handleBoardMove = useCallback(
@@ -319,49 +359,58 @@ export function LearningSessionEngine({
       const result = submitLearningMove(state, input);
       if (result.outcome === "ignored") return false;
       interactedRef.current = true;
+      stopVoice();
+      bumpNarration();
       setState(result.state);
       if (result.outcome === "reset") {
         toast.error("Incorrect move — mastery sequence restarted.");
       }
       return true;
     },
-    [state],
+    [bumpNarration, state, stopVoice],
   );
 
   const handleHint = useCallback(() => {
     if (!state) return;
     interactedRef.current = true;
+    stopVoice();
+    bumpNarration();
     const result = requestLearningHint(state);
     setState(result.state);
     if (result.shown) {
       toast.info(result.message, { duration: 2000 });
     }
-  }, [state]);
+  }, [bumpNarration, state, stopVoice]);
 
   const handleRestart = useCallback(() => {
     if (!state) return;
     interactedRef.current = true;
     playback.pause();
+    stopVoice();
+    bumpNarration();
     setState(restartLearningMode(state));
-  }, [playback, state]);
+  }, [bumpNarration, playback, state, stopVoice]);
 
   const handleTrainingPrevious = useCallback(() => {
     if (!state || state.mode !== "training") return;
     interactedRef.current = true;
     playback.pause();
+    stopVoice();
+    bumpNarration();
     setState((previous) =>
       previous ? previousTrainingStep(previous) : previous,
     );
-  }, [playback, state]);
+  }, [bumpNarration, playback, state, stopVoice]);
 
   const handleTrainingNext = useCallback(() => {
     if (!state || state.mode !== "training") return;
     interactedRef.current = true;
     playback.pause();
+    stopVoice();
+    bumpNarration();
     setState((previous) => (previous ? nextTrainingStep(previous) : previous));
-  }, [playback, state]);
+  }, [bumpNarration, playback, state, stopVoice]);
 
-  const currentStep = state ? currentLearningStep(state) : null;
   const openingMeta = definition.metadata?.opening;
   const openingName = Array.isArray(openingMeta) ? openingMeta[0] : openingMeta;
   const aiContext = useMemo(() => {
@@ -694,7 +743,15 @@ export function LearningSessionEngine({
       evaluation={evaluation}
       instruction={instruction}
       topBar={topBar}
-      topBarActions={headerActions}
+      topBarActions={
+        <>
+          <VoiceCoachControl
+            narrationText={learningNarration?.text ?? null}
+            context={learningNarration?.context ?? "study"}
+          />
+          {headerActions}
+        </>
+      }
       controls={controls}
       sidePanel={progressPanel}
       sidePanelTitle={

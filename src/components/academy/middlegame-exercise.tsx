@@ -21,6 +21,8 @@ import { Button } from "@/components/ui/button";
 import { EnginePanel } from "@/components/analysis/engine-panel";
 import { MasteryDots } from "@/components/academy/mastery-dots";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { usePositionAnalysis } from "@/hooks/use-position-analysis";
 import { useStockfish } from "@/hooks/use-stockfish";
@@ -45,6 +47,10 @@ import { academyAccuracy, masteryLabel } from "@/modules/academy/progress";
 import { toWhitePerspective } from "@/modules/engine/evaluation";
 import type { EngineScore } from "@/modules/engine/types";
 import { submitAcademyBestMoveAction } from "@/server/actions/academy";
+import {
+  buildAcademyBestMoveFeedbackNarration,
+  buildAcademyExerciseIntroNarration,
+} from "@/modules/voice-coach/narration";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_ANALYSIS = { depth: 12, movetimeMs: 800, multiPV: 3, skillLevel: 20 };
@@ -104,6 +110,8 @@ export function MiddlegameExercise({
   const [elapsed, setElapsed] = useState(0);
   const [attemptKey, setAttemptKey] = useState(0);
   const startedAtRef = useRef<number | null>(null);
+  const lastFeedbackRef = useRef<AcademyBestMoveFeedback | null>(null);
+  const previousHintsRef = useRef(0);
   const [analysisSettings] = useState<typeof DESKTOP_ANALYSIS>(() => {
     if (typeof window === "undefined") return DESKTOP_ANALYSIS;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -115,6 +123,36 @@ export function MiddlegameExercise({
     line: 1,
     fen: exercise.fen,
   });
+
+  const exerciseIntro = useMemo(
+    () => buildAcademyExerciseIntroNarration(exercise),
+    [exercise],
+  );
+  const voice = useVoiceNarration(exerciseIntro.text, {
+    key: `academy-exercise:${lessonId}:${exercise.fen}:${attemptKey}`,
+    context: exerciseIntro.context,
+  });
+  const speak = voice.speak;
+  const stopVoice = voice.stop;
+
+  useEffect(() => {
+    if (!feedback) {
+      lastFeedbackRef.current = null;
+      return;
+    }
+    if (lastFeedbackRef.current === feedback) return;
+    lastFeedbackRef.current = feedback;
+    const cue = buildAcademyBestMoveFeedbackNarration(feedback);
+    speak(cue.text, { context: cue.context });
+  }, [feedback, speak]);
+
+  useEffect(() => {
+    if (hintsShown > previousHintsRef.current) {
+      const hint = exercise.hints[hintsShown - 1];
+      if (hint) speak(`Hint: ${hint}`, { context: "solving" });
+    }
+    previousHintsRef.current = hintsShown;
+  }, [exercise.hints, hintsShown, speak]);
 
   const orientationState = useBoardOrientation(
     sideToMoveFromFen(exercise.fen),
@@ -285,6 +323,7 @@ export function MiddlegameExercise({
   );
 
   const handleReset = () => {
+    stopVoice();
     startedAtRef.current = Date.now();
     setElapsed(0);
     setFen(exercise.fen);
@@ -672,12 +711,18 @@ export function MiddlegameExercise({
         </div>
       }
       topBarActions={
-        <Button asChild size="sm" variant="outline" className="h-9 rounded-xl">
-          <Link href={`/learn/middlegame/${lessonSlug}`}>
-            <span className="hidden sm:inline">Lesson</span>
-            <ArrowRight className="size-3.5 sm:hidden" aria-hidden="true" />
-          </Link>
-        </Button>
+        <>
+          <VoiceCoachControl
+            narrationText={exerciseIntro.text}
+            context={exerciseIntro.context}
+          />
+          <Button asChild size="sm" variant="outline" className="h-9 rounded-xl">
+            <Link href={`/learn/middlegame/${lessonSlug}`}>
+              <span className="hidden sm:inline">Lesson</span>
+              <ArrowRight className="size-3.5 sm:hidden" aria-hidden="true" />
+            </Link>
+          </Button>
+        </>
       }
       controls={{
         onReset: handleReset,

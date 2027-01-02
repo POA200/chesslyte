@@ -26,8 +26,15 @@ import { UniversalChessWorkspace } from "@/components/chess/universal-chess-work
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import {
   usePuzzleAttempt,
+  type PuzzleNarrationEvent,
   type PuzzleOutcome,
 } from "@/components/puzzles/use-puzzle-attempt";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
+import {
+  buildPuzzleFeedbackNarration,
+  buildPuzzleIntroNarration,
+} from "@/modules/voice-coach/narration";
 import {
   PUZZLE_DIFFICULTY_LABELS,
   PUZZLE_SIDE_LABELS,
@@ -116,6 +123,79 @@ export function PuzzlePlay({
   const orientationState = useBoardOrientation(
     puzzle.sideToMove === "BLACK" ? "black" : "white",
   );
+  const timedMode = mode === "rush" || mode === "survival";
+  const conciseVoice = timedMode || compactResult;
+  const puzzleIntro = useMemo(
+    () =>
+      buildPuzzleIntroNarration({
+        objective: puzzle.objective,
+        sideToMove: puzzle.sideToMove,
+        setupMove: puzzle.setupMove,
+        timed: timedMode,
+      }),
+    [puzzle.objective, puzzle.sideToMove, puzzle.setupMove, timedMode],
+  );
+  // Puzzles unmount PuzzlePlay as soon as the outcome is recorded; keep the
+  // spoken feedback playing on the completed view, and let the parent puzzle
+  // screens stop narration when they unmount.
+  const voice = useVoiceNarration(puzzleIntro.text, {
+    key: `puzzle:${puzzle.id}:${puzzleIntro.text}`,
+    context: puzzleIntro.context,
+    keepOnUnmount: true,
+  });
+  const speak = voice.speak;
+  const handleNarrationEvent = useCallback(
+    (event: PuzzleNarrationEvent) => {
+      let cue: ReturnType<typeof buildPuzzleFeedbackNarration>;
+      switch (event.type) {
+        case "correct-step":
+          cue = buildPuzzleFeedbackNarration({
+            event: "correct-step",
+            concise: conciseVoice,
+          });
+          break;
+        case "solved":
+          cue = buildPuzzleFeedbackNarration({
+            event: "solved",
+            explanation: event.explanation,
+            solutionSan: event.solutionSan ?? undefined,
+            concise: conciseVoice,
+          });
+          break;
+        case "incorrect-retry":
+          cue = buildPuzzleFeedbackNarration({
+            event: "incorrect-retry",
+            concise: conciseVoice,
+          });
+          break;
+        case "incorrect-final":
+          cue = buildPuzzleFeedbackNarration({
+            event: "incorrect-final",
+            explanation: event.explanation,
+            solutionSan: event.solutionSan ?? undefined,
+            concise: conciseVoice,
+          });
+          break;
+        case "revealed":
+          cue = buildPuzzleFeedbackNarration({
+            event: "revealed",
+            explanation: event.explanation,
+            solutionSan: event.solutionSan ?? undefined,
+            concise: conciseVoice,
+          });
+          break;
+        case "hint":
+          cue = buildPuzzleFeedbackNarration({
+            event: "hint",
+            hintSan: event.san,
+          });
+          break;
+      }
+      speak(cue.text, { context: cue.context });
+    },
+    [conciseVoice, speak],
+  );
+
   const {
     fen,
     lastMove,
@@ -137,6 +217,7 @@ export function PuzzlePlay({
     sessionId,
     onFinished,
     onCorrectStep,
+    onNarrationEvent: handleNarrationEvent,
     allowRetry: retryOnIncorrect,
   });
 
@@ -605,6 +686,12 @@ export function PuzzlePlay({
           </p>
           {headerSlot}
         </div>
+      }
+      topBarActions={
+        <VoiceCoachControl
+          narrationText={puzzleIntro.text}
+          context={puzzleIntro.context}
+        />
       }
       controls={{
         onReset: onRestart ? handleRestart : undefined,

@@ -48,6 +48,11 @@ repository contains:
   settings, in-app notification center, AI history privacy, data export and
   account deletion, deployment documentation, security review, and expanded
   automated tests.
+- **Milestone 11 — Chesslyte Voice Coach & Audio Learning System**: one shared
+  narrator for openings, puzzles, middlegame/endgame/checkmate lessons, chess
+  styles, and game analysis, backed by a dedicated AI text-to-speech provider
+  with cached audio, chess-aware notation pronunciation, context-aware guidance,
+  and graceful browser speech fallback.
 - **Practice & Bot Play**: a central practice hub with eight Stockfish-powered
   bots from 400 to 2800 Elo, side selection, takebacks, resign/rematch, move
   history, captured material, PGN copy, and links to every focused drill.
@@ -325,6 +330,46 @@ repository contains:
   backup notes, security headers, server-side validation on every settings and
   account action, rate-limited AI calls, and expanded unit/integration tests.
 
+## Milestone 11 scope
+
+- **One shared Voice Coach system** — `src/modules/voice-coach/` holds the
+  narration types, chess notation pronunciation, and context-aware narration
+  builders; `VoiceCoachProvider` in `src/components/voice/` is the single
+  client runtime mounted once in the authenticated shell. Every learning module
+  uses the same narration pipeline instead of separate audio implementations.
+- **Dedicated AI text-to-speech (Option B)** — narration is synthesised by an
+  OpenAI-compatible `/audio/speech` provider (OpenCode Console by default,
+  configurable through `VOICE_TTS_BASE_URL`/`VOICE_TTS_MODEL`/`VOICE_TTS_VOICE`),
+  with a consistent Chesslyte coach voice, delivery instructions, audio
+  caching, per-user rate limits, daily character limits, and usage tracking.
+  If the provider is not configured or rejects a request, Chesslyte falls back
+  to the browser's `SpeechSynthesis` API so narration stays available.
+- **Chess-aware speech** — SAN moves are spoken naturally (`Nf3` → “Knight to
+  F3”, `exd5` → “E pawn takes D5”, `O-O` → “Castle kingside”, `Qg7#` → “Queen
+  to G7, checkmate”), while board squares mentioned in prose stay coordinates.
+- **Context-aware Narration Manager** — each cue is tagged with a context:
+  *Studying* (Training explains the demonstrated move), *Practising* (Practice
+  guides without revealing the expected move), *Solving* (Mastery, puzzles, and
+  exercises read instructions and feedback without giving away the solution),
+  and *Reviewing* (game review explains blunders, missed opportunities, and best
+  moves).
+- **Modal behaviours** — Next stops the previous narration and reads the new
+  step; Previous narrates that step again; muting stops speech immediately;
+  puzzles read instructions before the first move and give brief spoken
+  feedback; rapid navigation interrupts older speech; Mastery mode never speaks
+  move notation, annotations, titles, or hints before completion; auto-play
+  waits for narration to finish; and nothing autoplays while the global voice
+  preference is disabled.
+- **Audio controls** — a compact control near lesson titles/instruction panels
+  provides mute/unmute, play/pause, replay, playback speed (0.75×–1.5×), and
+  coach voice selection when the provider exposes voices, linking to the
+  dedicated `/settings/voice` page. Preferences persist per account
+  (`UserSettings.voiceEnabled`, `voiceId`, `voiceSpeed`) and are off by default.
+- **Audio cache and usage** — `VoiceAudioClip` stores content-addressed clips
+  (model + voice + format + instructions + text) so repeated lesson narration
+  never pays twice; `VoiceUsageEvent` records provider synthesis attempts for
+  rate limiting and diagnostics; account export includes voice usage history.
+
 ## Practice & bot play
 
 - **Practice hub** (`/learn/practice`) — a bot roster rated from 400 to 2800
@@ -382,6 +427,7 @@ repository contains:
 | Chess rules | `chess.js` 1.4 |
 | Chessboard | `react-chessboard` 5 (Drag & Drop Kit, touch + pointer support) |
 | Engine | Stockfish 19 Lite WASM (`stockfish.js` v19.0.2), UCI over a dedicated Web Worker, bundled under `public/engine/` |
+| Voice Coach | Dedicated OpenAI-compatible AI speech endpoint (OpenCode Console by default) with database-backed audio cache and browser `SpeechSynthesis` fallback |
 | Tests | Vitest |
 | Lint | ESLint 10 + `eslint-config-next` |
 
@@ -496,11 +542,35 @@ Open [http://localhost:3000](http://localhost:3000).
 | `AI_ASSISTANT_ENABLED` | No | AI features are **off by default**. Set to `"true"` to enable the assistant, AI game review, and floating assistant globally (requires `OPENCODE_API_KEY`). |
 | `AI_RATE_LIMIT_PER_MINUTE` | No | Per-user AI request limit per minute (default 12). |
 | `AI_RATE_LIMIT_PER_DAY` | No | Per-user AI request limit per 24 hours (default 120). |
+| `VOICE_TTS_ENABLED` | No | Global Voice Coach switch (default `"true"`). Set to `"false"` to disable AI speech on the server; browser fallback can still narrate if enabled. |
+| `VOICE_TTS_API_KEY` | No | Server-only API key for the dedicated speech endpoint. Defaults to `OPENCODE_API_KEY`. Without a key, Voice Coach uses the browser speech fallback. |
+| `VOICE_TTS_BASE_URL` | No | OpenAI-compatible base URL. Defaults to `OPENCODE_BASE_URL` (`https://opencode.ai/inference`); the endpoint used is `/openai/v1/audio/speech` (or `/audio/speech` when the base already ends in `/v1`). |
+| `VOICE_TTS_MODEL` | No | Speech model ID (default `grok-voice-tts-1.0`; other documented OpenCode speech models include `kokoro-82m`, `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`, `voxtral-tts-3`, `sonic-3`). The workspace must have model access enabled. |
+| `VOICE_TTS_VOICE` | No | Default provider voice ID (default `eve` for `grok-voice-tts-1.0`; `af_heart` for `kokoro-82m`, `Kore` for Gemini TTS, etc.). |
+| `VOICE_TTS_VOICES` | No | Optional JSON array (or `id:Label:Description,id:Label` list) overriding the built-in voice presets shown in settings. |
+| `VOICE_TTS_FORMAT` | No | Audio format: `mp3` (default), `wav`, `opus`, `aac`, or `flac`. Must be supported by the chosen model. |
+| `VOICE_TTS_INSTRUCTIONS` | No | Delivery guidance sent with each synthesis request (ignored by providers that do not support it). Defaults to a calm Chesslyte coach persona. |
+| `VOICE_TTS_PROVIDER_LABEL` | No | Display name for the speech provider in settings (defaults to `OpenCode Speech` for opencode.ai and `AI speech` otherwise). |
+| `VOICE_TTS_TIMEOUT_MS` | No | Server-side speech request timeout in milliseconds (default 20000, clamped 3000–60000). |
+| `VOICE_BROWSER_FALLBACK` | No | When `"true"` (default), use the browser `SpeechSynthesis` API if the AI provider is unavailable or rejects a request. Set to `"false"` to require AI speech only. |
+| `VOICE_MAX_CHARS` | No | Maximum narration characters per synthesised clip (default 900, clamped 200–2000). Longer text is trimmed at a sentence boundary. |
+| `VOICE_RATE_LIMIT_PER_MINUTE` | No | Per-user AI speech synthesis requests per minute (default 60; cache hits are free and not counted). |
+| `VOICE_RATE_LIMIT_PER_DAY` | No | Per-user AI speech synthesis requests per 24 hours (default 600). |
+| `VOICE_DAILY_CHAR_LIMIT` | No | Per-user daily character budget for provider synthesis (default 60000). |
+| `VOICE_TTS_CACHE_MAX_CLIPS` | No | Maximum cached `VoiceAudioClip` rows retained; the least recently used clips are pruned after new synthesis (default 1000). |
 
 Missing or malformed variables fail fast with a clear error message. AI
 credentials are read on the server only and are never sent to the browser. AI
 assistant features are opt-in: they stay off for new accounts and globally until
-`AI_ASSISTANT_ENABLED="true"` is set and a user turns AI on in settings.
+`AI_ASSISTANT_ENABLED="true"` is set and a user turns AI on in settings. Voice
+Coach narration is also off per user by default and is turned on from
+`/settings/voice`; the AI speech provider defaults to the OpenCode Console
+speech endpoint using `OPENCODE_API_KEY`, and falls back to the browser's
+`SpeechSynthesis` API when the provider is not configured or rejects a request.
+Speech models on OpenCode Console are pay-as-you-go and must be enabled for the
+workspace (see Console rules); configure `VOICE_TTS_MODEL`,
+`VOICE_TTS_VOICE`, and `VOICE_TTS_BASE_URL` to use another speech model or
+OpenAI-compatible endpoint.
 
 ## Deploying to Vercel
 
@@ -576,6 +646,14 @@ Deployment notes:
   script synchronizes the active achievement catalog (including updated
   descriptions and deactivation of retired achievements); existing deployments
   can also re-run `npm run db:seed` or `npm run content:import` safely.
+- **Milestone 11 schema and voice provider:** `npm run db:deploy` also applies
+  the Voice Coach migration, which adds `UserSettings.voiceEnabled`,
+  `voiceId`, and `voiceSpeed` plus the `VoiceAudioClip` cache and
+  `VoiceUsageEvent` tables. Cached clips are stored in PostgreSQL and pruned to
+  `VOICE_TTS_CACHE_MAX_CLIPS`; no audio files are written to local disk, so the
+  cache works on serverless platforms. Add `VOICE_TTS_*` variables to Vercel
+  only if you want to override the defaults; without them the browser speech
+  fallback keeps the Voice Coach usable.
 - **Production build check:** run `npm run typecheck`, `npm run lint`, `npm test`
   and `npm run build` before deploying. `npm run start` serves the production
   build locally for smoke testing.
@@ -586,6 +664,7 @@ Deployment notes:
 | --- | --- | --- |
 | PostgreSQL database (local or hosted Neon) | Every authenticated feature and all progress, leaderboards, games, notifications, and settings persistence | `DATABASE_URL`. Hosted Neon is optional; any PostgreSQL 15+ instance works. Back up the database independently of the app. |
 | OpenCode Console API | AI assistant chat, grounded game-review explanations, and coach question answering. AI is off by default and only enabled when `AI_ASSISTANT_ENABLED="true"` and a user turns AI on in settings. | `OPENCODE_API_KEY` (server-only), optional `OPENCODE_BASE_URL` and `OPENCODE_MODEL`. If credentials are absent, AI is disabled, or the API is down, every non-AI feature remains available and AI screens explain that the assistant is not configured. |
+| AI speech provider (OpenCode Console speech models or any OpenAI-compatible TTS endpoint) | Voice Coach narration: natural coach speech for lessons, puzzles, drills, and game analysis. Voice narration is off per user by default. Without credentials or speech model access, Chesslyte falls back to the browser's built-in speech synthesis. | `VOICE_TTS_API_KEY` (defaults to `OPENCODE_API_KEY`), optional `VOICE_TTS_BASE_URL`, `VOICE_TTS_MODEL`, `VOICE_TTS_VOICE`. Speech models on OpenCode Console are pay-as-you-go; enable the chosen speech model in the workspace Console rules. |
 | Deployment platform (e.g. Vercel) | HTTPS hosting and public URL metadata | `NEXT_PUBLIC_APP_URL` recommended for production. No other external service accounts are required. |
 
 Multiplayer networking runs through the application's own authenticated HTTP/SSE
@@ -628,6 +707,8 @@ src/
     traps/             Trap library, trap detail, Learn/Practice/Defense trainer
     puzzles/           Puzzle dashboard, trainer, Rush/Survival, theme explorer,
                        mistake review, history, rating graph, custom session form
+    voice/             Shared Voice Coach provider, narration hook, audio
+                       controls, and voice settings form
     providers/         Theme and React Query providers
   data/                Static seed/reference data
   hooks/               Reusable client hooks
@@ -639,6 +720,8 @@ src/
     content/           Content and puzzle loading/import pipelines
     db/                Prisma client and server-side queries
     puzzles/           Transactional puzzle attempt recording, idempotency, rating
+    voice/             Voice Coach config, AI TTS provider, audio cache, rate
+                       limits, settings, and synthesis service
     validation/        Zod schemas and error mapping
   types/               Shared application types
 public/engine/         Bundled Stockfish 19 Lite WASM JS/WASM, bootstrap worker,
@@ -656,7 +739,17 @@ its domain logic in later milestones:
 `auth`, `dashboard`, `chess` (chess core), `engine`, `openings`, `traps`,
 `middlegame`, `endgame`, `checkmate-patterns`, `chess-styles`, `practice`,
 `puzzles`, `multiplayer`, `analysis`, `ai-assistant`, `progress`,
-`leaderboards`, `settings`.
+`leaderboards`, `settings`, `voice-coach`.
+
+The Voice Coach module owns the shared narration system: `types.ts`
+(settings, provider config, contexts, speeds), `notation.ts` (SAN → spoken
+chess language), `narration.ts` (context-aware cues for learning sessions,
+puzzles, drills, styles, and game review), and `module.ts` (registry entry).
+Server-side synthesis lives in `src/server/voice/` (config, OpenAI-compatible
+provider, database cache, rate limits, settings, service) behind the
+authenticated `POST /api/voice/speech` route, and the client runtime lives in
+`src/components/voice/` (`VoiceCoachProvider`, `useVoiceNarration`,
+`VoiceCoachControl`, and the settings form).
 
 `src/modules/registry.ts` is the single source of truth for module status and
 is consumed by navigation and the learning hub. Every product module now has a
@@ -808,11 +901,13 @@ quick theme toggle.
 | `/settings/preferences` | Available | Board/piece customization, premove mode, gameplay/training defaults, timezone, AI preferences |
 | `/settings/appearance` | Available | Account-persisted light, dark, and system theme |
 | `/settings/ai` | Available | AI enable/disable, floating assistant visibility, explanation style, and usage summary |
+| `/settings/voice` | Available | Voice Coach enable/mute, coach voice selection, playback speed, voice preview, provider status, and usage summary |
 | `/settings/privacy` | Available | Profile/game visibility, friend-request and online-status privacy, AI history privacy |
 | `/settings/notifications` | Available | Notification preferences for requests, invitations, rematches, achievements, milestones, and reminders |
 | `/progress` | Available | Training statistics: 30-day activity, puzzle rating, accuracy, distribution, and completion charts |
 | `/profile/[username]` | Available | Public profile respecting profile visibility settings |
 | `/api/account/export` | Available | Authenticated JSON data export |
+| `/api/voice/speech` | Available | Authenticated Voice Coach synthesis (cached AI speech, rate limits, OpenAI-compatible `/audio/speech`) |
 | `/api/health` | Available | Database connectivity check |
 | `/api/openings/variations/[id]` | Available | Authenticated move-annotation lookup for Lichess reference variations |
 
@@ -925,6 +1020,21 @@ Milestone 06–10 coverage:
   limits
 - `tests/stockfish-client.test.ts` — strength-limiting options (`UCI_LimitStrength`
   and clamped `UCI_Elo`) for bot searches and resetting them for normal analysis
+
+Milestone 11 coverage:
+
+- `tests/voice-notation.test.ts` — chess notation pronunciation for piece moves,
+  captures, checks, checkmates, castling, promotions, disambiguation, move
+  annotations, prose squares versus pawn moves, SAN stripping for practice
+  guidance, Markdown cleanup, and sentence-boundary truncation
+- `tests/voice-narration.test.ts` — context-aware narration rules: Training
+  speaks the demonstrated move, Practice guides without revealing SAN, Mastery
+  never speaks moves/titles/annotations/hints, puzzle intro/feedback cues,
+  reviewed-move narration, and game-review summaries
+- `tests/voice-coach.test.ts` — Voice Coach configuration defaults/overrides,
+  server-only secret redaction, OpenCode/OpenAI-compatible speech endpoint and
+  request formatting, typed provider error mapping, content-addressed cache
+  keys, settings validation/normalization/persistence, and partial update rules
 
 ## Chess engine
 
@@ -1141,9 +1251,13 @@ real-time multiplayer with friends, invitations, spectators, and game history,
 Milestone 08 delivered the contextual AI chess tutor, game review,
 personalised coach, and AI settings, Milestone 09 delivered centralized progress
 tracking, streaks, XP, achievements, leaderboards, profiles, and statistics
-charts, and Milestone 10 delivered account-persisted appearance and board
+charts, Milestone 10 delivered account-persisted appearance and board
 customization, gameplay/training/privacy/notification settings, account export
-and deletion, notifications, and production-readiness hardening. The focused
-practice hub (`/learn/practice`) adds casual bot play from 400 to 2800 Elo plus
-links to every skill drill. All product modules are now available in
-`src/modules/registry.ts`, and the AI assistant is opt-in and off by default.
+and deletion, notifications, and production-readiness hardening, and Milestone
+11 delivered the shared Voice Coach narration system with a dedicated AI
+text-to-speech provider, cached audio, chess-aware pronunciation, context-aware
+guidance, browser speech fallback, and account-persisted voice preferences. The
+focused practice hub (`/learn/practice`) adds casual bot play from 400 to 2800
+Elo plus links to every skill drill. All product modules are now available in
+`src/modules/registry.ts`, the AI assistant is opt-in and off by default, and
+Voice Coach narration is off per user by default.

@@ -80,6 +80,12 @@ import { parsePgnGame, type ParsedPgnGame } from "@/modules/analysis/pgn";
 import { toWhitePerspective } from "@/modules/engine/evaluation";
 import type { EngineScore } from "@/modules/engine/types";
 import { useAiContextPublisher } from "@/modules/ai-assistant/ui-context";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
+import {
+  buildReviewSummaryNarration,
+  buildReviewedMoveNarration,
+} from "@/modules/voice-coach/narration";
 import { recordGameAnalysisAction } from "@/server/actions/progress";
 import { cn } from "@/lib/utils";
 
@@ -255,6 +261,48 @@ export function AnalysisWorkspace() {
       ? review.moves[currentPly - 1]
       : null;
 
+  const [summaryArmed, setSummaryArmed] = useState<{
+    review: GameReview;
+    ply: number;
+    revision: number;
+  } | null>(null);
+  const summaryRevisionRef = useRef(0);
+  const currentPlyRef = useRef(currentPly);
+
+  useEffect(() => {
+    currentPlyRef.current = currentPly;
+  }, [currentPly]);
+
+  const summaryActive =
+    summaryArmed !== null &&
+    summaryArmed.review === review &&
+    summaryArmed.ply === currentPly &&
+    !reviewStale;
+
+  const analysisNarration = useMemo(() => {
+    if (summaryActive && summaryArmed) {
+      return {
+        key: `summary:${summaryArmed.revision}`,
+        ...buildReviewSummaryNarration(summaryArmed.review),
+      };
+    }
+    if (reviewedMove) {
+      return {
+        key: `move:${reviewedMove.ply}:${reviewedMove.san}:${reviewedMove.classification}:${
+          reviewedMove.isBestMove ? "best" : "other"
+        }:${Math.round(reviewedMove.accuracy)}`,
+        ...buildReviewedMoveNarration(reviewedMove),
+      };
+    }
+    return null;
+  }, [reviewedMove, summaryActive, summaryArmed]);
+  const voice = useVoiceNarration(analysisNarration?.text ?? null, {
+    key: analysisNarration?.key,
+    context: analysisNarration?.context ?? "reviewing",
+  });
+  const voiceBusy = voice.isSpeaking;
+  const stopVoice = voice.stop;
+
   const reviewEvaluation = useMemo<EngineScore | null>(() => {
     if (!review || reviewStale) return null;
     if (currentPly === 0) return review.moves[0]?.before.score ?? null;
@@ -381,8 +429,10 @@ export function AnalysisWorkspace() {
     currentPly,
     totalPlies: Math.max(totalPlies, currentPly),
     onGoToPly: useCallback((ply: number) => {
+      setSummaryArmed(null);
       setTree((previous) => goToPly(previous, ply));
     }, []),
+    hold: voiceBusy,
     resetKey: treeGeneration,
   });
   const pausePlayback = playback.pause;
@@ -409,6 +459,7 @@ export function AnalysisWorkspace() {
   const applyMove = useCallback(
     (input: MoveInput): boolean => {
       pausePlayback();
+      setSummaryArmed(null);
       const result = playMoveInTree(tree, input);
       if (!result.ok) {
         toast.error(result.error);
@@ -435,6 +486,7 @@ export function AnalysisWorkspace() {
   const handleSelectReviewPly = useCallback(
     (ply: number) => {
       pausePlayback();
+      setSummaryArmed(null);
       setTree((previous) => {
         const nodeId = reviewTarget?.nodeIds[ply - 1];
         const reviewed = review?.moves[ply - 1];
@@ -455,6 +507,7 @@ export function AnalysisWorkspace() {
     ) => {
       if (input.moves.length === 0) return;
       reviewAbortRef.current?.abort();
+      stopVoice();
       positionAnalysis.stopAnalysis();
       const normalizedSettings = normalizeReviewSettings(reviewSettings);
       setReviewSettings(normalizedSettings);
@@ -472,12 +525,19 @@ export function AnalysisWorkspace() {
       });
       setReviewError(null);
       setReviewProgress(null);
+      setSummaryArmed(null);
       if (!options.force) {
         const cached = readCachedReview(cacheKey);
         if (cached) {
           setReview(cached);
           setIsReviewing(false);
           setReviewStatus("cached");
+          summaryRevisionRef.current += 1;
+          setSummaryArmed({
+            review: cached,
+            ply: currentPlyRef.current,
+            revision: summaryRevisionRef.current,
+          });
           toast.success("Loaded cached game analysis");
           return;
         }
@@ -511,6 +571,12 @@ export function AnalysisWorkspace() {
         if (controller.signal.aborted) return;
         setReview(result);
         setReviewStatus("complete");
+        summaryRevisionRef.current += 1;
+        setSummaryArmed({
+          review: result,
+          ply: currentPlyRef.current,
+          revision: summaryRevisionRef.current,
+        });
         writeCachedReview(cacheKey, result);
         toast.success("Game analysis complete");
       } catch (error) {
@@ -535,7 +601,13 @@ export function AnalysisWorkspace() {
         setReviewProgress(null);
       }
     },
-    [positionAnalysis, preferences.defaultEngineStrength, reviewSettings, stockfish],
+    [
+      positionAnalysis,
+      preferences.defaultEngineStrength,
+      reviewSettings,
+      stockfish,
+      stopVoice,
+    ],
   );
 
   const handleImportPgn = useCallback(
@@ -590,9 +662,11 @@ export function AnalysisWorkspace() {
         reviewAbortRef.current?.abort();
         stockfish.stop();
         pausePlayback();
+        stopVoice();
         setTree(nextTree);
         setTreeGeneration((value) => value + 1);
         setReview(null);
+        setSummaryArmed(null);
         setReviewTarget(null);
         setReviewStatus("idle");
         setReviewError(null);
@@ -608,16 +682,18 @@ export function AnalysisWorkspace() {
         };
       }
     },
-    [pausePlayback, stockfish],
+    [pausePlayback, stockfish, stopVoice],
   );
 
   const handleReset = useCallback(() => {
     reviewAbortRef.current?.abort();
     stockfish.stop();
     pausePlayback();
+    stopVoice();
     setTree(resetAnalysisTree());
     setTreeGeneration((value) => value + 1);
     setReview(null);
+    setSummaryArmed(null);
     setReviewTarget(null);
     setReviewStatus("idle");
     setReviewError(null);
@@ -625,15 +701,16 @@ export function AnalysisWorkspace() {
     setIsReviewing(false);
     setGameMeta(null);
     toast.success("Board reset to the starting position");
-  }, [pausePlayback, stockfish]);
+  }, [pausePlayback, stockfish, stopVoice]);
 
   const handleCancelReview = useCallback(() => {
     reviewAbortRef.current?.abort();
     stockfish.stop();
+    stopVoice();
     setReviewStatus("cancelled");
     setIsReviewing(false);
     setReviewProgress(null);
-  }, [stockfish]);
+  }, [stockfish, stopVoice]);
 
   const handleStartReviewManual = useCallback(() => {
     if (currentMoves.length === 0) return;
@@ -1213,6 +1290,10 @@ export function AnalysisWorkspace() {
         }
         topBarActions={
           <>
+            <VoiceCoachControl
+              narrationText={analysisNarration?.text ?? null}
+              context="reviewing"
+            />
             <Button
               type="button"
               variant="outline"

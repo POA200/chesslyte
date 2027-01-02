@@ -18,6 +18,9 @@ import type {
   AiReviewMoment,
 } from "@/modules/ai-assistant/types";
 import { AI_EXPLANATION_STYLES, AI_STYLE_LABELS } from "@/modules/ai-assistant/types";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
+import { buildAiReviewNarration } from "@/modules/voice-coach/narration";
 import type { GameHistorySummary } from "@/modules/multiplayer/types";
 import {
   reviewGameAction,
@@ -91,6 +94,17 @@ export function GameReviewWorkspace({
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ReviewResult | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
+  const reviewNarration =
+    result !== null && result.ok
+      ? buildAiReviewNarration(result.data.reply.content)
+      : null;
+  const voice = useVoiceNarration(reviewNarration?.text ?? null, {
+    key:
+      result !== null && result.ok
+        ? `ai-review:${result.data.conversationId}:${result.data.reply.id}`
+        : undefined,
+    context: "reviewing",
+  });
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -98,6 +112,7 @@ export function GameReviewWorkspace({
     setBusy(true);
     setRequestError(null);
     setResult(null);
+    voice.stop();
     try {
       const response = await reviewGameAction({ gameId, style });
       setResult(response);
@@ -172,7 +187,13 @@ export function GameReviewWorkspace({
     <div className="space-y-5">
       <Card className="shadow-none">
         <CardHeader>
-          <CardTitle className="text-base">Generate a game review</CardTitle>
+          <div className="flex items-start justify-between gap-3">
+            <CardTitle className="text-base">Generate a game review</CardTitle>
+            <VoiceCoachControl
+              narrationText={reviewNarration?.text ?? null}
+              context="reviewing"
+            />
+          </div>
           <CardDescription>
             Chesslyte runs real Stockfish analysis on the server first, then the AI
             explains the verified engine data. The AI never fabricates engine scores.
@@ -274,6 +295,7 @@ export function GameReviewWorkspace({
                   <Sparkles className="size-4" aria-hidden="true" />
                   AI review
                 </CardTitle>
+                {/* The shared Voice Coach control above narrates this review. */}
                 <CardDescription>{result.data.title}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">

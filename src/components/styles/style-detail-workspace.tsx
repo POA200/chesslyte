@@ -36,6 +36,8 @@ import {
 import { useUserPreferences } from "@/components/providers/user-preferences-provider";
 import { MoveHistory, type MoveHistoryEntry } from "@/components/chess/move-history";
 import { UniversalChessWorkspace } from "@/components/chess/universal-chess-workspace";
+import { VoiceCoachControl } from "@/components/voice/voice-coach-control";
+import { useVoiceNarration } from "@/components/voice/use-voice-narration";
 import type { ChessWorkspacePanel } from "@/components/chess/chess-context-menu";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useMovePlayback } from "@/hooks/use-move-playback";
@@ -65,6 +67,11 @@ import type {
 } from "@/modules/chess-styles/types";
 import { cn } from "@/lib/utils";
 import { submitStyleExerciseAction } from "@/server/actions/styles";
+import {
+  buildStyleFeedbackNarration,
+  buildStyleLearnNarration,
+  buildStylePracticeIntroNarration,
+} from "@/modules/voice-coach/narration";
 
 const VERDICT_STYLES: Record<StyleVerdict, string> = {
   best: "border-success/30 bg-success-soft text-success",
@@ -413,15 +420,6 @@ function StyleLearnView({
     [example],
   );
   const [ply, setPly] = useState(0);
-  const playback = useMovePlayback({
-    currentPly: ply,
-    totalPlies: replay.moves.length,
-    onGoToPly: setPly,
-    resetKey: `${style.id}:${exampleIndex}`,
-  });
-  const orientationState = useBoardOrientation(
-    sideToMoveFromFen(example.startFen ?? STARTING_FEN),
-  );
   const safePly = Math.max(0, Math.min(replay.moves.length, ply));
   const currentFen = replay.fens[safePly] ?? example.startFen ?? "";
   const currentMove = safePly > 0 ? replay.moves[safePly - 1] : null;
@@ -429,6 +427,40 @@ function StyleLearnView({
     safePly > 0
       ? example.annotations.find((annotation) => annotation.ply === safePly)
       : null;
+  const learnNarration = useMemo(
+    () =>
+      buildStyleLearnNarration({
+        styleName: style.name,
+        exampleTitle: example.title,
+        exampleDescription: example.description,
+        ply: safePly,
+        move: currentMove,
+        annotationText: currentAnnotation?.text ?? null,
+      }),
+    [
+      currentAnnotation?.text,
+      currentMove,
+      example.description,
+      example.title,
+      safePly,
+      style.name,
+    ],
+  );
+  const voice = useVoiceNarration(learnNarration.text, {
+    key: `style-learn:${style.id}:${example.id}:${safePly}:${currentMove?.san ?? "intro"}`,
+    context: learnNarration.context,
+  });
+  const stopVoice = voice.stop;
+  const playback = useMovePlayback({
+    currentPly: ply,
+    totalPlies: replay.moves.length,
+    onGoToPly: setPly,
+    hold: voice.isSpeaking,
+    resetKey: `${style.id}:${exampleIndex}`,
+  });
+  const orientationState = useBoardOrientation(
+    sideToMoveFromFen(example.startFen ?? STARTING_FEN),
+  );
   const gameStatus = useMemo(() => getStatusForFen(currentFen), [currentFen]);
   const terminalOutcome: "white" | "black" | "draw" | null = gameStatus.isGameOver
     ? gameStatus.isCheckmate
@@ -544,6 +576,7 @@ function StyleLearnView({
 
   const selectExample = (index: number) => {
     playback.pause();
+    stopVoice();
     setExampleIndex(index);
     setPly(0);
   };
@@ -800,18 +833,24 @@ function StyleLearnView({
         <StyleTopBar style={style} mode="learn" onModeChange={onModeChange} />
       }
       topBarActions={
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="h-8 rounded-xl px-2"
-          title="Open style assessment"
-        >
-          <Link href="/learn/chess-styles/assessment">
-            <ListChecks className="size-3.5" aria-hidden="true" />
-            <span className="hidden lg:inline">Assessment</span>
-          </Link>
-        </Button>
+        <>
+          <VoiceCoachControl
+            narrationText={learnNarration.text}
+            context={learnNarration.context}
+          />
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="h-8 rounded-xl px-2"
+            title="Open style assessment"
+          >
+            <Link href="/learn/chess-styles/assessment">
+              <ListChecks className="size-3.5" aria-hidden="true" />
+              <span className="hidden lg:inline">Assessment</span>
+            </Link>
+          </Button>
+        </>
       }
       controls={{
         currentPly: safePly,
@@ -906,6 +945,42 @@ function StylePracticeRunner({
   const [hintsShown, setHintsShown] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const startedAtRef = useRef<number | null>(null);
+  const lastFeedbackRef = useRef<StyleExerciseFeedback | null>(null);
+  const previousHintsRef = useRef(0);
+
+  const practiceIntro = useMemo(
+    () =>
+      buildStylePracticeIntroNarration({
+        styleName: style.name,
+        prompt: exercise.prompt,
+      }),
+    [exercise.prompt, style.name],
+  );
+  const voice = useVoiceNarration(practiceIntro.text, {
+    key: `style-practice:${style.id}:${exercise.id}`,
+    context: practiceIntro.context,
+  });
+  const speak = voice.speak;
+  const stopVoice = voice.stop;
+
+  useEffect(() => {
+    if (!feedback) {
+      lastFeedbackRef.current = null;
+      return;
+    }
+    if (lastFeedbackRef.current === feedback) return;
+    lastFeedbackRef.current = feedback;
+    const cue = buildStyleFeedbackNarration(feedback);
+    speak(cue.text, { context: cue.context });
+  }, [feedback, speak]);
+
+  useEffect(() => {
+    if (hintsShown > previousHintsRef.current) {
+      const hint = exercise.hints[hintsShown - 1];
+      if (hint) speak(`Hint: ${hint}`, { context: "solving" });
+    }
+    previousHintsRef.current = hintsShown;
+  }, [exercise.hints, hintsShown, speak]);
 
   useAiContextPublisher(`style-exercise:${style.id}:${exercise.id}`, {
     lesson: {
@@ -938,13 +1013,14 @@ function StylePracticeRunner({
 
   const handleReset = useCallback(() => {
     if (submitting) return;
+    stopVoice();
     setFen(exercise.fen);
     setLastMove(null);
     setFeedback(null);
     setError(null);
     setHintsShown(0);
     resetTimer();
-  }, [exercise.fen, resetTimer, submitting]);
+  }, [exercise.fen, resetTimer, stopVoice, submitting]);
 
   const handleMove = useCallback(
     (input: MoveInput): boolean => {
@@ -1315,6 +1391,12 @@ function StylePracticeRunner({
       instruction={instruction}
       topBar={
         <StyleTopBar style={style} mode="practice" onModeChange={onModeChange} />
+      }
+      topBarActions={
+        <VoiceCoachControl
+          narrationText={practiceIntro.text}
+          context={practiceIntro.context}
+        />
       }
       controls={{
         onReset: handleReset,

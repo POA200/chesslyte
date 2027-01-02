@@ -30,6 +30,8 @@ export interface UseMovePlaybackArgs {
   onGoToPly: (ply: number) => void;
   defaultSpeed?: PlaybackSpeed;
   disabled?: boolean;
+  /** Pause automatic advance while narration is speaking (Voice Coach). */
+  hold?: boolean;
   /** Changing this key pauses playback (e.g. a different game or lesson). */
   resetKey?: string | number;
 }
@@ -59,6 +61,7 @@ export function useMovePlayback({
   onGoToPly,
   defaultSpeed = 1,
   disabled = false,
+  hold = false,
   resetKey,
 }: UseMovePlaybackArgs): UseMovePlaybackResult {
   const [playing, setPlaying] = useState(false);
@@ -88,7 +91,13 @@ export function useMovePlayback({
   }, [disabled, totalPlies]);
 
   useEffect(() => {
-    if (!playing || disabled || totalPlies <= 0 || currentPly >= totalPlies) {
+    if (
+      !playing ||
+      disabled ||
+      hold ||
+      totalPlies <= 0 ||
+      currentPly >= totalPlies
+    ) {
       return;
     }
     const timer = setTimeout(() => {
@@ -102,7 +111,7 @@ export function useMovePlayback({
       onGoToPlyRef.current(nextPly);
     }, playbackDelayForSpeed(speed));
     return () => clearTimeout(timer);
-  }, [currentPly, disabled, playing, speed, totalPlies]);
+  }, [currentPly, disabled, hold, playing, speed, totalPlies]);
 
   const pause = useCallback(() => setPlaying(false), []);
 
