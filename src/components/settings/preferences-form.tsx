@@ -263,6 +263,23 @@ export function PreferencesForm({
             </Select>
           </Field>
 
+          <Field
+            id="premoveMode"
+            label="Pre-moves in bot games"
+            hint="Queue your next move while the bot is thinking. One move queues a single premove; Multimove chains several premoves. Premoves that become illegal are discarded."
+          >
+            <Select name="premoveMode" defaultValue={initialPreferences.premoveMode}>
+              <SelectTrigger id="premoveMode" className="h-10 w-full">
+                <SelectValue placeholder="Choose premove mode" />
+              </SelectTrigger>
+              <SelectContent position="popper" className="w-(--radix-select-trigger-width)">
+                <SelectItem value="OFF">Off</SelectItem>
+                <SelectItem value="ONE">One move</SelectItem>
+                <SelectItem value="MULTI">Multimove</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+
           <Field id="defaultTimeControl" label="Default multiplayer time control">
             <Select name="defaultTimeControl" defaultValue={initialPreferences.defaultTimeControl}>
               <SelectTrigger id="defaultTimeControl" className="h-10 w-full">

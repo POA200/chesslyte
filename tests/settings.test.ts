@@ -50,6 +50,7 @@ const COMPLETE_PREFERENCES = {
   highlightLastMove: "true",
   highlightCheck: "true",
   animationSpeed: "NORMAL",
+  premoveMode: "MULTI",
   autoQueen: "false",
   confirmResignation: "true",
   confirmDrawOffers: "true",
@@ -90,6 +91,7 @@ describe("settings validation", () => {
     expect(parsed.success).toBe(true);
     if (!parsed.success) return;
     expect(parsed.data.soundEnabled).toBe(true);
+    expect(parsed.data.premoveMode).toBe("MULTI");
     expect(parsed.data.autoQueen).toBe(false);
     expect(parsed.data.dailyGoalMinutes).toBe(30);
     expect(parsed.data.defaultEngineStrength).toBe(12);
@@ -121,6 +123,9 @@ describe("settings validation", () => {
     expect(
       preferencesSchema.safeParse({ ...COMPLETE_PREFERENCES, defaultTimeControl: "7+4" }).success,
     ).toBe(false);
+    expect(
+      preferencesSchema.safeParse({ ...COMPLETE_PREFERENCES, premoveMode: "ALWAYS" }).success,
+    ).toBe(false);
   });
 
   it("applies safe defaults when optional new fields are absent", () => {
@@ -140,6 +145,7 @@ describe("settings validation", () => {
     expect(parsed.data.highlightLastMove).toBe(true);
     expect(parsed.data.highlightCheck).toBe(true);
     expect(parsed.data.animationSpeed).toBe("NORMAL");
+    expect(parsed.data.premoveMode).toBe("ONE");
     expect(parsed.data.autoQueen).toBe(false);
     expect(parsed.data.boardOrientation).toBe("WHITE");
     expect(parsed.data.timezone).toBe("UTC");
@@ -247,6 +253,7 @@ describe("settings queries and AI history privacy", () => {
   it("returns defaults when a user has no saved settings", async () => {
     mocks.userSettingsFindUnique.mockResolvedValue(null);
     await expect(getPreferences("user-1")).resolves.toEqual(DEFAULT_PREFERENCES);
+    expect(DEFAULT_PREFERENCES.premoveMode).toBe("ONE");
   });
 
   it("hides AI history and refuses conversation detail when history is disabled", async () => {

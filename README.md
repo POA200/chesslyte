@@ -354,6 +354,17 @@ repository contains:
   `"true"`, `AiSettings.enabled` and `showFloatingAssistant` default to `false`
   in the database and in `DEFAULT_AI_SETTINGS`, and every AI screen explains how
   to opt in. Chess features never depend on AI.
+- **Premoves** — while the bot is thinking, the board previews a virtual
+  position where your queued premoves (as if the bot passed) are applied, and
+  you pick the next move from that position. When the bot moves, the first
+  premove is played automatically if it is still legal; otherwise the queue is
+  discarded with a notice. Three modes are available in Settings → Preferences
+  and in the game's actions panel: **Off**, **One move** (a single premove), and
+  **Multimove** (chain up to five premoves, validated one turn at a time).
+  Queued premoves are shown as arrows and in the status strip, can be cleared
+  at any time, and are discarded on take back, resign, or game over. Promoting
+  premoves use the auto-queen preference or the promotion picker; king-capture
+  pseudo-moves from check positions are filtered out of candidate lists.
 
 ## Tech stack
 
@@ -771,7 +782,7 @@ quick theme toggle.
 | `/learn/chess-styles/[slug]` | Available | Style detail: philosophy, plans, strengths/weaknesses, annotated examples, exercises, Stockfish comparisons |
 | `/learn/chess-styles/assessment` | Available | Optional style assessment using practical positions, saved as playing tendencies |
 | `/learn/chess-styles/profile` | Available | Personal style profile with tendency breakdown and weaker-area training links |
-| `/learn/practice` | Available | Practice hub: play Stockfish bots rated 400–2800 Elo, choose your side, take back moves, copy PGN, and jump to focused skill drills |
+| `/learn/practice` | Available | Practice hub: play Stockfish bots rated 400–2800 Elo with Off / One move / Multimove premoves, choose your side, take back moves, copy PGN, and jump to focused skill drills |
 | `/analysis` | Available | Interactive board, Stockfish analysis, FEN/PGN I/O, variations, game review |
 | `/puzzles` | Available | Puzzle dashboard: practice rating, progress, daily challenge, modes, custom session form, activity and rating charts |
 | `/puzzles/train` | Available | Puzzle trainer with rated/casual/daily/theme/custom/mistake/solved/recommended modes, forced replies, hints, solutions, and navigation |
@@ -794,7 +805,7 @@ quick theme toggle.
 | `/profile` | Available | Profile overview from the database |
 | `/settings` → `/settings/profile` | Available | Profile editing |
 | `/settings/account` | Available | Account details, username/password change, data export, account deletion |
-| `/settings/preferences` | Available | Board/piece customization, gameplay/training defaults, timezone, AI preferences |
+| `/settings/preferences` | Available | Board/piece customization, premove mode, gameplay/training defaults, timezone, AI preferences |
 | `/settings/appearance` | Available | Account-persisted light, dark, and system theme |
 | `/settings/ai` | Available | AI enable/disable, floating assistant visibility, explanation style, and usage summary |
 | `/settings/privacy` | Available | Profile/game visibility, friend-request and online-status privacy, AI history privacy |
@@ -907,6 +918,11 @@ Milestone 06–10 coverage:
   profile bounds, Elo-limited and compact search options, random/engine/fallback
   bot move selection, SAN replay into position/status/material/check square, and
   PGN generation with players and result
+- `tests/premove.test.ts` — premove FEN flipping and en-passant handling,
+  single and chained virtual previews, invalid and king-capture candidate
+  filtering, promotion premoves, applying/solving premoves on the real position
+  (wrong turn, check, illegal moves), and Off / One move / Multimove queue
+  limits
 - `tests/stockfish-client.test.ts` — strength-limiting options (`UCI_LimitStrength`
   and clamped `UCI_Elo`) for bot searches and resetting them for normal analysis
 

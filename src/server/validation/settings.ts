@@ -6,6 +6,7 @@ import {
   Difficulty,
   GameVisibility,
   PieceSet,
+  PremoveMode,
   ProfileVisibility,
   ThemePreference,
 } from "@/generated/prisma/enums";
@@ -104,6 +105,7 @@ export const preferencesSchema = z.object({
   highlightLastMove: optionalCheckboxSchema,
   highlightCheck: optionalCheckboxSchema,
   animationSpeed: z.enum(AnimationSpeed).default("NORMAL"),
+  premoveMode: z.enum(PremoveMode).default("ONE"),
   autoQueen: optionalFalseCheckboxSchema,
   confirmResignation: optionalCheckboxSchema,
   confirmDrawOffers: optionalCheckboxSchema,

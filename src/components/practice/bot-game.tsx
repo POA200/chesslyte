@@ -11,6 +11,7 @@ import {
   RefreshCw,
   RotateCcw,
   Undo2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useUserPreferences } from "@/components/providers/user-preferences-provider";
@@ -24,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useBoardOrientation } from "@/hooks/use-board-orientation";
 import { useStockfish } from "@/hooks/use-stockfish";
+import type { BoardAnnotations } from "@/modules/chess/annotations";
 import {
   getLegalMoves,
   moveInputToUci,
@@ -31,6 +33,16 @@ import {
   promotionToSymbol,
   type MoveInput,
 } from "@/modules/chess/game";
+import {
+  PREMOVE_MODES,
+  PREMOVE_MODE_LABELS,
+  addPremove,
+  applyPremove,
+  computePremovePreview,
+  limitPremovesForMode,
+  type Premove,
+  type PremoveMode,
+} from "@/modules/chess/premove";
 import {
   BOT_ACCENT_CLASSES,
   botSearchOptions,
@@ -94,6 +106,10 @@ export function BotGame({
   const [engineRetry, setEngineRetry] = useState(0);
   const [resigned, setResigned] = useState(false);
   const [confirmingResign, setConfirmingResign] = useState(false);
+  const [premoves, setPremoves] = useState<Premove[]>([]);
+  const [premoveMode, setPremoveMode] = useState<PremoveMode>(
+    preferences.premoveMode,
+  );
 
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [endedAtSeconds, setEndedAtSeconds] = useState<number | null>(null);
@@ -165,6 +181,26 @@ export function BotGame({
   const thinking =
     result === null && engineError === null && snapshot.turn !== playerSide;
 
+  const premoveEnabled = result === null && premoveMode !== "OFF";
+  const premovePreview = useMemo(
+    () => computePremovePreview(fen, playerSide, premoves),
+    [fen, playerSide, premoves],
+  );
+  // While the bot is thinking the board shows the virtual premove position so
+  // queued premoves are visible and the next premove can be chosen from there.
+  const boardFen = premoveEnabled ? premovePreview.fen : fen;
+  const premoveInputEnabled =
+    premoveEnabled &&
+    snapshot.turn !== playerSide &&
+    !confirmingResign &&
+    (premoveMode === "MULTI" || premoves.length === 0);
+  const normalCanMove =
+    result === null &&
+    !thinking &&
+    snapshot.turn === playerSide &&
+    premoves.length === 0;
+  const canInteract = normalCanMove || premoveInputEnabled;
+
   useEffect(() => {
     startedAtRef.current = Date.now();
     const id = window.setInterval(() => {
@@ -178,6 +214,48 @@ export function BotGame({
       startedAtRef.current = null;
     };
   }, []);
+
+  // Play queued premoves as soon as it is the player's turn. An illegal
+  // premove invalidates the rest of the queue.
+  useEffect(() => {
+    if (result !== null || premoves.length === 0) return;
+    if (snapshot.turn !== playerSide) return;
+    const timer = window.setTimeout(() => {
+      const premove = premoves[0];
+      if (!premove) return;
+      const applied = applyPremove(fen, playerSide, premove);
+      if (!applied) {
+        setPremoves([]);
+        toast.message("Premove discarded", {
+          description: "It was no longer legal after the bot's move.",
+        });
+        return;
+      }
+      let gameOver = false;
+      try {
+        const chess = new Chess(fen);
+        chess.move({
+          from: premove.from,
+          to: premove.to,
+          promotion: premove.promotion
+            ? promotionToSymbol(premove.promotion)
+            : undefined,
+        });
+        gameOver = chess.isGameOver();
+      } catch {
+        gameOver = false;
+      }
+      if (gameOver) {
+        markFinished();
+        setPremoves([]);
+      } else {
+        setPremoves((queue) => queue.slice(1));
+      }
+      setConfirmingResign(false);
+      setMoves((previous) => [...previous, applied.san]);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [fen, markFinished, playerSide, premoves, result, snapshot.turn]);
 
   useEffect(() => {
     if (result !== null) return;
@@ -262,6 +340,7 @@ export function BotGame({
         }
         if (chess.isGameOver()) {
           markFinished();
+          setPremoves([]);
         }
         setMoves((previous) => [...previous, move.san]);
       } catch (error) {
@@ -291,7 +370,38 @@ export function BotGame({
 
   const handleUserMove = useCallback(
     (input: MoveInput): boolean => {
-      if (result !== null || thinking || snapshot.turn !== playerSide) {
+      if (premoveInputEnabled) {
+        let move = null;
+        try {
+          const chess = new Chess(premovePreview.fen);
+          move = chess.move({
+            from: input.from,
+            to: input.to,
+            promotion: input.promotion
+              ? promotionToSymbol(input.promotion)
+              : undefined,
+          });
+        } catch {
+          move = null;
+        }
+        if (!move || move.captured === "k") return false;
+        const premove: Premove = {
+          from: input.from,
+          to: input.to,
+          ...(input.promotion ? { promotion: input.promotion } : {}),
+        };
+        const next = addPremove(premoves, premove, premoveMode);
+        if (!next.added) return false;
+        setPremoves(next.premoves);
+        setConfirmingResign(false);
+        return true;
+      }
+      if (
+        result !== null ||
+        thinking ||
+        snapshot.turn !== playerSide ||
+        premoves.length > 0
+      ) {
         return false;
       }
       const chess = new Chess(fen);
@@ -315,11 +425,23 @@ export function BotGame({
       setMoves((previous) => [...previous, move.san]);
       return true;
     },
-    [fen, markFinished, playerSide, result, snapshot.turn, thinking],
+    [
+      fen,
+      markFinished,
+      playerSide,
+      premoveInputEnabled,
+      premoveMode,
+      premovePreview.fen,
+      premoves,
+      result,
+      snapshot.turn,
+      thinking,
+    ],
   );
 
   const handleUndo = useCallback(() => {
     if (resigned || moves.length === 0) return;
+    setPremoves([]);
     setMoves((previous) => {
       if (previous.length === 0) return previous;
       let next = previous.slice(0, previous.length - 1);
@@ -343,9 +465,19 @@ export function BotGame({
       return;
     }
     markFinished();
+    setPremoves([]);
     setConfirmingResign(false);
     setResigned(true);
   }, [confirmingResign, markFinished, preferences.confirmResignation, result]);
+
+  const handleClearPremoves = useCallback(() => {
+    setPremoves([]);
+  }, []);
+
+  const handlePremoveModeChange = useCallback((mode: PremoveMode) => {
+    setPremoveMode(mode);
+    setPremoves((queue) => limitPremovesForMode(queue, mode));
+  }, []);
 
   const handleRetryEngine = useCallback(() => {
     setEngineError(null);
@@ -382,8 +514,6 @@ export function BotGame({
     })();
   }, [bot.name, moves, pgnResult, playerSide]);
 
-  const canInteract =
-    result === null && !thinking && snapshot.turn === playerSide;
   const canUndo =
     result === null &&
     !thinking &&
@@ -404,6 +534,19 @@ export function BotGame({
     [snapshot.moves],
   );
 
+  const premoveAnnotations = useMemo<BoardAnnotations | null>(() => {
+    if (premoves.length === 0) return null;
+    return {
+      arrows: premoves.map((premove, index) => ({
+        id: `premove-${index}`,
+        from: premove.from,
+        to: premove.to,
+        color: "#6366f1",
+        opacity: 0.75,
+      })),
+    };
+  }, [premoves]);
+
   const displaySeconds = endedAtSeconds ?? elapsedSeconds;
   const playerSideLabel = playerSide === "white" ? "White" : "Black";
   const engineAlertText =
@@ -411,12 +554,17 @@ export function BotGame({
     (stockfish.status === "error"
       ? (stockfish.error ?? "Stockfish could not start.")
       : null);
+  const premoveSummary = premovePreview.sans.join(", ");
   const statusText = result
     ? `${result.title} — ${result.detail}`
     : engineAlertText
       ? engineAlertText
       : thinking
-        ? `${bot.name} is thinking…`
+        ? premoves.length > 0
+          ? `${bot.name} is thinking… Premove${premoves.length > 1 ? "s" : ""}: ${premoveSummary || "queued"}`
+          : premoveMode !== "OFF"
+            ? `${bot.name} is thinking… you can premove now.`
+            : `${bot.name} is thinking…`
         : snapshot.turn === playerSide
           ? snapshot.status.isCheck
             ? "Your move — you are in check."
@@ -504,6 +652,57 @@ export function BotGame({
     </div>
   );
 
+  const premoveControls = (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <label
+          htmlFor="bot-premove-mode"
+          className="text-xs font-medium text-muted-foreground"
+        >
+          Premoves
+        </label>
+        <select
+          id="bot-premove-mode"
+          value={premoveMode}
+          onChange={(event) =>
+            handlePremoveModeChange(event.target.value as PremoveMode)
+          }
+          className="h-8 rounded-lg border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {PREMOVE_MODES.map((mode) => (
+            <option key={mode} value={mode}>
+              {PREMOVE_MODE_LABELS[mode]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="text-[0.68rem] leading-relaxed text-muted-foreground">
+        Queue moves while {bot.name} is thinking. One move queues a single
+        premove; Multimove chains several. Premoves that become illegal are
+        discarded. Defaults can be changed in Settings → Preferences.
+      </p>
+      {premoves.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="min-w-0 text-muted-foreground">
+            Queued:{" "}
+            <span className="font-medium text-foreground">
+              {premoveSummary || "—"}
+            </span>
+          </span>
+          <Button
+            type="button"
+            size="xs"
+            variant="outline"
+            onClick={handleClearPremoves}
+          >
+            <X className="size-3" aria-hidden="true" />
+            Clear
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+
   const actionButtons = (
     <div className="flex flex-wrap gap-2">
       {result ? (
@@ -565,6 +764,17 @@ export function BotGame({
           </Button>
         </>
       )}
+      {premoves.length > 0 && !result ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={handleClearPremoves}
+        >
+          <X className="size-3.5" aria-hidden="true" />
+          Clear premove{premoves.length > 1 ? "s" : ""}
+        </Button>
+      ) : null}
       <Button
         type="button"
         size="sm"
@@ -694,7 +904,7 @@ export function BotGame({
 
   return (
     <UniversalChessWorkspace
-      fen={fen}
+      fen={boardFen}
       orientation={orientationState.orientation}
       onFlip={orientationState.flip}
       isManualOrientation={orientationState.isManual}
@@ -703,6 +913,7 @@ export function BotGame({
       interactive={canInteract}
       lastMove={snapshot.lastMove}
       checkSquare={snapshot.checkSquare}
+      annotations={premoveAnnotations}
       showEvaluationBar={false}
       instruction={instruction}
       topBar={
@@ -756,6 +967,7 @@ export function BotGame({
           <div className="space-y-2 border-t border-border pt-3">
             {actionButtons}
           </div>
+          <div className="border-t border-border pt-3">{premoveControls}</div>
           <div className="border-t border-border pt-3">{botPanel}</div>
           <div className="border-t border-border pt-3">{movesPanel}</div>
         </div>
@@ -771,13 +983,16 @@ export function BotGame({
         {
           id: "game",
           label: "Game & actions",
-          description: "Bot details, result, and game actions",
+          description: "Bot details, result, game actions, and premoves",
           content: (
             <div className="space-y-4">
               {engineAlert}
               {resultSummary}
               <div className="space-y-2 border-t border-border pt-3">
                 {actionButtons}
+              </div>
+              <div className="border-t border-border pt-3">
+                {premoveControls}
               </div>
               <div className="border-t border-border pt-3">{botPanel}</div>
             </div>

@@ -273,6 +273,7 @@ export async function updatePreferencesAction(
     highlightLastMove: formData.get("highlightLastMove"),
     highlightCheck: formData.get("highlightCheck"),
     animationSpeed: textValue(formData.get("animationSpeed")),
+    premoveMode: textValue(formData.get("premoveMode")),
     autoQueen: formData.get("autoQueen"),
     confirmResignation: formData.get("confirmResignation"),
     confirmDrawOffers: formData.get("confirmDrawOffers"),

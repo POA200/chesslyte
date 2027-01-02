@@ -52,6 +52,12 @@ enum AnimationSpeed {
   SLOW
 }
 
+enum PremoveMode {
+  OFF
+  ONE
+  MULTI
+}
+
 enum Color {
   WHITE
   BLACK
@@ -330,6 +336,7 @@ model UserSettings {
   highlightLastMove           Boolean           @default(true)
   highlightCheck              Boolean           @default(true)
   animationSpeed              AnimationSpeed    @default(NORMAL)
+  premoveMode                 PremoveMode       @default(ONE)
   autoQueen                   Boolean           @default(false)
   confirmResignation          Boolean           @default(true)
   confirmDrawOffers           Boolean           @default(true)

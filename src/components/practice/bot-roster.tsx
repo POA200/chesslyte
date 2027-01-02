@@ -237,7 +237,9 @@ export function BotRoster({
           Estimated ratings are approximate. Weaker bots search shallowly and
           sometimes choose a random legal move; stronger bots use
           Stockfish&apos;s strength cap to match their rating. On smaller screens
-          bots think a little faster.
+          bots think a little faster. While a bot is thinking you can queue a
+          premove — choose Off, One move, or Multimove in preferences or in the
+          game&apos;s actions panel.
         </p>
       </section>
 

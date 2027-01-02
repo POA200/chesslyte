@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 
 export type AnimationSpeedSetting = "OFF" | "FAST" | "NORMAL" | "SLOW";
+export type PremoveModeSetting = "OFF" | "ONE" | "MULTI";
 
 export interface UserPreferencesValues {
   boardTheme: string;
@@ -13,6 +14,7 @@ export interface UserPreferencesValues {
   highlightLastMove: boolean;
   highlightCheck: boolean;
   animationSpeed: AnimationSpeedSetting;
+  premoveMode: PremoveModeSetting;
   autoQueen: boolean;
   confirmResignation: boolean;
   confirmDrawOffers: boolean;
@@ -30,6 +32,7 @@ export const DEFAULT_USER_PREFERENCES: UserPreferencesValues = {
   highlightLastMove: true,
   highlightCheck: true,
   animationSpeed: "NORMAL",
+  premoveMode: "ONE",
   autoQueen: false,
   confirmResignation: true,
   confirmDrawOffers: true,

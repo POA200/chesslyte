@@ -6,6 +6,7 @@ import type {
   Difficulty,
   GameVisibility,
   PieceSet,
+  PremoveMode,
   ProfileVisibility,
   ThemePreference,
 } from "@/generated/prisma/enums";
@@ -28,6 +29,7 @@ export interface PreferenceSettings {
   highlightLastMove: boolean;
   highlightCheck: boolean;
   animationSpeed: AnimationSpeed;
+  premoveMode: PremoveMode;
   autoQueen: boolean;
   confirmResignation: boolean;
   confirmDrawOffers: boolean;
@@ -66,6 +68,7 @@ export const DEFAULT_PREFERENCES: PreferenceSettings = {
   highlightLastMove: true,
   highlightCheck: true,
   animationSpeed: "NORMAL",
+  premoveMode: "ONE",
   autoQueen: false,
   confirmResignation: true,
   confirmDrawOffers: true,
@@ -118,6 +121,7 @@ export async function getPreferences(
       highlightLastMove: true,
       highlightCheck: true,
       animationSpeed: true,
+      premoveMode: true,
       autoQueen: true,
       confirmResignation: true,
       confirmDrawOffers: true,

@@ -50,6 +50,7 @@ export default async function AppLayout({
         highlightLastMove: preferences.highlightLastMove,
         highlightCheck: preferences.highlightCheck,
         animationSpeed: preferences.animationSpeed,
+        premoveMode: preferences.premoveMode,
         autoQueen: preferences.autoQueen,
         confirmResignation: preferences.confirmResignation,
         confirmDrawOffers: preferences.confirmDrawOffers,
